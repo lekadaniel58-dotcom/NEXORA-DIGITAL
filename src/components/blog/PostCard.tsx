@@ -9,8 +9,9 @@ export function formatDate(date: string, locale: Locale) {
   return new Intl.DateTimeFormat(locale === "it" ? "it-IT" : "en-GB", { day: "numeric", month: "long", year: "numeric" }).format(new Date(date));
 }
 
-export function PostCard({ post, locale, readLabel, minLabel }: { post: Post; locale: Locale; readLabel: string; minLabel: string }) {
+export function PostCard({ post, locale, readLabel, minLabel, headingLevel = 3 }: { post: Post; locale: Locale; readLabel: string; minLabel: string; headingLevel?: 2 | 3 }) {
   const c = post.content[locale];
+  const H = headingLevel === 2 ? "h2" : "h3";
   return (
     <SpotlightCard className="glass h-full rounded-3xl">
       <article className="flex h-full flex-col p-6 sm:p-7">
@@ -23,11 +24,11 @@ export function PostCard({ post, locale, readLabel, minLabel }: { post: Post; lo
         <p className="text-xs text-steel">
           <time dateTime={post.published}>{formatDate(post.published, locale)}</time> · {post.readingTime[locale]} {minLabel}
         </p>
-        <h3 className="mt-3 font-display text-xl font-semibold leading-snug">
+        <H className="mt-3 font-display text-xl font-semibold leading-snug">
           <Link href={`/${locale}/blog/${post.slug}`} className="after:absolute after:inset-0">
             {c.title}
           </Link>
-        </h3>
+        </H>
         <p className="mt-3 text-sm leading-relaxed text-steel">{c.excerpt}</p>
         <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-[#b9c8ff]" aria-hidden="true">
           {readLabel} <ArrowRight className="h-4 w-4" />

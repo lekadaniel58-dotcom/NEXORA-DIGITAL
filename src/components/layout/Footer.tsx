@@ -26,7 +26,7 @@ export function Footer({ locale, t }: { locale: Locale; t: UIDict }) {
       <div className="relative mx-auto max-w-7xl px-4 pb-10 pt-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <Link href={`/${locale}`} aria-label="NEXORA DIGITAL — Home">
+            <Link href={`/${locale}`}>
               <Logo />
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-steel">{t.footer.description}</p>

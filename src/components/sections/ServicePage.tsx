@@ -55,10 +55,9 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
       {/* Overview */}
       <section className="pb-8" aria-label={l.overview}>
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+          {/* Above/near the fold: rendered immediately (no reveal) so it never delays LCP. */}
           {s.intro.map((para, i) => (
-            <Reveal key={i} delay={i * 0.1}>
-              <p className={`text-lg leading-relaxed ${i === 0 ? "text-white/90" : "text-steel"}`}>{para}</p>
-            </Reveal>
+            <p key={i} className={`rise text-lg leading-relaxed ${i === 0 ? "text-white/90" : "text-steel"}`}>{para}</p>
           ))}
         </div>
       </section>

@@ -51,7 +51,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               <span className="block">{p.h1a}</span>
               <span className="text-gradient block">{p.h1b}</span>
             </h1>
-            <p className="fade-up fade-up-2 mt-7 max-w-xl text-lg leading-relaxed text-steel sm:text-xl">{p.subtitle}</p>
+            <p className="rise mt-7 max-w-xl text-lg leading-relaxed text-steel sm:text-xl">{p.subtitle}</p>
             <div className="fade-up fade-up-3 mt-10 flex flex-col gap-3 sm:flex-row">
               <Link href={`/${locale}/contact`} className="btn btn-primary">
                 {t.cta.start} <ArrowRight className="arrow" />

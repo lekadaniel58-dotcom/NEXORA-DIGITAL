@@ -34,7 +34,7 @@ export function PortfolioGrid({
       </div>
       <div className="mt-10 grid gap-6 lg:grid-cols-2">
         {items.map((item) => (
-          <PortfolioCard key={item.slug} item={item} locale={locale} labels={labels} detailed />
+          <PortfolioCard key={item.slug} item={item} locale={locale} labels={labels} detailed headingLevel={2} />
         ))}
       </div>
     </>

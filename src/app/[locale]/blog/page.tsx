@@ -48,7 +48,7 @@ export default async function BlogPage({ params }: PageProps<"/[locale]/blog">) 
         <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-3 lg:px-8">
           {posts.map((post, i) => (
             <Reveal key={post.slug} delay={(i % 3) * 0.08} className="relative">
-              <PostCard post={post} locale={locale} readLabel={t.cta.readArticle} minLabel={p.readingTime} />
+              <PostCard post={post} locale={locale} readLabel={t.cta.readArticle} minLabel={p.readingTime} headingLevel={2} />
             </Reveal>
           ))}
         </div>

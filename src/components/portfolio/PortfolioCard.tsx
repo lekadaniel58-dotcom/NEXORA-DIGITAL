@@ -9,13 +9,17 @@ export function PortfolioCard({
   locale,
   labels,
   detailed = false,
+  headingLevel = 3,
 }: {
   item: PortfolioItem;
   locale: Locale;
   labels: { concept: string; technologies: string; challenge: string; solution: string; viewLive: string };
   detailed?: boolean;
+  headingLevel?: 2 | 3;
 }) {
   const title = item.title[locale];
+  const H = headingLevel === 2 ? "h2" : "h3";
+  const Sub = headingLevel === 2 ? "h3" : "h4";
   return (
     <SpotlightCard tilt className="group glass h-full rounded-3xl p-5 sm:p-7">
       <article className="flex h-full flex-col">
@@ -30,16 +34,16 @@ export function PortfolioCard({
           )}
         </div>
         <DeviceMockup item={item} title={title} />
-        <h3 className="mt-7 font-display text-2xl font-semibold">{title}</h3>
+        <H className="mt-7 font-display text-2xl font-semibold">{title}</H>
         <p className="mt-2 text-steel">{item.tagline[locale]}</p>
         {detailed && (
           <div className="mt-6 grid gap-6 sm:grid-cols-2">
             <div>
-              <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#b7c4ff]">{labels.challenge}</h4>
+              <Sub className="text-xs font-semibold uppercase tracking-[0.18em] text-[#b7c4ff]">{labels.challenge}</Sub>
               <p className="mt-2 text-sm leading-relaxed text-steel">{item.goal[locale]}</p>
             </div>
             <div>
-              <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#b7c4ff]">{labels.solution}</h4>
+              <Sub className="text-xs font-semibold uppercase tracking-[0.18em] text-[#b7c4ff]">{labels.solution}</Sub>
               <ul className="mt-2 space-y-1.5">
                 {item.approach[locale].map((a) => (
                   <li key={a} className="flex gap-2 text-sm text-steel">

@@ -72,7 +72,7 @@ export function Header({ locale, t, whatsappHref }: { locale: Locale; t: UIDict;
       }`}
     >
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <Link href={`/${locale}`} aria-label="NEXORA DIGITAL — Home" className="shrink-0">
+        <Link href={`/${locale}`} className="shrink-0">
           <Logo />
         </Link>
 

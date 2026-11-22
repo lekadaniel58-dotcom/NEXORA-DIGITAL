@@ -19,7 +19,7 @@ export function Logo({ className = "" }: { className?: string }) {
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <LogoMark size={34} />
       <span className="font-display text-[1.02rem] font-semibold leading-none tracking-[0.18em]">
-        NEXORA<span className="ml-1.5 font-normal text-steel">DIGITAL</span>
+        NEXORA <span className="font-normal text-steel">DIGITAL</span>
       </span>
     </span>
   );
