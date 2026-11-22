@@ -1,0 +1,95 @@
+import "server-only";
+import type { LeadInput } from "@/lib/validation";
+import { ui } from "@/content/ui";
+import { site, whatsappLink } from "@/lib/site";
+
+/**
+ * Transactional email through the Resend HTTP API (https://resend.com).
+ * No SDK needed. Configure: RESEND_API_KEY, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL.
+ */
+const RESEND_ENDPOINT = process.env.EMAIL_API_URL || "https://api.resend.com/emails";
+
+export function emailConfigured(): boolean {
+  return Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_TO_EMAIL && process.env.CONTACT_FROM_EMAIL);
+}
+
+const esc = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
+async function send(payload: Record<string, unknown>): Promise<void> {
+  const res = await fetch(RESEND_ENDPOINT, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(10_000),
+  });
+  if (!res.ok) {
+    const body = await res.text().catch(() => "");
+    throw new Error(`Email provider responded ${res.status}: ${body.slice(0, 300)}`);
+  }
+}
+
+function labelFor(lead: LeadInput) {
+  const f = ui.en.form;
+  return { service: f.services[lead.service], budget: f.budgets[lead.budget] };
+}
+
+export async function sendLeadNotification(lead: LeadInput, meta: { id?: string; ip: string; userAgent: string }) {
+  const { service, budget } = labelFor(lead);
+  const rows: [string, string][] = [
+    ["Full name", lead.fullName],
+    ["Company", lead.company || "—"],
+    ["Email", lead.email],
+    ["Country", lead.country],
+    ["Phone", lead.phone || "—"],
+    ["Service", service],
+    ["Budget", budget],
+    ["Language", lead.locale.toUpperCase()],
+  ];
+  const html = `
+  <div style="font-family:Arial,sans-serif;color:#0b0d14;max-width:640px">
+    <h2 style="margin:0 0 12px">New project request — ${esc(site.name)}</h2>
+    <table cellpadding="8" style="border-collapse:collapse;width:100%">
+      ${rows.map(([k, v]) => `<tr><td style="background:#f2f4fa;width:160px"><b>${esc(k)}</b></td><td style="border-bottom:1px solid #eee">${esc(v)}</td></tr>`).join("")}
+    </table>
+    <h3 style="margin:20px 0 8px">Project description</h3>
+    <p style="white-space:pre-wrap;line-height:1.5">${esc(lead.description)}</p>
+    <hr style="border:none;border-top:1px solid #eee;margin:20px 0">
+    <p style="font-size:12px;color:#666">Lead ID: ${esc(meta.id || "n/a")} · IP: ${esc(meta.ip)} · UA: ${esc(meta.userAgent.slice(0, 160))}</p>
+  </div>`;
+  const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n") + `\n\nProject description:\n${lead.description}`;
+  await send({
+    from: process.env.CONTACT_FROM_EMAIL,
+    to: process.env.CONTACT_TO_EMAIL!.split(",").map((s) => s.trim()),
+    reply_to: lead.email,
+    subject: `New request: ${service} — ${lead.fullName}${lead.company ? ` (${lead.company})` : ""}`,
+    html,
+    text,
+  });
+}
+
+export async function sendLeadConfirmation(lead: LeadInput) {
+  const it = lead.locale === "it";
+  const { service } = labelFor(lead);
+  const serviceLabel = ui[lead.locale].form.services[lead.service] || service;
+  const subject = it ? "Abbiamo ricevuto la tua richiesta — NEXORA DIGITAL" : "We received your request — NEXORA DIGITAL";
+  const greeting = it ? `Ciao ${lead.fullName},` : `Hi ${lead.fullName},`;
+  const body = it
+    ? `grazie per aver contattato NEXORA DIGITAL. Abbiamo ricevuto la tua richiesta relativa a <b>${esc(serviceLabel)}</b> e la stiamo esaminando. Ti risponderemo il prima possibile.`
+    : `thank you for contacting NEXORA DIGITAL. We have received your request about <b>${esc(serviceLabel)}</b> and we are reviewing it. We will get back to you as soon as possible.`;
+  const wa = it ? "Per una risposta più rapida puoi scriverci anche su WhatsApp:" : "For a faster reply you can also message us on WhatsApp:";
+  const html = `
+  <div style="font-family:Arial,sans-serif;color:#0b0d14;max-width:600px;line-height:1.6">
+    <p>${esc(greeting)}</p>
+    <p>${body}</p>
+    <p>${wa} <a href="${whatsappLink()}">${esc(site.whatsappDisplay)}</a></p>
+    <p style="margin-top:24px">— NEXORA DIGITAL<br><span style="color:#666;font-size:13px">Digital Experiences. Intelligent Automation. Limitless Growth.</span></p>
+  </div>`;
+  await send({
+    from: process.env.CONTACT_FROM_EMAIL,
+    to: [lead.email],
+    subject,
+    html,
+    text: `${greeting}\n\n${body.replace(/<[^>]+>/g, "")}\n\n${wa} ${whatsappLink()}\n\n— NEXORA DIGITAL`,
+  });
+}

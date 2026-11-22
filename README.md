@@ -1,1 +1,73 @@
-# NEXORA-DIGITAL
+# NEXORA DIGITAL — Website
+
+**Digital Experiences. Intelligent Automation. Limitless Growth.**
+
+International website for NEXORA DIGITAL (founder: Daniel Leka): web development, business
+automation, artificial intelligence and digital growth. Bilingual (English default, Italian),
+SEO-first, with a WebGL 3D hero and a working lead-generation system.
+
+## Stack
+
+| Area | Technology |
+|---|---|
+| Framework | Next.js 16 (App Router, Turbopack, static generation) · React 19 · TypeScript |
+| Styling | Tailwind CSS 4 + custom design tokens (glassmorphism, gradients) |
+| 3D | Three.js (custom GLSL shaders, lazy-loaded, paused off-screen) |
+| Motion | Framer Motion (LazyMotion) + CSS animations, `prefers-reduced-motion` respected |
+| Forms | Next.js Route Handler · shared validation · Resend (email) · optional Supabase · optional Turnstile |
+| SEO | Metadata API, hreflang, canonical, JSON-LD, multilingual sitemap, robots, dynamic OG images |
+
+No UI kits, no i18n library, no form library: only 4 runtime dependencies besides React/Next.
+
+## Getting started
+
+```bash
+npm install
+cp .env.example .env.local   # fill in what you have
+npm run dev                  # http://localhost:3000
+```
+
+| Script | What it does |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run build` / `npm start` | Production build / server |
+| `npm run typecheck` | TypeScript check |
+| `npm test` | Unit tests (form validation) |
+| `npm run test:e2e` | End-to-end suite (build first with `NEXT_PUBLIC_SITE_URL=http://localhost:3100`) |
+
+## Project structure
+
+```
+src/
+  app/
+    [locale]/                 # /en/… and /it/… (all pages statically generated)
+      page.tsx                # Home
+      web-development/ business-automation/ artificial-intelligence/ digital-growth-seo/
+      portfolio/ about/ contact/ blog/ blog/[slug]/ privacy-policy/ cookie-policy/
+      not-found.tsx [...rest]/ opengraph-image.tsx layout.tsx
+    api/contact/route.ts      # lead endpoint (validation, anti-spam, email, storage)
+    sitemap.ts robots.ts manifest.ts icon.svg globals.css
+  proxy.ts                    # locale detection & 301s for unprefixed URLs
+  components/                 # layout, sections, three (3D hero), portfolio, blog, consent, contact, ui
+  content/                    # ALL copy, per language: ui, pages, services, portfolio, blog, legal
+  lib/                        # i18n, seo (metadata + JSON-LD), site config, validation, server/*
+docs/                         # DEPLOYMENT.md, CONTENT-STRATEGY.md, supabase-leads.sql
+tests/                        # unit + e2e
+```
+
+## Editing content
+
+- **Texts**: `src/content/*.ts` — each file exports `{ en, it }`. TypeScript enforces that every
+  language has every key.
+- **Add a blog article**: copy one in `src/content/blog/`, register it in `blog/index.ts`.
+  See `docs/CONTENT-STRATEGY.md` for the 15-article plan.
+- **Add a portfolio project**: `src/content/portfolio.ts`. Real projects: `concept: false` + `liveUrl`
+  (+ optional `image`). Concepts must keep `concept: true` (shown as "Concept project").
+- **Add a language** (e.g. `de`): add it to `locales` in `src/lib/i18n.ts`, add `localeMeta`,
+  then add a `de` entry to each content file (the compiler lists every missing key).
+  Routes, hreflang, sitemap and the language switcher update automatically.
+- **Business data** (email, legal entity, VAT, address): environment variables, see `.env.example`.
+
+## Deployment
+
+See **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)** (Vercel, domain, email, Search Console, GA4).

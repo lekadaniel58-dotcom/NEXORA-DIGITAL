@@ -1,0 +1,65 @@
+import type { NextConfig } from "next";
+
+const isDev = process.env.NODE_ENV !== "production";
+
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com https://challenges.cloudflare.com`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com",
+  "font-src 'self' data:",
+  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
+  "frame-src https://challenges.cloudflare.com https://www.googletagmanager.com",
+  "worker-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  "upgrade-insecure-requests",
+].join("; ");
+
+const securityHeaders = [
+  { key: "Content-Security-Policy", value: csp },
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+];
+
+const nextConfig: NextConfig = {
+  reactStrictMode: true,
+  poweredByHeader: false,
+  images: {
+    formats: ["image/avif", "image/webp"],
+    deviceSizes: [640, 828, 1080, 1280, 1920],
+  },
+  async headers() {
+    return [
+      { source: "/:path*", headers: isDev ? securityHeaders.filter((h) => h.key !== "Strict-Transport-Security") : securityHeaders },
+      { source: "/api/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+    ];
+  },
+  async redirects() {
+    // Permanent (301) redirects for common legacy / alternative URLs.
+    const map: [string, string][] = [
+      ["/home", "/en"],
+      ["/index.html", "/en"],
+      ["/:locale(en|it)/services", "/:locale#services"],
+      ["/:locale(en|it)/contact-us", "/:locale/contact"],
+      ["/:locale(en|it)/contatti", "/:locale/contact"],
+      ["/:locale(en|it)/about-us", "/:locale/about"],
+      ["/:locale(en|it)/chi-siamo", "/:locale/about"],
+      ["/:locale(en|it)/seo", "/:locale/digital-growth-seo"],
+      ["/:locale(en|it)/digital-growth", "/:locale/digital-growth-seo"],
+      ["/:locale(en|it)/ai", "/:locale/artificial-intelligence"],
+      ["/:locale(en|it)/automation", "/:locale/business-automation"],
+      ["/:locale(en|it)/privacy", "/:locale/privacy-policy"],
+      ["/:locale(en|it)/cookies", "/:locale/cookie-policy"],
+    ];
+    return map.map(([source, destination]) => ({ source, destination, statusCode: 301 as const }));
+  },
+};
+
+export default nextConfig;
