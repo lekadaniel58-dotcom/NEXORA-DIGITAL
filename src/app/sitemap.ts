@@ -12,6 +12,8 @@ function languages(path: string) {
 }
 
 /** Multilingual XML sitemap with hreflang alternates for every URL. */
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const entries: MetadataRoute.Sitemap = [];
