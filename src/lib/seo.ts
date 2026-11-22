@@ -51,7 +51,7 @@ export function buildMetadata(input: BuildMetaInput): Metadata {
       description,
       images: [absoluteUrl(`/${locale}/opengraph-image`)],
     },
-    robots: input.noindex ? { index: false, follow: true } : undefined,
+    robots: input.noindex || process.env.NEXT_PUBLIC_NOINDEX === "true" ? { index: false, follow: true } : undefined,
   };
 }
 

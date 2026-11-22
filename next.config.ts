@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV !== "production";
+/** GitHub Pages preview: static export under a sub-path (see scripts/build-pages.sh). */
+const isPages = process.env.GITHUB_PAGES === "true";
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 const csp = [
   "default-src 'self'",
@@ -27,6 +30,14 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
 ];
+
+const pagesConfig: NextConfig = {
+  output: "export",
+  basePath,
+  trailingSlash: true,
+  reactStrictMode: true,
+  images: { unoptimized: true },
+};
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -62,4 +73,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default isPages ? pagesConfig : nextConfig;

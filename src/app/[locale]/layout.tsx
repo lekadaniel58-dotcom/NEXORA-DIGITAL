@@ -37,7 +37,6 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     creator: site.founder,
     publisher: site.name,
     formatDetection: { telephone: false },
-    icons: { icon: "/icon.svg", apple: "/logo.svg" },
     verification: {
       google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
       other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,

@@ -82,3 +82,22 @@ https://dash.cloudflare.com → Turnstile, then set `NEXT_PUBLIC_TURNSTILE_SITE_
 - [ ] Real portfolio projects added (`src/content/portfolio.ts`, `concept: false`, `liveUrl`)
 - [ ] Form tested end-to-end in production
 - [ ] Sitemap submitted to Search Console
+
+## 9. Anteprima su GitHub Pages (solo per valutazione)
+
+Il workflow `.github/workflows/pages.yml` pubblica una **versione statica di anteprima** a ogni push su
+`main`, all'indirizzo `https://lekadaniel58-dotcom.github.io/NEXORA-DIGITAL/`.
+
+Attivazione (una sola volta): GitHub → repository → **Settings → Pages → Build and deployment →
+Source: GitHub Actions**. Poi **Actions → Deploy preview to GitHub Pages → Run workflow** (oppure un
+nuovo push su `main`).
+
+Differenze rispetto al sito completo (GitHub Pages serve solo file statici):
+- il modulo preventivi apre WhatsApp con la richiesta già compilata (nessun invio email);
+- `/` sceglie la lingua via JavaScript; niente redirect 301 né header di sicurezza lato server;
+- l'anteprima è `noindex` e `robots.txt` blocca tutto, per non competere su Google con il dominio reale.
+
+Il sito di produzione va comunque pubblicato su Vercel (sezione 1).
+
+Build locale dell'anteprima: `bash scripts/build-pages.sh` (rimuove temporaneamente i file solo-server;
+ripristinali con `git checkout HEAD -- src/proxy.ts src/app/api "src/app/[locale]/[...rest]"`).
