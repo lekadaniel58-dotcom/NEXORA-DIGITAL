@@ -34,7 +34,7 @@ export function PageHero({
           {lead && <p className="rise mt-6 max-w-2xl text-lg leading-relaxed text-steel">{lead}</p>}
           {children && <div className="fade-up fade-up-3 mt-9">{children}</div>}
         </div>
-        {visual && <div className="fade-up fade-up-2 relative hidden lg:block">{visual}</div>}
+        {visual && <div className="relative">{visual}</div>}
       </div>
     </section>
   );

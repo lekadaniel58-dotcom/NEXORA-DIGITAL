@@ -1,5 +1,6 @@
 import type { Locale } from "@/lib/i18n";
 import type { ServiceSlug } from "@/lib/routes";
+import { brand } from "@/config/brand";
 
 export interface ServiceContent {
   slug: ServiceSlug;
@@ -36,7 +37,7 @@ const en: Record<ServiceSlug, ServiceContent> = {
       "We design and build custom websites, e-commerce platforms and web applications that load fast, rank well and are built around one goal: growing your business.",
     intro: [
       "Your website is often the first conversation a potential client has with your company. It has a few seconds to communicate who you are, why you are credible and what the next step is. A template that looks like everyone else's rarely does that job well.",
-      "At NEXORA DIGITAL every project starts from your business objectives, your audience and the actions you want visitors to take. We then design a clear user experience and develop it with a modern, maintainable technology stack, so the result is fast, secure, accessible and ready to grow with you.",
+      `At ${brand.name} every project starts from your business objectives, your audience and the actions you want visitors to take. We then design a clear user experience and develop it with a modern, maintainable technology stack, so the result is fast, secure, accessible and ready to grow with you.`,
     ],
     offerings: [
       { title: "Corporate websites", text: "Professional multi-page websites that present your company, services and values with clarity and credibility." },
@@ -46,6 +47,7 @@ const en: Record<ServiceSlug, ServiceContent> = {
       { title: "Custom websites", text: "Bespoke design and development for brands that need something distinctive, with interactions and 3D experiences when they add value." },
       { title: "Website redesign", text: "Restyling of outdated websites: new design, better structure and performance, while protecting existing SEO rankings." },
       { title: "UI/UX design", text: "User research, information architecture, wireframes and interface design focused on usability and conversion." },
+      { title: "Responsive design", text: "Layouts designed mobile-first that adapt perfectly to smartphones, tablets, laptops and large screens." },
       { title: "Performance optimisation", text: "Core Web Vitals improvements, image optimisation, caching and code refactoring to make slow sites fast." },
     ],
     benefits: [
@@ -67,7 +69,7 @@ const en: Record<ServiceSlug, ServiceContent> = {
       { q: "How much does a professional website cost?", a: "Every project is quoted individually based on pages, features, integrations and content. Use the contact form to describe your needs and your estimated budget: we will propose the most effective solution for that budget." },
       { q: "Will I be able to update the content myself?", a: "Yes. When content needs to change frequently we integrate an easy-to-use content management system, so your team can edit texts, images and articles without writing code." },
       { q: "Is the website optimised for mobile and search engines?", a: "Always. Every website is responsive and built following technical SEO best practices: semantic structure, metadata, structured data, sitemaps and fast loading times." },
-      { q: "Do you work with clients outside Italy?", a: "Yes. NEXORA DIGITAL works remotely with companies worldwide and can deliver multilingual websites for international markets." },
+      { q: "Do you work with clients outside Italy?", a: `Yes. ${brand.name} works remotely with companies worldwide and can deliver multilingual websites for international markets.` },
     ],
     ctaTitle: "Ready for a website that works as hard as you do?",
     ctaText: "Tell us about your project and get a tailored proposal.",
@@ -147,6 +149,7 @@ const en: Record<ServiceSlug, ServiceContent> = {
       { title: "Custom AI systems", text: "Tailored solutions such as document analysis, classification, data extraction and knowledge search (RAG)." },
       { title: "LLM integration", text: "Selection, prompt design, evaluation and integration of large language models with cost and quality control." },
       { title: "AI customer support", text: "First-level support that answers common questions 24/7 and hands complex cases to your team." },
+      { title: "Intelligent data analysis", text: "AI that analyses business data, documents and feedback to surface trends, anomalies and actionable insights." },
     ],
     benefits: [
       { title: "Always available", text: "AI assistants respond instantly at any hour and in multiple languages." },
@@ -190,12 +193,14 @@ const en: Record<ServiceSlug, ServiceContent> = {
       "We combine technical SEO, performance engineering and conversion optimisation in a single, structured approach. We audit what you have, prioritise the improvements with the highest impact and implement them, measuring the results along the way.",
     ],
     offerings: [
-      { title: "SEO", text: "Keyword research, on-page optimisation, content structure and internal linking aligned with search intent." },
-      { title: "Technical optimisation", text: "Crawling, indexing, sitemaps, canonical tags, hreflang, structured data and site architecture." },
+      { title: "Technical SEO", text: "Crawling, indexing, site architecture, canonical tags, sitemaps and structured data done right." },
+      { title: "International SEO", text: "Multilingual and multi-country structures with hreflang, localised keywords and translated metadata." },
+      { title: "Google optimisation", text: "On-page optimisation, Search Console monitoring and rich results to improve visibility on Google." },
       { title: "Digital strategy", text: "A clear roadmap connecting your business goals with channels, content and measurable KPIs." },
       { title: "Performance optimisation", text: "Core Web Vitals (LCP, INP, CLS), image and code optimisation for faster loading." },
       { title: "Conversion optimisation", text: "Analysis of user journeys, calls to action and forms to increase enquiries and sales." },
-      { title: "Website analysis & improvement", text: "In-depth audits with prioritised, actionable recommendations, and their implementation." },
+      { title: "Analytics", text: "GA4, Tag Manager and Consent Mode v2 configured to measure what matters, in a privacy-compliant way." },
+      { title: "Digital marketing", text: "Content, campaigns and landing pages aligned with SEO to attract and convert qualified visitors." },
     ],
     benefits: [
       { title: "Sustainable traffic", text: "Organic visibility that keeps working over time, without paying for every click." },
@@ -238,7 +243,7 @@ const it: Record<ServiceSlug, ServiceContent> = {
       "Progettiamo e sviluppiamo siti web su misura, piattaforme e-commerce e web application veloci, ben posizionati e costruiti attorno a un unico obiettivo: far crescere il tuo business.",
     intro: [
       "Il sito web è spesso il primo contatto tra un potenziale cliente e la tua azienda. Ha pochi secondi per comunicare chi sei, perché sei affidabile e qual è il passo successivo. Un template uguale a mille altri raramente ci riesce.",
-      "In NEXORA DIGITAL ogni progetto parte dagli obiettivi di business, dal pubblico e dalle azioni che vuoi far compiere ai visitatori. Progettiamo un'esperienza utente chiara e la sviluppiamo con tecnologie moderne e manutenibili: il risultato è un sito veloce, sicuro, accessibile e pronto a crescere con te.",
+      `In ${brand.name} ogni progetto parte dagli obiettivi di business, dal pubblico e dalle azioni che vuoi far compiere ai visitatori. Progettiamo un'esperienza utente chiara e la sviluppiamo con tecnologie moderne e manutenibili: il risultato è un sito veloce, sicuro, accessibile e pronto a crescere con te.`,
     ],
     offerings: [
       { title: "Siti web aziendali", text: "Siti professionali multipagina che presentano azienda, servizi e valori con chiarezza e autorevolezza." },
@@ -248,6 +253,7 @@ const it: Record<ServiceSlug, ServiceContent> = {
       { title: "Siti web personalizzati", text: "Design e sviluppo su misura per brand che vogliono distinguersi, con interazioni ed esperienze 3D quando portano valore." },
       { title: "Restyling", text: "Rinnovamento di siti datati: nuovo design, struttura e prestazioni migliori, tutelando il posizionamento SEO esistente." },
       { title: "UI/UX Design", text: "Ricerca sugli utenti, architettura delle informazioni, wireframe e interfacce orientate a usabilità e conversione." },
+      { title: "Responsive design", text: "Layout progettati mobile-first che si adattano perfettamente a smartphone, tablet, laptop e grandi schermi." },
       { title: "Ottimizzazione delle prestazioni", text: "Miglioramento dei Core Web Vitals, ottimizzazione immagini, caching e refactoring per rendere veloci i siti lenti." },
     ],
     benefits: [
@@ -269,7 +275,7 @@ const it: Record<ServiceSlug, ServiceContent> = {
       { q: "Quanto costa un sito web professionale?", a: "Ogni progetto viene preventivato su misura in base a pagine, funzionalità, integrazioni e contenuti. Descrivi le tue esigenze e il budget indicativo nel modulo di contatto: ti proporremo la soluzione più efficace per quel budget." },
       { q: "Potrò aggiornare i contenuti in autonomia?", a: "Sì. Quando i contenuti cambiano spesso integriamo un sistema di gestione dei contenuti semplice da usare, così il tuo team può modificare testi, immagini e articoli senza scrivere codice." },
       { q: "Il sito sarà ottimizzato per smartphone e motori di ricerca?", a: "Sempre. Ogni sito è responsive e realizzato secondo le best practice di SEO tecnica: struttura semantica, metadati, dati strutturati, sitemap e caricamento veloce." },
-      { q: "Lavorate anche con clienti all'estero?", a: "Sì. NEXORA DIGITAL lavora da remoto con aziende in tutto il mondo e realizza siti multilingua per i mercati internazionali." },
+      { q: "Lavorate anche con clienti all'estero?", a: `Sì. ${brand.name} lavora da remoto con aziende in tutto il mondo e realizza siti multilingua per i mercati internazionali.` },
     ],
     ctaTitle: "Pronto per un sito che lavora quanto te?",
     ctaText: "Raccontaci il tuo progetto e ricevi una proposta su misura.",
@@ -349,6 +355,7 @@ const it: Record<ServiceSlug, ServiceContent> = {
       { title: "Sistemi AI personalizzati", text: "Soluzioni su misura come analisi documentale, classificazione, estrazione dati e ricerca nella knowledge base (RAG)." },
       { title: "Integrazione di modelli linguistici", text: "Selezione, progettazione dei prompt, valutazione e integrazione degli LLM con controllo di costi e qualità." },
       { title: "AI customer support", text: "Supporto di primo livello che risponde alle domande frequenti 24/7 e passa i casi complessi al tuo team." },
+      { title: "Analisi intelligente dei dati", text: "AI che analizza dati aziendali, documenti e feedback per far emergere tendenze, anomalie e indicazioni concrete." },
     ],
     benefits: [
       { title: "Sempre disponibile", text: "Gli assistenti AI rispondono subito, a qualsiasi ora e in più lingue." },
@@ -392,12 +399,14 @@ const it: Record<ServiceSlug, ServiceContent> = {
       "Uniamo SEO tecnica, ottimizzazione delle prestazioni e conversion optimization in un unico approccio strutturato. Analizziamo ciò che hai, diamo priorità agli interventi con maggiore impatto e li implementiamo, misurando i risultati lungo il percorso.",
     ],
     offerings: [
-      { title: "SEO", text: "Ricerca delle parole chiave, ottimizzazione on-page, struttura dei contenuti e link interni allineati all'intento di ricerca." },
-      { title: "Ottimizzazione tecnica", text: "Scansione, indicizzazione, sitemap, canonical, hreflang, dati strutturati e architettura del sito." },
+      { title: "SEO tecnica", text: "Scansione, indicizzazione, architettura del sito, canonical, sitemap e dati strutturati impostati correttamente." },
+      { title: "SEO internazionale", text: "Strutture multilingua e multi-paese con hreflang, parole chiave localizzate e metadati tradotti." },
+      { title: "Ottimizzazione Google", text: "Ottimizzazione on-page, monitoraggio con Search Console e risultati arricchiti per aumentare la visibilità su Google." },
       { title: "Digital strategy", text: "Una roadmap chiara che collega obiettivi di business, canali, contenuti e KPI misurabili." },
       { title: "Performance optimization", text: "Core Web Vitals (LCP, INP, CLS), ottimizzazione di immagini e codice per caricamenti più rapidi." },
       { title: "Conversion optimization", text: "Analisi dei percorsi utente, delle call to action e dei moduli per aumentare richieste e vendite." },
-      { title: "Analisi e miglioramento dei siti web", text: "Audit approfonditi con raccomandazioni concrete e prioritarie, e la loro implementazione." },
+      { title: "Analytics", text: "GA4, Tag Manager e Consent Mode v2 configurati per misurare ciò che conta, nel rispetto della privacy." },
+      { title: "Digital marketing", text: "Contenuti, campagne e landing page allineati alla SEO per attrarre e convertire visitatori qualificati." },
     ],
     benefits: [
       { title: "Traffico sostenibile", text: "Visibilità organica che continua a lavorare nel tempo, senza pagare ogni clic." },

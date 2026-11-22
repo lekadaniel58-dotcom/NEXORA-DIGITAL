@@ -11,7 +11,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com",
   "font-src 'self' data:",
-  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
+  "connect-src 'self' https://api.web3forms.com https://formspree.io https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
   "frame-src https://challenges.cloudflare.com https://www.googletagmanager.com",
   "worker-src 'self' blob:",
   "object-src 'none'",

@@ -31,6 +31,7 @@ export default async function PortfolioPage({ params }: PageProps<"/[locale]/por
             "@type": "CreativeWork",
             name: item.title[locale],
             description: item.tagline[locale],
+            image: absoluteUrl(`${item.images.cover}.webp`),
             ...(item.liveUrl ? { url: item.liveUrl } : {}),
           })),
         }}
@@ -46,7 +47,7 @@ export default async function PortfolioPage({ params }: PageProps<"/[locale]/por
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <PortfolioGrid
             locale={locale}
-            labels={{ all: p.filterAll, concept: t.conceptBadge, technologies: p.technologies, challenge: p.challenge, solution: p.solution, viewLive: p.viewLive }}
+            labels={{ all: p.filterAll, concept: t.conceptBadge, technologies: p.technologies, challenge: p.challenge, solution: p.solution, viewLive: p.viewLive, liveDemo: t.cta.liveDemo, desktop: p.desktop, mobile: p.mobile }}
           />
         </div>
       </section>

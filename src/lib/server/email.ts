@@ -2,6 +2,7 @@ import "server-only";
 import type { LeadInput } from "@/lib/validation";
 import { ui } from "@/content/ui";
 import { site, whatsappLink } from "@/lib/site";
+import { brand } from "@/config/brand";
 
 /**
  * Transactional email through the Resend HTTP API (https://resend.com).
@@ -72,24 +73,24 @@ export async function sendLeadConfirmation(lead: LeadInput) {
   const it = lead.locale === "it";
   const { service } = labelFor(lead);
   const serviceLabel = ui[lead.locale].form.services[lead.service] || service;
-  const subject = it ? "Abbiamo ricevuto la tua richiesta — NEXORA DIGITAL" : "We received your request — NEXORA DIGITAL";
+  const subject = it ? `Abbiamo ricevuto la tua richiesta — ${site.name}` : `We received your request — ${site.name}`;
   const greeting = it ? `Ciao ${lead.fullName},` : `Hi ${lead.fullName},`;
   const body = it
-    ? `grazie per aver contattato NEXORA DIGITAL. Abbiamo ricevuto la tua richiesta relativa a <b>${esc(serviceLabel)}</b> e la stiamo esaminando. Ti risponderemo il prima possibile.`
-    : `thank you for contacting NEXORA DIGITAL. We have received your request about <b>${esc(serviceLabel)}</b> and we are reviewing it. We will get back to you as soon as possible.`;
+    ? `grazie per aver contattato ${esc(site.name)}. Abbiamo ricevuto la tua richiesta relativa a <b>${esc(serviceLabel)}</b> e la stiamo esaminando. Ti risponderemo il prima possibile.`
+    : `thank you for contacting ${esc(site.name)}. We have received your request about <b>${esc(serviceLabel)}</b> and we are reviewing it. We will get back to you as soon as possible.`;
   const wa = it ? "Per una risposta più rapida puoi scriverci anche su WhatsApp:" : "For a faster reply you can also message us on WhatsApp:";
   const html = `
   <div style="font-family:Arial,sans-serif;color:#0b0d14;max-width:600px;line-height:1.6">
     <p>${esc(greeting)}</p>
     <p>${body}</p>
     <p>${wa} <a href="${whatsappLink()}">${esc(site.whatsappDisplay)}</a></p>
-    <p style="margin-top:24px">— NEXORA DIGITAL<br><span style="color:#666;font-size:13px">Digital Experiences. Intelligent Automation. Limitless Growth.</span></p>
+    <p style="margin-top:24px">— ${esc(site.name)}<br><span style="color:#666;font-size:13px">${esc(brand.payoff)}</span></p>
   </div>`;
   await send({
     from: process.env.CONTACT_FROM_EMAIL,
     to: [lead.email],
     subject,
     html,
-    text: `${greeting}\n\n${body.replace(/<[^>]+>/g, "")}\n\n${wa} ${whatsappLink()}\n\n— NEXORA DIGITAL`,
+    text: `${greeting}\n\n${body.replace(/<[^>]+>/g, "")}\n\n${wa} ${whatsappLink()}\n\n— ${site.name}`,
   });
 }

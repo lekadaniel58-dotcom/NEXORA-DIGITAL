@@ -6,10 +6,12 @@ export const automationGuide: Post = {
   published: "2026-11-18",
   updated: "2026-11-18",
   readingTime: { en: 7, it: 7 },
+  cover: "/images/blog/automation-guide",
   relatedService: "business-automation",
   content: {
     en: {
       title: "Business Process Automation: What to Automate First",
+      coverAlt: "3D render of business application blocks connected to a central hub by glowing data paths",
       metaTitle: "Business Process Automation: What to Automate First (Guide)",
       description:
         "How to identify the business processes worth automating first, prioritise them and implement automation safely with the tools you already use.",
@@ -29,6 +31,7 @@ export const automationGuide: Post = {
         { type: "h2", id: "common-first-automations", text: "Five automations that often deliver value quickly" },
         { type: "ol", items: ["**Lead capture and routing**: website and landing page forms flow directly into the CRM, are assigned to the right person and trigger an immediate confirmation email.", "**Follow-up sequences**: reminders and nurturing emails sent automatically when a quote is not answered.", "**Quote generation**: data from a form and a price list produces a draft quote ready for review.", "**Client onboarding**: welcome emails, document requests and scheduling handled by a workflow.", "**Reporting**: weekly reports compiled automatically from your tools instead of by hand."] },
         { type: "h2", id: "implementation", text: "Implementing automation the right way" },
+        { type: "img", src: "/images/automation/workflow", alt: "Workflow concept: website form, CRM deal, generated quote, approval, proposal email and follow-up", caption: "A typical first automation: from enquiry to proposal, with a human approval step." },
         { type: "h3", text: "Map the process before automating it" },
         { type: "p", text: "Automating a confused process only produces confusion faster. Document the current steps, the people involved, the tools and the exceptions. Often this exercise alone reveals steps that can simply be removed." },
         { type: "h3", text: "Integrate the tools you already have" },
@@ -46,6 +49,7 @@ export const automationGuide: Post = {
     },
     it: {
       title: "Automazione dei processi aziendali: cosa automatizzare per primo",
+      coverAlt: "Render 3D di blocchi applicativi collegati a un hub centrale da percorsi di dati luminosi",
       metaTitle: "Automazione dei Processi Aziendali: Cosa Automatizzare per Primo",
       description:
         "Come individuare i processi aziendali da automatizzare per primi, stabilire le priorità e implementare l'automazione in sicurezza.",
@@ -65,6 +69,7 @@ export const automationGuide: Post = {
         { type: "h2", id: "prime-automazioni", text: "Cinque automazioni che spesso portano valore rapidamente" },
         { type: "ol", items: ["**Acquisizione e smistamento dei lead**: i moduli del sito e delle landing page arrivano direttamente nel CRM, vengono assegnati alla persona giusta e attivano subito un'email di conferma.", "**Sequenze di follow-up**: promemoria ed email di nurturing inviati automaticamente quando un preventivo non riceve risposta.", "**Generazione dei preventivi**: i dati di un modulo e un listino producono una bozza di preventivo pronta per la revisione.", "**Onboarding dei clienti**: email di benvenuto, richiesta documenti e appuntamenti gestiti da un workflow.", "**Reportistica**: report settimanali compilati in automatico dai tuoi strumenti invece che a mano."] },
         { type: "h2", id: "implementazione", text: "Implementare l'automazione nel modo giusto" },
+        { type: "img", src: "/images/automation/workflow", alt: "Concept di workflow: modulo del sito, trattativa nel CRM, preventivo generato, approvazione, email di proposta e follow-up", caption: "Una tipica prima automazione: dalla richiesta alla proposta, con un passaggio di approvazione umana." },
         { type: "h3", text: "Mappa il processo prima di automatizzarlo" },
         { type: "p", text: "Automatizzare un processo confuso produce solo confusione più velocemente. Documenta i passaggi attuali, le persone coinvolte, gli strumenti e le eccezioni. Spesso questo esercizio da solo rivela passaggi che si possono semplicemente eliminare." },
         { type: "h3", text: "Integra gli strumenti che hai già" },

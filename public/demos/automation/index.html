@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>FlowDesk — Automation concept demo by LEKAVOX DIGITAL</title>
+<link rel="stylesheet" href="../demo.css">
+<style>
+:root{--bg:#070b13;--panel:#0d1322;--line:rgba(255,255,255,.07);--ink:#e8edf8;--mut:#8a92a8;--b:#386bff;--v:#8757ff;--c:#38b6ff;--g:#2bd486;--y:#ffc65c}
+body{background:var(--bg);color:var(--ink);font-size:14px}
+header{display:flex;align-items:center;gap:22px;padding:0 24px;height:62px;border-bottom:1px solid var(--line);background:#0a0f1b}
+.logo{font-weight:800;letter-spacing:.14em;display:flex;gap:10px;align-items:center}.logo i{width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,var(--c),var(--v));display:block}
+.tabs{display:flex;gap:4px;overflow-x:auto}.tabs a{padding:8px 14px;border-radius:10px;color:var(--mut);text-decoration:none;white-space:nowrap}.tabs a.on{background:rgba(56,182,255,.14);color:#fff}
+main{padding:24px;max-width:1280px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}.top h1{font-size:22px}.top p{color:var(--mut);margin-top:4px}
+.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:700;color:#fff;background:linear-gradient(110deg,var(--b),var(--v))}.btn:disabled{opacity:.6}
+.btn.s{background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.wf{display:grid;grid-template-columns:1fr 320px;gap:16px}
+.canvas{background:var(--panel) radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px) 0 0/22px 22px;border:1px solid var(--line);border-radius:18px;padding:30px;position:relative;min-height:470px}
+.flow{display:flex;flex-direction:column;align-items:center;gap:0}
+.node{width:min(360px,100%);background:#121a2e;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center;transition:border-color .3s,box-shadow .3s}
+.node .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:17px;flex-shrink:0}
+.node b{display:block}.node small{color:var(--mut)}
+.node .st{margin-left:auto;font-size:11px;color:var(--mut)}
+.node.run{border-color:var(--c);box-shadow:0 0 0 4px rgba(56,182,255,.15)}.node.done{border-color:rgba(43,212,134,.6)}.node.done .st{color:var(--g)}
+.link{width:2px;height:28px;background:linear-gradient(var(--c),var(--v));opacity:.5}
+.branch{display:flex;gap:16px;width:100%;justify-content:center}.branch .node{width:min(250px,48%)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.panel h2{font-size:14px;margin-bottom:12px}
+.log{font-family:ui-monospace,monospace;font-size:12px;line-height:1.9;color:#b8c2dc;max-height:330px;overflow:auto}
+.log .t{color:#5c6683}.log .ok{color:var(--g)}
+.kv{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);color:var(--mut)}.kv b{color:#fff}
+.view{display:none}.view.on{display:block}
+.seq{display:grid;gap:12px}
+.mail{display:grid;grid-template-columns:80px 1fr 120px 120px;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.mail .d{color:var(--c);font-weight:700}.mail p{color:var(--mut);margin-top:4px}
+.bar{height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c),var(--v))}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.app{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;gap:14px;align-items:center}
+.app .lg{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:800}
+.app p{color:var(--mut);font-size:12px;margin-top:3px}
+.sw{margin-left:auto;width:44px;height:24px;border-radius:999px;border:0;background:rgba(255,255,255,.12);position:relative;flex-shrink:0}.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .25s}.sw[aria-checked=true]{background:var(--g)}.sw[aria-checked=true]::after{left:23px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:500;font-size:12px}
+.badge{border-radius:999px;padding:3px 9px;font-size:11px;font-weight:600;background:rgba(43,212,134,.14);color:var(--g)}
+.note{color:#5c6683;font-size:12px;margin-top:16px}
+@media(max-width:960px){.wf{grid-template-columns:1fr}.apps{grid-template-columns:1fr 1fr}.mail{grid-template-columns:60px 1fr}.mail .x{display:none}}
+@media(max-width:600px){.apps{grid-template-columns:1fr}header{gap:10px;padding:0 12px}.logo{display:none}main{padding:14px}.canvas{padding:16px}.branch{flex-direction:column;align-items:center}.branch .node{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="logo"><i></i>FLOWDESK</div><nav class="tabs"><a href="#workflow">Workflow</a><a href="#email">Email sequences</a><a href="#integrations">Integrations</a><a href="#runs">Run history</a></nav></header>
+<main>
+<section class="view" id="v-workflow">
+  <div class="top"><div><h1>New quote request → proposal sent</h1><p>Every website enquiry becomes a qualified CRM deal and a draft quote, with a human approval step.</p></div><div><button class="btn s" id="reset">Reset</button> <button class="btn" id="run">▶ Run test</button></div></div>
+  <div class="wf">
+    <div class="canvas"><div class="flow">
+      <div class="node" data-i="0"><span class="ic" style="background:rgba(56,182,255,.18)">✉</span><div><b>Trigger: website form</b><small>New quote request received</small></div><span class="st">idle</span></div><div class="link"></div>
+      <div class="node" data-i="1"><span class="ic" style="background:rgba(135,87,255,.2)">◎</span><div><b>Create deal in CRM</b><small>Assign owner by service type</small></div><span class="st">idle</span></div><div class="link"></div>
+      <div class="node" data-i="2"><span class="ic" style="background:rgba(255,198,92,.18)">≡</span><div><b>Generate quote (PDF)</b><small>Price list + business rules</small></div><span class="st">idle</span></div><div class="link"></div>
+      <div class="node" data-i="3"><span class="ic" style="background:rgba(43,212,134,.18)">✓</span><div><b>Approval</b><small>Sales manager reviews the draft</small></div><span class="st">idle</span></div><div class="link"></div>
+      <div class="branch"><div class="node" data-i="4"><span class="ic" style="background:rgba(56,107,255,.2)">➤</span><div><b>Send proposal</b><small>Email to client</small></div><span class="st">idle</span></div><div class="node" data-i="5"><span class="ic" style="background:rgba(135,87,255,.2)">⏰</span><div><b>Schedule follow-up</b><small>Reminder in 3 days</small></div><span class="st">idle</span></div></div>
+    </div></div>
+    <aside class="panel"><h2>Test run log</h2><div class="log" id="log"><span class="t">Press “Run test” to execute the workflow with sample data.</span></div>
+      <h2 style="margin-top:18px">Workflow stats (demo)</h2><div class="kv"><span>Runs this month</span><b>214</b></div><div class="kv"><span>Avg. time to quote</span><b>9 min</b></div><div class="kv"><span>Errors</span><b>0</b></div></aside>
+  </div>
+</section>
+<section class="view" id="v-email">
+  <div class="top"><div><h1>Follow-up sequence</h1><p>Triggered when a proposal is sent and stops automatically when the client replies.</p></div><button class="btn s">Edit sequence</button></div>
+  <div class="seq">
+    <div class="mail"><span class="d">Day 0</span><div><b>Your proposal from Example Co.</b><p>Proposal PDF, summary and next steps.</p></div><div class="x"><small style="color:var(--mut)">Opened</small><div class="bar"><i style="width:78%"></i></div></div><span class="badge x">Active</span></div>
+    <div class="mail"><span class="d">Day 3</span><div><b>Any questions about the proposal?</b><p>Short check-in with a link to book a call.</p></div><div class="x"><small style="color:var(--mut)">Opened</small><div class="bar"><i style="width:61%"></i></div></div><span class="badge x">Active</span></div>
+    <div class="mail"><span class="d">Day 7</span><div><b>A quick example of similar projects</b><p>Relevant portfolio items for the requested service.</p></div><div class="x"><small style="color:var(--mut)">Opened</small><div class="bar"><i style="width:47%"></i></div></div><span class="badge x">Active</span></div>
+    <div class="mail"><span class="d">Day 14</span><div><b>Should we keep your request open?</b><p>Final message, then the deal is moved to “On hold”.</p></div><div class="x"><small style="color:var(--mut)">Opened</small><div class="bar"><i style="width:39%"></i></div></div><span class="badge x">Active</span></div>
+  </div>
+</section>
+<section class="view" id="v-integrations">
+  <div class="top"><div><h1>Connected apps</h1><p>Data stays in sync between the tools your team already uses.</p></div><button class="btn">+ Add integration</button></div>
+  <div class="apps" id="apps"></div>
+</section>
+<section class="view" id="v-runs">
+  <div class="top"><div><h1>Run history</h1><p>Every execution is logged for transparency and debugging.</p></div></div>
+  <table><thead><tr><th>Run</th><th>Workflow</th><th>Started</th><th>Duration</th><th>Status</th></tr></thead><tbody id="runs"></tbody></table>
+</section>
+<p class="note">FlowDesk is a fictional product. Names, numbers and runs are demo data created by LEKAVOX DIGITAL. No emails are actually sent.</p>
+</main>
+<script>
+var A=[["CRM","Deals & contacts","#ff7a59"],["Website forms","Quote requests","#386bff"],["Email","Transactional email","#8757ff"],["Accounting","Invoices","#2bd486"],["Calendar","Meetings","#ffc65c"],["Storage","Documents & PDFs","#38b6ff"]];
+document.getElementById('apps').innerHTML=A.map(function(a,i){return '<div class="app"><span class="lg" style="background:'+a[2]+'22;color:'+a[2]+'">'+a[0][0]+'</span><div><b>'+a[0]+'</b><p>'+a[1]+' · synced 2 min ago</p></div><button class="sw" role="switch" aria-checked="'+(i!==4)+'" aria-label="'+a[0]+' sync"></button></div>'}).join('');
+document.addEventListener('click',function(e){if(e.target.classList.contains('sw'))e.target.setAttribute('aria-checked',e.target.getAttribute('aria-checked')!=='true')});
+document.getElementById('runs').innerHTML=[1048,1047,1046,1045,1044,1043].map(function(n,i){return '<tr><td>#'+n+'</td><td>Quote request → proposal</td><td>'+(i*37+4)+' min ago</td><td>'+(2+i%3)+'.'+(i*3%10)+' s</td><td><span class="badge">Success</span></td></tr>'}).join('');
+var steps=["Form submitted by “Jane Example” (Website development)","Deal #D-2291 created, owner: Sales team","Quote Q-1049 generated (3 items, €6,400)","Approved by sales manager","Proposal emailed (test mode, not sent)","Follow-up scheduled for +3 days"];
+var nodes=[].slice.call(document.querySelectorAll('.node')),log=document.getElementById('log'),run=document.getElementById('run'),timer;
+function reset(){clearTimeout(timer);nodes.forEach(function(n){n.className='node';n.querySelector('.st').textContent='idle'});log.innerHTML='<span class="t">Ready.</span>';run.disabled=false}
+function go(i){if(i>0){var p=nodes[i-1];p.className='node done';p.querySelector('.st').textContent='✓ done';log.innerHTML+='<br><span class="ok">✓</span> '+steps[i-1]}if(i>=nodes.length){log.innerHTML+='<br><span class="ok">Workflow completed in 2.4 s</span>';run.disabled=false;return}nodes[i].className='node run';nodes[i].querySelector('.st').textContent='running…';timer=setTimeout(function(){go(i+1)},650)}
+run.onclick=function(){reset();run.disabled=true;log.innerHTML='<span class="t">'+new Date().toLocaleTimeString()+' — test run started</span>';go(0)};
+document.getElementById('reset').onclick=reset;
+function show(){var v=(location.hash||'#workflow').slice(1);if(!document.getElementById('v-'+v))v='workflow';[].forEach.call(document.querySelectorAll('.view'),function(s){s.classList.toggle('on',s.id==='v-'+v)});[].forEach.call(document.querySelectorAll('.tabs a'),function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+v)})}
+window.addEventListener('hashchange',show);show();
+if(/done=1/.test(location.search)){nodes.forEach(function(n,i){n.className='node done';n.querySelector('.st').textContent='✓ done'});log.innerHTML='<span class="t">10:42:03 — test run started</span>'+steps.map(function(s){return '<br><span class="ok">✓</span> '+s}).join('')+'<br><span class="ok">Workflow completed in 2.4 s</span>'}
+</script>
+<script src="../bar.js"></script>
+</body></html>

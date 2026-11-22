@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Aurora Architecture Studio — Concept demo by LEKAVOX DIGITAL</title>
+<link rel="stylesheet" href="../demo.css">
+<style>
+:root{--bg:#0a0d16;--ink:#e9ecf5;--mut:#8f95a8;--acc:#5b7cff;--acc2:#a98bff}
+body{background:var(--bg);color:var(--ink)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+header.nav{position:sticky;top:0;z-index:50;background:rgba(10,13,22,.82);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
+.lv-bar~header.nav{top:33px}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{font-weight:700;letter-spacing:.32em;font-size:14px}.brand span{color:var(--acc2)}
+nav.links{display:flex;gap:28px;font-size:14px;color:var(--mut)}
+nav.links a{text-decoration:none}nav.links a:hover,nav.links a.on{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 22px;font-weight:600;font-size:14px;text-decoration:none;color:#fff;background:linear-gradient(110deg,var(--acc),var(--acc2))}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.2)}
+.hero{position:relative;min-height:86vh;display:flex;align-items:center;overflow:hidden}
+.hero h1{font-size:clamp(40px,6.4vw,88px);line-height:.98;letter-spacing:-.03em;font-weight:700;max-width:760px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#9db3ff,var(--acc2));-webkit-background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:18px;max-width:520px;margin:22px 0 32px;line-height:1.6}
+.art{position:absolute;right:-6%;top:8%;width:min(56vw,700px);aspect-ratio:1}
+.art div{position:absolute;border:1px solid rgba(157,179,255,.45);transform:rotate(45deg)}
+.art .a{inset:18%;background:linear-gradient(140deg,rgba(91,124,255,.35),rgba(169,139,255,.08))}
+.art .b{inset:30%;border-color:rgba(169,139,255,.7);animation:spin 30s linear infinite}
+.art .c{inset:6%;border-style:dashed;opacity:.5;animation:spin 60s linear infinite reverse}
+.art .d{inset:42%;background:radial-gradient(circle at 35% 35%,#fff,#7d8cff 40%,#5b39d6 75%);border:0;border-radius:50%;transform:none;box-shadow:0 0 120px 30px rgba(120,110,255,.45)}
+@keyframes spin{to{transform:rotate(405deg)}}
+section{padding:96px 0}
+.eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--acc2);font-weight:600}
+h2{font-size:clamp(30px,4vw,48px);letter-spacing:-.02em;margin:12px 0 28px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.filters button{border:1px solid rgba(255,255,255,.15);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;font-size:14px}
+.filters button[aria-pressed=true]{background:#fff;color:#0a0d16}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{border-radius:18px;overflow:hidden;background:#111626;border:1px solid rgba(255,255,255,.07);transition:transform .4s}
+.card:hover{transform:translateY(-6px)}
+.card .img{aspect-ratio:4/3;position:relative;overflow:hidden}
+.card .img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.55))}
+.card .meta{padding:18px}.card h3{font-size:18px}.card p{color:var(--mut);font-size:14px;margin-top:6px}
+.b1{background:linear-gradient(160deg,#2b3d8f,#0f1430)}.b2{background:linear-gradient(200deg,#5a3c9e,#140f2a)}.b3{background:linear-gradient(120deg,#1f5c7a,#0b1620)}.b4{background:linear-gradient(170deg,#3b2f6e,#0d0c1d)}.b5{background:linear-gradient(140deg,#264a9a,#090d1c)}.b6{background:linear-gradient(210deg,#41357f,#0c0a1a)}
+.shape{position:absolute;border:1px solid rgba(255,255,255,.35)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.stat{border-top:1px solid rgba(255,255,255,.1);padding:18px 0;color:var(--mut)}
+.stat b{display:block;color:#fff;font-size:18px;margin-bottom:4px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.step{background:#111626;border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:22px}
+.step::before{counter-increment:s;content:"0" counter(s);display:block;color:var(--acc2);font-weight:700;margin-bottom:14px}
+.step p{color:var(--mut);font-size:14px;margin-top:6px;line-height:1.6}
+.contact{background:linear-gradient(135deg,rgba(91,124,255,.18),rgba(169,139,255,.12));border:1px solid rgba(255,255,255,.1);border-radius:28px;padding:56px;text-align:center}
+.contact p{color:var(--mut);margin:0 auto 26px;max-width:520px;line-height:1.6}
+footer{padding:36px 0;color:var(--mut);font-size:13px;border-top:1px solid rgba(255,255,255,.06)}
+.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:10px;padding:6px 10px}
+@media(max-width:860px){.grid{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.art{opacity:.45;right:-30%}}
+@media(max-width:620px){nav.links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:#0a0d16;padding:16px 24px;gap:16px;border-bottom:1px solid rgba(255,255,255,.08)}nav.links.open{display:flex}.menu-btn{display:block}.grid,.steps{grid-template-columns:1fr}.contact{padding:32px 20px}header .btn{display:none}section{padding:64px 0}.hero{min-height:78vh}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <div class="brand">AURORA <span>STUDIO</span></div>
+  <nav class="links" id="links"><a href="#projects">Projects</a><a href="#studio">Studio</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+  <a class="btn" href="#contact">Book a consultation</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="links" onclick="var l=document.getElementById('links');l.classList.toggle('open');this.setAttribute('aria-expanded',l.classList.contains('open'))">Menu</button>
+</div></header>
+
+<section class="hero"><div class="art" aria-hidden="true"><div class="c"></div><div class="a"></div><div class="b"></div><div class="d"></div></div>
+  <div class="wrap" style="position:relative">
+    <p class="eyebrow">Architecture · Interiors · Urban design</p>
+    <h1>Spaces shaped by <em>light</em> and purpose.</h1>
+    <p>A concept website for a fictional architecture studio: cinematic visuals, a filterable project archive and a clear path to a first consultation.</p>
+    <a class="btn" href="#projects">Explore projects →</a> <a class="btn ghost" href="#studio">The studio</a>
+  </div>
+</section>
+
+<section id="projects"><div class="wrap">
+  <p class="eyebrow">Selected projects</p><h2>Project archive</h2>
+  <div class="filters" role="group" aria-label="Filter projects">
+    <button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="res">Residential</button><button aria-pressed="false" data-f="com">Commercial</button><button aria-pressed="false" data-f="int">Interiors</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="studio" style="background:#0d111d"><div class="wrap split">
+  <div><p class="eyebrow">The studio</p><h2>Design driven by context, crafted with care.</h2>
+    <p style="color:var(--mut);line-height:1.7">This section shows how a studio can present its philosophy, approach and services in a calm, editorial layout. All names and content in this demo are fictional.</p></div>
+  <div><div class="stat"><b>Architecture</b>New buildings and renovations, from concept to construction documents.</div><div class="stat"><b>Interior design</b>Materials, light and furniture designed as one coherent experience.</div><div class="stat"><b>Urban design</b>Public spaces planned around people and the environment.</div></div>
+</div></section>
+
+<section id="process"><div class="wrap">
+  <p class="eyebrow">How we work</p><h2>From first sketch to final detail</h2>
+  <div class="steps"><div class="step"><b>Listen</b><p>Understanding the site, the brief and the people who will live the space.</p></div><div class="step"><b>Concept</b><p>Sketches, volumes and references to define the idea.</p></div><div class="step"><b>Develop</b><p>Technical design, materials and 3D visualisation.</p></div><div class="step"><b>Build</b><p>Coordination on site until handover.</p></div></div>
+</div></section>
+
+<section id="contact"><div class="wrap"><div class="contact">
+  <p class="eyebrow">Start a project</p><h2>Let's design your next space.</h2>
+  <p>In a real website this would open a booking calendar or contact form. In this concept demo the button simply returns to the top.</p>
+  <a class="btn" href="#top" onclick="window.scrollTo(0,0);return false">Book a consultation</a>
+</div></div></section>
+<footer><div class="wrap">© Aurora Studio — fictional company created as a concept demo by LEKAVOX DIGITAL.</div></footer>
+
+<script>
+var P=[["Light Pavilion","Residential","res","b1"],["Harbor Offices","Commercial","com","b2"],["Atelier Loft","Interiors","int","b3"],["Courtyard House","Residential","res","b4"],["Glass Gallery","Commercial","com","b5"],["Quiet Library","Interiors","int","b6"]];
+function shapes(i){return '<span class="shape" style="left:'+(18+i*7)+'%;top:'+(20+i*5)+'%;width:42%;height:46%;transform:rotate('+(i*12)+'deg)"></span><span class="shape" style="left:'+(40-i*3)+'%;top:'+(34-i*2)+'%;width:30%;height:30%;border-radius:50%;background:rgba(255,255,255,.06)"></span>'}
+function render(f){document.getElementById('grid').innerHTML=P.filter(function(p){return f==='all'||p[2]===f}).map(function(p,i){return '<article class="card"><div class="img '+p[3]+'">'+shapes(i)+'</div><div class="meta"><h3>'+p[0]+'</h3><p>'+p[1]+' · Concept</p></div></article>'}).join('')}
+render('all');
+document.querySelectorAll('.filters button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});render(b.dataset.f)}});
+</script>
+<script src="../bar.js"></script>
+</body></html>

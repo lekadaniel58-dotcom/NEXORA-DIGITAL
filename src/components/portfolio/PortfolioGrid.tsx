@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { PortfolioCard } from "./PortfolioCard";
+import { PortfolioCard, type PortfolioLabels } from "./PortfolioCard";
 import { categoryLabels, portfolio, type PortfolioCategory } from "@/content/portfolio";
 import type { Locale } from "@/lib/i18n";
 
@@ -10,7 +10,7 @@ export function PortfolioGrid({
   labels,
 }: {
   locale: Locale;
-  labels: { all: string; concept: string; technologies: string; challenge: string; solution: string; viewLive: string };
+  labels: PortfolioLabels & { all: string };
 }) {
   const [filter, setFilter] = useState<PortfolioCategory | "all">("all");
   const cats = Array.from(new Set(portfolio.map((p) => p.category)));
@@ -34,7 +34,7 @@ export function PortfolioGrid({
       </div>
       <div className="mt-10 grid gap-6 lg:grid-cols-2">
         {items.map((item) => (
-          <PortfolioCard key={item.slug} item={item} locale={locale} labels={labels} detailed headingLevel={2} />
+          <PortfolioCard key={item.slug} item={item} locale={locale} labels={labels} detailed headingLevel={2} priority={items.indexOf(item) < 2} />
         ))}
       </div>
     </>

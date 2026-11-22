@@ -5,12 +5,15 @@ import Script from "next/script";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { BUDGET_OPTIONS, SERVICE_OPTIONS, normalizeLead, validateLead, type FieldErrors, type LeadInput } from "@/lib/validation";
 import type { UIDict } from "@/content/ui";
+import { ui } from "@/content/ui";
+import { MIN_FILL_TIME_MS } from "@/lib/validation";
+import { providerConfigured, sendViaProvider } from "@/lib/form-provider";
 import type { Locale } from "@/lib/i18n";
 import { ArrowRight, Check, WhatsApp } from "@/components/ui/Icons";
 
 const TURNSTILE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
-/** Static hosting (GitHub Pages preview) has no server: the request is sent through WhatsApp instead. */
-const STATIC_PREVIEW = process.env.NEXT_PUBLIC_STATIC_PREVIEW === "true";
+/** Static hosting (GitHub Pages) has no API route: requests go through a hosted form provider. */
+const STATIC_HOSTING = process.env.NEXT_PUBLIC_STATIC_PREVIEW === "true";
 
 type Status = "idle" | "sending" | "success" | "error";
 
@@ -44,21 +47,29 @@ export function ContactForm({ t, locale, whatsappHref, defaultService }: { t: UI
       formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
-    if (STATIC_PREVIEW) {
-      const lines = [
-        locale === "it" ? "Ciao NEXORA DIGITAL, vorrei un preventivo." : "Hello NEXORA DIGITAL, I'd like a quote.",
-        `${t.fullName}: ${lead.fullName}`,
-        lead.company && `${t.company}: ${lead.company}`,
-        `${t.email}: ${lead.email}`,
-        `${t.country}: ${lead.country}`,
-        lead.phone && `${t.phone}: ${lead.phone}`,
-        `${t.service}: ${t.services[lead.service]}`,
-        `${t.budget}: ${t.budgets[lead.budget]}`,
-        `${t.description}: ${lead.description}`,
-      ].filter(Boolean);
-      const base = whatsappHref.split("?")[0];
-      window.open(`${base}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener,noreferrer");
-      setStatus("idle");
+    // Minimum fill time (anti-bot), enforced client-side on static hosting.
+    if (Date.now() - startedAt.current < MIN_FILL_TIME_MS) {
+      setStatus("error");
+      setMessage(t.errorGeneric);
+      return;
+    }
+    if (providerConfigured || STATIC_HOSTING) {
+      setStatus("sending");
+      setMessage("");
+      const result = await sendViaProvider(
+        lead,
+        { service: ui.en.form.services[lead.service], budget: ui.en.form.budgets[lead.budget] },
+        String(fd.get("website") || ""),
+      );
+      if (result.ok) {
+        setStatus("success");
+        setConfirmation(false);
+        formRef.current?.reset();
+        requestAnimationFrame(() => statusRef.current?.focus());
+      } else {
+        setStatus("error");
+        setMessage(result.error === "rate_limited" ? t.errorRate : result.error === "not_configured" ? t.errorUnavailable : t.errorGeneric);
+      }
       return;
     }
     setStatus("sending");
@@ -151,13 +162,6 @@ export function ContactForm({ t, locale, whatsappHref, defaultService }: { t: UI
     <form ref={formRef} onSubmit={onSubmit} noValidate className="glass rounded-3xl p-6 sm:p-10" aria-describedby="form-status">
       <h2 className="font-display text-2xl font-semibold sm:text-3xl">{t.title}</h2>
       <p className="mt-2 text-steel">{t.subtitle}</p>
-      {STATIC_PREVIEW && (
-        <p className="mt-4 rounded-xl border border-[#25d366]/30 bg-[#25d366]/10 px-4 py-3 text-sm text-[#b5f5cb]">
-          {locale === "it"
-            ? "Versione di anteprima: inviando il modulo si apre WhatsApp con la tua richiesta già compilata."
-            : "Preview version: submitting the form opens WhatsApp with your request already filled in."}
-        </p>
-      )}
 
       <div className="mt-8 grid gap-5 sm:grid-cols-2">
         <div>

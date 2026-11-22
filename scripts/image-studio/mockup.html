@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}html,body{width:1600px;height:1000px;overflow:hidden;background:#07090F;font-family:system-ui}
+.bg{position:absolute;inset:0;background:radial-gradient(ellipse at 65% 35%,rgba(56,107,255,.35),transparent 55%),radial-gradient(ellipse at 20% 90%,rgba(135,87,255,.3),transparent 50%),#07090F}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse at 50% 50%,#000 30%,transparent 75%)}
+.laptop{position:absolute;left:110px;top:120px;width:1120px}
+.screen{border-radius:22px 22px 6px 6px;background:#0d1020;padding:16px 16px 22px;border:1px solid rgba(255,255,255,.14);box-shadow:0 60px 120px -30px rgba(56,107,255,.55),0 0 0 1px rgba(0,0,0,.6)}
+.screen img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:6px}
+.base{height:26px;margin:0 -60px;border-radius:0 0 26px 26px;background:linear-gradient(#2a2f45,#14172a);border-top:1px solid rgba(255,255,255,.2)}
+.phone{position:absolute;right:130px;bottom:70px;width:300px;border-radius:46px;padding:12px;background:#0d1020;border:2px solid rgba(255,255,255,.22);box-shadow:0 50px 100px -20px rgba(135,87,255,.6)}
+.phone img{display:block;width:100%;aspect-ratio:390/844;object-fit:cover;object-position:top;border-radius:34px}
+.notch{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:90px;height:24px;border-radius:999px;background:#000}
+.tablet{position:absolute;right:390px;bottom:90px;width:430px;border-radius:30px;padding:14px;background:#0d1020;border:2px solid rgba(255,255,255,.2);box-shadow:0 50px 100px -20px rgba(56,107,255,.5)}
+.tablet img{display:block;width:100%;aspect-ratio:820/1180;object-fit:cover;object-position:top;border-radius:18px}
+</style></head><body><div class="bg"></div><div class="grid"></div>
+<div class="laptop"><div class="screen"><img id="d"></div><div class="base"></div></div>
+<div class="tablet" id="tw" style="display:none"><img id="t"></div>
+<div class="phone"><img id="m"><span class="notch"></span></div>
+<script>var q=new URLSearchParams(location.search);document.getElementById('d').src=q.get('d');document.getElementById('m').src=q.get('m');if(q.get('t')){document.getElementById('tw').style.display='block';document.getElementById('t').src=q.get('t');document.querySelector('.laptop').style.width='1000px'}
+Promise.all([...document.images].filter(i=>i.src).map(i=>i.decode())).then(()=>window.done=true)</script></body></html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Orbit — Landing page concept demo by LEKAVOX DIGITAL</title>
+<link rel="stylesheet" href="../demo.css">
+<style>
+:root{--bg:#06080f;--ink:#eef1fb;--mut:#9097ad;--b:#386bff;--v:#8757ff;--c:#38d4ff}
+body{background:var(--bg);color:var(--ink);overflow-x:clip}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+header{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{display:flex;gap:10px;align-items:center;font-weight:800;letter-spacing:.12em}
+.logo i{width:28px;height:28px;border-radius:50%;border:3px solid var(--c);box-shadow:0 0 18px var(--c);display:block}
+nav a{color:var(--mut);text-decoration:none;margin-left:24px;font-size:14px}nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:13px 22px;font-weight:700;font-size:15px;text-decoration:none;color:#fff;background:linear-gradient(110deg,var(--b),var(--v));box-shadow:0 12px 34px -12px rgba(91,92,255,.9)}
+.btn.sec{background:rgba(255,255,255,.06);box-shadow:none;border:1px solid rgba(255,255,255,.14)}
+.hero{text-align:center;padding:80px 0 40px;position:relative}
+.hero::before{content:"";position:absolute;left:50%;top:-80px;width:900px;height:600px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(56,107,255,.35),transparent);pointer-events:none;z-index:-1}
+.chip{display:inline-block;border:1px solid rgba(56,212,255,.4);color:#a8ecff;border-radius:999px;padding:6px 14px;font-size:13px;margin-bottom:22px}
+.hero h1{font-size:clamp(38px,6vw,76px);letter-spacing:-.035em;line-height:1.02;max-width:880px;margin:0 auto}
+.hero h1 span{background:linear-gradient(90deg,var(--c),var(--v));-webkit-background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:19px;max-width:620px;margin:22px auto 34px;line-height:1.6}
+.shot{margin:56px auto 0;max-width:980px;border-radius:20px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,#121a33,#0b0f1d);padding:14px;box-shadow:0 40px 120px -40px rgba(56,107,255,.6)}
+.shot .in{border-radius:12px;background:#0a0e1a;display:grid;grid-template-columns:180px 1fr;min-height:340px;overflow:hidden}
+.shot .s{border-right:1px solid rgba(255,255,255,.06);padding:16px}
+.shot .s div{height:10px;border-radius:6px;background:rgba(255,255,255,.08);margin-bottom:14px}
+.shot .m{padding:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-content:start}
+.shot .k{border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);height:86px;padding:12px}
+.shot .k b{display:block;font-size:22px;margin-top:8px}
+.shot .g{grid-column:1/-1;height:170px;border-radius:12px;background:linear-gradient(180deg,rgba(56,107,255,.25),transparent),rgba(255,255,255,.03);position:relative;overflow:hidden}
+.shot .g svg{position:absolute;inset:0;width:100%;height:100%}
+section{padding:96px 0}
+.h2{text-align:center;max-width:700px;margin:0 auto 46px}.h2 h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.02em}.h2 p{color:var(--mut);margin-top:12px;font-size:17px;line-height:1.6}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.f{border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025);border-radius:20px;padding:26px;transition:border-color .3s,transform .3s}
+.f:hover{border-color:rgba(56,212,255,.5);transform:translateY(-4px)}
+.f i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,rgba(56,107,255,.35),rgba(135,87,255,.35));font-style:normal;font-size:20px}
+.f h3{margin:18px 0 8px}.f p{color:var(--mut);line-height:1.6;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:n}
+.st{text-align:center}.st::before{counter-increment:n;content:counter(n);display:grid;place-items:center;width:52px;height:52px;margin:0 auto 16px;border-radius:50%;border:1px solid rgba(56,212,255,.5);color:#a8ecff;font-weight:700;font-size:20px}
+.st p{color:var(--mut);line-height:1.6}
+.toggle{display:flex;justify-content:center;gap:10px;align-items:center;margin-bottom:30px;color:var(--mut)}
+.sw{width:52px;height:28px;border-radius:999px;background:rgba(255,255,255,.1);border:0;position:relative}.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .3s}.sw[aria-checked=true]{background:var(--b)}.sw[aria-checked=true]::after{left:27px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plan{border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:28px;background:rgba(255,255,255,.02)}
+.plan.pop{border-color:transparent;background:linear-gradient(#0d1224,#0d1224) padding-box,linear-gradient(135deg,var(--c),var(--v)) border-box;border:1px solid transparent}
+.plan .p{font-size:40px;font-weight:800;margin:14px 0}.plan .p small{font-size:15px;color:var(--mut);font-weight:400}
+.plan ul{list-style:none;color:var(--mut);margin:18px 0 24px;line-height:2}.plan li::before{content:"✓ ";color:var(--c)}
+.faq details{border-bottom:1px solid rgba(255,255,255,.08);padding:18px 0}.faq summary{cursor:pointer;font-weight:600;font-size:17px}.faq p{color:var(--mut);margin-top:10px;line-height:1.6}
+.final{text-align:center;border-radius:28px;padding:64px 24px;background:radial-gradient(ellipse at top,rgba(56,107,255,.4),transparent 60%),radial-gradient(ellipse at bottom,rgba(135,87,255,.35),transparent 60%),#0b0f1d;border:1px solid rgba(255,255,255,.1)}
+footer{color:var(--mut);font-size:13px;padding:30px 0;text-align:center}
+@media(max-width:820px){nav{display:none}.feat,.steps,.plans{grid-template-columns:1fr}.shot .in{grid-template-columns:1fr}.shot .s{display:none}.shot .m{grid-template-columns:1fr 1fr}section{padding:64px 0}.hero{padding-top:40px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo"><i></i>ORBIT</div><nav><a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav><a class="btn sec" href="ui-kit.html" style="padding:9px 14px;font-size:13px">UI kit</a></header>
+<div class="hero">
+  <span class="chip">Concept product · launch landing page</span>
+  <h1>Plan, track and ship projects at <span>orbital speed</span>.</h1>
+  <p>A conversion-focused landing page concept: one clear promise, proof of value without invented testimonials, and a single primary action.</p>
+  <a class="btn" href="#pricing">Start free trial →</a> &nbsp; <a class="btn sec" href="#how">See how it works</a>
+  <div class="shot" aria-hidden="true"><div class="in"><div class="s"><div></div><div style="width:70%"></div><div style="width:85%"></div><div style="width:60%"></div></div><div class="m"><div class="k">Tasks<b>128</b></div><div class="k">On track<b>92%</b></div><div class="k">Velocity<b>+18%</b></div><div class="g"><svg viewBox="0 0 600 170" preserveAspectRatio="none"><path d="M0 150 C80 120 120 130 180 100 S300 90 360 60 480 40 600 20" fill="none" stroke="#38d4ff" stroke-width="3"/></svg></div></div></div></div>
+</div>
+</div>
+<section id="features"><div class="wrap">
+  <div class="h2"><h2>Everything your team needs, nothing it doesn't</h2><p>Each feature block answers a single buyer question, with icons and short copy that scan well on mobile.</p></div>
+  <div class="feat">
+    <div class="f"><i>◎</i><h3>Smart timelines</h3><p>Plans adapt automatically when priorities change.</p></div>
+    <div class="f"><i>⚡</i><h3>Automations</h3><p>Repetitive updates and reminders run on their own.</p></div>
+    <div class="f"><i>✦</i><h3>AI summaries</h3><p>Weekly status reports drafted for your review.</p></div>
+    <div class="f"><i>⇄</i><h3>Integrations</h3><p>Connects with the tools your team already uses.</p></div>
+    <div class="f"><i>▣</i><h3>Dashboards</h3><p>Real-time visibility on workload and deadlines.</p></div>
+    <div class="f"><i>⛨</i><h3>Secure by design</h3><p>Roles, permissions and audit logs included.</p></div>
+  </div>
+</div></section>
+<section id="how" style="background:#090c16"><div class="wrap">
+  <div class="h2"><h2>Up and running in three steps</h2></div>
+  <div class="steps"><div class="st"><h3>Connect</h3><p>Import projects and invite your team in minutes.</p></div><div class="st"><h3>Automate</h3><p>Choose ready-made workflows or create your own.</p></div><div class="st"><h3>Deliver</h3><p>Track progress and ship on time, every time.</p></div></div>
+</div></section>
+<section id="pricing"><div class="wrap">
+  <div class="h2"><h2>Simple pricing</h2><p>Fictional prices for demonstration only.</p></div>
+  <div class="toggle">Monthly <button class="sw" role="switch" aria-checked="false" aria-label="Yearly billing" id="sw"></button> Yearly <span style="color:#a8ecff">−20%</span></div>
+  <div class="plans">
+    <div class="plan"><h3>Starter</h3><div class="p" data-m="0" data-y="0">€0<small>/month</small></div><p style="color:var(--mut)">For small teams getting started.</p><ul><li>3 projects</li><li>Basic automations</li><li>Email support</li></ul><a class="btn sec" href="#">Choose Starter</a></div>
+    <div class="plan pop"><h3>Team</h3><div class="p" data-m="19" data-y="15">€19<small>/month</small></div><p style="color:var(--mut)">For growing teams.</p><ul><li>Unlimited projects</li><li>Advanced automations</li><li>AI summaries</li></ul><a class="btn" href="#">Choose Team</a></div>
+    <div class="plan"><h3>Business</h3><div class="p" data-m="49" data-y="39">€49<small>/month</small></div><p style="color:var(--mut)">For organisations with advanced needs.</p><ul><li>SSO & audit logs</li><li>Custom integrations</li><li>Priority support</li></ul><a class="btn sec" href="#">Contact sales</a></div>
+  </div>
+</div></section>
+<section id="faq"><div class="wrap faq" style="max-width:780px">
+  <div class="h2"><h2>Frequently asked questions</h2></div>
+  <details><summary>Is there a free trial?</summary><p>In this concept, yes: 14 days on every paid plan. Orbit is a fictional product.</p></details>
+  <details><summary>Can I cancel at any time?</summary><p>The FAQ section reduces friction by answering objections before they become reasons to leave.</p></details>
+  <details><summary>Does it integrate with my tools?</summary><p>Integrations are a frequent buyer question, so they get a clear answer and a link to details.</p></details>
+</div></section>
+<section><div class="wrap"><div class="final"><h2 style="font-size:clamp(28px,4vw,44px)">Ready to launch faster?</h2><p style="color:var(--mut);margin:14px 0 26px">One final, focused call to action closes the page.</p><a class="btn" href="#pricing">Start free trial →</a></div></div></section>
+<footer>Orbit is a fictional product. Landing page concept designed and built by LEKAVOX DIGITAL.</footer>
+<script>
+var sw=document.getElementById('sw');sw.onclick=function(){var y=sw.getAttribute('aria-checked')!=='true';sw.setAttribute('aria-checked',y);[].forEach.call(document.querySelectorAll('.plan .p'),function(p){p.innerHTML='€'+(y?p.dataset.y:p.dataset.m)+'<small>/month'+(y?', billed yearly':'')+'</small>'})};
+</script>
+<script src="../bar.js"></script>
+</body></html>

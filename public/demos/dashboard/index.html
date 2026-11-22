@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pulse Dashboard — Web app concept demo by LEKAVOX DIGITAL</title>
+<link rel="stylesheet" href="../demo.css">
+<style>
+:root{--bg:#080b14;--panel:#0f1424;--line:rgba(255,255,255,.07);--ink:#e8ecf7;--mut:#8a90a6;--b:#386bff;--v:#8757ff;--g:#2bd486;--r:#ff6b81;--y:#ffc65c}
+body{background:var(--bg);color:var(--ink);font-size:14px}
+.app{display:grid;grid-template-columns:236px 1fr;min-height:100vh}
+.side{background:#0a0e1a;border-right:1px solid var(--line);padding:22px 16px;position:sticky;top:0;height:100vh}
+.lv-bar~.app .side{top:33px;height:calc(100vh - 33px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.18em;margin:0 8px 28px}
+.logo i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--b),var(--v));display:block}
+.side a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:var(--mut);text-decoration:none;margin-bottom:4px}
+.side a:hover{color:#fff;background:rgba(255,255,255,.04)}
+.side a.on{color:#fff;background:linear-gradient(90deg,rgba(56,107,255,.25),rgba(135,87,255,.12));box-shadow:inset 2px 0 0 var(--b)}
+.side small{display:block;margin:26px 12px 8px;color:#5c627a;letter-spacing:.14em;text-transform:uppercase;font-size:11px}
+main{padding:26px 30px 40px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.top h1{font-size:24px;letter-spacing:-.01em}.top p{color:var(--mut);margin-top:4px}
+.pill{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;color:var(--mut)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.kpi .l{color:var(--mut);font-size:12px}.kpi .n{font-size:26px;font-weight:700;margin:8px 0 4px}.up{color:var(--g);font-size:12px}.down{color:var(--r);font-size:12px}
+.row{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:14px}
+.card h2{font-size:15px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.card h2 span{color:var(--mut);font-weight:400;font-size:12px}
+.chart{width:100%;height:220px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:500;font-size:12px}
+.badge{border-radius:999px;padding:3px 9px;font-size:11px;font-weight:600}
+.ok{background:rgba(43,212,134,.14);color:var(--g)}.wa{background:rgba(255,198,92,.14);color:var(--y)}.bl{background:rgba(56,107,255,.18);color:#9db3ff}
+.act li{list-style:none;display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.act li:last-child{border:0}
+.dot{width:8px;height:8px;border-radius:50%;margin-top:6px;flex-shrink:0}
+.kan{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.col{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;min-height:300px}
+.col h3{font-size:13px;color:var(--mut);margin-bottom:12px;display:flex;justify-content:space-between}
+.deal{background:#141a2e;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;cursor:grab}
+.deal b{display:block;margin-bottom:4px}.deal small{color:var(--mut)}
+.deal .ft{display:flex;justify-content:space-between;margin-top:10px;align-items:center}
+.av{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--b),var(--v));display:grid;place-items:center;font-size:10px;font-weight:700}
+.gauges{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gauge{text-align:center}.gauge svg{width:140px;margin:0 auto}.gauge b{display:block;font-size:22px;margin-top:-84px;margin-bottom:56px}
+.ins{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.in{position:relative;overflow:hidden}.in::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(var(--b),var(--v))}
+.in h3{font-size:15px;margin:8px 0}.in p{color:var(--mut);line-height:1.6}
+.tag{display:inline-block;font-size:11px;color:#c4b5ff;background:rgba(135,87,255,.16);border-radius:999px;padding:3px 9px}
+.view{display:none}.view.on{display:block}
+.mtabs{display:none}
+.note{color:#5c627a;font-size:12px;margin-top:18px}
+@media(max-width:1080px){.kpis{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr}.kan{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.app{grid-template-columns:1fr}.side{display:none}main{padding:16px}.mtabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:16px}.mtabs a{flex-shrink:0;padding:8px 12px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--mut)}.mtabs a.on{background:#fff;color:#000}.kan,.gauges,.ins{grid-template-columns:1fr}.top .pill{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<nav class="side" aria-label="Dashboard sections">
+  <div class="logo"><i></i>PULSE</div>
+  <a href="#overview" data-v="overview">◧ Overview</a>
+  <a href="#crm" data-v="crm">◎ CRM pipeline</a>
+  <a href="#analytics" data-v="analytics">↗ Analytics & SEO</a>
+  <a href="#performance" data-v="performance">⚡ Web performance</a>
+  <a href="#insights" data-v="insights">✦ AI insights</a>
+  <small>Workspace</small>
+  <a href="#overview" data-v="overview">⚙ Settings</a>
+</nav>
+<main>
+  <div class="mtabs" role="tablist"><a href="#overview" data-v="overview">Overview</a><a href="#crm" data-v="crm">CRM</a><a href="#analytics" data-v="analytics">Analytics</a><a href="#performance" data-v="performance">Performance</a><a href="#insights" data-v="insights">AI insights</a></div>
+
+  <section class="view" id="v-overview">
+    <div class="top"><div><h1>Good morning, Alex</h1><p>Here's what is happening with your business today.</p></div><span class="pill">Last 30 days ▾</span></div>
+    <div class="kpis">
+      <div class="card kpi"><div class="l">Revenue</div><div class="n">€48,290</div><span class="up">▲ 12.4% vs last month</span></div>
+      <div class="card kpi"><div class="l">New leads</div><div class="n">326</div><span class="up">▲ 8.1%</span></div>
+      <div class="card kpi"><div class="l">Conversion rate</div><div class="n">4.7%</div><span class="up">▲ 0.6 pt</span></div>
+      <div class="card kpi"><div class="l">Avg. response time</div><div class="n">6 min</div><span class="up">▼ 41% faster</span></div>
+    </div>
+    <div class="row">
+      <div class="card"><h2>Revenue <span>Monthly · demo data</span></h2><svg class="chart" id="rev" viewBox="0 0 600 220" preserveAspectRatio="none" aria-label="Revenue chart"></svg></div>
+      <div class="card"><h2>Recent activity</h2><ul class="act">
+        <li><span class="dot" style="background:var(--g)"></span><div><b>Quote #1042 accepted</b><br><small style="color:var(--mut)">Northwind Labs · 4 min ago</small></div></li>
+        <li><span class="dot" style="background:var(--b)"></span><div><b>New lead from website</b><br><small style="color:var(--mut)">Website development · 12 min ago</small></div></li>
+        <li><span class="dot" style="background:var(--v)"></span><div><b>AI assistant resolved 18 chats</b><br><small style="color:var(--mut)">Support · today</small></div></li>
+        <li><span class="dot" style="background:var(--y)"></span><div><b>Invoice reminder sent</b><br><small style="color:var(--mut)">Automation · 1 h ago</small></div></li>
+      </ul></div>
+    </div>
+    <div class="card"><h2>Latest orders <span>demo data</span></h2><table><thead><tr><th>Client</th><th>Service</th><th>Amount</th><th>Status</th></tr></thead><tbody>
+      <tr><td>Northwind Labs</td><td>Web application</td><td>€12,400</td><td><span class="badge ok">Paid</span></td></tr>
+      <tr><td>Blue Harbor Co.</td><td>CRM automation</td><td>€4,900</td><td><span class="badge wa">Pending</span></td></tr>
+      <tr><td>Atlas Retail</td><td>E-commerce</td><td>€8,750</td><td><span class="badge bl">In progress</span></td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section class="view" id="v-crm">
+    <div class="top"><div><h1>CRM pipeline</h1><p>Deals move automatically as clients reply, accept quotes or pay.</p></div><span class="pill">+ New deal</span></div>
+    <div class="kan" id="kan"></div>
+  </section>
+
+  <section class="view" id="v-analytics">
+    <div class="top"><div><h1>Analytics & SEO</h1><p>Organic visibility and conversions across markets.</p></div><span class="pill">EN · IT ▾</span></div>
+    <div class="kpis">
+      <div class="card kpi"><div class="l">Organic sessions</div><div class="n">21,480</div><span class="up">▲ 23%</span></div>
+      <div class="card kpi"><div class="l">Keywords in top 10</div><div class="n">142</div><span class="up">▲ 31</span></div>
+      <div class="card kpi"><div class="l">Avg. position</div><div class="n">8.4</div><span class="up">▲ 2.1</span></div>
+      <div class="card kpi"><div class="l">Goal completions</div><div class="n">612</div><span class="up">▲ 17%</span></div>
+    </div>
+    <div class="row">
+      <div class="card"><h2>Organic traffic <span>sessions · demo data</span></h2><svg class="chart" id="traffic" viewBox="0 0 600 220" preserveAspectRatio="none" aria-label="Traffic chart"></svg></div>
+      <div class="card"><h2>Traffic sources</h2><svg viewBox="0 0 200 200" style="width:170px;margin:0 auto" aria-label="Sources donut"><circle cx="100" cy="100" r="70" fill="none" stroke="#1a2036" stroke-width="26"/><circle cx="100" cy="100" r="70" fill="none" stroke="#386bff" stroke-width="26" stroke-dasharray="242 440" transform="rotate(-90 100 100)"/><circle cx="100" cy="100" r="70" fill="none" stroke="#8757ff" stroke-width="26" stroke-dasharray="110 440" stroke-dashoffset="-242" transform="rotate(-90 100 100)"/><circle cx="100" cy="100" r="70" fill="none" stroke="#2bd486" stroke-width="26" stroke-dasharray="66 440" stroke-dashoffset="-352" transform="rotate(-90 100 100)"/><text x="100" y="106" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">55%</text></svg>
+        <p style="color:var(--mut);margin-top:14px;line-height:1.9"><span style="color:#386bff">●</span> Organic search 55%<br><span style="color:#8757ff">●</span> Direct 25%<br><span style="color:#2bd486">●</span> Referral 15%</p></div>
+    </div>
+    <div class="card"><h2>Top keywords <span>position · volume · demo data</span></h2><table><thead><tr><th>Keyword</th><th>Market</th><th>Position</th><th>Volume</th><th>Trend</th></tr></thead><tbody>
+      <tr><td>web development agency</td><td>EN</td><td>4</td><td>8.1k</td><td class="up">▲ 3</td></tr>
+      <tr><td>business process automation</td><td>EN</td><td>6</td><td>5.4k</td><td class="up">▲ 5</td></tr>
+      <tr><td>ai chatbot development</td><td>EN</td><td>9</td><td>3.2k</td><td class="up">▲ 2</td></tr>
+      <tr><td>realizzazione siti web</td><td>IT</td><td>7</td><td>12k</td><td class="up">▲ 4</td></tr>
+      <tr><td>automazione processi aziendali</td><td>IT</td><td>3</td><td>1.9k</td><td class="down">▼ 1</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section class="view" id="v-performance">
+    <div class="top"><div><h1>Web performance</h1><p>Core Web Vitals from real-user data (demo values).</p></div><span class="pill">Mobile ▾</span></div>
+    <div class="gauges">
+      <div class="card gauge"><h2>LCP</h2><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="56" fill="none" stroke="#1a2036" stroke-width="12"/><circle cx="70" cy="70" r="56" fill="none" stroke="#2bd486" stroke-width="12" stroke-linecap="round" stroke-dasharray="300 352" transform="rotate(-90 70 70)"/></svg><b>1.2 s</b><span class="badge ok">Good</span></div>
+      <div class="card gauge"><h2>INP</h2><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="56" fill="none" stroke="#1a2036" stroke-width="12"/><circle cx="70" cy="70" r="56" fill="none" stroke="#2bd486" stroke-width="12" stroke-linecap="round" stroke-dasharray="320 352" transform="rotate(-90 70 70)"/></svg><b>84 ms</b><span class="badge ok">Good</span></div>
+      <div class="card gauge"><h2>CLS</h2><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="56" fill="none" stroke="#1a2036" stroke-width="12"/><circle cx="70" cy="70" r="56" fill="none" stroke="#2bd486" stroke-width="12" stroke-linecap="round" stroke-dasharray="340 352" transform="rotate(-90 70 70)"/></svg><b>0.01</b><span class="badge ok">Good</span></div>
+    </div>
+    <div class="card" style="margin-top:14px"><h2>Improvements applied <span>changelog</span></h2><table><thead><tr><th>Change</th><th>Metric</th><th>Impact</th></tr></thead><tbody>
+      <tr><td>Hero image served as AVIF with priority loading</td><td>LCP</td><td class="up">−1.4 s</td></tr>
+      <tr><td>Third-party scripts loaded after consent</td><td>INP</td><td class="up">−120 ms</td></tr>
+      <tr><td>Reserved space for embeds and fonts</td><td>CLS</td><td class="up">−0.18</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section class="view" id="v-insights">
+    <div class="top"><div><h1>AI insights</h1><p>Patterns detected automatically in your data, ready for review.</p></div><span class="pill">Updated 5 min ago</span></div>
+    <div class="ins">
+      <div class="card in"><span class="tag">Trend</span><h3>Automation enquiries are growing</h3><p>Requests mentioning "CRM" or "workflow" grew steadily over the last 6 weeks. Consider a dedicated landing page.</p></div>
+      <div class="card in"><span class="tag">Anomaly</span><h3>Mobile drop-off on the quote form</h3><p>Completion rate on smartphones is lower than on desktop at the "budget" step. Suggested: simplify the field.</p></div>
+      <div class="card in"><span class="tag">Opportunity</span><h3>Italian market responds to case studies</h3><p>Visitors from Italy spend more time on portfolio pages. Prioritise translated case studies.</p></div>
+      <div class="card in"><span class="tag">Support</span><h3>Top 3 questions answered by the assistant</h3><p>Timelines, pricing model and integrations. Adding these answers to service pages may reduce repetitive chats.</p></div>
+    </div>
+    <p class="note">Insights are illustrative demo content. In a real system they are generated from your data and always reviewed by a person.</p>
+  </section>
+  <p class="note">Pulse is a fictional product. All names, figures and charts are demo data created by LEKAVOX DIGITAL.</p>
+</main>
+</div>
+<script>
+function line(id,data,color){var el=document.getElementById(id),W=600,H=220,mx=Math.max.apply(0,data)*1.1,st=W/(data.length-1);var pts=data.map(function(v,i){return [i*st,H-(v/mx)*H*0.9]});var d=pts.map(function(p,i){return(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}).join(' ');
+ var grid='';for(var g=1;g<5;g++)grid+='<line x1="0" x2="600" y1="'+g*44+'" y2="'+g*44+'" stroke="rgba(255,255,255,.05)"/>';
+ el.innerHTML='<defs><linearGradient id="'+id+'g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="'+color+'" stop-opacity=".45"/><stop offset="1" stop-color="'+color+'" stop-opacity="0"/></linearGradient></defs>'+grid+'<path d="'+d+' L600 220 L0 220Z" fill="url(#'+id+'g)"/><path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="3" vector-effect="non-scaling-stroke"/>'}
+line('rev',[22,26,24,31,29,35,38,36,42,45,44,48],'#386bff');
+line('traffic',[8,9,9.5,11,12,12.5,14,15.5,16,18,19.6,21.5],'#8757ff');
+var K={Lead:[["Northwind Labs","Website redesign","€9,800","NL"],["Kite Studio","Landing page","€2,400","KS"]],Qualified:[["Blue Harbor Co.","CRM automation","€4,900","BH"],["Fenix Foods","E-commerce","€11,200","FF"]],"Quote sent":[["Atlas Retail","AI chatbot","€6,300","AR"]],Won:[["Orion Legal","SEO & performance","€3,600","OL"],["Mira Clinic","Web application","€14,500","MC"]]};
+document.getElementById('kan').innerHTML=Object.keys(K).map(function(c){return '<div class="col"><h3>'+c+'<span>'+K[c].length+'</span></h3>'+K[c].map(function(d){return '<div class="deal"><b>'+d[0]+'</b><small>'+d[1]+'</small><div class="ft"><span>'+d[2]+'</span><span class="av">'+d[3]+'</span></div></div>'}).join('')+'</div>'}).join('');
+function show(){var v=(location.hash||'#overview').slice(1);if(!document.getElementById('v-'+v))v='overview';[].forEach.call(document.querySelectorAll('.view'),function(s){s.classList.toggle('on',s.id==='v-'+v)});[].forEach.call(document.querySelectorAll('[data-v]'),function(a){a.classList.toggle('on',a.dataset.v===v&&a.textContent.indexOf('Settings')<0)})}
+window.addEventListener('hashchange',show);show();
+</script>
+<script src="../bar.js"></script>
+</body></html>

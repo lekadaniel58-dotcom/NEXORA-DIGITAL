@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "./site";
+import { brand, socialLinks } from "@/config/brand";
 import { locales, localeMeta, lp, type Locale, defaultLocale } from "./i18n";
 
 export function absoluteUrl(path = ""): string {
@@ -22,7 +23,7 @@ interface BuildMetaInput {
   publishedTime?: string;
   modifiedTime?: string;
   noindex?: boolean;
-  /** Use the title exactly as given (skip the "| NEXORA DIGITAL" template). */
+  /** Use the title exactly as given (skip the "| brand name" template). */
   absoluteTitle?: boolean;
 }
 
@@ -67,8 +68,9 @@ export function organizationSchema() {
     "@id": orgId(),
     name: site.name,
     url: site.url,
-    logo: absoluteUrl("/logo.svg"),
-    slogan: "Digital Experiences. Intelligent Automation. Limitless Growth.",
+    logo: absoluteUrl(brand.logo.mark),
+    ...(socialLinks().length ? { sameAs: socialLinks().map(([, u]) => u) } : {}),
+    slogan: brand.payoff,
     founder: { "@type": "Person", name: site.founder },
     areaServed: "Worldwide",
     knowsAbout: [
@@ -153,6 +155,7 @@ export function articleSchema(opts: {
   locale: Locale;
   published: string;
   modified: string;
+  image?: string;
 }) {
   return {
     "@context": "https://schema.org",
@@ -163,7 +166,7 @@ export function articleSchema(opts: {
     datePublished: opts.published,
     dateModified: opts.modified,
     mainEntityOfPage: absoluteUrl(lp(opts.locale, opts.path)),
-    image: absoluteUrl(`/${opts.locale}/opengraph-image`),
+    image: opts.image ? absoluteUrl(opts.image) : absoluteUrl(`/${opts.locale}/opengraph-image`),
     author: { "@type": "Person", name: site.founder },
     publisher: { "@id": orgId() },
   };
