@@ -1,0 +1,249 @@
+"use client";
+
+import Link from "next/link";
+import Script from "next/script";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { BUDGET_OPTIONS, SERVICE_OPTIONS, normalizeLead, validateLead, type FieldErrors, type LeadInput } from "@/lib/validation";
+import type { UIDict } from "@/content/ui";
+import type { Locale } from "@/lib/i18n";
+import { ArrowRight, Check, WhatsApp } from "@/components/ui/Icons";
+
+const TURNSTILE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
+
+type Status = "idle" | "sending" | "success" | "error";
+
+export function ContactForm({ t, locale, whatsappHref, defaultService }: { t: UIDict["form"]; locale: Locale; whatsappHref: string; defaultService?: string }) {
+  const [status, setStatus] = useState<Status>("idle");
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [message, setMessage] = useState("");
+  const [confirmation, setConfirmation] = useState(false);
+  const startedAt = useRef<number>(0);
+  const formRef = useRef<HTMLFormElement>(null);
+  const statusRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
+
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (status === "sending") return;
+    const fd = new FormData(e.currentTarget);
+    const raw = Object.fromEntries(fd.entries()) as Record<string, unknown>;
+    raw.consent = fd.get("consent") === "on";
+    raw.locale = locale;
+    const lead: LeadInput = normalizeLead(raw);
+    const v = validateLead(lead);
+    setErrors(v);
+    if (Object.keys(v).length) {
+      setStatus("error");
+      setMessage(t.errorFix);
+      const first = Object.keys(v)[0];
+      formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+      return;
+    }
+    setStatus("sending");
+    setMessage("");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...lead,
+          website: String(fd.get("website") || ""),
+          startedAt: startedAt.current,
+          turnstileToken: String(fd.get("cf-turnstile-response") || ""),
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; fields?: FieldErrors; confirmation?: boolean };
+      if (res.ok && data.ok) {
+        setStatus("success");
+        setConfirmation(Boolean(data.confirmation));
+        formRef.current?.reset();
+        requestAnimationFrame(() => statusRef.current?.focus());
+        return;
+      }
+      setStatus("error");
+      if (data.fields) setErrors(data.fields);
+      setMessage(
+        res.status === 429
+          ? t.errorRate
+          : res.status === 503
+            ? t.errorUnavailable
+            : data.error === "validation"
+              ? t.errorFix
+              : t.errorGeneric,
+      );
+    } catch {
+      setStatus("error");
+      setMessage(t.errorGeneric);
+    }
+  };
+
+  if (status === "success") {
+    return (
+      <div ref={statusRef} tabIndex={-1} role="status" className="glass rounded-3xl p-8 text-center outline-none sm:p-12">
+        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[#386bff] to-[#8757ff]">
+          <Check className="h-8 w-8" />
+        </span>
+        <h2 className="mt-6 font-display text-2xl font-semibold">{t.successTitle}</h2>
+        <p className="mx-auto mt-3 max-w-md text-steel">{confirmation ? t.successText : t.successNoEmail}</p>
+        <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <button
+            type="button"
+            className="btn btn-ghost"
+            onClick={() => {
+              startedAt.current = Date.now();
+              setStatus("idle");
+              setErrors({});
+            }}
+          >
+            {t.sendAnother}
+          </button>
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-wa">
+            <WhatsApp /> WhatsApp
+          </a>
+        </div>
+      </div>
+    );
+  }
+
+  const err = (k: keyof LeadInput) => (errors[k] ? t.errors[errors[k]!] : "");
+  const fieldProps = (k: keyof LeadInput) => ({
+    id: `f-${k}`,
+    name: k,
+    "aria-invalid": errors[k] ? true : undefined,
+    "aria-describedby": errors[k] ? `e-${k}` : undefined,
+    onInput: () => errors[k] && setErrors((prev) => ({ ...prev, [k]: undefined })),
+  });
+  const Label = ({ k, label, required = true }: { k: keyof LeadInput; label: string; required?: boolean }) => (
+    <label htmlFor={`f-${k}`} className="mb-2 block text-sm font-medium text-white/90">
+      {label} {required ? <span aria-hidden="true" className="text-[#9db3ff]">*</span> : <span className="text-xs font-normal text-steel">({t.optional})</span>}
+    </label>
+  );
+  const Err = ({ k }: { k: keyof LeadInput }) =>
+    errors[k] ? (
+      <p id={`e-${k}`} className="mt-1.5 text-sm text-[#ff8a9b]">{err(k)}</p>
+    ) : null;
+
+  const privacyParts = t.privacy.split("{privacy}");
+
+  return (
+    <form ref={formRef} onSubmit={onSubmit} noValidate className="glass rounded-3xl p-6 sm:p-10" aria-describedby="form-status">
+      <h2 className="font-display text-2xl font-semibold sm:text-3xl">{t.title}</h2>
+      <p className="mt-2 text-steel">{t.subtitle}</p>
+
+      <div className="mt-8 grid gap-5 sm:grid-cols-2">
+        <div>
+          <Label k="fullName" label={t.fullName} />
+          <input {...fieldProps("fullName")} className="field" type="text" autoComplete="name" required maxLength={100} />
+          <Err k="fullName" />
+        </div>
+        <div>
+          <Label k="company" label={t.company} required={false} />
+          <input {...fieldProps("company")} className="field" type="text" autoComplete="organization" maxLength={120} />
+          <Err k="company" />
+        </div>
+        <div>
+          <Label k="email" label={t.email} />
+          <input {...fieldProps("email")} className="field" type="email" autoComplete="email" inputMode="email" required maxLength={160} />
+          <Err k="email" />
+        </div>
+        <div>
+          <Label k="country" label={t.country} />
+          <input {...fieldProps("country")} className="field" type="text" autoComplete="country-name" required maxLength={80} />
+          <Err k="country" />
+        </div>
+        <div>
+          <Label k="phone" label={t.phone} required={false} />
+          <input {...fieldProps("phone")} className="field" type="tel" autoComplete="tel" inputMode="tel" maxLength={30} placeholder="+1 555 000 0000" />
+          <Err k="phone" />
+        </div>
+        <div>
+          <Label k="service" label={t.service} />
+          <select {...fieldProps("service")} className="field" required defaultValue={defaultService && (SERVICE_OPTIONS as readonly string[]).includes(defaultService) ? defaultService : ""}>
+            <option value="" disabled>{t.select}</option>
+            {SERVICE_OPTIONS.map((s) => (
+              <option key={s} value={s}>{t.services[s]}</option>
+            ))}
+          </select>
+          <Err k="service" />
+        </div>
+        <div className="sm:col-span-2">
+          <Label k="budget" label={t.budget} />
+          <select {...fieldProps("budget")} className="field" required defaultValue="">
+            <option value="" disabled>{t.select}</option>
+            {BUDGET_OPTIONS.map((b) => (
+              <option key={b} value={b}>{t.budgets[b]}</option>
+            ))}
+          </select>
+          <Err k="budget" />
+        </div>
+        <div className="sm:col-span-2">
+          <Label k="description" label={t.description} />
+          <textarea {...fieldProps("description")} className="field min-h-[150px] resize-y" required maxLength={4000} placeholder={t.descriptionPlaceholder} />
+          <Err k="description" />
+        </div>
+
+        {/* Honeypot — hidden from humans and assistive tech */}
+        <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
+          <label htmlFor="f-website">Website</label>
+          <input id="f-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+        </div>
+
+        <div className="sm:col-span-2">
+          <label className="flex cursor-pointer items-start gap-3 text-sm text-steel">
+            <input
+              type="checkbox"
+              name="consent"
+              id="f-consent"
+              className="mt-0.5 h-5 w-5 shrink-0 accent-[#386bff]"
+              aria-invalid={errors.consent ? true : undefined}
+              aria-describedby={errors.consent ? "e-consent" : undefined}
+              onChange={() => errors.consent && setErrors((p) => ({ ...p, consent: undefined }))}
+            />
+            <span>
+              {privacyParts[0]}
+              <Link href={`/${locale}/privacy-policy`} className="text-[#9db3ff] underline underline-offset-2" target="_blank">
+                {t.privacyLink}
+              </Link>
+              {privacyParts[1]}
+            </span>
+          </label>
+          <Err k="consent" />
+        </div>
+
+        {TURNSTILE_KEY && (
+          <div className="sm:col-span-2">
+            <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="lazyOnload" />
+            <div className="cf-turnstile" data-sitekey={TURNSTILE_KEY} data-theme="dark" />
+          </div>
+        )}
+      </div>
+
+      <div id="form-status" role="alert" aria-live="assertive" className="min-h-[1.5rem]">
+        {status === "error" && message && (
+          <p className="mt-6 rounded-xl border border-[#ff6b81]/40 bg-[#ff6b81]/10 px-4 py-3 text-sm text-[#ffb3be]">
+            {message}{" "}
+            {(message === t.errorUnavailable || message === t.errorGeneric) && (
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="font-semibold underline">WhatsApp →</a>
+            )}
+          </p>
+        )}
+      </div>
+
+      <button type="submit" disabled={status === "sending"} className="btn btn-primary mt-6 w-full disabled:cursor-wait disabled:opacity-70 sm:w-auto">
+        {status === "sending" ? (
+          <>
+            <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" aria-hidden="true" />
+            {t.sending}
+          </>
+        ) : (
+          <>
+            {t.submit} <ArrowRight className="arrow" />
+          </>
+        )}
+      </button>
+    </form>
+  );
+}

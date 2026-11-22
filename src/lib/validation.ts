@@ -1,0 +1,100 @@
+/**
+ * Lead form validation — shared by the browser (instant feedback) and the
+ * API route (authoritative server-side validation). Dependency-free on purpose.
+ */
+export const SERVICE_OPTIONS = ["website", "ecommerce", "automation", "ai", "seo", "other"] as const;
+export const BUDGET_OPTIONS = ["lt-2500", "2500-5000", "5000-10000", "10000-25000", "gt-25000", "unsure"] as const;
+
+export type ServiceOption = (typeof SERVICE_OPTIONS)[number];
+export type BudgetOption = (typeof BUDGET_OPTIONS)[number];
+
+export interface LeadInput {
+  fullName: string;
+  company: string;
+  email: string;
+  country: string;
+  phone: string;
+  service: ServiceOption;
+  budget: BudgetOption;
+  description: string;
+  consent: boolean;
+  locale: "en" | "it";
+}
+
+export type FieldError = "required" | "email" | "phone" | "tooShort" | "tooLong" | "consent" | "invalid";
+export type FieldErrors = Partial<Record<keyof LeadInput, FieldError>>;
+
+const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[a-z]{2,}$/i;
+const PHONE_RE = /^\+?[0-9\s().-]{6,24}$/;
+
+const LIMITS = {
+  fullName: 100,
+  company: 120,
+  email: 160,
+  country: 80,
+  phone: 30,
+  description: 4000,
+} as const;
+
+/** Collapses control characters & trims. Keeps newlines only for description. */
+function clean(value: unknown, multiline = false): string {
+  if (typeof value !== "string") return "";
+  // eslint-disable-next-line no-control-regex
+  const stripped = multiline ? value.replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, "") : value.replace(/[\u0000-\u001F\u007F]/g, " ");
+  return stripped.trim();
+}
+
+export function normalizeLead(raw: Record<string, unknown>): LeadInput {
+  return {
+    fullName: clean(raw.fullName).replace(/\s+/g, " "),
+    company: clean(raw.company).replace(/\s+/g, " "),
+    email: clean(raw.email).toLowerCase(),
+    country: clean(raw.country).replace(/\s+/g, " "),
+    phone: clean(raw.phone),
+    service: clean(raw.service) as ServiceOption,
+    budget: clean(raw.budget) as BudgetOption,
+    description: clean(raw.description, true),
+    consent: raw.consent === true || raw.consent === "true" || raw.consent === "on",
+    locale: raw.locale === "it" ? "it" : "en",
+  };
+}
+
+export function validateLead(lead: LeadInput): FieldErrors {
+  const e: FieldErrors = {};
+  if (!lead.fullName || lead.fullName.length < 2) e.fullName = "required";
+  else if (lead.fullName.length > LIMITS.fullName) e.fullName = "tooLong";
+
+  if (lead.company.length > LIMITS.company) e.company = "tooLong";
+
+  if (!lead.email) e.email = "required";
+  else if (lead.email.length > LIMITS.email || !EMAIL_RE.test(lead.email)) e.email = "email";
+
+  if (!lead.country) e.country = "required";
+  else if (lead.country.length > LIMITS.country) e.country = "tooLong";
+
+  if (lead.phone && !PHONE_RE.test(lead.phone)) e.phone = "phone";
+
+  if (!lead.service) e.service = "required";
+  else if (!SERVICE_OPTIONS.includes(lead.service)) e.service = "invalid";
+
+  if (!lead.budget) e.budget = "required";
+  else if (!BUDGET_OPTIONS.includes(lead.budget)) e.budget = "invalid";
+
+  if (!lead.description) e.description = "required";
+  else if (lead.description.length < 20) e.description = "tooShort";
+  else if (lead.description.length > LIMITS.description) e.description = "tooLong";
+
+  if (!lead.consent) e.consent = "consent";
+  return e;
+}
+
+/** Heuristic spam signals on top of honeypot / timing / rate limiting. */
+export function looksLikeSpam(lead: LeadInput): boolean {
+  const links = (lead.description.match(/https?:\/\//gi) || []).length;
+  if (links > 3) return true;
+  if (/\[url=|<a\s+href/i.test(lead.description)) return true;
+  if (/https?:\/\//i.test(lead.fullName) || /https?:\/\//i.test(lead.company)) return true;
+  return false;
+}
+
+export const MIN_FILL_TIME_MS = 3000;

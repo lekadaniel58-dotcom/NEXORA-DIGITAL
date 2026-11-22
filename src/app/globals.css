@@ -1,0 +1,269 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #07090f;
+  --color-ink-2: #0c1019;
+  --color-ink-3: #121826;
+  --color-electric: #386bff;
+  --color-violet: #8757ff;
+  --color-steel: #a5a9b5;
+  --color-line: rgb(255 255 255 / 0.08);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-grotesk), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  color-scheme: dark;
+  --mx: 50%;
+  --my: 50%;
+}
+
+html {
+  background: #07090f;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+body {
+  background: #07090f;
+  color: #fff;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection { background: rgb(56 107 255 / 0.45); color: #fff; }
+
+:focus-visible {
+  outline: 2px solid #8fa9ff;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@layer components {
+/* ---------- Background atmosphere ---------- */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 30%, transparent 75%);
+}
+.noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.6'/></svg>");
+}
+
+/* ---------- Text ---------- */
+.text-gradient {
+  background: linear-gradient(100deg, #ffffff 0%, #b9c8ff 35%, #8757ff 70%, #386bff 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 8s ease-in-out infinite alternate;
+}
+.text-gradient-static {
+  background: linear-gradient(100deg, #7ea0ff 0%, #a98bff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@keyframes shimmer { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #b7c4ff;
+  font-weight: 600;
+}
+.eyebrow::before {
+  content: "";
+  width: 1.75rem;
+  height: 1px;
+  background: linear-gradient(90deg, #386bff, #8757ff);
+}
+
+/* ---------- Glass ---------- */
+.glass {
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.02));
+  border: 1px solid rgb(255 255 255 / 0.09);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+.glass-strong {
+  background: rgb(10 13 22 / 0.72);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+
+/* Spotlight card: a glow follows the pointer (set by SpotlightCard). */
+.spotlight { position: relative; isolation: isolate; }
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 0%), rgb(135 87 255 / 0.75), rgb(56 107 255 / 0.25) 40%, transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(500px circle at var(--x, 50%) var(--y, 0%), rgb(56 107 255 / 0.1), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+  z-index: -1;
+}
+.spotlight:hover::before, .spotlight:hover::after, .spotlight:focus-within::before { opacity: 1; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.95rem 1.6rem;
+  min-height: 48px;
+  transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s, background-color 0.35s, border-color 0.35s;
+  will-change: transform;
+  white-space: nowrap;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary {
+  color: #fff;
+  background: linear-gradient(110deg, #386bff, #6a5cff 55%, #8757ff);
+  box-shadow: 0 10px 30px -10px rgb(56 107 255 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.25);
+  overflow: hidden;
+}
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgb(255 255 255 / 0.35) 50%, transparent 80%);
+  transform: translateX(-120%);
+  transition: transform 0.8s var(--ease-out-expo);
+}
+.btn-primary:hover { box-shadow: 0 16px 44px -12px rgb(135 87 255 / 0.85), inset 0 1px 0 rgb(255 255 255 / 0.3); }
+.btn-primary:hover::after { transform: translateX(120%); }
+.btn-ghost {
+  color: #fff;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  background: rgb(255 255 255 / 0.03);
+}
+.btn-ghost:hover { border-color: rgb(135 87 255 / 0.7); background: rgb(135 87 255 / 0.1); }
+.btn-wa {
+  color: #04120a;
+  background: #25d366;
+  box-shadow: 0 10px 30px -12px rgb(37 211 102 / 0.7);
+}
+.btn-wa:hover { background: #3be27a; }
+.btn .arrow { transition: transform 0.35s var(--ease-out-expo); }
+.btn:hover .arrow { transform: translateX(4px); }
+
+/* ---------- Hero helpers ---------- */
+.hero-orb {
+  background:
+    radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.55), transparent 18%),
+    radial-gradient(circle at 50% 50%, #5b6bff 0%, #6a4bff 30%, rgb(56 107 255 / 0.25) 55%, transparent 70%);
+  filter: blur(2px);
+  animation: orb-float 9s ease-in-out infinite;
+}
+@keyframes orb-float { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(0,-14px,0) scale(1.03); } }
+
+.fade-up { animation: fade-up 0.9s var(--ease-out-expo) both; }
+.fade-up-1 { animation-delay: 0.08s; }
+.fade-up-2 { animation-delay: 0.18s; }
+.fade-up-3 { animation-delay: 0.3s; }
+.fade-up-4 { animation-delay: 0.42s; }
+@keyframes fade-up { from { opacity: 0; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 0.9s var(--ease-out-expo) both; }
+@keyframes rise { from { transform: translate3d(0, 22px, 0); } to { transform: none; } }
+
+.scroll-indicator span { animation: scroll-dot 2.2s var(--ease-out-expo) infinite; }
+@keyframes scroll-dot { 0% { transform: translateY(0); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(14px); opacity: 0; } }
+
+/* Marquee */
+.marquee { mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.marquee-track { animation: marquee 40s linear infinite; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Service visual animations (SVG) */
+.spin-slow { animation: spin 30s linear infinite; transform-origin: center; transform-box: fill-box; }
+.spin-rev { animation: spin 22s linear infinite reverse; transform-origin: center; transform-box: fill-box; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.dash-flow { stroke-dasharray: 6 10; animation: dash 3s linear infinite; }
+@keyframes dash { to { stroke-dashoffset: -64; } }
+.pulse-soft { animation: pulse-soft 3.2s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes pulse-soft { 0%,100% { opacity: 0.55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.08); } }
+.bar-grow { animation: bar 3.6s var(--ease-out-expo) infinite alternate; transform-origin: bottom; transform-box: fill-box; }
+@keyframes bar { from { transform: scaleY(0.35); } to { transform: scaleY(1); } }
+
+/* Prose for blog & legal pages */
+.prose-nx { color: #c9ccd6; line-height: 1.8; font-size: 1.06rem; }
+.prose-nx h2 { color: #fff; font-family: var(--font-display); font-size: 1.65rem; line-height: 1.25; margin: 2.6rem 0 1rem; font-weight: 600; letter-spacing: -0.01em; }
+.prose-nx h3 { color: #fff; font-size: 1.2rem; margin: 1.8rem 0 0.6rem; font-weight: 600; }
+.prose-nx p { margin: 0 0 1.15rem; }
+.prose-nx ul { margin: 0 0 1.2rem; padding-left: 1.2rem; list-style: disc; }
+.prose-nx ol { margin: 0 0 1.2rem; padding-left: 1.2rem; list-style: decimal; }
+.prose-nx li { margin: 0.35rem 0; }
+.prose-nx li::marker { color: #8757ff; }
+.prose-nx a { color: #9db3ff; text-decoration: underline; text-underline-offset: 3px; }
+.prose-nx a:hover { color: #fff; }
+.prose-nx strong { color: #fff; }
+
+/* Form fields */
+.field {
+  width: 100%;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.04);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  padding: 0.85rem 1rem;
+  color: #fff;
+  font-size: 1rem;
+  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+.field::placeholder { color: #7d8191; }
+.field:hover { border-color: rgb(255 255 255 / 0.22); }
+.field:focus { outline: none; border-color: #386bff; background: rgb(56 107 255 / 0.06); box-shadow: 0 0 0 4px rgb(56 107 255 / 0.18); }
+.field[aria-invalid="true"] { border-color: #ff6b81; }
+select.field { appearance: none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23a5a9b5' stroke-width='1.6'><path d='M1 1l5 5 5-5'/></svg>"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; }
+select.field option { background: #0c1019; color: #fff; }
+
+}
+
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] .faq-icon { transform: rotate(45deg); }
