@@ -62,7 +62,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl pt-40 md:pt-0">
             <p className="fade-up flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] text-[#b7c4ff]">
-              <LogoMark size={22} /> {brand.name} · {p.eyebrow}
+              <LogoMark size={22} /> <span className="hidden sm:inline">{brand.name} ·</span> {p.eyebrow}
             </p>
             <h1 id="hero-title" className="rise mt-6 font-display text-[2.7rem] font-semibold uppercase leading-[0.98] tracking-tight sm:text-6xl lg:text-7xl xl:text-[5.4rem]">
               <span className="block">{p.h1a}</span>

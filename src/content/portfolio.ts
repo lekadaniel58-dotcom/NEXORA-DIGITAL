@@ -41,7 +41,7 @@ export const portfolio: PortfolioItem[] = [
     category: "web",
     tech: ["Next.js", "TypeScript", "Three.js", "Headless CMS", "Tailwind CSS"],
     kind: { en: "Corporate website", it: "Sito aziendale" },
-    demo: "/demos/corporate/",
+    demo: "/demos/corporate/index.html",
     images: { cover: "/images/portfolio/aurora-cover", desktop: "/images/portfolio/aurora-desktop", mobile: "/images/portfolio/aurora-mobile" },
     title: { en: "Aurora — Architecture Studio", it: "Aurora — Studio di Architettura" },
     tagline: {
@@ -63,7 +63,7 @@ export const portfolio: PortfolioItem[] = [
     category: "ecommerce",
     tech: ["Shopify", "Next.js", "Stripe", "Klaviyo", "GA4"],
     kind: { en: "E-commerce", it: "E-commerce" },
-    demo: "/demos/ecommerce/",
+    demo: "/demos/ecommerce/index.html",
     images: { cover: "/images/portfolio/vela-cover", desktop: "/images/portfolio/vela-desktop", mobile: "/images/portfolio/vela-mobile" },
     title: { en: "Vela — Fashion E-commerce", it: "Vela — E-commerce Moda" },
     tagline: {
@@ -84,7 +84,7 @@ export const portfolio: PortfolioItem[] = [
     concept: true,
     category: "web",
     kind: { en: "Dashboard / web app", it: "Dashboard / web app" },
-    demo: "/demos/dashboard/",
+    demo: "/demos/dashboard/index.html",
     images: { cover: "/images/portfolio/pulse-cover", desktop: "/images/portfolio/pulse-desktop", mobile: "/images/portfolio/pulse-mobile" },
     tech: ["Next.js", "TypeScript", "PostgreSQL", "Charts", "REST API"],
     title: { en: "Pulse — Business Dashboard", it: "Pulse — Dashboard Aziendale" },
@@ -106,7 +106,7 @@ export const portfolio: PortfolioItem[] = [
     concept: true,
     category: "web",
     kind: { en: "Landing page", it: "Landing page" },
-    demo: "/demos/landing/",
+    demo: "/demos/landing/index.html",
     images: { cover: "/images/portfolio/orbit-cover", desktop: "/images/portfolio/orbit-desktop", mobile: "/images/portfolio/orbit-mobile" },
     tech: ["Next.js", "Tailwind CSS", "Design system", "A/B testing", "GA4"],
     title: { en: "Orbit — Product Landing Page", it: "Orbit — Landing Page di Prodotto" },
@@ -129,7 +129,7 @@ export const portfolio: PortfolioItem[] = [
     category: "automation",
     tech: ["n8n", "HubSpot", "Google Workspace", "PDF generation", "Webhooks"],
     kind: { en: "Automation system", it: "Sistema di automazione" },
-    demo: "/demos/automation/",
+    demo: "/demos/automation/index.html",
     images: { cover: "/images/portfolio/flowdesk-cover", desktop: "/images/portfolio/flowdesk-desktop", mobile: "/images/portfolio/flowdesk-mobile" },
     title: { en: "FlowDesk — Quote Automation", it: "FlowDesk — Automazione Preventivi" },
     tagline: {
@@ -151,7 +151,7 @@ export const portfolio: PortfolioItem[] = [
     category: "ai",
     tech: ["LLM API", "RAG", "Vector database", "Next.js", "WhatsApp Business API"],
     kind: { en: "AI chatbot", it: "Chatbot AI" },
-    demo: "/demos/chatbot/",
+    demo: "/demos/chatbot/index.html",
     images: { cover: "/images/portfolio/atlas-cover", desktop: "/images/portfolio/atlas-desktop", mobile: "/images/portfolio/atlas-mobile" },
     title: { en: "Atlas — AI Customer Support", it: "Atlas — Customer Support AI" },
     tagline: {

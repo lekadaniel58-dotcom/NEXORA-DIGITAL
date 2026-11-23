@@ -3,8 +3,13 @@ import { site } from "./site";
 import { brand, socialLinks } from "@/config/brand";
 import { locales, localeMeta, lp, type Locale, defaultLocale } from "./i18n";
 
+/** Static hosting (GitHub Pages) serves pages as "/path/" — canonical URLs must match exactly. */
+const trailingSlash = process.env.NEXT_PUBLIC_TRAILING_SLASH === "true";
+
 export function absoluteUrl(path = ""): string {
-  return `${site.url}${path}`;
+  const isPage = !/[.#?]/.test(path.split("/").pop() || "") && !path.includes("#");
+  const p = trailingSlash && isPage && !path.endsWith("/") ? `${path}/` : path;
+  return `${site.url}${p}`;
 }
 
 export function alternatesFor(path: string, locale: Locale): Metadata["alternates"] {

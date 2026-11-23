@@ -182,7 +182,7 @@ const en: Record<ServiceSlug, ServiceContent> = {
     name: "Digital Growth & SEO",
     short:
       "Technical SEO, performance and conversion optimisation that make your website visible, fast and effective.",
-    metaTitle: "SEO Services, Technical SEO & Conversion Optimisation",
+    metaTitle: "Technical SEO Services & Conversion Optimisation",
     metaDescription:
       "SEO services and digital growth: technical SEO, website performance optimisation, conversion rate optimisation, digital strategy and website audits.",
     h1: "Digital growth built on visibility, speed and conversion",
@@ -388,7 +388,7 @@ const it: Record<ServiceSlug, ServiceContent> = {
     name: "Digital Growth & SEO",
     short:
       "SEO tecnica, ottimizzazione delle prestazioni e delle conversioni per rendere il tuo sito visibile, veloce ed efficace.",
-    metaTitle: "Servizi SEO, SEO Tecnica e Ottimizzazione Conversioni",
+    metaTitle: "Servizi di SEO Tecnica e Ottimizzazione Conversioni",
     metaDescription:
       "Servizi SEO e digital growth: SEO tecnica, ottimizzazione delle prestazioni, conversion rate optimization, strategia digitale e audit dei siti.",
     h1: "Crescita digitale basata su visibilità, velocità e conversioni",

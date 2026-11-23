@@ -1,3 +1,4 @@
+import { preload } from "react-dom";
 import manifest from "@/content/image-manifest.json";
 import { asset } from "@/config/brand";
 
@@ -28,6 +29,10 @@ export function Picture({
   const [w, h] = dims;
   const sw = Math.round(w / 2);
   const base = asset(src);
+  // Above-the-fold image: let the browser fetch it as early as possible (helps LCP).
+  if (priority) {
+    preload(`${base}.avif`, { as: "image", type: "image/avif", imageSrcSet: `${base}-sm.avif ${sw}w, ${base}.avif ${w}w`, imageSizes: sizes, fetchPriority: "high" });
+  }
   return (
     <picture className={className}>
       <source type="image/avif" srcSet={`${base}-sm.avif ${sw}w, ${base}.avif ${w}w`} sizes={sizes} />

@@ -16,6 +16,7 @@ REPO_NAME="${REPO_NAME:-NEXORA-DIGITAL}"
 OWNER="${OWNER:-lekadaniel58-dotcom}"
 export GITHUB_PAGES=true
 export NEXT_PUBLIC_STATIC_PREVIEW=true
+export NEXT_PUBLIC_TRAILING_SLASH=true
 
 if [[ -n "${CUSTOM_DOMAIN:-}" ]]; then
   export NEXT_PUBLIC_BASE_PATH=""

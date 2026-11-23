@@ -1,8 +1,8 @@
-# NEXORA DIGITAL — Website
+# LEKAVOX DIGITAL — Website
 
-**Digital Experiences. Intelligent Automation. Limitless Growth.**
+**We Build. We Automate. We Innovate.**
 
-International website for NEXORA DIGITAL (founder: Daniel Leka): web development, business
+International website for LEKAVOX DIGITAL (founder: Daniel Leka): web development, business
 automation, artificial intelligence and digital growth. Bilingual (English default, Italian),
 SEO-first, with a WebGL 3D hero and a working lead-generation system.
 
@@ -34,6 +34,7 @@ npm run dev                  # http://localhost:3000
 | `npm run typecheck` | TypeScript check |
 | `npm test` | Unit tests (form validation) |
 | `npm run test:e2e` | End-to-end suite (build first with `NEXT_PUBLIC_SITE_URL=http://localhost:3100`) |
+| `bash scripts/build-pages.sh` | Static export for GitHub Pages into `out/` (see docs/DEPLOYMENT.md) |
 
 ## Project structure
 
@@ -55,6 +56,28 @@ docs/                         # DEPLOYMENT.md, CONTENT-STRATEGY.md, supabase-lea
 tests/                        # unit + e2e
 ```
 
+## Brand configuration
+
+Everything brand-related lives in **`src/config/brand.ts`**: name, wordmark, founder, payoff,
+WhatsApp number and message, domain, email, logo/favicon paths, social profiles and legal data.
+Components, metadata, JSON-LD, manifest, OG image and emails all read from it.
+
+## Images
+
+All images are original and stored in `public/images/<section>/` as AVIF + WebP in two sizes
+(`name.avif|webp` and `name-sm.avif|webp`), with intrinsic sizes in `src/content/image-manifest.json`.
+Use `<Picture src="/images/…" alt="…" />`: a missing image fails the build.
+
+- 3D illustrations: `scripts/image-studio/render.html` (Three.js scenes, bloom, brand lighting) rendered with
+  `render.cjs`.
+- Mockups/screenshots: real screenshots of the demos in `public/demos/` (`shoot.cjs`, `mockup.html`).
+- Optimisation: `node scripts/optimize-images.mjs mapping.json` (sharp).
+
+## Portfolio demos
+
+`public/demos/` contains six navigable concept demos (corporate site, e-commerce, dashboard, landing page +
+UI kit, automation system, AI chatbot). They are static HTML, clearly labelled as concepts with fictional data.
+
 ## Editing content
 
 - **Texts**: `src/content/*.ts` — each file exports `{ en, it }`. TypeScript enforces that every
@@ -70,4 +93,4 @@ tests/                        # unit + e2e
 
 ## Deployment
 
-See **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)** (Vercel, domain, email, Search Console, GA4).
+See **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)** (GitHub Pages, contact form provider, custom domain, Search Console, GA4, optional Vercel).

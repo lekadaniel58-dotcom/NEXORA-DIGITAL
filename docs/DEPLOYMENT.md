@@ -1,103 +1,116 @@
-# Deployment & go-live guide
+# Pubblicazione e configurazione — LEKAVOX DIGITAL
 
-## 1. Recommended hosting: Vercel
+Il sito supporta due modalità di pubblicazione dallo stesso codice:
 
-Vercel is built by the creators of Next.js and supports every feature used here (proxy, SSG,
-API routes, OG image generation) with no extra configuration.
+| | **GitHub Pages** (attuale) | **Vercel / server Node** (opzionale) |
+|---|---|---|
+| Hosting | statico, gratuito | con funzioni server |
+| Modulo preventivi | provider esterno (Web3Forms o Formspree) | API interna `/api/contact` (Resend + Supabase) |
+| Redirect di lingua da `/` | JavaScript | server (Accept-Language) |
+| Redirect 301 / header di sicurezza | non disponibili su Pages | sì |
 
-1. Push this repository to GitHub (already done).
-2. On https://vercel.com → **Add New… → Project** → import `nexora-digital`.
-   Framework preset: Next.js (auto-detected). Build command: `npm run build`. Node 20+.
-3. Add the environment variables from `.env.example` (**Settings → Environment Variables**).
-   At minimum: `NEXT_PUBLIC_SITE_URL`, `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`.
-4. Deploy. Preview deployments are automatically `Disallow: /` in robots.txt.
+---
 
-Any Node.js host also works: `npm ci && npm run build && npm start` (port 3000) behind HTTPS.
+## 1. GitHub Pages (modalità attuale)
 
-## 2. Domain
+Il workflow `.github/workflows/pages.yml` ricostruisce e pubblica il sito **a ogni push su `main`**.
 
-1. Buy/choose the domain (e.g. `nexoradigital.com` — check availability; not chosen yet).
-2. Vercel → Project → **Settings → Domains** → add `www.your-domain.com` and `your-domain.com`.
-3. At your registrar, set the DNS records Vercel shows (typically `A @ 76.76.21.21` and
-   `CNAME www cname.vercel-dns.com`).
-4. Choose one primary host (recommended: `www`) and let Vercel 308-redirect the other.
-5. Set `NEXT_PUBLIC_SITE_URL=https://www.your-domain.com` (exactly the primary host) and **redeploy**
-   — canonical URLs, hreflang, sitemap and OG images use this value at build time.
-6. HTTPS certificates are issued automatically. HSTS is already sent by the app.
+- Indirizzo attuale: `https://lekadaniel58-dotcom.github.io/NEXORA-DIGITAL/`
+- Attivazione (già fatta): **Settings → Pages → Source: GitHub Actions**
+- Ripubblicazione manuale: **Actions → "Deploy site to GitHub Pages" → Run workflow**
 
-## 3. Contact form email (Resend)
+Tutte le impostazioni si fanno con **variabili del repository** (non segrete):
+**Settings → Secrets and variables → Actions → tab "Variables" → New repository variable**.
 
-1. Create an account at https://resend.com, add your domain under **Domains** and create the
-   DNS records it shows (SPF/DKIM). Wait for "Verified".
-2. Create an API key (**Sending access**) → `RESEND_API_KEY`.
-3. `CONTACT_FROM_EMAIL="NEXORA DIGITAL <noreply@your-domain.com>"` (verified domain).
-4. `CONTACT_TO_EMAIL=` the inbox that should receive requests.
-5. Redeploy, then submit the form once: you should receive the request and the sender should
-   receive the automatic confirmation.
+| Variabile | Esempio | Effetto |
+|---|---|---|
+| `FORM_PROVIDER` | `web3forms` | attiva l'invio reale del modulo |
+| `FORM_KEY` | access key Web3Forms / ID form Formspree | chiave pubblica del provider |
+| `CUSTOM_DOMAIN` | `www.lekavox.com` | sito servito alla radice del dominio, file CNAME generato |
+| `INDEXABLE` | `true` | consente l'indicizzazione (default: sì solo con dominio proprio) |
+| `GA_ID` | `G-XXXXXXXXXX` | Google Analytics 4 (caricato solo dopo il consenso) |
+| `GTM_ID` | `GTM-XXXXXXX` | Google Tag Manager (in alternativa a GA_ID) |
+| `GOOGLE_SITE_VERIFICATION` | valore `content` del meta tag | verifica Search Console |
+| `CONTACT_EMAIL` | `hello@…` | email pubblica mostrata nel sito |
 
-If neither email nor database is configured, the API answers **503** and the form tells visitors
-to use WhatsApp — submissions are never silently "faked".
+Dopo aver aggiunto o modificato una variabile: **Actions → Run workflow** (oppure un nuovo push).
 
-## 4. Optional: store leads in a database (Supabase)
+### 1.1 Attivare il modulo preventivi (invio reale)
 
-1. Create a project at https://supabase.com.
-2. SQL Editor → run `docs/supabase-leads.sql`.
-3. Set `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (server-only), `IP_HASH_SALT` (random string).
-   Leads are then stored *and* emailed; if email fails the lead is still saved.
+**Web3Forms (consigliato, gratuito fino a 250 invii/mese)**
+1. Vai su https://web3forms.com, inserisci l'email su cui vuoi ricevere le richieste → ricevi l'**Access Key**.
+2. Crea le variabili `FORM_PROVIDER = web3forms` e `FORM_KEY = <access key>`.
+3. Esegui il workflow. Invia una richiesta di prova dalla pagina Contatti: arriva nella tua casella,
+   con "Rispondi" impostato sull'email del cliente.
 
-## 5. Optional: Cloudflare Turnstile (CAPTCHA)
+**Formspree (alternativa, gratuito fino a 50 invii/mese)**
+1. Crea un form su https://formspree.io → copia l'ID (la parte dopo `/f/` nell'endpoint).
+2. Variabili `FORM_PROVIDER = formspree` e `FORM_KEY = <ID>`.
+3. Nelle impostazioni del form su Formspree, disattiva reCAPTCHA (l'invio avviene via JavaScript).
 
-Built-in protection already includes honeypot, timing trap, rate limiting (5 requests / 10 min / IP),
-origin check and link-spam heuristics. If spam still gets through: create a Turnstile widget at
-https://dash.cloudflare.com → Turnstile, then set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and
-`TURNSTILE_SECRET_KEY`. The widget appears automatically and is verified server-side.
+Note: la chiave è **pubblica per progettazione** (può solo recapitare messaggi alla tua casella).
+Protezioni attive: validazione dei campi, honeypot, tempo minimo di compilazione, limite di 3 invii/ora
+per browser, più i filtri antispam lato server del provider. Finché le variabili non sono configurate,
+il modulo **non simula l'invio**: mostra un messaggio che invita a usare WhatsApp.
+L'email di conferma automatica al cliente richiede i piani a pagamento dei provider; sul sito
+la conferma di ricezione è mostrata subito dopo l'invio.
 
-> The rate limiter is in-memory (per server instance). For a strict global limit on serverless,
-> back it with Redis (e.g. Upstash) in `src/lib/server/rate-limit.ts`.
+### 1.2 Dominio proprio (quando sarà pronto)
 
-## 6. Google Search Console
+1. Acquista il dominio (es. `lekavox.com` — verificare disponibilità).
+2. Presso il registrar crea i record DNS:
+   - `CNAME  www  →  lekadaniel58-dotcom.github.io`
+   - per il dominio "nudo": 4 record `A` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+3. Crea la variabile `CUSTOM_DOMAIN = www.lekavox.com` ed esegui il workflow.
+4. **Settings → Pages → Custom domain**: inserisci lo stesso dominio, poi spunta **Enforce HTTPS**.
+5. Canonical, hreflang, sitemap e Open Graph useranno automaticamente il nuovo dominio, e il sito
+   diventa indicizzabile.
 
-1. https://search.google.com/search-console → **Add property**.
-   - Recommended: **Domain** property (verify via DNS TXT record at your registrar), or
-   - **URL prefix** property → "HTML tag" method → copy only the `content` value into
-     `GOOGLE_SITE_VERIFICATION` and redeploy, then click **Verify**.
-2. **Sitemaps** → submit `https://www.your-domain.com/sitemap.xml` (28 URLs, EN + IT with hreflang).
-3. **URL inspection** → request indexing for `/en` and `/it`.
-4. Optional: Bing Webmaster Tools → import from Search Console, or use `BING_SITE_VERIFICATION`.
+### 1.3 Google Search Console
 
-## 7. Google Analytics 4 / Tag Manager + Consent Mode v2
+1. https://search.google.com/search-console → **Aggiungi proprietà**
+   - con dominio proprio: proprietà **Dominio** (verifica con record TXT nel DNS), oppure
+   - **Prefisso URL** → metodo "Tag HTML" → copia solo il valore `content` nella variabile
+     `GOOGLE_SITE_VERIFICATION`, esegui il workflow e clicca **Verifica**.
+2. **Sitemap** → invia `https://<dominio>/sitemap.xml` (28 URL EN + IT con hreflang).
+3. **Controllo URL** → richiedi l'indicizzazione di `/en/` e `/it/`.
 
-1. Create a GA4 property → Web data stream → copy the Measurement ID `G-…` → `NEXT_PUBLIC_GA_ID`.
-   (Or create a GTM container `GTM-…` → `NEXT_PUBLIC_GTM_ID` and configure GA4 inside GTM.)
-2. Redeploy. The cookie banner appears only when an ID is set.
-3. Consent Mode v2 defaults are `denied` for all storage types; Google tags are loaded **only after**
-   the visitor accepts analytics ("basic" mode, the safest choice under Italian/EU guidance).
-4. In GA4 set data retention to 14 months (Admin → Data retention) to match the Cookie Policy.
+> Sull'indirizzo `github.io/NEXORA-DIGITAL` il sito è attualmente `noindex`: l'URL contiene ancora il
+> vecchio nome e verrà sostituito dal dominio proprio. Per indicizzarlo comunque: `INDEXABLE = true`.
 
-## 8. Before going live — checklist
+### 1.4 Google Analytics 4 / Tag Manager + Consent Mode v2
 
-- [ ] Real public email (`NEXT_PUBLIC_CONTACT_EMAIL`) and legal data (entity, address, VAT) set
-- [ ] Privacy & Cookie Policy reviewed by a legal professional
-- [ ] Founder photo added at `public/images/daniel-leka.webp` (optional, appears automatically)
-- [ ] Real portfolio projects added (`src/content/portfolio.ts`, `concept: false`, `liveUrl`)
-- [ ] Form tested end-to-end in production
-- [ ] Sitemap submitted to Search Console
+1. Crea una proprietà GA4 → stream Web → copia l'ID `G-…` nella variabile `GA_ID`
+   (oppure un contenitore GTM `GTM-…` in `GTM_ID`).
+2. Esegui il workflow: compare il banner cookie. Consent Mode v2 parte con tutto `denied` e i tag
+   Google vengono caricati **solo dopo** il consenso.
+3. In GA4 imposta la conservazione dei dati a 14 mesi (come indicato nella Cookie Policy).
 
-## 9. Anteprima su GitHub Pages (solo per valutazione)
+---
 
-Il workflow `.github/workflows/pages.yml` pubblica una **versione statica di anteprima** a ogni push su
-`main`, all'indirizzo `https://lekadaniel58-dotcom.github.io/NEXORA-DIGITAL/`.
+## 2. Vercel / server Node (opzionale)
 
-Attivazione (una sola volta): GitHub → repository → **Settings → Pages → Build and deployment →
-Source: GitHub Actions**. Poi **Actions → Deploy preview to GitHub Pages → Run workflow** (oppure un
-nuovo push su `main`).
+Necessario solo se vuoi il modulo gestito dal tuo server (email con Resend + database Supabase),
+redirect 301 e header di sicurezza.
 
-Differenze rispetto al sito completo (GitHub Pages serve solo file statici):
-- il modulo preventivi apre WhatsApp con la richiesta già compilata (nessun invio email);
-- `/` sceglie la lingua via JavaScript; niente redirect 301 né header di sicurezza lato server;
-- l'anteprima è `noindex` e `robots.txt` blocca tutto, per non competere su Google con il dominio reale.
+1. https://vercel.com → **Add New → Project** → importa il repository → Deploy
+   (**Framework Preset = Next.js**; se il progetto era stato creato con il repository vuoto,
+   impostalo in Settings → Build and Deployment e fai **Redeploy**).
+2. Variabili in **Settings → Environment Variables** (vedi `.env.example`):
+   `NEXT_PUBLIC_SITE_URL`, `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`,
+   opzionali `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `IP_HASH_SALT`, `TURNSTILE_*`.
+3. Resend: verifica il dominio su https://resend.com (record SPF/DKIM) e crea una API key.
+4. Supabase (opzionale): esegui `docs/supabase-leads.sql` nell'editor SQL.
 
-Il sito di produzione va comunque pubblicato su Vercel (sezione 1).
+---
 
-Build locale dell'anteprima: `bash scripts/build-pages.sh` (rimuove temporaneamente i file solo-server;
-ripristinali con `git checkout HEAD -- src/proxy.ts src/app/api "src/app/[locale]/[...rest]"`).
+## 3. Checklist prima della messa online definitiva
+
+- [ ] `FORM_PROVIDER` + `FORM_KEY` configurati e invio di prova ricevuto
+- [ ] Dominio proprio configurato (`CUSTOM_DOMAIN`) con HTTPS
+- [ ] Search Console verificata e sitemap inviata
+- [ ] Email pubblica (`CONTACT_EMAIL`) e dati legali (ragione sociale, indirizzo, P.IVA) — per Vercel come
+      `NEXT_PUBLIC_LEGAL_*`; per GitHub Pages da aggiungere al workflow se necessari
+- [ ] Privacy e Cookie Policy riviste da un professionista
+- [ ] Foto del founder in `public/images/daniel-leka.webp` (opzionale)
+- [ ] Progetti reali in `src/content/portfolio.ts` (`concept: false`, `liveUrl`)
