@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Logo } from "@/components/ui/Logo";
+import { BrandLogo } from "@/components/ui/Logo";
 import { WhatsApp, Mail, ArrowRight } from "@/components/ui/Icons";
 import { site, whatsappLink } from "@/lib/site";
 import { socialLinks } from "@/config/brand";
@@ -27,8 +27,8 @@ export function Footer({ locale, t }: { locale: Locale; t: UIDict }) {
       <div className="relative mx-auto max-w-7xl px-4 pb-10 pt-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <Link href={`/${locale}`}>
-              <Logo />
+            <Link href={`/${locale}`} className="-ml-3 block w-[230px]" aria-label={`${site.name} — Home`}>
+              <BrandLogo alt="" sizes="230px" />
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-steel">{t.footer.description}</p>
             <p className="mt-4 text-sm font-medium text-gradient-static">{t.footer.tagline}</p>

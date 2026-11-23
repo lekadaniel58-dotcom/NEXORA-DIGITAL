@@ -8,7 +8,7 @@ import { SectionHeading } from "@/components/sections/SectionHeading";
 import { CTASection } from "@/components/sections/CTASection";
 import { Reveal } from "@/components/ui/Reveal";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
-import { LogoMark } from "@/components/ui/Logo";
+import { BrandLogo } from "@/components/ui/Logo";
 import { Picture } from "@/components/ui/Picture";
 import { JsonLd } from "@/components/JsonLd";
 import { ArrowRight } from "@/components/ui/Icons";
@@ -65,11 +65,10 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
               {hasPhoto ? (
                 <Image src={FOUNDER_PHOTO} alt={`${site.founder} — ${p.founderRole}`} fill sizes="(min-width:1024px) 420px, 90vw" className="object-cover" />
               ) : (
-                <div className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(circle_at_30%_25%,rgba(56,107,255,0.5),transparent_55%),radial-gradient(circle_at_75%_80%,rgba(135,87,255,0.45),transparent_55%)]">
+                <div className="absolute inset-0 flex items-center justify-center bg-[#05070e] pb-24">
                   <div aria-hidden="true" className="bg-grid absolute inset-0" />
-                  <div className="relative text-center">
-                    <LogoMark size={120} className="mx-auto drop-shadow-[0_0_40px_rgba(135,87,255,0.6)]" />
-                    <p className="mt-6 font-display text-6xl font-semibold tracking-tight">DL</p>
+                  <div className="relative w-full px-2">
+                    <BrandLogo alt={`${site.name} logo`} sizes="(min-width: 1024px) 420px, 90vw" />
                   </div>
                 </div>
               )}
