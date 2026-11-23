@@ -81,7 +81,7 @@ export function QuoteCalculator({ t, f, locale, serviceNames }: { t: ToolsDict["
           </div>
         </fieldset>
         <div>
-          <label htmlFor="calc-budget" className="font-display text-xl font-semibold">{t.step4}</label>
+          <label htmlFor="calc-budget" className="block font-display text-xl font-semibold">{t.step4}</label>
           <select id="calc-budget" className="field mt-4 max-w-md" value={budget} onChange={(e) => setBudget(e.target.value as BudgetOption)}>
             {BUDGET_OPTIONS.map((b) => <option key={b} value={b}>{b === "unsure" ? t.budgetNone : f.budgets[b]}</option>)}
           </select>

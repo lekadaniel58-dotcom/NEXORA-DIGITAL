@@ -138,7 +138,7 @@ const en = {
     h1: "Technology that simplifies work and creates growth.",
     lead:
       `${brand.name} is an international digital agency specialised in web development, business automation and artificial intelligence, built to help companies transform with confidence.`,
-    founderRole: `Founder of ${brand.name}`,
+    founderRole: "Founder & Director",
     founderText: [
       `Daniel Leka founded ${brand.name} with a clear vision: give companies of every size access to digital solutions that are modern, well engineered and focused on results.`,
       "He leads every project personally, from understanding the business goals to the design, development and launch of the solution, with direct and transparent communication with each client.",
@@ -374,7 +374,7 @@ const it: PagesDict = {
     h1: "Tecnologia che semplifica il lavoro e crea crescita.",
     lead:
       `${brand.name} è un'agenzia digitale internazionale specializzata in sviluppo web, automazione aziendale e intelligenza artificiale, nata per aiutare le aziende a trasformarsi con sicurezza.`,
-    founderRole: `Founder di ${brand.name}`,
+    founderRole: "Founder & Director",
     founderText: [
       `Daniel Leka ha fondato ${brand.name} con una visione chiara: dare alle aziende di ogni dimensione accesso a soluzioni digitali moderne, ben progettate e orientate ai risultati.`,
       "Segue personalmente ogni progetto, dalla comprensione degli obiettivi di business alla progettazione, allo sviluppo e al lancio della soluzione, con una comunicazione diretta e trasparente con ogni cliente.",

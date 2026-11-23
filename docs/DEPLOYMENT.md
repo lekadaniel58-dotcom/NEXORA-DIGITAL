@@ -32,6 +32,7 @@ Tutte le impostazioni si fanno con **variabili del repository** (non segrete):
 | `GTM_ID` | `GTM-XXXXXXX` | Google Tag Manager (in alternativa a GA_ID) |
 | `GOOGLE_SITE_VERIFICATION` | valore `content` del meta tag | verifica Search Console |
 | `CONTACT_EMAIL` | `hello@…` | email pubblica mostrata nel sito |
+| `ASSISTANT_ENDPOINT` | `https://<app>.vercel.app/api/assistant` | attiva la modalità AI dell'assistente (vedi 1.5) |
 
 Dopo aver aggiunto o modificato una variabile: **Actions → Run workflow** (oppure un nuovo push).
 
@@ -85,6 +86,19 @@ la conferma di ricezione è mostrata subito dopo l'invio.
 2. Esegui il workflow: compare il banner cookie. Consent Mode v2 parte con tutto `denied` e i tag
    Google vengono caricati **solo dopo** il consenso.
 3. In GA4 imposta la conservazione dei dati a 14 mesi (come indicato nella Cookie Policy).
+
+### 1.5 Assistente virtuale, calcolatore e audit SEO
+
+- **Assistente**: funziona subito anche su GitHub Pages, rispondendo con i contenuti del sito (servizi, FAQ,
+  strumenti) in italiano e inglese, senza servizi esterni. Per risposte generate da AI (Claude) serve un server:
+  1. pubblica il progetto anche su Vercel (sezione 2) con le variabili `ANTHROPIC_API_KEY` (segreta, da
+     https://console.anthropic.com) e `ASSISTANT_ALLOWED_ORIGINS=https://lekadaniel58-dotcom.github.io`;
+  2. su GitHub crea la variabile `ASSISTANT_ENDPOINT = https://<tuo-progetto>.vercel.app/api/assistant`
+     ed esegui il workflow. La chiave non viene mai esposta nel browser.
+- **Calcolatore preventivi** (`/quote-calculator`): le fasce di prezzo sono in `src/config/pricing.ts`.
+  **Sono valori di partenza da verificare e adattare alle tue tariffe** prima di considerarli definitivi.
+- **Audit SEO** (`/seo-audit`): usa lo stesso provider del modulo contatti (`FORM_PROVIDER`/`FORM_KEY`);
+  la richiesta arriva nella stessa casella con oggetto "SEO audit request".
 
 ---
 
