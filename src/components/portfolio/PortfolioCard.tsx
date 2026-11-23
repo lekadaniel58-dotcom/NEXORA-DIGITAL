@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { Picture, BrowserFrame } from "@/components/ui/Picture";
 import { categoryLabels, type PortfolioItem } from "@/content/portfolio";
@@ -14,7 +15,10 @@ export interface PortfolioLabels {
   liveDemo: string;
   desktop: string;
   mobile: string;
+  similarProject: string;
 }
+
+const SERVICE_FOR: Record<string, string> = { web: "website", ecommerce: "ecommerce", automation: "automation", ai: "ai" };
 
 export function PortfolioCard({
   item,
@@ -112,6 +116,14 @@ export function PortfolioCard({
                   <ArrowRight className="arrow h-4 w-4" />
                 </a>
               )}
+              <Link
+                href={`/${locale}/contact?service=${SERVICE_FOR[item.category]}&message=${encodeURIComponent(
+                  locale === "it" ? `Vorrei un progetto simile a "${title}".` : `I'd like a project similar to "${title}".`,
+                )}`}
+                className="btn btn-ghost !min-h-0 !px-5 !py-2.5 !text-sm"
+              >
+                {labels.similarProject}
+              </Link>
               {item.liveUrl && (
                 <a href={item.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost !min-h-0 !px-5 !py-2.5 !text-sm">
                   {labels.viewLive} <ArrowRight className="arrow h-4 w-4" />

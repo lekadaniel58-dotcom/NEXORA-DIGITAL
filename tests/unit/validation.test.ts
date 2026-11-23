@@ -59,3 +59,20 @@ test("link-stuffed messages are flagged as spam", () => {
   });
   assert.equal(looksLikeSpam(lead), true);
 });
+
+import { normalizeAudit, validateAudit } from "../../src/lib/validation.ts";
+
+test("SEO audit: valid request passes, bare domain gets https://", () => {
+  const a = normalizeAudit({ url: "example.com", name: "Ann", email: "ann@example.com", goal: "leads", consent: true });
+  assert.equal(a.url, "https://example.com");
+  assert.deepEqual(validateAudit(a), {});
+});
+
+test("SEO audit: invalid URL, goal and missing consent are rejected", () => {
+  const e = validateAudit(normalizeAudit({ url: "not a url", name: "A", email: "x", goal: "hack" }));
+  assert.equal(e.url, "url");
+  assert.equal(e.name, "required");
+  assert.equal(e.email, "email");
+  assert.equal(e.goal, "invalid");
+  assert.equal(e.consent, "consent");
+});

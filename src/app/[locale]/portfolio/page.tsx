@@ -47,7 +47,7 @@ export default async function PortfolioPage({ params }: PageProps<"/[locale]/por
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <PortfolioGrid
             locale={locale}
-            labels={{ all: p.filterAll, concept: t.conceptBadge, technologies: p.technologies, challenge: p.challenge, solution: p.solution, viewLive: p.viewLive, liveDemo: t.cta.liveDemo, desktop: p.desktop, mobile: p.mobile }}
+            labels={{ all: p.filterAll, concept: t.conceptBadge, technologies: p.technologies, challenge: p.challenge, solution: p.solution, viewLive: p.viewLive, liveDemo: t.cta.tryDemo, desktop: p.desktop, mobile: p.mobile, similarProject: t.cta.similarProject }}
           />
         </div>
       </section>

@@ -98,3 +98,54 @@ export function looksLikeSpam(lead: LeadInput): boolean {
 }
 
 export const MIN_FILL_TIME_MS = 3000;
+
+/* ---------------- SEO audit request ---------------- */
+export const AUDIT_GOALS = ["traffic", "leads", "international", "technical", "launch", "other"] as const;
+export type AuditGoal = (typeof AUDIT_GOALS)[number];
+
+export interface AuditInput {
+  url: string;
+  name: string;
+  email: string;
+  goal: AuditGoal;
+  notes: string;
+  consent: boolean;
+  locale: "en" | "it";
+}
+export type AuditErrors = Partial<Record<keyof AuditInput, FieldError | "url">>;
+
+export function normalizeAudit(raw: Record<string, unknown>): AuditInput {
+  let url = clean(raw.url);
+  if (url && !/^https?:\/\//i.test(url)) url = `https://${url}`;
+  return {
+    url,
+    name: clean(raw.name).replace(/\s+/g, " "),
+    email: clean(raw.email).toLowerCase(),
+    goal: clean(raw.goal) as AuditGoal,
+    notes: clean(raw.notes, true),
+    consent: raw.consent === true || raw.consent === "true" || raw.consent === "on",
+    locale: raw.locale === "it" ? "it" : "en",
+  };
+}
+
+export function validateAudit(a: AuditInput): AuditErrors {
+  const e: AuditErrors = {};
+  if (!a.url) e.url = "required";
+  else {
+    try {
+      const u = new URL(a.url);
+      if (!/^https?:$/.test(u.protocol) || !u.hostname.includes(".") || a.url.length > 300) e.url = "url";
+    } catch {
+      e.url = "url";
+    }
+  }
+  if (!a.name || a.name.length < 2) e.name = "required";
+  else if (a.name.length > 100) e.name = "tooLong";
+  if (!a.email) e.email = "required";
+  else if (a.email.length > 160 || !EMAIL_RE.test(a.email)) e.email = "email";
+  if (!a.goal) e.goal = "required";
+  else if (!AUDIT_GOALS.includes(a.goal)) e.goal = "invalid";
+  if (a.notes.length > 2000) e.notes = "tooLong";
+  if (!a.consent) e.consent = "consent";
+  return e;
+}

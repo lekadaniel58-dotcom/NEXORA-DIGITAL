@@ -56,3 +56,21 @@ export const Clock = (p: P) => (
 export const Code = (p: P) => (
   <svg viewBox="0 0 24 24" width="20" height="20" {...base} {...p}><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" /></svg>
 );
+export const Briefcase = (p: P) => (
+  <svg viewBox="0 0 24 24" width="20" height="20" {...base} {...p}><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18" /></svg>
+);
+export const Cart = (p: P) => (
+  <svg viewBox="0 0 24 24" width="20" height="20" {...base} {...p}><path d="M3 4h2l2.4 11h11L21 8H6" /><circle cx="9" cy="19" r="1.5" /><circle cx="17" cy="19" r="1.5" /></svg>
+);
+export const Factory = (p: P) => (
+  <svg viewBox="0 0 24 24" width="20" height="20" {...base} {...p}><path d="M3 21V10l6 3V10l6 3V6l6 3v12H3z" /><path d="M7 17h2M12 17h2M17 17h1" /></svg>
+);
+export const Building = (p: P) => (
+  <svg viewBox="0 0 24 24" width="20" height="20" {...base} {...p}><path d="M4 21V9l8-6 8 6v12H4z" /><path d="M9 21v-6h6v6" /></svg>
+);
+export const Rocket = (p: P) => (
+  <svg viewBox="0 0 24 24" width="20" height="20" {...base} {...p}><path d="M12 3c4 2 6 6 6 10l-3 3H9l-3-3c0-4 2-8 6-10z" /><circle cx="12" cy="10" r="2" /><path d="M9 19l-1 3M15 19l1 3" /></svg>
+);
+export const Store = (p: P) => (
+  <svg viewBox="0 0 24 24" width="20" height="20" {...base} {...p}><path d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9h16" /><path d="M10 20v-5h4v5" /></svg>
+);

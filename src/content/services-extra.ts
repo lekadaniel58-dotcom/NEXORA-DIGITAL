@@ -9,6 +9,8 @@ export interface ServiceExtra {
   problems: { title: string; text: string }[];
   featuresTitle: string;
   features: string[];
+  examplesTitle: string;
+  examples: { title: string; text: string }[];
   galleryTitle: string;
   gallery: { src: string; title: string; alt: string; device?: "desktop" | "mobile" | "art" }[];
   cta: "letsBuild" | "automate" | "requestQuote" | "contactTeam";
@@ -35,6 +37,12 @@ const en: Record<ServiceSlug, ServiceExtra> = {
       "Content management for your team",
       "Analytics and consent management (GDPR)",
       "Security headers, HTTPS and protected APIs",
+    ],
+    examplesTitle: "Practical examples",
+    examples: [
+      { title: "Corporate website with quote requests", text: "A multilingual company website where each service page leads to a short quote form connected to the sales inbox or CRM." },
+      { title: "E-commerce for a growing shop", text: "A fast online store with filters, product pages and checkout, connected to stock management and automated order emails." },
+      { title: "Client portal web application", text: "A private area where clients download documents, follow the status of their orders and send requests without email back-and-forth." },
     ],
     galleryTitle: "What we design and build",
     gallery: [
@@ -68,6 +76,12 @@ const en: Record<ServiceSlug, ServiceExtra> = {
       "Error handling, logs and alerts",
       "Documentation and team training",
     ],
+    examplesTitle: "Practical examples",
+    examples: [
+      { title: "From enquiry to CRM in seconds", text: "Website and email enquiries become CRM deals, assigned to the right person, with an immediate confirmation to the client." },
+      { title: "Administrative tasks on autopilot", text: "Invoice reminders, document collection and weekly reports generated automatically from the tools you already use." },
+      { title: "Synchronised platforms", text: "E-commerce, accounting and spreadsheets kept in sync, removing manual copy-and-paste and duplicate data." },
+    ],
     galleryTitle: "Automation in practice",
     gallery: [
       { src: "/images/automation/workflow", title: "Automated workflows", alt: "Workflow builder concept showing connected steps from web form to CRM, quote and email", device: "desktop" },
@@ -98,6 +112,12 @@ const en: Record<ServiceSlug, ServiceExtra> = {
       "Guardrails, privacy by design and GDPR awareness",
       "Quality evaluation and continuous improvement",
     ],
+    examplesTitle: "Practical examples",
+    examples: [
+      { title: "Website assistant for pre-sales questions", text: "An assistant that answers questions about services and processes from your verified content and invites visitors to request a quote." },
+      { title: "Internal knowledge assistant", text: "A private assistant that helps the team find procedures, manuals and answers in company documents." },
+      { title: "Automatic email triage", text: "Incoming emails classified by topic and urgency, with key data extracted and a draft reply prepared for review." },
+    ],
     galleryTitle: "AI solutions in practice",
     gallery: [
       { src: "/images/artificial-intelligence/chatbot", title: "AI chatbots & virtual assistants", alt: "AI customer support chatbot concept answering a question with cited knowledge-base sources", device: "desktop" },
@@ -127,6 +147,12 @@ const en: Record<ServiceSlug, ServiceExtra> = {
       "GA4, Tag Manager and Consent Mode v2 setup",
       "Conversion analysis of pages and forms",
       "Monthly reporting and roadmap",
+    ],
+    examplesTitle: "Practical examples",
+    examples: [
+      { title: "Technical SEO audit and fixes", text: "Crawling, indexing, structured data and Core Web Vitals analysed and corrected, with a prioritised action list." },
+      { title: "International launch", text: "English and Italian versions with hreflang, localised keywords and translated metadata for each market." },
+      { title: "Conversion improvements", text: "Analysis of pages and forms to reduce friction and increase enquiries from the traffic you already have." },
     ],
     galleryTitle: "Growth tools and analysis",
     gallery: [
@@ -161,6 +187,12 @@ const it: Record<ServiceSlug, ServiceExtra> = {
       "Analytics e gestione del consenso (GDPR)",
       "Header di sicurezza, HTTPS e API protette",
     ],
+    examplesTitle: "Esempi pratici",
+    examples: [
+      { title: "Sito aziendale con richieste di preventivo", text: "Un sito multilingua in cui ogni pagina servizio porta a un breve modulo di preventivo collegato alla casella commerciale o al CRM." },
+      { title: "E-commerce per un negozio in crescita", text: "Un negozio online veloce con filtri, schede prodotto e checkout, collegato alla gestione del magazzino e alle email automatiche sugli ordini." },
+      { title: "Web application con area clienti", text: "Un'area riservata dove i clienti scaricano documenti, seguono lo stato degli ordini e inviano richieste senza scambi continui di email." },
+    ],
     galleryTitle: "Cosa progettiamo e sviluppiamo",
     gallery: [
       { src: "/images/web-development/corporate-desktop", title: "Siti aziendali", alt: "Vista desktop di un concept di sito aziendale con hero scura e galleria progetti", device: "desktop" },
@@ -192,6 +224,12 @@ const it: Record<ServiceSlug, ServiceExtra> = {
       "Gestione degli errori, log e avvisi",
       "Documentazione e formazione del team",
     ],
+    examplesTitle: "Esempi pratici",
+    examples: [
+      { title: "Dalla richiesta al CRM in pochi secondi", text: "Le richieste dal sito e via email diventano trattative nel CRM, assegnate alla persona giusta, con conferma immediata al cliente." },
+      { title: "Attivit\u00e0 amministrative in automatico", text: "Solleciti di pagamento, raccolta documenti e report settimanali generati automaticamente dagli strumenti che gi\u00e0 usi." },
+      { title: "Piattaforme sincronizzate", text: "E-commerce, contabilit\u00e0 e fogli di calcolo allineati, eliminando copia-incolla manuali e dati duplicati." },
+    ],
     galleryTitle: "L'automazione in pratica",
     gallery: [
       { src: "/images/automation/workflow", title: "Workflow automatizzati", alt: "Concept di workflow builder con passaggi collegati dal modulo web al CRM, al preventivo e all'email", device: "desktop" },
@@ -221,6 +259,12 @@ const it: Record<ServiceSlug, ServiceExtra> = {
       "Regole di sicurezza, privacy by design e attenzione al GDPR",
       "Valutazione della qualità e miglioramento continuo",
     ],
+    examplesTitle: "Esempi pratici",
+    examples: [
+      { title: "Assistente sul sito per le domande pre-vendita", text: "Un assistente che risponde alle domande su servizi e processi partendo dai tuoi contenuti verificati e invita i visitatori a chiedere un preventivo." },
+      { title: "Assistente interno per la conoscenza aziendale", text: "Un assistente riservato che aiuta il team a trovare procedure, manuali e risposte nei documenti aziendali." },
+      { title: "Smistamento automatico delle email", text: "Email in arrivo classificate per argomento e urgenza, con estrazione dei dati principali e bozza di risposta da revisionare." },
+    ],
     galleryTitle: "L'intelligenza artificiale in pratica",
     gallery: [
       { src: "/images/artificial-intelligence/chatbot", title: "Chatbot AI e assistenti virtuali", alt: "Concept di chatbot per l'assistenza clienti che risponde citando le fonti della knowledge base", device: "desktop" },
@@ -249,6 +293,12 @@ const it: Record<ServiceSlug, ServiceExtra> = {
       "Configurazione GA4, Tag Manager e Consent Mode v2",
       "Analisi delle conversioni di pagine e moduli",
       "Report mensili e roadmap",
+    ],
+    examplesTitle: "Esempi pratici",
+    examples: [
+      { title: "Audit SEO tecnico e correzioni", text: "Scansione, indicizzazione, dati strutturati e Core Web Vitals analizzati e corretti, con un elenco di interventi per priorit\u00e0." },
+      { title: "Lancio internazionale", text: "Versioni in italiano e inglese con hreflang, parole chiave localizzate e metadati tradotti per ogni mercato." },
+      { title: "Miglioramento delle conversioni", text: "Analisi di pagine e moduli per ridurre gli attriti e aumentare le richieste dal traffico che hai gi\u00e0." },
     ],
     galleryTitle: "Strumenti e analisi per la crescita",
     gallery: [

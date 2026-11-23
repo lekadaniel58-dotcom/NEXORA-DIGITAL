@@ -19,9 +19,12 @@ export interface PostLocaleContent {
   body: Block[];
 }
 
+export const BLOG_CATEGORIES = ["web", "ai", "automation", "seo", "ecommerce", "technology"] as const;
+export type BlogCategory = (typeof BLOG_CATEGORIES)[number];
+
 export interface Post {
   slug: string;
-  category: "web" | "automation" | "ai" | "seo" | "ecommerce" | "transformation" | "technology";
+  category: BlogCategory;
   published: string;
   updated: string;
   readingTime: Record<Locale, number>;
@@ -31,7 +34,17 @@ export interface Post {
   content: Record<Locale, PostLocaleContent>;
 }
 
-export const blogCategoryLabels: Record<Locale, Record<Post["category"], string>> = {
-  en: { web: "Web Development", automation: "Business Automation", ai: "Artificial Intelligence", seo: "SEO", ecommerce: "E-commerce", transformation: "Digital Transformation", technology: "Technology" },
-  it: { web: "Sviluppo Web", automation: "Automazione Aziendale", ai: "Intelligenza Artificiale", seo: "SEO", ecommerce: "E-commerce", transformation: "Trasformazione Digitale", technology: "Tecnologia" },
+export const blogCategoryLabels: Record<Locale, Record<BlogCategory, string>> = {
+  en: { web: "Web Development", ai: "Artificial Intelligence", automation: "Business Automation", seo: "SEO & Digital Marketing", ecommerce: "E-commerce", technology: "Technology & Innovation" },
+  it: { web: "Sviluppo Web", ai: "Intelligenza Artificiale", automation: "Automazione Aziendale", seo: "SEO e Digital Marketing", ecommerce: "E-commerce", technology: "Tecnologia e Innovazione" },
+};
+
+/** Service page related to each category (used when a category has no articles yet). */
+export const categoryService: Record<BlogCategory, string> = {
+  web: "/web-development",
+  ai: "/artificial-intelligence",
+  automation: "/business-automation",
+  seo: "/digital-growth-seo",
+  ecommerce: "/web-development",
+  technology: "/about",
 };

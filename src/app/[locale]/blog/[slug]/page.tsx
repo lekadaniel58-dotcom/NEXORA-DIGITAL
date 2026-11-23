@@ -103,7 +103,18 @@ export default async function PostPage({ params }: PageProps<"/[locale]/blog/[sl
               }
             })}
           </div>
-          <aside className="hidden lg:block">
+          <div className="lg:col-start-1">
+            <div className="max-w-3xl rounded-3xl border border-[#386bff]/30 bg-gradient-to-br from-[#386bff]/12 to-[#8757ff]/10 p-7">
+              <p className="eyebrow">{svc.name}</p>
+              <p className="mt-3 font-display text-2xl font-semibold">{svc.ctaTitle}</p>
+              <p className="mt-2 text-steel">{svc.ctaText}</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link href={`/${locale}/contact`} className="btn btn-primary">{t.cta.start} <ArrowRight className="arrow" /></Link>
+                <Link href={`/${locale}/${post.relatedService}`} className="btn btn-ghost">{t.cta.learnMore}: {svc.name}</Link>
+              </div>
+            </div>
+          </div>
+          <aside className="hidden lg:col-start-2 lg:row-start-1 lg:block">
             <div className="sticky top-28 space-y-6">
               <nav aria-label={b.toc} className="glass rounded-2xl p-5">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#b7c4ff]">{b.toc}</p>

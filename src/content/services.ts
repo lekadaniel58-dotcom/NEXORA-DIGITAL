@@ -49,6 +49,7 @@ const en: Record<ServiceSlug, ServiceContent> = {
       { title: "UI/UX design", text: "User research, information architecture, wireframes and interface design focused on usability and conversion." },
       { title: "Responsive design", text: "Layouts designed mobile-first that adapt perfectly to smartphones, tablets, laptops and large screens." },
       { title: "Performance optimisation", text: "Core Web Vitals improvements, image optimisation, caching and code refactoring to make slow sites fast." },
+      { title: "Integrations & custom development", text: "Connections with CRMs, payment systems, booking tools and APIs, plus custom features built around your processes." },
     ],
     benefits: [
       { title: "Fast by design", text: "Modern frameworks, optimised assets and server-side rendering for excellent loading times on any device." },
@@ -100,6 +101,8 @@ const en: Record<ServiceSlug, ServiceContent> = {
       { title: "Automated client management", text: "Client onboarding, document collection, scheduling and status updates without manual chasing." },
       { title: "Quote automation", text: "Generate accurate quotes and proposals automatically from forms, price lists and business rules." },
       { title: "API integration", text: "Custom integrations with REST and GraphQL APIs, webhooks and middleware built for reliability." },
+      { title: "Administrative task automation", text: "Invoices, reminders, document collection and reports handled by workflows instead of manual work." },
+      { title: "Fewer manual operations", text: "We identify repetitive steps across your processes and remove them, reducing errors and response times." },
     ],
     benefits: [
       { title: "Less manual work", text: "Repetitive tasks run on their own, freeing hours every week for higher-value activities." },
@@ -201,6 +204,8 @@ const en: Record<ServiceSlug, ServiceContent> = {
       { title: "Conversion optimisation", text: "Analysis of user journeys, calls to action and forms to increase enquiries and sales." },
       { title: "Analytics", text: "GA4, Tag Manager and Consent Mode v2 configured to measure what matters, in a privacy-compliant way." },
       { title: "Digital marketing", text: "Content, campaigns and landing pages aligned with SEO to attract and convert qualified visitors." },
+      { title: "On-page SEO", text: "Titles, descriptions, headings, internal links and structured data optimised page by page." },
+      { title: "Content optimisation", text: "Existing and new content improved for search intent, clarity and conversion, without keyword stuffing." },
     ],
     benefits: [
       { title: "Sustainable traffic", text: "Organic visibility that keeps working over time, without paying for every click." },
@@ -255,6 +260,7 @@ const it: Record<ServiceSlug, ServiceContent> = {
       { title: "UI/UX Design", text: "Ricerca sugli utenti, architettura delle informazioni, wireframe e interfacce orientate a usabilità e conversione." },
       { title: "Responsive design", text: "Layout progettati mobile-first che si adattano perfettamente a smartphone, tablet, laptop e grandi schermi." },
       { title: "Ottimizzazione delle prestazioni", text: "Miglioramento dei Core Web Vitals, ottimizzazione immagini, caching e refactoring per rendere veloci i siti lenti." },
+      { title: "Integrazioni e sviluppo personalizzato", text: "Collegamenti con CRM, sistemi di pagamento, prenotazioni e API, oltre a funzionalità su misura costruite sui tuoi processi." },
     ],
     benefits: [
       { title: "Veloci per progetto", text: "Framework moderni, risorse ottimizzate e rendering lato server per tempi di caricamento eccellenti su ogni dispositivo." },
@@ -306,6 +312,8 @@ const it: Record<ServiceSlug, ServiceContent> = {
       { title: "Gestione automatizzata dei clienti", text: "Onboarding, raccolta documenti, appuntamenti e aggiornamenti di stato senza solleciti manuali." },
       { title: "Automazione dei preventivi", text: "Preventivi e proposte generati automaticamente da moduli, listini e regole di business." },
       { title: "Integrazione API", text: "Integrazioni personalizzate con API REST e GraphQL, webhook e middleware progettati per l'affidabilità." },
+      { title: "Automazione delle attività amministrative", text: "Fatture, solleciti, raccolta documenti e report gestiti da workflow invece che manualmente." },
+      { title: "Riduzione delle operazioni manuali", text: "Individuiamo i passaggi ripetitivi nei tuoi processi e li eliminiamo, riducendo errori e tempi di risposta." },
     ],
     benefits: [
       { title: "Meno lavoro manuale", text: "Le attività ripetitive si svolgono da sole, liberando ore ogni settimana per attività a maggior valore." },
@@ -407,6 +415,8 @@ const it: Record<ServiceSlug, ServiceContent> = {
       { title: "Conversion optimization", text: "Analisi dei percorsi utente, delle call to action e dei moduli per aumentare richieste e vendite." },
       { title: "Analytics", text: "GA4, Tag Manager e Consent Mode v2 configurati per misurare ciò che conta, nel rispetto della privacy." },
       { title: "Digital marketing", text: "Contenuti, campagne e landing page allineati alla SEO per attrarre e convertire visitatori qualificati." },
+      { title: "SEO on-page", text: "Title, description, intestazioni, link interni e dati strutturati ottimizzati pagina per pagina." },
+      { title: "Ottimizzazione dei contenuti", text: "Contenuti esistenti e nuovi migliorati per intento di ricerca, chiarezza e conversione, senza ripetizioni forzate di parole chiave." },
     ],
     benefits: [
       { title: "Traffico sostenibile", text: "Visibilità organica che continua a lavorare nel tempo, senza pagare ogni clic." },
