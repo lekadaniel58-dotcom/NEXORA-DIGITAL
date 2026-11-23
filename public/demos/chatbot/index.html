@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Atlas Assistant — AI chatbot concept demo by LEKAVOX DIGITAL</title>
+<link rel="stylesheet" href="../demo.css">
+<style>
+:root{--bg:#07070f;--panel:#0f0f1f;--line:rgba(255,255,255,.08);--ink:#ecebfa;--mut:#8f8ea8;--b:#386bff;--v:#8757ff;--l:#a98bff;--g:#2bd486}
+body{background:var(--bg);color:var(--ink);font-size:15px}
+.app{display:grid;grid-template-columns:1fr 330px;height:calc(100vh - 33px);max-width:1280px;margin:0 auto}
+.chat{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line)}
+.head{display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line)}
+.ava{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,var(--l) 35%,var(--b) 75%);box-shadow:0 0 24px rgba(135,87,255,.6);flex-shrink:0}
+.head b{display:block}.head small{color:var(--g)}
+.head .hand{margin-left:auto;border:1px solid var(--line);background:none;color:#fff;border-radius:999px;padding:8px 14px;font-size:13px}
+.msgs{flex:1;overflow:auto;padding:24px 22px;display:flex;flex-direction:column;gap:14px}
+.m{max-width:78%;padding:12px 16px;border-radius:18px;line-height:1.55;animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.bot{background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:6px;align-self:flex-start}
+.me{background:linear-gradient(110deg,var(--b),var(--v));border-bottom-right-radius:6px;align-self:flex-end}
+.src{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.src span{font-size:12px;border-radius:999px;padding:3px 10px;background:rgba(135,87,255,.16);color:#d3c6ff}
+.sys{align-self:center;font-size:12px;color:var(--mut);border:1px dashed var(--line);border-radius:999px;padding:6px 14px}
+.typing span{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mut);margin:0 2px;animation:b 1s infinite}.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{transform:translateY(-5px);opacity:.5}}
+.quick{display:flex;gap:8px;flex-wrap:wrap;padding:0 22px 12px}.quick button{border:1px solid rgba(169,139,255,.4);background:rgba(169,139,255,.08);color:#e2d9ff;border-radius:999px;padding:7px 12px;font-size:13px}
+form{display:flex;gap:10px;padding:14px 22px 20px;border-top:1px solid var(--line)}
+form input{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 16px;color:#fff;font:inherit;outline:none}form input:focus{border-color:var(--v)}
+form button{border:0;border-radius:14px;padding:0 20px;font-weight:700;color:#fff;background:linear-gradient(110deg,var(--b),var(--v))}
+aside{padding:22px;overflow:auto}
+aside h2{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin:0 0 12px}
+.kb{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:var(--panel);transition:border-color .3s}
+.kb.hit{border-color:var(--l);box-shadow:0 0 0 3px rgba(169,139,255,.15)}
+.kb b{display:block;font-size:14px}.kb small{color:var(--mut)}
+.stat{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);color:var(--mut)}.stat b{color:#fff}
+.disc{font-size:12px;color:var(--mut);line-height:1.6;margin-top:16px}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.quick{overflow-x:auto;flex-wrap:nowrap}.quick button{flex-shrink:0}aside{display:none}.m{max-width:90%}.head .hand{padding:6px 10px}}
+</style>
+</head>
+<body>
+<div class="app">
+<section class="chat" aria-label="Chat">
+  <div class="head"><span class="ava" aria-hidden="true"></span><div><b>Atlas · Support assistant</b><small>● Online · answers from the knowledge base</small></div><button class="hand" id="hand">Talk to a person</button></div>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="quick" id="quick"></div>
+  <form id="f"><input id="i" placeholder="Ask about shipping, returns, opening hours…" aria-label="Your message" autocomplete="off"><button>Send</button></form>
+</section>
+<aside aria-label="Knowledge base">
+  <h2>Knowledge base</h2><div id="kb"></div>
+  <h2 style="margin-top:22px">Today (demo)</h2>
+  <div class="stat"><span>Conversations</span><b>128</b></div><div class="stat"><span>Resolved by assistant</span><b>71%</b></div><div class="stat"><span>Handed to team</span><b>37</b></div>
+  <p class="disc">Concept demo: answers are matched from a small fixed knowledge base in the browser, to show the experience. A real assistant uses a language model with retrieval (RAG) on the company's verified content, plus guardrails and human hand-off.</p>
+</aside>
+</div>
+<script>
+var KB=[
+ {id:"ship",t:"Shipping policy",d:"Delivery times and costs",k:["ship","deliver","delivery","spedizion","consegna","when will"],a:"Orders ship within 1–2 business days. Standard delivery takes 3–5 business days in the EU and is free above €120."},
+ {id:"ret",t:"Returns & refunds",d:"30-day return window",k:["return","refund","reso","rimborso","exchange"],a:"You can return unused items within 30 days. Start the return from your account; the refund is issued within 5 business days after we receive the parcel."},
+ {id:"hours",t:"Opening hours",d:"Support availability",k:["hour","open","orari","when are you","available","support"],a:"Our team is available Monday to Friday, 9:00–18:00 CET. I'm available 24/7 and can hand you over to a person during those hours."},
+ {id:"pay",t:"Payment methods",d:"Accepted payments",k:["pay","card","paypal","pagament","invoice","fattura"],a:"We accept major credit cards, PayPal and bank transfer for business orders. Invoices are generated automatically after payment."},
+ {id:"order",t:"Order tracking",d:"How to track an order",k:["track","order","ordine","where is","status"],a:"You'll find the tracking link in the shipping confirmation email and in “My orders”. If you share the order number, a team member can check it for you."},
+ {id:"size",t:"Size guide",d:"Finding the right size",k:["size","fit","taglia","measure"],a:"Each product page includes a size chart in centimetres. If you're between sizes we suggest choosing the larger one."}];
+var msgs=document.getElementById('msgs'),kb=document.getElementById('kb');
+kb.innerHTML=KB.map(function(x){return '<div class="kb" id="kb-'+x.id+'"><b>'+x.t+'</b><small>'+x.d+'</small></div>'}).join('');
+document.getElementById('quick').innerHTML=["How long is shipping?","Can I return an item?","What are your opening hours?","How do I track my order?"].map(function(q){return '<button type="button">'+q+'</button>'}).join('');
+function add(cls,html){var d=document.createElement('div');d.className='m '+cls;d.innerHTML=html;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
+function sys(t){var d=document.createElement('div');d.className='sys';d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function answer(q){var l=q.toLowerCase(),hit=KB.filter(function(x){return x.k.some(function(k){return l.indexOf(k)>-1})})[0];
+ [].forEach.call(document.querySelectorAll('.kb'),function(e){e.classList.remove('hit')});
+ if(hit){document.getElementById('kb-'+hit.id).classList.add('hit');return hit.a+'<div class="src"><span>Source: '+hit.t+'</span></div>'}
+ return "I couldn't find this in the knowledge base, so I won't guess. Would you like me to hand you over to a person? <div class=\"src\"><span>No matching source</span></div>"}
+function ask(q){if(!q.trim())return;add('me',esc(q));var t=add('bot','<span class="typing"><span></span><span></span><span></span></span>');setTimeout(function(){t.innerHTML=answer(q)},instant?0:700)}
+var instant=/shot=1/.test(location.search);
+add('bot',"Hi! I'm Atlas, the support assistant of a fictional online store. Ask me about shipping, returns, payments or opening hours.");
+document.getElementById('f').onsubmit=function(e){e.preventDefault();var i=document.getElementById('i');ask(i.value);i.value=''};
+document.getElementById('quick').onclick=function(e){if(e.target.tagName==='BUTTON')ask(e.target.textContent)};
+document.getElementById('hand').onclick=function(){sys('Conversation summary sent to the support team — a person will reply here (demo)')};
+if(instant){ask("How long is shipping?");ask("Can I get an invoice for my order?");}
+</script>
+<script src="../bar.js"></script>
+</body></html>

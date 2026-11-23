@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n";
+import { brand } from "@/config/brand";
 
 const en = {
   skipToContent: "Skip to content",
@@ -35,11 +36,16 @@ const en = {
     readArticle: "Read article",
     allArticles: "All articles",
     backToBlog: "Back to blog",
+    requestQuote: "Request a quote",
+    letsBuild: "Let's build something",
+    automate: "Automate your business",
+    contactTeam: "Contact our team",
+    liveDemo: "Open live demo",
   },
   footer: {
-    tagline: "Digital Experiences. Intelligent Automation. Limitless Growth.",
+    tagline: brand.payoff,
     description:
-      "NEXORA DIGITAL is an international digital agency designing websites, business automation and AI solutions for companies of every size.",
+      `${brand.name} is an international digital agency designing websites, business automation and AI solutions for companies of every size.`,
     services: "Services",
     company: "Company",
     legal: "Legal",
@@ -166,11 +172,16 @@ const it: UIDict = {
     readArticle: "Leggi l'articolo",
     allArticles: "Tutti gli articoli",
     backToBlog: "Torna al blog",
+    requestQuote: "Richiedi un preventivo",
+    letsBuild: "Costruiamo qualcosa insieme",
+    automate: "Automatizza il tuo business",
+    contactTeam: "Contatta il nostro team",
+    liveDemo: "Apri la demo",
   },
   footer: {
-    tagline: "Digital Experiences. Intelligent Automation. Limitless Growth.",
+    tagline: brand.payoff,
     description:
-      "NEXORA DIGITAL è un'agenzia digitale internazionale che progetta siti web, automazioni aziendali e soluzioni di intelligenza artificiale per aziende di ogni dimensione.",
+      `${brand.name} è un'agenzia digitale internazionale che progetta siti web, automazioni aziendali e soluzioni di intelligenza artificiale per aziende di ogni dimensione.`,
     services: "Servizi",
     company: "Azienda",
     legal: "Note legali",

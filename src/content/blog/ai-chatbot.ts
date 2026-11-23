@@ -6,10 +6,12 @@ export const aiChatbot: Post = {
   published: "2026-11-15",
   updated: "2026-11-15",
   readingTime: { en: 8, it: 8 },
+  cover: "/images/blog/ai-chatbot",
   relatedService: "artificial-intelligence",
   content: {
     en: {
       title: "AI Chatbots for Business: How to Implement One That Actually Helps",
+      coverAlt: "3D render of glass chat bubbles next to a glowing AI sphere",
       metaTitle: "AI Chatbot for Business: Implementation Guide That Works",
       description:
         "How to plan, build and launch an AI chatbot for your business: use cases, knowledge base, RAG, guardrails, human hand-off, GDPR and how to measure results.",
@@ -23,6 +25,7 @@ export const aiChatbot: Post = {
         { type: "ul", items: ["Answering frequent pre-sales questions about services, pricing models and processes.", "First-level customer support for orders, bookings or account questions.", "Qualifying leads by collecting key information before handing them to sales.", "Internal assistants that help employees find procedures and documentation."] },
         { type: "p", text: "Define what success looks like: the share of questions resolved without human intervention, response time, customer satisfaction or leads qualified." },
         { type: "h2", id: "knowledge", text: "Ground the chatbot in your knowledge" },
+        { type: "img", src: "/images/artificial-intelligence/chatbot", alt: "AI support chatbot concept answering with the knowledge-base source shown under each reply", caption: "Showing the source of each answer builds trust and makes errors easy to spot." },
         { type: "p", text: "A general-purpose model knows nothing about your prices, policies or products. The most reliable approach is **retrieval-augmented generation (RAG)**: when a user asks a question, the system first searches your verified content (FAQs, documentation, product sheets, policies) and the model answers based on what it finds." },
         { type: "p", text: "The quality of the answers depends directly on the quality of this content. Before building, review your knowledge: remove outdated information, fill gaps and write clear answers to the questions customers actually ask." },
         { type: "h2", id: "guardrails", text: "Define guardrails and tone of voice" },
@@ -45,6 +48,7 @@ export const aiChatbot: Post = {
     },
     it: {
       title: "Chatbot AI per aziende: come realizzarne uno davvero utile",
+      coverAlt: "Render 3D di fumetti di chat in vetro accanto a una sfera AI luminosa",
       metaTitle: "Chatbot AI per Aziende: Guida all'Implementazione",
       description:
         "Come pianificare e lanciare un chatbot AI per la tua azienda: casi d'uso, knowledge base, RAG, regole, passaggio all'operatore, GDPR e risultati.",
@@ -58,6 +62,7 @@ export const aiChatbot: Post = {
         { type: "ul", items: ["Rispondere alle domande pre-vendita frequenti su servizi, modalità di prezzo e processi.", "Supporto clienti di primo livello per ordini, prenotazioni o account.", "Qualificare i lead raccogliendo le informazioni chiave prima di passarli al commerciale.", "Assistenti interni che aiutano i dipendenti a trovare procedure e documentazione."] },
         { type: "p", text: "Definisci come misurare il successo: quota di domande risolte senza intervento umano, tempi di risposta, soddisfazione dei clienti o lead qualificati." },
         { type: "h2", id: "conoscenza", text: "Basa il chatbot sulla tua conoscenza" },
+        { type: "img", src: "/images/artificial-intelligence/chatbot", alt: "Concept di chatbot di assistenza che risponde mostrando la fonte della knowledge base sotto ogni risposta", caption: "Mostrare la fonte di ogni risposta aumenta la fiducia e rende gli errori facili da individuare." },
         { type: "p", text: "Un modello generico non sa nulla di prezzi, policy o prodotti della tua azienda. L'approccio più affidabile è la **retrieval-augmented generation (RAG)**: quando un utente fa una domanda, il sistema cerca prima tra i tuoi contenuti verificati (FAQ, documentazione, schede prodotto, policy) e il modello risponde sulla base di ciò che trova." },
         { type: "p", text: "La qualità delle risposte dipende direttamente dalla qualità di questi contenuti. Prima di sviluppare, rivedi la tua knowledge base: elimina le informazioni obsolete, colma le lacune e scrivi risposte chiare alle domande che i clienti fanno davvero." },
         { type: "h2", id: "regole", text: "Definisci regole e tono di voce" },

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
 import { WhatsApp, Mail, ArrowRight } from "@/components/ui/Icons";
 import { site, whatsappLink } from "@/lib/site";
+import { socialLinks } from "@/config/brand";
 import type { Locale } from "@/lib/i18n";
 import type { UIDict } from "@/content/ui";
 import { CookieSettingsButton } from "@/components/consent/CookieSettingsButton";
@@ -31,6 +32,17 @@ export function Footer({ locale, t }: { locale: Locale; t: UIDict }) {
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-steel">{t.footer.description}</p>
             <p className="mt-4 text-sm font-medium text-gradient-static">{t.footer.tagline}</p>
+            {socialLinks().length > 0 && (
+              <ul className="mt-5 flex flex-wrap gap-2" aria-label="Social">
+                {socialLinks().map(([name, url]) => (
+                  <li key={name}>
+                    <a href={url} target="_blank" rel="noopener noreferrer me" className="rounded-full border border-white/15 px-3 py-1.5 text-xs capitalize text-steel transition-colors hover:border-white/40 hover:text-white">
+                      {name === "x" ? "X" : name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
             <div className="mt-6 flex flex-wrap gap-3">
               <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-wa !min-h-0 !px-4 !py-2.5 !text-sm">
                 <WhatsApp className="h-4 w-4" /> {site.whatsappDisplay}

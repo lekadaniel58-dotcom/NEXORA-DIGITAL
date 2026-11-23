@@ -1,5 +1,6 @@
 import type { Locale } from "@/lib/i18n";
 import { site } from "@/lib/site";
+import { brand } from "@/config/brand";
 
 export interface LegalDoc {
   metaTitle: string;
@@ -23,11 +24,11 @@ export function getPrivacy(locale: Locale): LegalDoc {
   if (locale === "it") {
     return {
       metaTitle: "Informativa sulla Privacy",
-      metaDescription: "Informativa sul trattamento dei dati personali di NEXORA DIGITAL ai sensi del Regolamento (UE) 2016/679 (GDPR).",
+      metaDescription: `Informativa sul trattamento dei dati personali di ${brand.name} ai sensi del Regolamento (UE) 2016/679 (GDPR).`,
       title: "Privacy Policy",
       updated: "22 novembre 2026",
       intro:
-        "Questa informativa descrive come NEXORA DIGITAL tratta i dati personali degli utenti che visitano il sito e ci contattano, ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 (GDPR).",
+        `Questa informativa descrive come ${brand.name} tratta i dati personali degli utenti che visitano il sito e ci contattano, ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 (GDPR).`,
       sections: [
         { h: "1. Titolare del trattamento", p: [`Titolare del trattamento è ${controller()}.`, `Contatti: ${contactLine(true)}.`] },
         {
@@ -82,11 +83,11 @@ export function getPrivacy(locale: Locale): LegalDoc {
   }
   return {
     metaTitle: "Privacy Policy",
-    metaDescription: "How NEXORA DIGITAL processes personal data in accordance with Regulation (EU) 2016/679 (GDPR).",
+    metaDescription: `How ${brand.name} processes personal data in accordance with Regulation (EU) 2016/679 (GDPR).`,
     title: "Privacy Policy",
     updated: "22 November 2026",
     intro:
-      "This policy explains how NEXORA DIGITAL processes the personal data of users who visit this website and contact us, in accordance with Articles 13 and 14 of Regulation (EU) 2016/679 (GDPR).",
+      `This policy explains how ${brand.name} processes the personal data of users who visit this website and contact us, in accordance with Articles 13 and 14 of Regulation (EU) 2016/679 (GDPR).`,
     sections: [
       { h: "1. Data controller", p: [`The data controller is ${controller()}.`, `Contact: ${contactLine(false)}.`] },
       {
@@ -134,7 +135,7 @@ export function getCookies(locale: Locale): LegalDoc {
   if (locale === "it") {
     return {
       metaTitle: "Informativa sui Cookie",
-      metaDescription: "Informazioni sui cookie e sulle tecnologie simili utilizzate dal sito NEXORA DIGITAL e su come gestire il consenso.",
+      metaDescription: `Informazioni sui cookie e sulle tecnologie simili utilizzate dal sito ${brand.name} e su come gestire il consenso.`,
       title: "Cookie Policy",
       updated: "22 novembre 2026",
       intro: "Questa pagina spiega quali cookie e tecnologie simili utilizza il sito, per quali finalità e come puoi gestire le tue preferenze.",
@@ -163,7 +164,7 @@ export function getCookies(locale: Locale): LegalDoc {
   }
   return {
     metaTitle: "Cookie Policy",
-    metaDescription: "Information about the cookies and similar technologies used by the NEXORA DIGITAL website and how to manage consent.",
+    metaDescription: `Information about the cookies and similar technologies used by the ${brand.name} website and how to manage consent.`,
     title: "Cookie Policy",
     updated: "22 November 2026",
     intro: "This page explains which cookies and similar technologies this website uses, why, and how you can manage your preferences.",

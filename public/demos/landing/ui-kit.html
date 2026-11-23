@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Orbit UI kit — Design system concept by LEKAVOX DIGITAL</title>
+<link rel="stylesheet" href="../demo.css">
+<style>
+:root{--bg:#06080f;--ink:#eef1fb;--mut:#9097ad;--b:#386bff;--v:#8757ff;--c:#38d4ff}
+body{background:var(--bg);color:var(--ink)}
+.wrap{max-width:1200px;margin:0 auto;padding:34px 24px 60px}
+h1{font-size:34px;letter-spacing:-.02em}.sub{color:var(--mut);margin:8px 0 30px}
+.g{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px}
+.p{border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025);border-radius:20px;padding:22px}
+.p h2{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-bottom:18px}
+.sw{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.sw div{aspect-ratio:1;border-radius:14px;display:flex;align-items:flex-end;padding:8px;font-size:11px;font-family:monospace}
+.t1{font-size:44px;font-weight:800;letter-spacing:-.03em}.t2{font-size:26px;font-weight:700}.t3{color:var(--mut);line-height:1.6}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.btn{border:0;border-radius:12px;padding:11px 18px;font-weight:700;color:#fff;background:linear-gradient(110deg,var(--b),var(--v))}
+.btn.s{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}.btn.g2{background:transparent;color:#a8ecff}.btn.sm{padding:7px 12px;font-size:13px}
+.in{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:11px 14px;color:#fff;font:inherit;margin-bottom:10px}
+.in.f{border-color:var(--b);box-shadow:0 0 0 4px rgba(56,107,255,.2)}.in.e{border-color:#ff6b81}
+.badge{border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600}
+.tg{width:46px;height:26px;border-radius:999px;background:var(--b);position:relative;display:inline-block}.tg::after{content:"";position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+.card{border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}.card .im{height:110px;background:linear-gradient(135deg,#1f3a8f,#5b2fb0)}.card .b{padding:14px}.card .b p{color:var(--mut);font-size:14px;margin-top:4px}
+.av{display:flex}.av span{width:34px;height:34px;border-radius:50%;border:2px solid var(--bg);margin-left:-8px;background:linear-gradient(135deg,var(--c),var(--v))}
+.prog{height:8px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin:10px 0}.prog i{display:block;height:100%;width:68%;background:linear-gradient(90deg,var(--c),var(--v))}
+.ic{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.ic span{aspect-ratio:1;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.05);font-size:18px}
+@media(max-width:900px){.g{grid-template-columns:1fr}}
+</style>
+</head>
+<body><div class="wrap">
+<h1>Orbit design system</h1><p class="sub">Concept UI kit: tokens, typography and components that keep every page consistent. <a href="index.html" style="color:#a8ecff">← Back to landing page</a></p>
+<div class="g">
+  <div class="p"><h2>Colour tokens</h2><div class="sw">
+    <div style="background:#06080f;border:1px solid #222">#06080F</div><div style="background:#386bff">#386BFF</div><div style="background:#8757ff">#8757FF</div><div style="background:#38d4ff;color:#002">#38D4FF</div><div style="background:#eef1fb;color:#111">#EEF1FB</div></div>
+    <h2 style="margin-top:24px">Typography</h2><div class="t1">Display 44</div><div class="t2">Heading 26</div><p class="t3">Body 16 — clear, readable copy with a comfortable line height for long paragraphs.</p></div>
+  <div class="p"><h2>Buttons</h2><div class="row"><button class="btn">Primary</button><button class="btn s">Secondary</button><button class="btn g2">Ghost</button></div><div class="row"><button class="btn sm">Small</button><button class="btn s sm">Cancel</button></div>
+    <h2 style="margin-top:20px">Inputs</h2><input class="in" placeholder="Default input"><input class="in f" value="Focused state"><input class="in e" value="Error state"></div>
+  <div class="p"><h2>Feedback</h2><div class="row"><span class="badge" style="background:rgba(43,212,134,.15);color:#2bd486">Success</span><span class="badge" style="background:rgba(255,198,92,.15);color:#ffc65c">Warning</span><span class="badge" style="background:rgba(255,107,129,.15);color:#ff6b81">Error</span><span class="tg" role="img" aria-label="Toggle on"></span></div>
+    <div class="prog"><i></i></div><div class="av"><span style="margin-left:0"></span><span></span><span></span><span style="background:#1a2036;display:grid;place-items:center;font-size:11px">+4</span></div>
+    <h2 style="margin-top:20px">Icons</h2><div class="ic"><span>◎</span><span>⚡</span><span>✦</span><span>⇄</span><span>▣</span><span>⛨</span></div></div>
+  <div class="p"><h2>Card</h2><div class="card"><div class="im"></div><div class="b"><b>Project card</b><p>Image, title, description and action.</p></div></div></div>
+  <div class="p" style="grid-column:span 2"><h2>Spacing & radius</h2><div class="row">
+    <span style="width:8px;height:40px;background:var(--b);border-radius:3px"></span><span style="width:16px;height:40px;background:var(--b);border-radius:3px"></span><span style="width:24px;height:40px;background:var(--b);border-radius:3px"></span><span style="width:32px;height:40px;background:var(--b);border-radius:3px"></span><span style="width:48px;height:40px;background:var(--b);border-radius:3px"></span>
+    <span style="width:56px;height:56px;border:2px solid var(--v);border-radius:8px;margin-left:24px"></span><span style="width:56px;height:56px;border:2px solid var(--v);border-radius:16px"></span><span style="width:56px;height:56px;border:2px solid var(--v);border-radius:28px"></span></div>
+    <p class="t3">A 8-point spacing scale and three corner radii are reused across the whole interface.</p></div>
+</div></div>
+<script src="../bar.js"></script>
+</body></html>

@@ -7,10 +7,12 @@ export type Block =
   | { type: "h3"; text: string }
   | { type: "p"; text: string }
   | { type: "ul"; items: string[] }
-  | { type: "ol"; items: string[] };
+  | { type: "ol"; items: string[] }
+  | { type: "img"; src: string; alt: string; caption?: string };
 
 export interface PostLocaleContent {
   title: string;
+  coverAlt: string;
   metaTitle: string;
   description: string;
   excerpt: string;
@@ -24,6 +26,8 @@ export interface Post {
   updated: string;
   readingTime: Record<Locale, number>;
   relatedService: ServiceSlug;
+  /** Cover image (path without extension, see scripts/optimize-images.mjs). */
+  cover: string;
   content: Record<Locale, PostLocaleContent>;
 }
 

@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { PostCard, formatDate } from "@/components/blog/PostCard";
 import { CTASection } from "@/components/sections/CTASection";
 import { ArrowRight } from "@/components/ui/Icons";
+import { Picture } from "@/components/ui/Picture";
 import { asLocale, locales } from "@/lib/i18n";
 import { articleSchema, buildMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -52,7 +53,7 @@ export default async function PostPage({ params }: PageProps<"/[locale]/blog/[sl
 
   return (
     <>
-      <JsonLd data={articleSchema({ title: c.title, description: c.description, path: `/blog/${slug}`, locale, published: post.published, modified: post.updated })} />
+      <JsonLd data={articleSchema({ title: c.title, description: c.description, path: `/blog/${slug}`, locale, published: post.published, modified: post.updated, image: `${post.cover}.webp` })} />
       <article>
         <header className="noise relative overflow-hidden pb-12 pt-32 sm:pt-40">
           <div aria-hidden="true" className="bg-grid pointer-events-none absolute inset-0" />
@@ -70,6 +71,11 @@ export default async function PostPage({ params }: PageProps<"/[locale]/blog/[sl
               <time dateTime={post.published}>{formatDate(post.published, locale)}</time> · {post.readingTime[locale]} {b.readingTime}
             </p>
           </div>
+          <div className="relative mx-auto mt-10 max-w-5xl px-4 sm:px-6">
+            <div className="overflow-hidden rounded-[2rem] border border-white/10 shadow-[0_40px_120px_-40px_rgba(56,107,255,0.55)]">
+              <Picture src={post.cover} alt={c.coverAlt} priority sizes="(min-width: 1024px) 1000px, 100vw" imgClassName="aspect-[16/8] h-auto w-full object-cover" />
+            </div>
+          </div>
         </header>
         <div className="mx-auto grid max-w-6xl gap-12 px-4 pb-16 sm:px-6 lg:grid-cols-[1fr_260px]">
           <div className="prose-nx max-w-3xl">
@@ -83,6 +89,15 @@ export default async function PostPage({ params }: PageProps<"/[locale]/blog/[sl
                   return <p key={i}><RichText text={block.text} locale={locale} /></p>;
                 case "ul":
                   return <ul key={i}>{block.items.map((it, j) => <li key={j}><RichText text={it} locale={locale} /></li>)}</ul>;
+                case "img":
+                  return (
+                    <figure key={i} className="my-10">
+                      <div className="overflow-hidden rounded-2xl border border-white/10">
+                        <Picture src={block.src} alt={block.alt} sizes="(min-width: 1024px) 760px, 100vw" imgClassName="h-auto w-full" />
+                      </div>
+                      {block.caption && <figcaption className="mt-3 text-sm text-steel">{block.caption}</figcaption>}
+                    </figure>
+                  );
                 case "ol":
                   return <ol key={i}>{block.items.map((it, j) => <li key={j}><RichText text={it} locale={locale} /></li>)}</ol>;
               }

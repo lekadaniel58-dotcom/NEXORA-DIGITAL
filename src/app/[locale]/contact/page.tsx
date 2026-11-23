@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/sections/PageHero";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { Reveal } from "@/components/ui/Reveal";
+import { Picture } from "@/components/ui/Picture";
 import { JsonLd } from "@/components/JsonLd";
 import { Mail, Shield, WhatsApp } from "@/components/ui/Icons";
 import { asLocale, lp } from "@/lib/i18n";
@@ -36,6 +37,11 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
             <ContactForm t={t.form} locale={locale} whatsappHref={whatsappLink()} />
           </Reveal>
           <aside className="space-y-4">
+            <Reveal>
+              <div className="overflow-hidden rounded-3xl border border-white/10">
+                <Picture src="/images/contact/contact" alt={p.visualAlt} priority sizes="(min-width: 1024px) 420px, 100vw" imgClassName="aspect-[16/10] h-auto w-full object-cover" />
+              </div>
+            </Reveal>
             <Reveal delay={0.08}>
               <div className="relative overflow-hidden rounded-3xl border border-[#25d366]/30 bg-[#25d366]/[0.07] p-7">
                 <WhatsApp className="h-9 w-9 text-[#25d366]" />

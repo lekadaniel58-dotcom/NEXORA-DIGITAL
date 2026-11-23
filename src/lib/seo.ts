@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
 import { site } from "./site";
+import { brand, socialLinks } from "@/config/brand";
 import { locales, localeMeta, lp, type Locale, defaultLocale } from "./i18n";
 
+/** Static hosting (GitHub Pages) serves pages as "/path/" — canonical URLs must match exactly. */
+const trailingSlash = process.env.NEXT_PUBLIC_TRAILING_SLASH === "true";
+
 export function absoluteUrl(path = ""): string {
-  return `${site.url}${path}`;
+  const isPage = !/[.#?]/.test(path.split("/").pop() || "") && !path.includes("#");
+  const p = trailingSlash && isPage && !path.endsWith("/") ? `${path}/` : path;
+  return `${site.url}${p}`;
 }
 
 export function alternatesFor(path: string, locale: Locale): Metadata["alternates"] {
@@ -22,7 +28,7 @@ interface BuildMetaInput {
   publishedTime?: string;
   modifiedTime?: string;
   noindex?: boolean;
-  /** Use the title exactly as given (skip the "| NEXORA DIGITAL" template). */
+  /** Use the title exactly as given (skip the "| brand name" template). */
   absoluteTitle?: boolean;
 }
 
@@ -67,8 +73,9 @@ export function organizationSchema() {
     "@id": orgId(),
     name: site.name,
     url: site.url,
-    logo: absoluteUrl("/logo.svg"),
-    slogan: "Digital Experiences. Intelligent Automation. Limitless Growth.",
+    logo: absoluteUrl(brand.logo.mark),
+    ...(socialLinks().length ? { sameAs: socialLinks().map(([, u]) => u) } : {}),
+    slogan: brand.payoff,
     founder: { "@type": "Person", name: site.founder },
     areaServed: "Worldwide",
     knowsAbout: [
@@ -153,6 +160,7 @@ export function articleSchema(opts: {
   locale: Locale;
   published: string;
   modified: string;
+  image?: string;
 }) {
   return {
     "@context": "https://schema.org",
@@ -163,7 +171,7 @@ export function articleSchema(opts: {
     datePublished: opts.published,
     dateModified: opts.modified,
     mainEntityOfPage: absoluteUrl(lp(opts.locale, opts.path)),
-    image: absoluteUrl(`/${opts.locale}/opengraph-image`),
+    image: opts.image ? absoluteUrl(opts.image) : absoluteUrl(`/${opts.locale}/opengraph-image`),
     author: { "@type": "Person", name: site.founder },
     publisher: { "@id": orgId() },
   };

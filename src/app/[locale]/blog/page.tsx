@@ -9,6 +9,7 @@ import { absoluteUrl, buildMetadata, orgId } from "@/lib/seo";
 import { pages } from "@/content/pages";
 import { ui } from "@/content/ui";
 import { posts } from "@/content/blog";
+import { brand } from "@/config/brand";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/blog">): Promise<Metadata> {
   const locale = asLocale((await params).locale);
@@ -26,7 +27,7 @@ export default async function BlogPage({ params }: PageProps<"/[locale]/blog">) 
         data={{
           "@context": "https://schema.org",
           "@type": "Blog",
-          name: `${p.eyebrow} — NEXORA DIGITAL`,
+          name: `${p.eyebrow} — ${brand.name}`,
           url: absoluteUrl(lp(locale, "/blog")),
           publisher: { "@id": orgId() },
           blogPost: posts.map((post) => ({
@@ -48,7 +49,7 @@ export default async function BlogPage({ params }: PageProps<"/[locale]/blog">) 
         <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-3 lg:px-8">
           {posts.map((post, i) => (
             <Reveal key={post.slug} delay={(i % 3) * 0.08} className="relative">
-              <PostCard post={post} locale={locale} readLabel={t.cta.readArticle} minLabel={p.readingTime} headingLevel={2} />
+              <PostCard post={post} locale={locale} readLabel={t.cta.readArticle} minLabel={p.readingTime} headingLevel={2} priority={i === 0} />
             </Reveal>
           ))}
         </div>

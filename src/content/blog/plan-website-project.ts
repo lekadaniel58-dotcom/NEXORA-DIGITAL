@@ -1,4 +1,5 @@
 import type { Post } from "./types";
+import { brand } from "@/config/brand";
 
 export const planWebsiteProject: Post = {
   slug: "how-to-plan-a-professional-website-project",
@@ -6,10 +7,12 @@ export const planWebsiteProject: Post = {
   published: "2026-11-20",
   updated: "2026-11-20",
   readingTime: { en: 8, it: 8 },
+  cover: "/images/blog/plan-website",
   relatedService: "web-development",
   content: {
     en: {
       title: "How to Plan a Professional Website Project: A Step-by-Step Guide",
+      coverAlt: "3D render of glass interface panels floating above a blueprint grid, representing website planning",
       metaTitle: "How to Plan a Professional Website Project (Step-by-Step Guide)",
       description:
         "A practical guide to planning a professional website: goals, audience, structure, content, technology, SEO and launch, without costly mistakes.",
@@ -17,7 +20,7 @@ export const planWebsiteProject: Post = {
         "Most website problems are planning problems. This guide walks you through the decisions to make before design and development begin.",
       body: [
         { type: "p", text: "Most website projects that go over budget, miss deadlines or fail to generate enquiries share the same root cause: they started with design instead of decisions. Colours and animations matter, but they come **after** you know what the website must achieve, for whom, and how success will be measured." },
-        { type: "p", text: "This guide walks through the planning steps we follow at NEXORA DIGITAL before a single pixel is designed. Use it as a checklist for your next project, whether you are building a new corporate website, an e-commerce store or a web application." },
+        { type: "p", text: `This guide walks through the planning steps we follow at ${brand.name} before a single pixel is designed. Use it as a checklist for your next project, whether you are building a new corporate website, an e-commerce store or a web application.` },
         { type: "h2", id: "define-goals", text: "1. Define business goals, not just website goals" },
         { type: "p", text: "\"We need a new website\" is not a goal. A useful goal connects the website to a business outcome: more qualified quote requests, more online sales, fewer support calls, easier recruiting, or entry into a new market." },
         { type: "p", text: "For each goal, define how you will measure it. Typical metrics include form submissions, WhatsApp conversations started, purchases, newsletter sign-ups or time saved by your team. These metrics will guide every later decision, from page structure to the position of calls to action." },
@@ -26,6 +29,7 @@ export const planWebsiteProject: Post = {
         { type: "ul", items: ["A procurement manager comparing suppliers needs clear capabilities, process and contact options.", "A small business owner wants to understand price ranges, timelines and what is included.", "An international visitor needs content in their language and confidence that you can work remotely."] },
         { type: "p", text: "Different audiences often need different landing pages. Trying to speak to everyone on one page usually means speaking clearly to no one." },
         { type: "h2", id: "structure", text: "3. Plan the structure and the user journeys" },
+        { type: "img", src: "/images/web-development/responsive", alt: "A website concept shown on laptop, tablet and smartphone: planning for every device from the start", caption: "Responsive layouts are part of the plan, not an afterthought." },
         { type: "p", text: "Before design, create a sitemap: the list of pages and how they relate. Then map the main journeys. For example: a visitor lands on a service page from Google, reads the benefits, checks a portfolio project and requests a quote. Every page should have a clear purpose and a logical next step." },
         { type: "p", text: "A clean structure also benefits SEO. Grouping related services, using descriptive URLs and linking pages to each other helps search engines understand your expertise. You can read more in our page on [technical SEO and digital growth](/digital-growth-seo)." },
         { type: "h2", id: "content", text: "4. Prepare content early (it's usually the bottleneck)" },
@@ -48,6 +52,7 @@ export const planWebsiteProject: Post = {
     },
     it: {
       title: "Come pianificare un sito web professionale: guida passo dopo passo",
+      coverAlt: "Render 3D di pannelli di interfaccia in vetro sospesi sopra una griglia progettuale, simbolo della pianificazione di un sito web",
       metaTitle: "Come Pianificare un Sito Web Professionale (Guida Completa)",
       description:
         "Guida pratica per pianificare un sito web professionale: obiettivi, pubblico, struttura, contenuti, tecnologia, SEO e lancio senza errori costosi.",
@@ -55,7 +60,7 @@ export const planWebsiteProject: Post = {
         "La maggior parte dei problemi di un sito nasce in fase di pianificazione. Questa guida ti accompagna nelle decisioni da prendere prima di design e sviluppo.",
       body: [
         { type: "p", text: "La maggior parte dei progetti web che sforano il budget, mancano le scadenze o non generano richieste ha la stessa causa: sono partiti dal design invece che dalle decisioni. Colori e animazioni contano, ma vengono **dopo** aver chiarito cosa deve ottenere il sito, per chi e come si misurerà il successo." },
-        { type: "p", text: "Questa guida ripercorre le fasi di pianificazione che seguiamo in NEXORA DIGITAL prima di disegnare un solo pixel. Usala come checklist per il tuo prossimo progetto, che sia un sito aziendale, un e-commerce o una web application." },
+        { type: "p", text: `Questa guida ripercorre le fasi di pianificazione che seguiamo in ${brand.name} prima di disegnare un solo pixel. Usala come checklist per il tuo prossimo progetto, che sia un sito aziendale, un e-commerce o una web application.` },
         { type: "h2", id: "definire-obiettivi", text: "1. Definisci obiettivi di business, non solo obiettivi del sito" },
         { type: "p", text: "\"Ci serve un sito nuovo\" non è un obiettivo. Un obiettivo utile collega il sito a un risultato di business: più richieste di preventivo qualificate, più vendite online, meno chiamate all'assistenza, selezione del personale più semplice o l'ingresso in un nuovo mercato." },
         { type: "p", text: "Per ogni obiettivo definisci come lo misurerai. Le metriche tipiche sono invii di moduli, conversazioni WhatsApp avviate, acquisti, iscrizioni alla newsletter o tempo risparmiato dal team. Queste metriche guideranno ogni decisione successiva, dalla struttura delle pagine alla posizione delle call to action." },
@@ -64,6 +69,7 @@ export const planWebsiteProject: Post = {
         { type: "ul", items: ["Un responsabile acquisti che confronta fornitori ha bisogno di competenze, processo e contatti chiari.", "Il titolare di una piccola impresa vuole capire fasce di prezzo, tempistiche e cosa è incluso.", "Un visitatore internazionale ha bisogno di contenuti nella sua lingua e della certezza che tu possa lavorare da remoto."] },
         { type: "p", text: "Pubblici diversi spesso richiedono landing page diverse. Parlare a tutti nella stessa pagina di solito significa non parlare chiaramente a nessuno." },
         { type: "h2", id: "struttura", text: "3. Pianifica la struttura e i percorsi degli utenti" },
+        { type: "img", src: "/images/web-development/responsive", alt: "Un concept di sito mostrato su laptop, tablet e smartphone: progettare fin dall'inizio per ogni dispositivo", caption: "I layout responsive fanno parte del piano, non sono un ripensamento." },
         { type: "p", text: "Prima del design crea una sitemap: l'elenco delle pagine e delle loro relazioni. Poi mappa i percorsi principali. Ad esempio: un visitatore arriva da Google su una pagina servizio, legge i vantaggi, guarda un progetto del portfolio e richiede un preventivo. Ogni pagina deve avere uno scopo chiaro e un passo successivo logico." },
         { type: "p", text: "Una struttura pulita aiuta anche la SEO. Raggruppare i servizi correlati, usare URL descrittivi e collegare le pagine tra loro aiuta i motori di ricerca a comprendere le tue competenze. Approfondisci nella pagina dedicata a [SEO tecnica e digital growth](/digital-growth-seo)." },
         { type: "h2", id: "contenuti", text: "4. Prepara i contenuti per tempo (di solito sono il collo di bottiglia)" },

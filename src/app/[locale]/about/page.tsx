@@ -9,6 +9,7 @@ import { CTASection } from "@/components/sections/CTASection";
 import { Reveal } from "@/components/ui/Reveal";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { LogoMark } from "@/components/ui/Logo";
+import { Picture } from "@/components/ui/Picture";
 import { JsonLd } from "@/components/JsonLd";
 import { ArrowRight } from "@/components/ui/Icons";
 import { asLocale, lp } from "@/lib/i18n";
@@ -116,22 +117,32 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
 
       {/* Mission / Vision */}
       <section className="py-20 sm:py-28">
-        <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
-          {[{ t: p.missionTitle, x: p.mission }, { t: p.visionTitle, x: p.vision }].map((b, i) => (
-            <Reveal key={b.t} delay={i * 0.1}>
-              <SpotlightCard className="glass h-full rounded-3xl p-8 sm:p-10">
-                <h2 className="font-display text-2xl font-semibold">{b.t}</h2>
-                <p className="mt-4 text-lg leading-relaxed text-steel">{b.x}</p>
-              </SpotlightCard>
-            </Reveal>
-          ))}
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:px-8">
+          <Reveal className="overflow-hidden rounded-[2rem] border border-white/10">
+            <Picture src="/images/about/vision" alt={p.visualAlts.vision} sizes="(min-width: 1024px) 620px, 100vw" imgClassName="aspect-[16/11] h-auto w-full object-cover" />
+          </Reveal>
+          <div className="grid gap-6">
+            {[{ t: p.missionTitle, x: p.mission }, { t: p.visionTitle, x: p.vision }].map((b, i) => (
+              <Reveal key={b.t} delay={i * 0.1}>
+                <SpotlightCard className="glass h-full rounded-3xl p-8 sm:p-10">
+                  <h2 className="font-display text-2xl font-semibold">{b.t}</h2>
+                  <p className="mt-4 text-lg leading-relaxed text-steel">{b.x}</p>
+                </SpotlightCard>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* Values */}
       <section className="pb-20 sm:pb-28" aria-labelledby="values-title">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading title={p.valuesTitle} id="values-title" />
+          <div className="grid items-end gap-10 lg:grid-cols-2">
+            <SectionHeading title={p.valuesTitle} id="values-title" />
+            <Reveal className="overflow-hidden rounded-[2rem] border border-white/10">
+              <Picture src="/images/about/innovation" alt={p.visualAlts.innovation} sizes="(min-width: 1024px) 600px, 100vw" imgClassName="aspect-[16/8] h-auto w-full object-cover" />
+            </Reveal>
+          </div>
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {p.values.map((v, i) => (
               <Reveal key={v.title} delay={i * 0.06}>
