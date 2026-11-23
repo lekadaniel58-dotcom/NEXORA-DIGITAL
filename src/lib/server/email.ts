@@ -94,3 +94,23 @@ export async function sendLeadConfirmation(lead: LeadInput) {
     text: `${greeting}\n\n${body.replace(/<[^>]+>/g, "")}\n\n${wa} ${whatsappLink()}\n\n— ${site.name}`,
   });
 }
+
+export async function sendAuditNotification(a: import("@/lib/validation").AuditInput, goalLabel: string) {
+  const rows: [string, string][] = [
+    ["Website", a.url],
+    ["Name", a.name],
+    ["Email", a.email],
+    ["Main goal", goalLabel],
+    ["Language", a.locale.toUpperCase()],
+  ];
+  await send({
+    from: process.env.CONTACT_FROM_EMAIL,
+    to: process.env.CONTACT_TO_EMAIL!.split(",").map((x) => x.trim()),
+    reply_to: a.email,
+    subject: `SEO audit request: ${a.url} — ${a.name}`,
+    html: `<div style="font-family:Arial,sans-serif;max-width:640px"><h2>New SEO audit request — ${esc(site.name)}</h2><table cellpadding="8" style="border-collapse:collapse;width:100%">${rows
+      .map(([k, v]) => `<tr><td style="background:#f2f4fa;width:140px"><b>${esc(k)}</b></td><td>${esc(v)}</td></tr>`)
+      .join("")}</table><h3>Notes</h3><p style="white-space:pre-wrap">${esc(a.notes || "—")}</p></div>`,
+    text: rows.map(([k, v]) => `${k}: ${v}`).join("\n") + `\n\nNotes:\n${a.notes || "—"}`,
+  });
+}

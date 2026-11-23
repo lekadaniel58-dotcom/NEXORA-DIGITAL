@@ -34,7 +34,8 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
   const t = ui[locale];
   const l = L[locale];
   const x = serviceExtras[locale][slug];
-  const cols = s.offerings.length % 4 === 0 ? "lg:grid-cols-4" : "lg:grid-cols-3";
+  const n = s.offerings.length;
+  const cols = n % 4 === 0 ? "lg:grid-cols-4" : n % 3 === 0 ? "lg:grid-cols-3" : n % 5 === 0 ? "xl:grid-cols-5" : "lg:grid-cols-3";
   return (
     <>
       <JsonLd data={serviceSchema({ name: s.name, description: s.metaDescription, path: `/${slug}`, locale, offers: s.offerings.map((o) => o.title) })} />
@@ -58,6 +59,15 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
             <WhatsApp className="text-[#25d366]" /> {t.cta.whatsappShort}
           </a>
         </div>
+        <p className="mt-5 text-sm text-steel">
+          <Link href={`/${locale}/quote-calculator`} className="text-[#b9c8ff] underline-offset-4 hover:text-white hover:underline">{t.cta.calculator} →</Link>
+          {slug === "digital-growth-seo" && (
+            <>
+              <span className="mx-3 text-white/20">|</span>
+              <Link href={`/${locale}/seo-audit`} className="text-[#b9c8ff] underline-offset-4 hover:text-white hover:underline">{t.cta.seoAudit} →</Link>
+            </>
+          )}
+        </p>
       </PageHero>
 
       {/* Overview */}
@@ -101,6 +111,26 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
                   <p className="font-mono text-xs text-[#9db3ff]">{String(i + 1).padStart(2, "0")}</p>
                   <h3 className="mt-4 text-lg font-semibold">{o.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-steel">{o.text}</p>
+                </SpotlightCard>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Practical examples */}
+      <section className="pb-20 sm:pb-28" aria-labelledby="examples-title">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading eyebrow={s.name} title={x.examplesTitle} id="examples-title" />
+          <div className="mt-12 grid gap-4 md:grid-cols-3">
+            {x.examples.map((e, i) => (
+              <Reveal key={e.title} delay={i * 0.06}>
+                <SpotlightCard className="glass h-full rounded-3xl p-7">
+                  <span className="inline-flex rounded-full border border-[#386bff]/40 bg-[#386bff]/10 px-3 py-1 text-xs font-semibold text-[#b9c8ff]">
+                    {locale === "it" ? "Esempio" : "Example"} {i + 1}
+                  </span>
+                  <h3 className="mt-5 text-lg font-semibold">{e.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-steel">{e.text}</p>
                 </SpotlightCard>
               </Reveal>
             ))}

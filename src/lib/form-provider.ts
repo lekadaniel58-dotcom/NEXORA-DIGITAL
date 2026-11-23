@@ -38,29 +38,17 @@ function throttled(): boolean {
   return false;
 }
 
-export async function sendViaProvider(
-  lead: LeadInput,
-  labels: { service: string; budget: string },
-  honeypot: string,
-): Promise<ProviderResult> {
+/** Generic delivery of any form through the configured provider. */
+export async function deliverViaProvider(opts: {
+  subject: string;
+  replyTo: string;
+  name: string;
+  fields: Record<string, string>;
+  honeypot: string;
+}): Promise<ProviderResult> {
   if (!providerConfigured) return { ok: false, error: "not_configured" };
-  if (honeypot) return { ok: true }; // bot: silently ignore
+  if (opts.honeypot) return { ok: true }; // bot: silently ignore
   if (throttled()) return { ok: false, error: "rate_limited" };
-
-  const subject = `New request: ${labels.service} — ${lead.fullName}${lead.company ? ` (${lead.company})` : ""}`;
-  const fields = {
-    "Full name": lead.fullName,
-    Company: lead.company || "—",
-    "Business email": lead.email,
-    Country: lead.country,
-    Phone: lead.phone || "—",
-    Service: labels.service,
-    "Estimated budget": labels.budget,
-    Language: lead.locale.toUpperCase(),
-    "Project description": lead.description,
-    "Privacy consent": lead.consent ? "Yes" : "No",
-  };
-
   try {
     let res: Response;
     if (formProvider === "web3forms") {
@@ -69,19 +57,19 @@ export async function sendViaProvider(
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           access_key: formKey,
-          subject,
+          subject: opts.subject,
           from_name: `${brand.name} website`,
-          name: lead.fullName,
-          email: lead.email, // used as reply-to
+          name: opts.name,
+          email: opts.replyTo, // used as reply-to
           botcheck: false,
-          ...fields,
+          ...opts.fields,
         }),
       });
     } else {
       res = await fetch(`https://formspree.io/f/${encodeURIComponent(formKey)}`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ _subject: subject, _replyto: lead.email, email: lead.email, _gotcha: "", ...fields }),
+        body: JSON.stringify({ _subject: opts.subject, _replyto: opts.replyTo, email: opts.replyTo, _gotcha: "", ...opts.fields }),
       });
     }
     if (res.status === 429) return { ok: false, error: "rate_limited" };
@@ -90,4 +78,29 @@ export async function sendViaProvider(
   } catch {
     return { ok: false, error: "delivery_failed" };
   }
+}
+
+export async function sendViaProvider(
+  lead: LeadInput,
+  labels: { service: string; budget: string },
+  honeypot: string,
+): Promise<ProviderResult> {
+  return deliverViaProvider({
+    subject: `New request: ${labels.service} — ${lead.fullName}${lead.company ? ` (${lead.company})` : ""}`,
+    replyTo: lead.email,
+    name: lead.fullName,
+    honeypot,
+    fields: {
+      "Full name": lead.fullName,
+      Company: lead.company || "—",
+      "Business email": lead.email,
+      Country: lead.country,
+      Phone: lead.phone || "—",
+      Service: labels.service,
+      "Estimated budget": labels.budget,
+      Language: lead.locale.toUpperCase(),
+      "Project description": lead.description,
+      "Privacy consent": lead.consent ? "Yes" : "No",
+    },
+  });
 }

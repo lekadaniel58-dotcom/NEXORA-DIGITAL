@@ -41,6 +41,11 @@ const en = {
     automate: "Automate your business",
     contactTeam: "Contact our team",
     liveDemo: "Open live demo",
+    exploreWork: "Explore Our Work",
+    similarProject: "Request a similar project",
+    tryDemo: "Try the demo",
+    calculator: "Estimate your project",
+    seoAudit: "Free SEO audit",
   },
   footer: {
     tagline: brand.payoff,
@@ -177,6 +182,11 @@ const it: UIDict = {
     automate: "Automatizza il tuo business",
     contactTeam: "Contatta il nostro team",
     liveDemo: "Apri la demo",
+    exploreWork: "Esplora i nostri lavori",
+    similarProject: "Richiedi un progetto simile",
+    tryDemo: "Prova la demo",
+    calculator: "Stima il tuo progetto",
+    seoAudit: "Audit SEO gratuito",
   },
   footer: {
     tagline: brand.payoff,

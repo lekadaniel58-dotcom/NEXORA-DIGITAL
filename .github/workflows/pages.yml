@@ -38,6 +38,7 @@ jobs:
           GTM_ID: ${{ vars.GTM_ID }}
           GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
           CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+          ASSISTANT_ENDPOINT: ${{ vars.ASSISTANT_ENDPOINT }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

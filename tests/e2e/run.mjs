@@ -61,7 +61,7 @@ try {
   console.log("\nSitemap & robots");
   const sm = await (await fetch(`${A}/sitemap.xml`)).text();
   const urls = [...sm.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-  ok(urls.length === 28, `sitemap lists ${urls.length} URLs (expected 28)`);
+  ok(urls.length === 32, `sitemap lists ${urls.length} URLs (expected 32)`);
   ok(sm.includes('hreflang="it"') && sm.includes('hreflang="x-default"'), "sitemap contains hreflang alternates");
   const robots = await (await fetch(`${A}/robots.txt`)).text();
   ok(robots.includes("Sitemap:") && robots.includes("Disallow: /api/"), "robots.txt allows site, blocks /api, links sitemap");
@@ -175,6 +175,52 @@ try {
   ok(sent[0]?.body.to?.[0] === "owner@example.com" && sent[0]?.body.reply_to === "jane@example.com", "notification goes to owner with reply-to = lead");
   ok(sent[1]?.body.to?.[0] === "jane@example.com", "confirmation goes to the lead");
   ok(sent[0]?.auth === "Bearer re_test_key", "API key sent only server-side");
+
+  /* ---------------- SEO audit & assistant APIs ---------------- */
+  console.log("\nSEO audit & assistant APIs");
+  const audit = { url: "example.com", name: "Ann Tester", email: "ann@example.com", goal: "leads", consent: true, locale: "en", website: "", startedAt: Date.now() - 10_000 };
+  const postTo = (base, path, body, ip) => fetch(`${base}${path}`, { method: "POST", headers: { "content-type": "application/json", "x-forwarded-for": ip }, body: JSON.stringify(body) });
+  r = await postTo(A, "/api/seo-audit", { ...audit, url: "nope", goal: "x" }, "10.1.0.1");
+  ok(r.status === 422, "audit API: invalid URL/goal → 422");
+  const beforeAudit = mock.received.length;
+  r = await postTo(A, "/api/seo-audit", audit, "10.1.0.2");
+  ok(r.status === 200 && mock.received.length === beforeAudit + 1 && mock.received.at(-1).body.subject.includes("https://example.com"), "audit API: valid request → email sent");
+  r = await postTo(B, "/api/seo-audit", audit, "10.1.0.3");
+  ok(r.status === 503, "audit API without email config → 503 (no fake success)");
+  r = await postTo(A, "/api/assistant", { locale: "en", messages: [{ role: "user", content: "hi" }] }, "10.1.0.4");
+  ok(r.status === 503, "assistant API without ANTHROPIC_API_KEY → 503");
+  r = await fetch(`${A}/api/assistant`, { method: "POST", headers: { "content-type": "application/json", origin: "https://evil.example" }, body: "{}" });
+  ok(r.status === 403, "assistant API rejects foreign origins → 403");
+
+  /* ---------------- Calculator → contact prefill ---------------- */
+  console.log("\nQuote calculator & assistant UI");
+  const cp = await browser.newPage();
+  await cp.goto(`${A}/en/quote-calculator`, { waitUntil: "networkidle" });
+  const estBefore = await cp.locator("aside p.font-display").first().textContent();
+  await cp.click('label:has(input[name="type"][value="ecommerce"])');
+  await cp.click('label:has-text("Online payments")');
+  await cp.click('label:has(input[name="level"][value="advanced"])');
+  const after = await cp.locator("aside p.font-display").first().textContent();
+  ok(estBefore !== after && /€/.test(after), `estimate updates (${estBefore.trim()} → ${after.trim()})`);
+  await cp.click('a:has-text("Request a detailed quote")');
+  await cp.waitForURL(/\/contact/);
+  await cp.waitForTimeout(500);
+  const pre = await cp.evaluate(() => ({ s: document.querySelector("#f-service").value, b: document.querySelector("#f-budget").value, d: document.querySelector("#f-description").value }));
+  ok(pre.s === "ecommerce" && pre.b !== "" && pre.d.includes("E-commerce"), `contact form pre-filled from calculator (${pre.s}, ${pre.b})`);
+  // assistant (local knowledge base)
+  await cp.goto(`${A}/it/`, { waitUntil: "networkidle" });
+  await cp.click('button[aria-controls="lv-assistant"]');
+  await cp.waitForSelector("#lv-assistant");
+  await cp.fill("#lv-assistant-input", "quanto costa un e-commerce?");
+  await cp.press("#lv-assistant-input", "Enter");
+  await cp.waitForTimeout(400);
+  const reply = await cp.locator("#lv-assistant .rounded-bl-md").last().textContent();
+  ok(/calcolatore/i.test(reply), "assistant answers pricing question in Italian with the calculator link");
+  await cp.fill("#lv-assistant-input", "what is the weather in Tokyo?");
+  await cp.press("#lv-assistant-input", "Enter");
+  await cp.waitForTimeout(400);
+  const fb = await cp.locator("#lv-assistant .rounded-bl-md").last().textContent();
+  ok(/non trovo|won't guess|preferisco non/i.test(fb), "assistant admits when it has no answer (no invented reply)");
 
   /* ---------------- Contact form UI ---------------- */
   console.log("\nContact form UI");

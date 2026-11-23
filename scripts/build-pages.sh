@@ -6,11 +6,11 @@
 #   CUSTOM_DOMAIN           e.g. www.lekavox.com  → served at the domain root, CNAME file written
 #   FORM_PROVIDER/FORM_KEY  web3forms|formspree + public key → real form delivery
 #   GA_ID, GTM_ID, GOOGLE_SITE_VERIFICATION, CONTACT_EMAIL (optional)
+#   ASSISTANT_ENDPOINT      optional LLM endpoint for the assistant (e.g. https://<vercel-app>/api/assistant)
 #   INDEXABLE=true          allow search engines (default: true only with CUSTOM_DOMAIN)
 #
-# WARNING: removes server-only files from the working tree. In CI that is a throwaway checkout;
-# locally, restore them afterwards with:
-#   git checkout HEAD -- src/proxy.ts src/app/api "src/app/[locale]/[...rest]"
+# Server-only files (proxy, API routes, catch-all 404) are moved aside during the build
+# and restored automatically afterwards, so the script is safe to run locally.
 set -euo pipefail
 REPO_NAME="${REPO_NAME:-NEXORA-DIGITAL}"
 OWNER="${OWNER:-lekadaniel58-dotcom}"
@@ -35,10 +35,17 @@ export NEXT_PUBLIC_GA_ID="${GA_ID:-}"
 export NEXT_PUBLIC_GTM_ID="${GTM_ID:-}"
 export GOOGLE_SITE_VERIFICATION="${GOOGLE_SITE_VERIFICATION:-}"
 export NEXT_PUBLIC_CONTACT_EMAIL="${CONTACT_EMAIL:-}"
+export NEXT_PUBLIC_ASSISTANT_ENDPOINT="${ASSISTANT_ENDPOINT:-}"
 
 echo "Base path: '${NEXT_PUBLIC_BASE_PATH}' · Site URL: ${NEXT_PUBLIC_SITE_URL} · noindex: ${NEXT_PUBLIC_NOINDEX} · form: ${NEXT_PUBLIC_FORM_PROVIDER:-not configured}"
 
-rm -rf src/proxy.ts src/app/api "src/app/[locale]/[...rest]"
+# Move server-only files aside and ALWAYS put them back (even if the build fails).
+STASH="$(mktemp -d)"
+restore() { for f in proxy.ts app/api "app/[locale]/[...rest]"; do [[ -e "$STASH/$f" ]] && { mkdir -p "src/$(dirname "$f")"; rm -rf "src/$f"; mv "$STASH/$f" "src/$f"; }; done; rm -rf "$STASH"; }
+trap restore EXIT
+for f in proxy.ts app/api "app/[locale]/[...rest]"; do
+  if [[ -e "src/$f" ]]; then mkdir -p "$STASH/$(dirname "$f")"; mv "src/$f" "$STASH/$f"; fi
+done
 npx next build
 node scripts/pages-postbuild.mjs "${NEXT_PUBLIC_BASE_PATH}"
 if [[ -n "${CUSTOM_DOMAIN:-}" ]]; then echo "${CUSTOM_DOMAIN}" > out/CNAME; fi

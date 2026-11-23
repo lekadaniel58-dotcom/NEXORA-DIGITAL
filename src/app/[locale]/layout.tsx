@@ -5,6 +5,8 @@ import "../globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
+import { AssistantLauncher } from "@/components/assistant/AssistantLauncher";
+import { tools } from "@/content/tools";
 import { ConsentManager, consentDefaultsScript } from "@/components/consent/ConsentManager";
 import { JsonLd } from "@/components/JsonLd";
 import { isLocale, locales, localeMeta } from "@/lib/i18n";
@@ -75,6 +77,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         </main>
         <Footer locale={locale} t={t} />
         <WhatsAppFloat label={t.cta.whatsapp} />
+        <AssistantLauncher locale={locale} t={tools[locale].assistant} whatsappHref={whatsappLink()} />
         <ConsentManager t={t.consent} locale={locale} />
       </body>
     </html>

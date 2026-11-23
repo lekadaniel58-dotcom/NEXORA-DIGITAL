@@ -78,6 +78,13 @@ Use `<Picture src="/images/…" alt="…" />`: a missing image fails the build.
 `public/demos/` contains six navigable concept demos (corporate site, e-commerce, dashboard, landing page +
 UI kit, automation system, AI chatbot). They are static HTML, clearly labelled as concepts with fictional data.
 
+## Lead-generation tools
+
+- **Website assistant** (`src/components/assistant/`, `src/lib/assistant-kb.ts`): answers from a knowledge base generated
+  from the site content (EN/IT); optional server mode via `/api/assistant` (Claude, key server-side only).
+- **Quote calculator** (`/quote-calculator`, prices in `src/config/pricing.ts`) → pre-fills the contact form.
+- **SEO audit request** (`/seo-audit`): delivered through the form provider (static) or `/api/seo-audit` (server).
+
 ## Editing content
 
 - **Texts**: `src/content/*.ts` — each file exports `{ en, it }`. TypeScript enforces that every

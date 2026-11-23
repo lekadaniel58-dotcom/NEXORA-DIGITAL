@@ -28,6 +28,17 @@ export function ContactForm({ t, locale, whatsappHref, defaultService }: { t: UI
 
   useEffect(() => {
     startedAt.current = Date.now();
+    // Pre-fill from links (quote calculator, "request a similar project"): ?service=&budget=&message=
+    const q = new URLSearchParams(window.location.search);
+    const form = formRef.current;
+    if (!form) return;
+    const set = (name: string, value: string | null, allowed?: readonly string[]) => {
+      const el = form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null;
+      if (el && value && (!allowed || allowed.includes(value))) el.value = value.slice(0, 1500);
+    };
+    set("service", q.get("service"), SERVICE_OPTIONS);
+    set("budget", q.get("budget"), BUDGET_OPTIONS);
+    set("description", q.get("message"));
   }, []);
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {

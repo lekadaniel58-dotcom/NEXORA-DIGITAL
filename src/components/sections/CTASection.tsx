@@ -10,12 +10,14 @@ export function CTASection({
   locale,
   primary,
   whatsapp,
+  children,
 }: {
   title: string;
   text: string;
   locale: Locale;
   primary: string;
   whatsapp: string;
+  children?: React.ReactNode;
 }) {
   return (
     <section className="px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
@@ -33,6 +35,7 @@ export function CTASection({
               <WhatsApp /> {whatsapp}
             </a>
           </div>
+          {children}
         </div>
       </Reveal>
     </section>

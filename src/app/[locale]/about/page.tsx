@@ -1,28 +1,26 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { existsSync } from "node:fs";
-import path from "node:path";
 import { PageHero } from "@/components/sections/PageHero";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 import { CTASection } from "@/components/sections/CTASection";
 import { Reveal } from "@/components/ui/Reveal";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
-import { BrandLogo } from "@/components/ui/Logo";
 import { Picture } from "@/components/ui/Picture";
 import { JsonLd } from "@/components/JsonLd";
 import { ArrowRight } from "@/components/ui/Icons";
 import { asLocale, lp } from "@/lib/i18n";
 import { absoluteUrl, buildMetadata, orgId } from "@/lib/seo";
-import { site } from "@/lib/site";
+import { site, asset } from "@/lib/site";
+import { LogoMark } from "@/components/ui/Logo";
+import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { pages } from "@/content/pages";
 import { ui } from "@/content/ui";
 import { serviceSlugs } from "@/lib/routes";
 import { services } from "@/content/services";
 
-/** Drop a portrait at /public/images/daniel-leka.webp to show it automatically. */
-const FOUNDER_PHOTO = "/images/daniel-leka.webp";
-const hasPhoto = existsSync(path.join(process.cwd(), "public", FOUNDER_PHOTO));
+/** Founder portrait (original kept in public/images/about/original/). */
+const photo = asset("/images/about/daniel-leka");
+const photoSq = asset("/images/about/daniel-leka-square");
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/about">): Promise<Metadata> {
   const locale = asLocale((await params).locale);
@@ -45,6 +43,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
             "@type": "Person",
             name: site.founder,
             jobTitle: p.founderRole,
+            image: absoluteUrl("/images/about/daniel-leka.webp"),
             worksFor: { "@id": orgId() },
           },
         }}
@@ -59,42 +58,57 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
 
       {/* Founder */}
       <section className="py-16 sm:py-24" aria-labelledby="founder-title">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
-          <Reveal>
-            <SpotlightCard tilt className="glass relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-[2rem]">
-              {hasPhoto ? (
-                <Image src={FOUNDER_PHOTO} alt={`${site.founder} — ${p.founderRole}`} fill sizes="(min-width:1024px) 420px, 90vw" className="object-cover" />
-              ) : (
-                <div className="absolute inset-0 flex items-center justify-center bg-[#05070e] pb-24">
-                  <div aria-hidden="true" className="bg-grid absolute inset-0" />
-                  <div className="relative w-full px-2">
-                    <BrandLogo alt={`${site.name} logo`} sizes="(min-width: 1024px) 420px, 90vw" />
-                  </div>
-                </div>
-              )}
-              <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/10 bg-ink/70 p-4 backdrop-blur-md">
-                <p className="font-display text-xl font-semibold">{site.founder}</p>
-                <p className="text-sm text-steel">{p.founderRole}</p>
+        <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[0.95fr_1.05fr] lg:px-8">
+          <Reveal className="relative mx-auto w-full max-w-[460px]">
+            <div aria-hidden="true" className="absolute -inset-6 rounded-[3rem] bg-gradient-to-br from-[#386bff]/45 via-transparent to-[#8757ff]/45 blur-3xl" />
+            <div aria-hidden="true" className="absolute -right-3 -top-3 h-24 w-24 rounded-tr-[2.2rem] border-r-2 border-t-2 border-[#8757ff]/70" />
+            <div aria-hidden="true" className="absolute -bottom-3 -left-3 h-24 w-24 rounded-bl-[2.2rem] border-b-2 border-l-2 border-[#386bff]/70" />
+            <div className="relative overflow-hidden rounded-[2.2rem] p-1.5 [background:linear-gradient(140deg,rgba(56,107,255,0.7),rgba(255,255,255,0.08)_45%,rgba(135,87,255,0.7))]">
+              {/* Art direction: square crop on phones, full 4:5 portrait from 640px */}
+              <picture>
+                <source media="(min-width: 640px)" type="image/avif" srcSet={`${photo}-sm.avif 800w, ${photo}.avif 1600w`} sizes="460px" />
+                <source media="(min-width: 640px)" type="image/webp" srcSet={`${photo}-sm.webp 800w, ${photo}.webp 1600w`} sizes="460px" />
+                <source type="image/avif" srcSet={`${photoSq}-sm.avif 600w, ${photoSq}.avif 1200w`} sizes="90vw" />
+                <source type="image/webp" srcSet={`${photoSq}-sm.webp 600w, ${photoSq}.webp 1200w`} sizes="90vw" />
+                <img
+                  src={`${photo}-sm.webp`}
+                  width={800}
+                  height={994}
+                  alt={p.photoAlt}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="block aspect-square h-auto w-full rounded-[1.8rem] object-cover sm:aspect-[4/5]"
+                />
+              </picture>
+            </div>
+            <div className="glass-strong absolute -bottom-6 left-6 right-6 flex items-center gap-3 rounded-2xl px-5 py-4">
+              <LogoMark size={30} />
+              <div>
+                <p className="font-display text-lg font-semibold leading-tight">{site.founder}</p>
+                <p className="text-sm text-[#b9c8ff]">{p.founderRole} · {site.name}</p>
               </div>
-            </SpotlightCard>
+            </div>
           </Reveal>
-          <div>
+          <div className="pt-6 lg:pt-0">
             <Reveal>
-              <p className="eyebrow">Founder</p>
-              <h2 id="founder-title" className="mt-4 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-                {site.founder}
-              </h2>
-              <p className="mt-2 text-lg text-gradient-static">{p.founderRole}</p>
+              <p className="eyebrow">Founder & Director</p>
+              <h2 id="founder-title" className="mt-4 font-display text-4xl font-semibold tracking-tight sm:text-5xl">{site.founder}</h2>
+              <p className="mt-2 text-lg text-gradient-static">{p.founderRole}, {site.name}</p>
             </Reveal>
             {p.founderText.map((para, i) => (
-              <Reveal key={i} delay={0.08 * (i + 1)}>
+              <Reveal key={i} delay={0.06 * (i + 1)}>
                 <p className="mt-6 text-lg leading-relaxed text-steel">{para}</p>
               </Reveal>
             ))}
-            <Reveal delay={0.25}>
-              <Link href={`/${locale}/contact`} className="btn btn-primary mt-9">
-                {t.cta.start} <ArrowRight className="arrow" />
-              </Link>
+            <Reveal delay={0.2}>
+              <h3 className="mt-10 font-display text-xl font-semibold">{p.approachTitle}</h3>
+              {p.approach.map((para, i) => (
+                <p key={i} className="mt-3 leading-relaxed text-steel">{para}</p>
+              ))}
+              <div className="mt-9 flex flex-wrap gap-3">
+                <Link href={`/${locale}/contact`} className="btn btn-primary">{t.cta.contactTeam} <ArrowRight className="arrow" /></Link>
+                <Link href={`/${locale}/portfolio`} className="btn btn-ghost">{t.cta.exploreWork}</Link>
+              </div>
             </Reveal>
           </div>
         </div>
@@ -133,6 +147,14 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
         </div>
       </section>
 
+      {/* Project method */}
+      <section className="border-y border-white/[0.07] bg-ink-2/40 py-20 sm:py-28" aria-labelledby="method-title">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading eyebrow={p.methodEyebrow} title={p.methodTitle} id="method-title" />
+          <ProcessSteps steps={p.method} />
+        </div>
+      </section>
+
       {/* Values */}
       <section className="pb-20 sm:pb-28" aria-labelledby="values-title">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -164,7 +186,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
         </div>
       </section>
 
-      <CTASection title={pages[locale].home.finalTitle} text={pages[locale].home.finalText} locale={locale} primary={t.cta.start} whatsapp={t.cta.whatsapp} />
+      <CTASection title={p.inviteTitle} text={p.inviteText} locale={locale} primary={t.cta.start} whatsapp={t.cta.whatsapp} />
     </>
   );
 }

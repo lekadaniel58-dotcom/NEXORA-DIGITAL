@@ -20,6 +20,8 @@ export function Footer({ locale, t }: { locale: Locale; t: UIDict }) {
     { href: "/about", label: t.nav.about },
     { href: "/blog", label: t.nav.blog },
     { href: "/contact", label: t.nav.contact },
+    { href: "/quote-calculator", label: t.cta.calculator },
+    { href: "/seo-audit", label: t.cta.seoAudit },
   ];
   return (
     <footer className="relative overflow-hidden border-t border-white/[0.07] bg-ink-2/60">
