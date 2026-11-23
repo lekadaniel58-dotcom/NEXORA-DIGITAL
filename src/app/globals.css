@@ -108,13 +108,11 @@ body {
   background: linear-gradient(160deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.02));
   border: 1px solid rgb(255 255 255 / 0.09);
   backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
 }
 .glass-strong {
   background: rgb(10 13 22 / 0.72);
   border: 1px solid rgb(255 255 255 / 0.1);
   backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
 }
 
 /* Spotlight card: a glow follows the pointer (set by SpotlightCard). */
@@ -195,15 +193,6 @@ body {
 .btn:hover .arrow { transform: translateX(4px); }
 
 /* ---------- Hero helpers ---------- */
-.hero-orb {
-  background:
-    radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.55), transparent 18%),
-    radial-gradient(circle at 50% 50%, #5b6bff 0%, #6a4bff 30%, rgb(56 107 255 / 0.25) 55%, transparent 70%);
-  filter: blur(2px);
-  animation: orb-float 9s ease-in-out infinite;
-}
-@keyframes orb-float { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(0,-14px,0) scale(1.03); } }
-
 .fade-up { animation: fade-up 0.9s var(--ease-out-expo) both; }
 .fade-up-1 { animation-delay: 0.08s; }
 .fade-up-2 { animation-delay: 0.18s; }
@@ -263,6 +252,17 @@ body {
 select.field { appearance: none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23a5a9b5' stroke-width='1.6'><path d='M1 1l5 5 5-5'/></svg>"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; }
 select.field option { background: #0c1019; color: #fff; }
 
+}
+
+/* Soft rectangular edges for media on their own dark background (logo, logo animation):
+   the official artwork is untouched, only its outer border fades into the page. */
+.soft-edges {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fx, 10%), #000 calc(100% - var(--fx, 10%)), transparent),
+    linear-gradient(to bottom, transparent, #000 var(--fy, 10%), #000 calc(100% - var(--fy, 10%)), transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 var(--fx, 10%), #000 calc(100% - var(--fx, 10%)), transparent),
+    linear-gradient(to bottom, transparent, #000 var(--fy, 10%), #000 calc(100% - var(--fy, 10%)), transparent);
+  mask-composite: intersect;
 }
 
 details > summary { list-style: none; }

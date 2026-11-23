@@ -1,29 +1,58 @@
-import { brand } from "@/config/brand";
+import { brand, asset } from "@/config/brand";
+import { Picture } from "@/components/ui/Picture";
 
-/** LEKAVOX DIGITAL symbol: a diamond frame with an "LV" monogram (readable down to 16px). */
+/**
+ * Official LEKAVOX DIGITAL symbol (LV), from the supplied logo file.
+ * The artwork sits on its own dark background: `mix-blend-mode: lighten`
+ * lets that background merge with the site's dark surfaces without editing the image.
+ */
 export function LogoMark({ size = 36, className = "" }: { size?: number; className?: string }) {
+  const h = size;
+  const w = Math.round((size * 1020) / 714);
+  const m = asset(brand.logo.mark);
   return (
-    <svg viewBox="0 0 64 64" width={size} height={size} className={className} aria-hidden="true">
-      <defs>
-        <linearGradient id="lv-g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#386BFF" />
-          <stop offset="1" stopColor="#8757FF" />
-        </linearGradient>
-      </defs>
-      <path d="M32 4 60 32 32 60 4 32Z" fill="rgba(56,107,255,0.1)" stroke="url(#lv-g)" strokeWidth="3.2" strokeLinejoin="round" />
-      <path d="M21 21v21h9" fill="none" stroke="#fff" strokeWidth="4.8" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M30 21l7 21 7-21" fill="none" stroke="url(#lv-g)" strokeWidth="4.8" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
+    <picture className={`inline-block shrink-0 ${className}`} aria-hidden="true">
+      <source type="image/avif" srcSet={`${m}-64.avif 1x, ${m}-128.avif 2x`} />
+      <img src={`${m}-64.webp`} srcSet={`${m}-64.webp 1x, ${m}-128.webp 2x`} width={w} height={h} alt="" decoding="async" className="soft-edges block mix-blend-lighten [--fx:5%] [--fy:6%]" style={{ width: w, height: h }} />
+    </picture>
   );
 }
 
+/** Header/navigation lockup: official symbol + brand name as live text (accessible, crisp at small sizes). */
 export function Logo({ className = "" }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <LogoMark size={34} />
+    <span className={`inline-flex items-center gap-2 ${className}`}>
+      <LogoMark size={38} />
       <span className="font-display text-[1.02rem] font-semibold leading-none tracking-[0.18em]">
         {brand.wordmark.primary} <span className="font-normal text-steel">{brand.wordmark.secondary}</span>
       </span>
     </span>
+  );
+}
+
+/** Full official logo (symbol + wordmark) for larger placements (footer, About, hero end frame). */
+export function BrandLogo({
+  className = "",
+  sizes = "320px",
+  priority = false,
+  alt = `${brand.name} logo`,
+  edges = "[--fx:7%] [--fy:6%]",
+}: {
+  className?: string;
+  sizes?: string;
+  priority?: boolean;
+  alt?: string;
+  /** Tailwind custom properties controlling the soft-edge fade. */
+  edges?: string;
+}) {
+  return (
+    <Picture
+      src={brand.logo.full}
+      alt={alt}
+      sizes={sizes}
+      priority={priority}
+      className={`block ${className}`}
+      imgClassName={`soft-edges block h-auto w-full mix-blend-lighten ${edges}`}
+    />
   );
 }

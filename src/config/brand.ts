@@ -50,7 +50,30 @@ export const brand = {
   /** Optional public email, shown only when set. */
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
 
-  logo: { mark: "/logo.svg", favicon: "/icon.svg" },
+  /** Official logo assets (public/brand/). Originals are kept untouched in public/brand/original/. */
+  logo: {
+    /** Full logo (symbol + wordmark), responsive AVIF/WebP — use with <Picture>. */
+    full: "/brand/lekavox-logo",
+    /** Symbol only (LV), extracted from the official logo without altering it. */
+    symbol: "/brand/lekavox-symbol",
+    /** Small symbol for header/nav: `${mark}-64|128.avif|webp`. */
+    mark: "/brand/lekavox-mark",
+    /** JPEG of the full logo (Open Graph, structured data). */
+    jpg: "/brand/lekavox-logo-1200.jpg",
+    /** Square app icons (manifest). */
+    icon192: "/brand/lekavox-icon-192.png",
+    icon512: "/brand/lekavox-icon-512.png",
+    original: "/brand/original/lekavox-logo.jpg",
+  },
+  /** 8-second logo animation (public/brand/), muted, H.264 MP4 + VP9 WebM. */
+  intro: {
+    sources: {
+      "1080": { webm: "/brand/lekavox-intro-1080.webm", mp4: "/brand/lekavox-intro-1080.mp4" },
+      "720": { webm: "/brand/lekavox-intro-720.webm", mp4: "/brand/lekavox-intro-720.mp4" },
+    },
+    poster: "/brand/lekavox-intro-poster",
+    original: "/brand/original/lekavox-logo-animation.mp4",
+  },
 
   /** Social profiles: only non-empty ones are rendered and added to schema.org sameAs. */
   social,

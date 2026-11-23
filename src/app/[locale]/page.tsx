@@ -1,10 +1,10 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { HeroVisual } from "@/components/three/HeroVisual";
+import { BrandIntro } from "@/components/brand/BrandIntro";
 import { Reveal } from "@/components/ui/Reveal";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { Picture } from "@/components/ui/Picture";
-import { LogoMark } from "@/components/ui/Logo";
+import { LogoMark, BrandLogo } from "@/components/ui/Logo";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { FAQ } from "@/components/sections/FAQ";
@@ -57,10 +57,19 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <section className="noise relative flex min-h-[100svh] items-center overflow-hidden pb-24 pt-28" aria-labelledby="hero-title">
         <div aria-hidden="true" className="bg-grid pointer-events-none absolute inset-0" />
         <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-1/4 h-[520px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(56,107,255,0.22),transparent)] blur-2xl" />
-        <HeroVisual />
+        {/* Official 8 s logo animation → static logo (top on mobile/tablet, right side on desktop) */}
+        <div
+          className="pointer-events-none absolute left-1/2 top-[84px] w-full max-w-[720px] -translate-x-1/2 [--fx:16%] [--fy:9%] lg:left-auto lg:right-[-5%] lg:top-1/2 lg:w-[54%] lg:max-w-[960px] lg:-translate-x-0 lg:-translate-y-1/2"
+        >
+          <BrandIntro posterAlt={`${brand.name} — ${brand.payoff}`}>
+            <div className="flex h-full items-center">
+              <BrandLogo alt="" sizes="(min-width: 1024px) 54vw, 100vw" className="w-full" edges="[--fx:16%] [--fy:9%]" />
+            </div>
+          </BrandIntro>
+        </div>
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ink" />
         <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl pt-40 md:pt-0">
+          <div className="max-w-3xl pt-[calc(min(56.25vw,405px)-8px)] lg:pt-0">
             <p className="fade-up flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] text-[#b7c4ff]">
               <LogoMark size={22} /> <span className="hidden sm:inline">{brand.name} ·</span> {p.eyebrow}
             </p>

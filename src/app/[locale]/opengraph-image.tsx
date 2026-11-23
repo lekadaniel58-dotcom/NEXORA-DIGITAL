@@ -1,4 +1,6 @@
 import { ImageResponse } from "next/og";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { locales } from "@/lib/i18n";
 import { brand } from "@/config/brand";
 
@@ -10,60 +12,22 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
+/** Social preview: the official LEKAVOX DIGITAL logo on its own background, with the payoff. */
 export default async function OgImage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  const logo = readFileSync(path.join(process.cwd(), "public", brand.logo.jpg));
+  const src = `data:image/jpeg;base64,${logo.toString("base64")}`;
   const sub =
     locale === "it"
-      ? "Sviluppo web · Automazione aziendale · Intelligenza artificiale · SEO"
-      : "Web Development · Business Automation · Artificial Intelligence · SEO";
+      ? "Sviluppo web · Automazione · Intelligenza artificiale · SEO"
+      : "Web Development · Automation · Artificial Intelligence · SEO";
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          padding: 72,
-          background: "radial-gradient(circle at 80% 38%, #3b2a8f 0%, #141a3a 30%, #07090F 62%)",
-          color: "#fff",
-          fontFamily: "sans-serif",
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <svg width="76" height="76" viewBox="0 0 64 64">
-            <path d="M32 4 60 32 32 60 4 32Z" fill="rgba(56,107,255,0.12)" stroke="#6a5cff" strokeWidth="3.2" strokeLinejoin="round" />
-            <path d="M21 21v21h9" fill="none" stroke="#fff" strokeWidth="4.8" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M30 21l7 21 7-21" fill="none" stroke="#8f7bff" strokeWidth="4.8" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-          <div style={{ display: "flex", fontSize: 34, letterSpacing: 8, fontWeight: 700 }}>
-            {brand.wordmark.primary}
-            <span style={{ color: "#A5A9B5", marginLeft: 14, fontWeight: 400 }}>{brand.wordmark.secondary}</span>
-          </div>
-        </div>
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 76, fontWeight: 800, lineHeight: 1.02, letterSpacing: -2, textTransform: "uppercase" }}>We build the</div>
-          <div
-            style={{
-              fontSize: 76,
-              fontWeight: 800,
-              lineHeight: 1.02,
-              letterSpacing: -2,
-              textTransform: "uppercase",
-              backgroundImage: "linear-gradient(90deg, #9db3ff, #8757FF)",
-              backgroundClip: "text",
-              color: "transparent",
-            }}
-          >
-            future of digital.
-          </div>
-          <div style={{ marginTop: 26, fontSize: 28, color: "#A5A9B5" }}>{sub}</div>
-        </div>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <div style={{ display: "flex", height: 6, width: 260, borderRadius: 6, backgroundImage: "linear-gradient(90deg, #386BFF, #8757FF)" }} />
-          <div style={{ display: "flex", fontSize: 26, color: "#c9d3ff", letterSpacing: 1 }}>{brand.payoff}</div>
-        </div>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", alignItems: "center", background: "#05070e", fontFamily: "sans-serif" }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} width={960} height={536} alt="" style={{ marginTop: -14 }} />
+        <div style={{ display: "flex", marginTop: -36, fontSize: 30, letterSpacing: 4, color: "#c9d3ff", textTransform: "uppercase" }}>{brand.payoff}</div>
+        <div style={{ display: "flex", marginTop: 14, fontSize: 22, color: "#A5A9B5" }}>{sub}</div>
       </div>
     ),
     size,
