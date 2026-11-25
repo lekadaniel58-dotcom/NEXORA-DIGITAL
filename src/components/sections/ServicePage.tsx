@@ -55,7 +55,7 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
           <Link href={`/${locale}/contact`} className="btn btn-primary">
             {t.cta[x.cta]} <ArrowRight className="arrow" />
           </Link>
-          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+          <a href={whatsappLink(locale)} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
             <WhatsApp className="text-[#25d366]" /> {t.cta.whatsappShort}
           </a>
         </div>

@@ -31,7 +31,7 @@ export default async function SeoAuditPage({ params }: PageProps<"/[locale]/seo-
       />
       <section className="pb-24">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[1.3fr_1fr] lg:px-8">
-          <SeoAuditForm t={a.form} f={t.form} locale={locale} whatsappHref={whatsappLink()} />
+          <SeoAuditForm t={a.form} f={t.form} locale={locale} whatsappHref={whatsappLink(locale)} />
           <aside className="space-y-5">
             <Reveal>
               <BrowserFrame>

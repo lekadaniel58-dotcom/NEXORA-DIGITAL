@@ -31,7 +31,7 @@ export function CTASection({
             <Link href={`/${locale}/contact`} className="btn btn-primary w-full sm:w-auto">
               {primary} <ArrowRight className="arrow" />
             </Link>
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-wa w-full sm:w-auto">
+            <a href={whatsappLink(locale)} target="_blank" rel="noopener noreferrer" className="btn btn-wa w-full sm:w-auto">
               <WhatsApp /> {whatsapp}
             </a>
           </div>

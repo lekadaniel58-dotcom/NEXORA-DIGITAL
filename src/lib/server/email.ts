@@ -83,7 +83,7 @@ export async function sendLeadConfirmation(lead: LeadInput) {
   <div style="font-family:Arial,sans-serif;color:#0b0d14;max-width:600px;line-height:1.6">
     <p>${esc(greeting)}</p>
     <p>${body}</p>
-    <p>${wa} <a href="${whatsappLink()}">${esc(site.whatsappDisplay)}</a></p>
+    <p>${wa} <a href="${whatsappLink(lead.locale)}">${esc(site.whatsappDisplay)}</a></p>
     <p style="margin-top:24px">— ${esc(site.name)}<br><span style="color:#666;font-size:13px">${esc(brand.payoff)}</span></p>
   </div>`;
   await send({
@@ -91,7 +91,7 @@ export async function sendLeadConfirmation(lead: LeadInput) {
     to: [lead.email],
     subject,
     html,
-    text: `${greeting}\n\n${body.replace(/<[^>]+>/g, "")}\n\n${wa} ${whatsappLink()}\n\n— ${site.name}`,
+    text: `${greeting}\n\n${body.replace(/<[^>]+>/g, "")}\n\n${wa} ${whatsappLink(lead.locale)}\n\n— ${site.name}`,
   });
 }
 
