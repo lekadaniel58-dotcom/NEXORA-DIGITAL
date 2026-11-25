@@ -6,12 +6,12 @@ const en = {
     metaTitle: `${brand.name} — Web Development, Business Automation & AI Agency`,
     metaDescription:
       "International digital agency for web development, business process automation and AI solutions: custom websites, AI chatbots and digital transformation.",
-    eyebrow: "International Digital Agency",
-    h1a: "We build the",
-    h1b: "future of digital.",
+    eyebrow: "Web · Automation · AI",
+    h1a: "Websites, automation & AI",
+    h1b: "that win you clients.",
     subtitle:
-      "From intelligent websites to advanced business automation and AI-powered solutions. We transform ambitious ideas into digital experiences that drive business growth.",
-    trust: ["Custom-built, no generic templates", "Worldwide · English & Italian", "Reply on WhatsApp"],
+      "We build fast websites that convert, automate repetitive work and bring artificial intelligence into your business. One point of contact, from the first call to launch.",
+    trust: ["You work directly with the founder", "English & Italian, remote-friendly", "Custom-built, no generic templates"],
     capabilities: [
       "Web Development",
       "E-commerce",
@@ -122,7 +122,7 @@ const en = {
     faqTitle: "Questions companies ask us",
     faqs: [
       { q: "What kind of companies do you work with?", a: "We work with businesses of every size, from startups and professionals to established companies, in any country. What matters is a clear goal that technology can help achieve." },
-      { q: "Do you work remotely with international clients?", a: `Yes. ${brand.name} is an international agency: we collaborate remotely through video calls, shared documents and messaging, in English and Italian.` },
+      { q: "Do you work remotely with international clients?", a: "Yes. We work remotely with companies in Italy and abroad through video calls, shared documents and messaging, in English and Italian." },
       { q: "How do we start a project?", a: "Fill in the quote form or message us on WhatsApp. We'll schedule a short call to understand your needs and then send a written proposal with scope, timeline and investment." },
       { q: "Can you combine a website with automation and AI?", a: "Absolutely, and it's where we create the most value. For example: a website whose enquiries are automatically qualified, routed to your CRM and answered by an AI assistant." },
       { q: "Do you provide support after launch?", a: "Yes. We offer ongoing maintenance, monitoring, improvements and new features so your digital tools keep performing." },
@@ -242,12 +242,12 @@ const it: PagesDict = {
     metaTitle: `${brand.name} — Agenzia di Sviluppo Web, Automazione e AI`,
     metaDescription:
       "Agenzia digitale internazionale: realizzazione siti web, automazione dei processi aziendali, chatbot AI e soluzioni di intelligenza artificiale.",
-    eyebrow: "Agenzia digitale internazionale",
-    h1a: "Costruiamo il futuro",
-    h1b: "del digitale.",
+    eyebrow: "Web · Automazione · AI",
+    h1a: "Siti web, automazioni e AI",
+    h1b: "che portano clienti.",
     subtitle:
-      "Dai siti web intelligenti all'automazione aziendale avanzata, fino alle soluzioni basate sull'intelligenza artificiale. Trasformiamo idee ambiziose in esperienze digitali che fanno crescere il business.",
-    trust: ["Su misura, nessun template generico", "Clienti in tutto il mondo · Italiano e inglese", "Risposta su WhatsApp"],
+      "Realizziamo siti veloci che convertono, automatizziamo il lavoro ripetitivo e portiamo l'intelligenza artificiale nella tua azienda. Un unico referente, dalla prima call al lancio.",
+    trust: ["Parli direttamente con il fondatore", "Italiano e inglese, anche da remoto", "Su misura, nessun template generico"],
     capabilities: [
       "Sviluppo Web",
       "E-commerce",
@@ -358,7 +358,7 @@ const it: PagesDict = {
     faqTitle: "Le domande che le aziende ci fanno",
     faqs: [
       { q: "Con che tipo di aziende lavorate?", a: "Lavoriamo con aziende di ogni dimensione, da startup e professionisti a imprese strutturate, in qualsiasi paese. Ciò che conta è un obiettivo chiaro che la tecnologia può aiutare a raggiungere." },
-      { q: "Lavorate da remoto con clienti internazionali?", a: `Sì. ${brand.name} è un'agenzia internazionale: collaboriamo da remoto tramite videochiamate, documenti condivisi e messaggistica, in italiano e in inglese.` },
+      { q: "Lavorate da remoto con clienti internazionali?", a: "Sì. Lavoriamo da remoto con aziende in Italia e all'estero tramite videochiamate, documenti condivisi e messaggistica, in italiano e in inglese." },
       { q: "Come si avvia un progetto?", a: "Compila il modulo di preventivo o scrivici su WhatsApp. Fisseremo una breve call per capire le tue esigenze e ti invieremo una proposta scritta con perimetro, tempistiche e investimento." },
       { q: "Potete unire sito web, automazione e AI?", a: "Certamente, ed è lì che creiamo più valore. Ad esempio: un sito le cui richieste vengono qualificate automaticamente, inviate al CRM e gestite da un assistente AI." },
       { q: "Offrite assistenza dopo il lancio?", a: "Sì. Offriamo manutenzione, monitoraggio, miglioramenti e nuove funzionalità perché i tuoi strumenti digitali continuino a rendere." },

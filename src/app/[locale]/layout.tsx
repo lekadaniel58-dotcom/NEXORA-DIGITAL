@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import "../globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 import { AssistantLauncher } from "@/components/assistant/AssistantLauncher";
 import { tools } from "@/content/tools";
 import { ConsentManager, consentDefaultsScript } from "@/components/consent/ConsentManager";
@@ -76,8 +75,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           {children}
         </main>
         <Footer locale={locale} t={t} />
-        <WhatsAppFloat label={t.cta.whatsapp} />
-        <AssistantLauncher locale={locale} t={tools[locale].assistant} whatsappHref={whatsappLink()} />
+        <AssistantLauncher locale={locale} t={tools[locale].assistant} whatsappHref={whatsappLink()} whatsappLabel={t.cta.whatsapp} menuLabel={locale === "it" ? "Contattaci" : "Contact us"} />
         <ConsentManager t={t.consent} locale={locale} />
       </body>
     </html>
