@@ -13,7 +13,6 @@ export const site = {
   url: brand.url,
   whatsappNumber: brand.whatsapp.number,
   whatsappDisplay: brand.whatsapp.display,
-  whatsappMessage: brand.whatsapp.message,
   publicEmail: brand.email,
   legal: brand.legal,
   colors: brand.colors,

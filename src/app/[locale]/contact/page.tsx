@@ -34,7 +34,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
       <section className="pb-24">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[1.5fr_1fr] lg:px-8">
           <Reveal className="relative">
-            <ContactForm t={t.form} locale={locale} whatsappHref={whatsappLink()} />
+            <ContactForm t={t.form} locale={locale} whatsappHref={whatsappLink(locale)} />
           </Reveal>
           <aside className="space-y-4">
             <Reveal>
@@ -47,7 +47,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
                 <WhatsApp className="h-9 w-9 text-[#25d366]" />
                 <h2 className="mt-4 font-display text-xl font-semibold">{p.whatsappTitle}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-steel">{p.whatsappText}</p>
-                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-wa mt-6 w-full">
+                <a href={whatsappLink(locale)} target="_blank" rel="noopener noreferrer" className="btn btn-wa mt-6 w-full">
                   <WhatsApp /> {site.whatsappDisplay}
                 </a>
               </div>

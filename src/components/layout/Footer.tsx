@@ -46,7 +46,7 @@ export function Footer({ locale, t }: { locale: Locale; t: UIDict }) {
               </ul>
             )}
             <div className="mt-6 flex flex-wrap gap-3">
-              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-wa !min-h-0 !px-4 !py-2.5 !text-sm">
+              <a href={whatsappLink(locale)} target="_blank" rel="noopener noreferrer" className="btn btn-wa !min-h-0 !px-4 !py-2.5 !text-sm">
                 <WhatsApp className="h-4 w-4" /> {site.whatsappDisplay}
               </a>
               {site.publicEmail && (

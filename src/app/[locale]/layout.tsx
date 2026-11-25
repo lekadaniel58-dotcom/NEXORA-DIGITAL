@@ -70,12 +70,12 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         </a>
         <JsonLd data={organizationSchema()} />
         <JsonLd data={websiteSchema(locale)} />
-        <Header locale={locale} t={t} whatsappHref={whatsappLink()} />
+        <Header locale={locale} t={t} whatsappHref={whatsappLink(locale)} />
         <main id="main" tabIndex={-1} className="outline-none">
           {children}
         </main>
         <Footer locale={locale} t={t} />
-        <AssistantLauncher locale={locale} t={tools[locale].assistant} whatsappHref={whatsappLink()} whatsappLabel={t.cta.whatsapp} menuLabel={locale === "it" ? "Contattaci" : "Contact us"} />
+        <AssistantLauncher locale={locale} t={tools[locale].assistant} whatsappHref={whatsappLink(locale)} whatsappLabel={t.cta.whatsapp} menuLabel={locale === "it" ? "Contattaci" : "Contact us"} />
         <ConsentManager t={t.consent} locale={locale} />
       </body>
     </html>

@@ -44,7 +44,11 @@ export const brand = {
   whatsapp: {
     number: "+393883231455",
     display: "+39 388 323 1455",
-    message: "Hello LEKAVOX DIGITAL, I'm interested in your digital services. I'd like to discuss a project.",
+    /** Pre-filled WhatsApp message, in the language of the page the visitor is on. */
+    messages: {
+      en: "Hello LEKAVOX DIGITAL, I'm interested in your digital services. I'd like to discuss a project.",
+      it: "Buongiorno LEKAVOX DIGITAL, vorrei informazioni sui vostri servizi digitali e parlarvi di un progetto.",
+    },
   },
 
   /** Optional public email, shown only when set. */
@@ -91,6 +95,7 @@ export const brand = {
 export const socialLinks = () =>
   (Object.entries(brand.social) as [keyof typeof social, string][]).filter(([, url]) => url);
 
-export function whatsappLink(message: string = brand.whatsapp.message): string {
+/** WhatsApp chat link with the pre-filled message in the given site language ("en" or "it"). */
+export function whatsappLink(lang: "en" | "it" = "en", message: string = brand.whatsapp.messages[lang]): string {
   return `https://wa.me/${brand.whatsapp.number.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;
 }
