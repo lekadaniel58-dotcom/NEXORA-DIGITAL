@@ -110,7 +110,7 @@ export function ConsentManager({ t, locale }: { t: UIDict["consent"]; locale: Lo
         <h2 id="consent-title" className="font-display text-lg font-semibold">{t.title}</h2>
         <p className="mt-2 text-sm leading-relaxed text-steel">
           {t.text}{" "}
-          <Link href={`/${locale}/cookie-policy`} className="text-[#9db3ff] underline underline-offset-2">
+          <Link href={`/${locale}/cookie-policy`} className="text-link-soft underline underline-offset-2">
             {t.policy}
           </Link>
         </p>
@@ -121,7 +121,7 @@ export function ConsentManager({ t, locale }: { t: UIDict["consent"]; locale: Lo
                 <p className="text-sm font-semibold">{t.necessary}</p>
                 <p className="text-xs text-steel">{t.necessaryDesc}</p>
               </div>
-              <span className="shrink-0 text-xs font-semibold text-[#9db3ff]">{t.alwaysOn}</span>
+              <span className="shrink-0 text-xs font-semibold text-link-soft">{t.alwaysOn}</span>
             </div>
             <label className="flex cursor-pointer items-start justify-between gap-4 rounded-xl border border-white/10 p-3">
               <span>
@@ -132,7 +132,7 @@ export function ConsentManager({ t, locale }: { t: UIDict["consent"]; locale: Lo
                 type="checkbox"
                 checked={analytics}
                 onChange={(e) => setAnalytics(e.target.checked)}
-                className="mt-1 h-5 w-5 shrink-0 accent-[#386bff]"
+                className="mt-1 h-5 w-5 shrink-0 accent-electric"
               />
             </label>
           </div>

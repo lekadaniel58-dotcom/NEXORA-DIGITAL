@@ -60,8 +60,8 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
       <section className="py-16 sm:py-24" aria-labelledby="founder-title">
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[0.95fr_1.05fr] lg:px-8">
           <Reveal className="relative mx-auto w-full max-w-[460px]">
-            <div aria-hidden="true" className="absolute -right-3 -top-3 h-24 w-24 rounded-tr-[2.2rem] border-r-2 border-t-2 border-[#8757ff]/70" />
-            <div aria-hidden="true" className="absolute -bottom-3 -left-3 h-24 w-24 rounded-bl-[2.2rem] border-b-2 border-l-2 border-[#386bff]/70" />
+            <div aria-hidden="true" className="absolute -right-3 -top-3 h-24 w-24 rounded-tr-[2.2rem] border-r-2 border-t-2 border-violet/70" />
+            <div aria-hidden="true" className="absolute -bottom-3 -left-3 h-24 w-24 rounded-bl-[2.2rem] border-b-2 border-l-2 border-electric/70" />
             <div className="relative overflow-hidden rounded-[2.2rem] p-1.5 [background:linear-gradient(140deg,rgba(56,107,255,0.23),rgba(255,255,255,0.08)_45%,rgba(135,87,255,0.23))]">
               {/* Art direction: square crop on phones, full 4:5 portrait from 640px */}
               <picture>
@@ -84,7 +84,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
               <LogoMark size={30} />
               <div>
                 <p className="font-display text-lg font-semibold leading-tight">{site.founder}</p>
-                <p className="text-sm text-[#b9c8ff]">{p.founderRole} · {site.name}</p>
+                <p className="text-sm text-link">{p.founderRole} · {site.name}</p>
               </div>
             </div>
           </Reveal>
@@ -174,7 +174,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
           </div>
           <div className="mt-16 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {serviceSlugs.map((slug) => (
-              <Link key={slug} href={`/${locale}/${slug}`} className="group glass flex items-center justify-between rounded-2xl px-5 py-4 text-sm font-semibold transition-colors hover:border-[#386bff]/50">
+              <Link key={slug} href={`/${locale}/${slug}`} className="group glass flex items-center justify-between rounded-2xl px-5 py-4 text-sm font-semibold transition-colors hover:border-electric/50">
                 {services[locale][slug].name}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>

@@ -7,6 +7,7 @@ import { BUDGET_OPTIONS, SERVICE_OPTIONS, normalizeLead, validateLead, type Fiel
 import type { UIDict } from "@/content/ui";
 import { ui } from "@/content/ui";
 import { MIN_FILL_TIME_MS } from "@/lib/validation";
+import { Picture } from "@/components/ui/Picture";
 import { providerConfigured, sendViaProvider } from "@/lib/form-provider";
 import type { Locale } from "@/lib/i18n";
 import { ArrowRight, Check, WhatsApp } from "@/components/ui/Icons";
@@ -20,6 +21,7 @@ type Status = "idle" | "sending" | "success" | "error";
 export function ContactForm({ t, locale, whatsappHref, defaultService }: { t: UIDict["form"]; locale: Locale; whatsappHref: string; defaultService?: string }) {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [firstName, setFirstName] = useState("");
   const [message, setMessage] = useState("");
   const [confirmation, setConfirmation] = useState(false);
   const startedAt = useRef<number>(0);
@@ -58,11 +60,13 @@ export function ContactForm({ t, locale, whatsappHref, defaultService }: { t: UI
       formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
-    // Minimum fill time (anti-bot), enforced client-side on static hosting.
-    if (Date.now() - startedAt.current < MIN_FILL_TIME_MS) {
-      setStatus("error");
-      setMessage(t.errorGeneric);
-      return;
+    // Minimum fill time (anti-bot). A real person who autofills and submits quickly is not
+    // shown an error: we simply wait out the remaining time while showing "sending".
+    const remaining = MIN_FILL_TIME_MS - (Date.now() - startedAt.current);
+    if (remaining > 0) {
+      setStatus("sending");
+      setMessage("");
+      await new Promise((r) => setTimeout(r, remaining));
     }
     if (providerConfigured || STATIC_HOSTING) {
       setStatus("sending");
@@ -73,6 +77,7 @@ export function ContactForm({ t, locale, whatsappHref, defaultService }: { t: UI
         String(fd.get("website") || ""),
       );
       if (result.ok) {
+        setFirstName(lead.fullName.trim().split(/\s+/)[0] || "");
         setStatus("success");
         setConfirmation(false);
         formRef.current?.reset();
@@ -98,6 +103,7 @@ export function ContactForm({ t, locale, whatsappHref, defaultService }: { t: UI
       });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; fields?: FieldErrors; confirmation?: boolean };
       if (res.ok && data.ok) {
+        setFirstName(lead.fullName.trim().split(/\s+/)[0] || "");
         setStatus("success");
         setConfirmation(Boolean(data.confirmation));
         formRef.current?.reset();
@@ -124,11 +130,15 @@ export function ContactForm({ t, locale, whatsappHref, defaultService }: { t: UI
   if (status === "success") {
     return (
       <div ref={statusRef} tabIndex={-1} role="status" className="glass rounded-3xl p-8 text-center outline-none sm:p-12">
-        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[#386bff] to-[#8757ff]">
+        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-electric to-violet">
           <Check className="h-8 w-8" />
         </span>
-        <h2 className="mt-6 font-display text-2xl font-semibold">{t.successTitle}</h2>
+        <h2 className="mt-6 font-display text-2xl font-semibold">{firstName ? t.successThanks.replace("{name}", firstName) : t.successTitle}</h2>
         <p className="mx-auto mt-3 max-w-md text-steel">{confirmation ? t.successText : t.successNoEmail}</p>
+        <p className="mx-auto mt-6 flex max-w-md items-center justify-center gap-3 text-left text-sm text-white/85">
+          <Picture src="/images/about/daniel-leka-square" className="shrink-0" alt="" sizes="40px" imgClassName="h-10 w-10 rounded-xl object-cover" />
+          {t.successFounder}
+        </p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <button
             type="button"
@@ -159,7 +169,7 @@ export function ContactForm({ t, locale, whatsappHref, defaultService }: { t: UI
   });
   const Label = ({ k, label, required = true }: { k: keyof LeadInput; label: string; required?: boolean }) => (
     <label htmlFor={`f-${k}`} className="mb-2 block text-sm font-medium text-white/90">
-      {label} {required ? <span aria-hidden="true" className="text-[#9db3ff]">*</span> : <span className="text-xs font-normal text-steel">({t.optional})</span>}
+      {label} {required ? <span aria-hidden="true" className="text-link-soft">*</span> : <span className="text-xs font-normal text-steel">({t.optional})</span>}
     </label>
   );
   const Err = ({ k }: { k: keyof LeadInput }) =>
@@ -192,12 +202,12 @@ export function ContactForm({ t, locale, whatsappHref, defaultService }: { t: UI
         </div>
         <div>
           <Label k="country" label={t.country} />
-          <input {...fieldProps("country")} className="field" type="text" autoComplete="country-name" required maxLength={80} />
+          <input {...fieldProps("country")} className="field" type="text" autoComplete="country-name" required maxLength={80} defaultValue={t.countryDefault || undefined} />
           <Err k="country" />
         </div>
         <div>
           <Label k="phone" label={t.phone} required={false} />
-          <input {...fieldProps("phone")} className="field" type="tel" autoComplete="tel" inputMode="tel" maxLength={30} placeholder="+1 555 000 0000" />
+          <input {...fieldProps("phone")} className="field" type="tel" autoComplete="tel" inputMode="tel" maxLength={30} placeholder={t.phonePlaceholder} />
           <Err k="phone" />
         </div>
         <div>
@@ -238,14 +248,14 @@ export function ContactForm({ t, locale, whatsappHref, defaultService }: { t: UI
               type="checkbox"
               name="consent"
               id="f-consent"
-              className="mt-0.5 h-5 w-5 shrink-0 accent-[#386bff]"
+              className="mt-0.5 h-5 w-5 shrink-0 accent-electric"
               aria-invalid={errors.consent ? true : undefined}
               aria-describedby={errors.consent ? "e-consent" : undefined}
               onChange={() => errors.consent && setErrors((p) => ({ ...p, consent: undefined }))}
             />
             <span>
               {privacyParts[0]}
-              <Link href={`/${locale}/privacy-policy`} className="text-[#9db3ff] underline underline-offset-2" target="_blank">
+              <Link href={`/${locale}/privacy-policy`} className="text-link-soft underline underline-offset-2" target="_blank">
                 {t.privacyLink}
               </Link>
               {privacyParts[1]}
@@ -264,7 +274,7 @@ export function ContactForm({ t, locale, whatsappHref, defaultService }: { t: UI
 
       <div id="form-status" role="alert" aria-live="assertive" className="min-h-[1.5rem]">
         {status === "error" && message && (
-          <p className="mt-6 rounded-xl border border-[#ff6b81]/40 bg-[#ff6b81]/10 px-4 py-3 text-sm text-[#ffb3be]">
+          <p className="mt-6 rounded-xl border border-error/40 bg-error/10 px-4 py-3 text-sm text-rose">
             {message}{" "}
             {(message === t.errorUnavailable || message === t.errorGeneric) && (
               <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="font-semibold underline">WhatsApp →</a>

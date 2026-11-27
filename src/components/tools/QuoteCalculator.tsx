@@ -40,7 +40,7 @@ export function QuoteCalculator({ t, f, locale, serviceNames }: { t: ToolsDict["
   const contactHref = `/${locale}/contact?service=${typeInfo.service}&budget=${budget !== "unsure" ? budget : est.budgetBand}&message=${encodeURIComponent(summary)}`;
 
   const card = (active: boolean) =>
-    `glass flex h-full cursor-pointer flex-col rounded-2xl p-4 text-left transition-colors ${active ? "!border-[#386bff] bg-[#386bff]/10" : "hover:border-white/25"}`;
+    `glass flex h-full cursor-pointer flex-col rounded-2xl p-4 text-left transition-colors ${active ? "!border-[#386bff] bg-electric/10" : "hover:border-white/25"}`;
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr]">
@@ -62,7 +62,7 @@ export function QuoteCalculator({ t, f, locale, serviceNames }: { t: ToolsDict["
           <div className="mt-4 grid gap-2 sm:grid-cols-2">
             {FEATURES.map((k) => (
               <label key={k} className={`${card(features.includes(k))} !flex-row items-center gap-3 !p-3.5`}>
-                <input type="checkbox" checked={features.includes(k)} onChange={() => toggle(k)} className="h-5 w-5 shrink-0 accent-[#386bff]" />
+                <input type="checkbox" checked={features.includes(k)} onChange={() => toggle(k)} className="h-5 w-5 shrink-0 accent-electric" />
                 <span className="text-sm">{t.features[k]}</span>
               </label>
             ))}
@@ -96,13 +96,13 @@ export function QuoteCalculator({ t, f, locale, serviceNames }: { t: ToolsDict["
           </p>
           <p className="mt-3 text-steel">{t.timeline}: <b className="text-white">{est.weeksMin}–{est.weeksMax} {t.weeks}</b></p>
           <ul className="mt-5 space-y-2 text-sm text-white/85">
-            <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 text-[#8757ff]" /> {t.types[type][0]} · {t.complexity[level][0]}</li>
-            {features.map((k) => <li key={k} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 text-[#8757ff]" /> {t.features[k]}</li>)}
+            <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 text-violet" /> {t.types[type][0]} · {t.complexity[level][0]}</li>
+            {features.map((k) => <li key={k} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 text-violet" /> {t.features[k]}</li>)}
           </ul>
           {fit && <p className="mt-5 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm">{fit}</p>}
           <p className="mt-5 text-xs leading-relaxed text-steel">{t.disclaimer}</p>
           <Link href={contactHref} className="btn btn-primary mt-6 w-full">{t.cta} <ArrowRight className="arrow" /></Link>
-          <Link href={`/${locale}${typeInfo.page}`} className="mt-4 block text-center text-sm text-[#b9c8ff] hover:text-white">
+          <Link href={`/${locale}${typeInfo.page}`} className="mt-4 block text-center text-sm text-link hover:text-white">
             {t.service}: {serviceNames[typeInfo.page.slice(1)]} →
           </Link>
         </div>

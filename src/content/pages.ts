@@ -192,6 +192,8 @@ const en = {
     whatsappText: "Message us on WhatsApp: it's the fastest way to start the conversation.",
     emailTitle: "Email",
     nextTitle: "What happens next",
+    founderNote: "Daniel reads every request personally and replies with the next step. No sales team in between.",
+    founderAlt: "Daniel Leka, founder of LEKAVOX DIGITAL",
     next: [
       "We review your request carefully.",
       "We reply to schedule a short discovery call.",
@@ -428,6 +430,8 @@ const it: PagesDict = {
     whatsappText: "Scrivici su WhatsApp: è il modo più rapido per iniziare la conversazione.",
     emailTitle: "Email",
     nextTitle: "Cosa succede dopo",
+    founderNote: "Daniel legge personalmente ogni richiesta e risponde con il passo successivo. Nessun commerciale in mezzo.",
+    founderAlt: "Daniel Leka, fondatore di LEKAVOX DIGITAL",
     next: [
       "Esaminiamo con attenzione la tua richiesta.",
       "Ti ricontattiamo per fissare una breve call conoscitiva.",

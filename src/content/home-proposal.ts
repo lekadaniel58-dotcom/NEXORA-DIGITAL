@@ -5,7 +5,8 @@ import { brand } from "@/config/brand";
 export interface HomeProposalDict {
   estimateBadge: string;
   estimateLink: string;
-  demos: { eyebrow: string; title: string; text: string; wantThis: string; open: string; playing: string };
+  founder: { role: string; line: string };
+  demos: { eyebrow: string; title: string; text: string; wantThis: string; open: string; playing: string; choose: string; tryHere: string; backToPreview: string; liveTitle: string };
   services: { eyebrow: string; title: string; text: string; forLabel: string };
   problems: { title: string };
   tools: {
@@ -23,12 +24,17 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
   en: {
     estimateBadge: "Free",
     estimateLink: "Estimate your project in 1 minute",
+    founder: { role: "Founder. Designs and builds every project.", line: "You talk to me, not to an account manager." },
     demos: {
+      choose: "Choose a demo",
+      tryHere: "Try it here",
+      backToPreview: "Back to the preview",
+      liveTitle: "{title}: live concept demo",
       eyebrow: "Live demos",
       title: "We don't just tell you. We show you.",
       text: "Six navigable concept projects: open them, click around, try them. Real client case studies will be published here as projects go live.",
       wantThis: "I want one like this",
-      open: "Try the demo",
+      open: "Open in a new tab",
       playing: "Recorded from the live demo",
     },
     services: {
@@ -53,17 +59,22 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
       title: `You work directly with ${brand.founder}.`,
       text: "No account managers in between: the person you talk to is the one who designs and builds your project.",
     },
-    final: { title: "Ready to start?", text: "Tell us about your project: you'll receive a written proposal with scope, timeline and investment." },
+    final: { title: "Tell me what you need to fix.", text: "Describe the project in a few lines. I'll read it myself and send you a written proposal with scope, timeline and investment." },
   },
   it: {
     estimateBadge: "Gratis",
     estimateLink: "Stima il costo del progetto in 1 minuto",
+    founder: { role: "Fondatore. Progetta e sviluppa ogni progetto.", line: "Parli con me, non con un account manager." },
     demos: {
+      choose: "Scegli una demo",
+      tryHere: "Provala qui",
+      backToPreview: "Torna all'anteprima",
+      liveTitle: "{title}: demo dimostrativa dal vivo",
       eyebrow: "Demo dal vivo",
       title: "Non te lo raccontiamo. Te lo mostriamo.",
       text: "Sei progetti dimostrativi navigabili: aprili, cliccali, provali. I casi studio dei clienti saranno pubblicati qui man mano che i progetti andranno online.",
       wantThis: "Voglio un progetto così",
-      open: "Prova la demo",
+      open: "Apri in una nuova scheda",
       playing: "Registrato dalla demo funzionante",
     },
     services: {
@@ -88,6 +99,6 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
       title: `Lavori direttamente con ${brand.founder}.`,
       text: "Nessun intermediario: la persona con cui parli è la stessa che progetta e realizza il tuo progetto.",
     },
-    final: { title: "Pronto a partire?", text: "Raccontaci il tuo progetto: riceverai una proposta scritta con perimetro, tempi e investimento." },
+    final: { title: "Dimmi cosa vuoi migliorare.", text: "Descrivi il progetto in poche righe. Lo leggo io e ti mando una proposta scritta con perimetro, tempi e investimento." },
   },
 };

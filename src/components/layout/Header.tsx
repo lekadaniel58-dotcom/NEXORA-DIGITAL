@@ -142,7 +142,7 @@ export function Header({ locale, t, whatsappHref }: { locale: Locale; t: UIDict;
             target="_blank"
             rel="noopener noreferrer"
             aria-label={t.cta.whatsapp}
-            className="hidden h-10 w-10 items-center justify-center rounded-full border border-[#25d366]/40 sm:flex bg-[#25d366]/10 text-[#25d366] transition-colors hover:bg-[#25d366] hover:text-[#04120a] xl:w-auto xl:gap-2 xl:px-4"
+            className="hidden h-10 w-10 items-center justify-center rounded-full border border-whatsapp/40 sm:flex bg-whatsapp/10 text-whatsapp transition-colors hover:bg-whatsapp hover:text-[#04120a] xl:w-auto xl:gap-2 xl:px-4"
           >
             <WhatsApp className="h-[18px] w-[18px]" />
             <span className="hidden text-sm font-semibold xl:inline">{t.cta.whatsappShort}</span>

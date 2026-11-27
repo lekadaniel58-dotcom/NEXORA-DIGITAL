@@ -76,7 +76,7 @@ export function AssistantPanel({ locale, t, whatsappHref, onClose }: { locale: L
   };
 
   const Action = ({ a }: { a: KBAction }) => {
-    const cls = "rounded-full border border-[#8757ff]/40 bg-[#8757ff]/10 px-3 py-1.5 text-xs font-medium text-[#ddd3ff] transition-colors hover:bg-[#8757ff]/25";
+    const cls = "rounded-full border border-violet/40 bg-violet/10 px-3 py-1.5 text-xs font-medium text-[#ddd3ff] transition-colors hover:bg-violet/25";
     if (a.href === "whatsapp") return <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className={cls}>{a.label}</a>;
     if (/^https?:/.test(a.href)) return <a href={a.href} target="_blank" rel="noopener noreferrer" className={cls}>{a.label}</a>;
     return <Link href={`/${locale}${a.href}`} onClick={onClose} className={cls}>{a.label}</Link>;
@@ -103,7 +103,7 @@ export function AssistantPanel({ locale, t, whatsappHref, onClose }: { locale: L
       <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite">
         {msgs.map((m, i) => (
           <div key={i} className={m.role === "user" ? "flex justify-end" : ""}>
-            <div className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${m.role === "user" ? "rounded-br-md bg-gradient-to-r from-[#386bff] to-[#6a5cff] text-white" : "rounded-bl-md border border-white/10 bg-white/[0.04] text-white/90"}`}>
+            <div className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${m.role === "user" ? "rounded-br-md bg-gradient-to-r from-action-start to-action-mid text-white" : "rounded-bl-md border border-white/10 bg-white/[0.04] text-white/90"}`}>
               <p className="whitespace-pre-line">{m.text}</p>
               {m.actions && m.actions.length > 0 && (
                 <div className="mt-2.5 flex flex-wrap gap-1.5">{m.actions.map((a) => <Action key={a.label + a.href} a={a} />)}</div>

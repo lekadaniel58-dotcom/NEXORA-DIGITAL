@@ -104,7 +104,7 @@ export default async function PostPage({ params }: PageProps<"/[locale]/blog/[sl
             })}
           </div>
           <div className="lg:col-start-1">
-            <div className="max-w-3xl rounded-3xl border border-[#386bff]/30 bg-gradient-to-br from-[#386bff]/12 to-[#8757ff]/10 p-7">
+            <div className="max-w-3xl rounded-3xl border border-electric/30 bg-gradient-to-br from-electric/12 to-violet/10 p-7">
               <p className="eyebrow">{svc.name}</p>
               <p className="mt-3 font-display text-2xl font-semibold">{svc.ctaTitle}</p>
               <p className="mt-2 text-steel">{svc.ctaText}</p>
@@ -124,8 +124,8 @@ export default async function PostPage({ params }: PageProps<"/[locale]/blog/[sl
                   ))}
                 </ol>
               </nav>
-              <Link href={`/${locale}/${post.relatedService}`} className="group block rounded-2xl border border-[#386bff]/30 bg-[#386bff]/[0.08] p-5">
-                <p className="font-mono text-xs text-[#9db3ff]">{svc.index}</p>
+              <Link href={`/${locale}/${post.relatedService}`} className="group block rounded-2xl border border-electric/30 bg-electric/[0.08] p-5">
+                <p className="font-mono text-xs text-link-soft">{svc.index}</p>
                 <p className="mt-1 font-semibold">{svc.name}</p>
                 <p className="mt-1 text-xs leading-relaxed text-steel">{svc.short}</p>
                 <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold">{t.cta.learnMore} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
@@ -139,7 +139,7 @@ export default async function PostPage({ params }: PageProps<"/[locale]/blog/[sl
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="flex items-end justify-between gap-6">
               <h2 id="related-title" className="font-display text-3xl font-semibold">{b.related}</h2>
-              <Link href={`/${locale}/blog`} className="text-sm font-semibold text-[#b9c8ff] hover:text-white">{t.cta.backToBlog} →</Link>
+              <Link href={`/${locale}/blog`} className="text-sm font-semibold text-link hover:text-white">{t.cta.backToBlog} →</Link>
             </div>
             <div className="mt-10 grid gap-6 md:grid-cols-2">
               {related.map((p) => (
