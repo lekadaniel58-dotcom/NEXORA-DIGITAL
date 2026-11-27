@@ -86,15 +86,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      {/* capabilities marquee */}
-      <section aria-label={p.servicesEyebrow} className="border-y border-white/[0.07] bg-ink-2/50 py-6">
-        <ul className="mx-auto flex max-w-7xl flex-wrap justify-center gap-x-8 gap-y-3 px-4 sm:px-6 lg:px-8">
-          {p.capabilities.map((c) => (
-            <li key={c} className="font-display text-base text-white/65">{c}</li>
-          ))}
-        </ul>
-      </section>
-
       {/* 2 · LIVE DEMOS (show, don't tell) */}
       <section id="demos" className="scroll-mt-20 py-24 sm:py-28" aria-labelledby="demos-title">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -180,7 +171,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                         <h3 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">{s.name}</h3>
                         <p className="mt-3 leading-relaxed text-steel">{s.short}</p>
                         <ul className="mt-5 flex flex-wrap gap-2">
-                          {s.offerings.slice(0, 4).map((o) => (
+                          {s.offerings.slice(0, 2).map((o) => (
                             <li key={o.title} className="flex items-center gap-1.5 rounded-full bg-electric/10 px-3 py-1 text-xs text-white/85 ring-1 ring-electric/25">
                               <Check className="h-3.5 w-3.5 text-link-soft" /> {o.title}
                             </li>
