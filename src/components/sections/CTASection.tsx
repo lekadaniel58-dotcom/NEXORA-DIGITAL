@@ -20,7 +20,7 @@ export function CTASection({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+    <section id="final-cta" className="px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
       <Reveal className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-white/10 px-6 py-20 text-center sm:px-12 sm:py-28">
         <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(56,107,255,0.12),transparent_60%),radial-gradient(ellipse_at_bottom_right,rgba(135,87,255,0.12),transparent_55%)]" />
         <div className="relative">

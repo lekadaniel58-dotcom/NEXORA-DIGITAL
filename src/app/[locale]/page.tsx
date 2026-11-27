@@ -7,6 +7,7 @@ import { SectionHeading } from "@/components/sections/SectionHeading";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { FAQ } from "@/components/sections/FAQ";
 import { CTASection } from "@/components/sections/CTASection";
+import { MobileCTA } from "@/components/ui/MobileCTA";
 import { DemoShowcase } from "@/components/portfolio/DemoShowcase";
 import { OpenAssistantButton } from "@/components/assistant/OpenAssistantButton";
 import { ArrowRight, Check } from "@/components/ui/Icons";
@@ -271,6 +272,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <FAQ title={p.faqTitle} faqs={p.faqs} eyebrow="FAQ" />
 
       {/* 9 · FINAL CTA */}
+      <MobileCTA href={`/${locale}/contact`} label={t.cta.start} />
       <CTASection title={h.final.title} text={h.final.text} locale={locale} primary={t.cta.start} whatsapp={t.cta.whatsapp} />
     </>
   );
