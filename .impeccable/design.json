@@ -160,7 +160,7 @@
    "refersTo": "card",
    "description": "Tool and service card.",
    "html": "<div class=\"ds-card\"><span class=\"ds-badge\">Free</span><h3>SEO audit</h3><p>Send us your website: we'll review its visibility.</p></div>",
-   "css": ".ds-card{width:300px;padding:28px;border-radius:24px;background:rgb(255 255 255/.02);border:1px solid rgb(255 255 255/.09);color:#fff;font-family:Archivo,system-ui,sans-serif;transition:border-color .3s}.ds-card:hover{border-color:rgb(135 87 255/.6)}.ds-card h3{font-stretch:112%;font-size:22px;margin:18px 0 6px}.ds-card p{color:#a5a9b5;margin:0;line-height:1.6}.ds-badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600;color:#fff;background:linear-gradient(90deg,#3364f5,#7b4cf2)}"
+   "css": ".ds-card{width:300px;padding:28px;border-radius:24px;background:rgb(255 255 255/.02);border:1px solid rgb(255 255 255/.09);color:#fff;font-family:Archivo,system-ui,sans-serif;transition:border-color .3s}.ds-card:hover{border-color:rgb(135 87 255/.6)}.ds-card h3{font-stretch:112%;font-size:22px;margin:18px 0 6px}.ds-card p{color:#a5a9b5;margin:0;line-height:1.6}.ds-badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600;color:rgb(255 255 255/.85);border:1px solid rgb(255 255 255/.15)}"
   },
   {
    "name": "Chip",
@@ -173,10 +173,10 @@
  ],
  "narrative": {
   "northStar": "The Glass Engine",
-  "overview": "Technology made visible. The glass 3D artwork carries the spectacle; the interface around it stays dark, precise and quiet so the artwork and the work itself read first. One electric blue-to-violet accent marks the next step and almost nothing else.",
+  "overview": "Technology made visible. The work itself carries the spectacle: the navigable concept demos (playable live in the page), the glass 3D service illustrations, and Daniel, the person who builds them. The interface around them stays dark, precise and quiet.",
   "keyCharacteristics": [
    "Near-black ink surfaces in three tonal steps",
-   "Glass 3D artwork and real demo screens as the visual focal points",
+   "The founder's portrait in the first screen; real demo screens as the proof",
    "One accent gradient, reserved for primary actions and small badges",
    "Archivo expanded for headings, normal width for text",
    "Pill-shaped controls, generously rounded cards"
@@ -209,7 +209,7 @@
    }
   ],
   "dos": [
-   "Do let the glass 3D artwork and real demo screens be the only spectacle on a page.",
+   "Do let the founder and the real demos be the only spectacle on a page.",
    "Do keep primary actions on the Electric Action gradient with white text (≥4.5:1).",
    "Do label concept work as \"Concept project\" every time it appears.",
    "Do keep headings in Archivo expanded and body text in Archivo normal width."

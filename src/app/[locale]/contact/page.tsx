@@ -36,7 +36,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
           {/* On phones the reassurance comes before the effort: who reads the request. */}
           <div className="lg:hidden">
             <div className="flex items-center gap-4 rounded-3xl border border-white/10 bg-white/[0.03] p-4 pr-6">
-                <Picture src="/images/about/daniel-leka-square" alt={p.founderAlt} sizes="72px" imgClassName="h-[72px] w-[72px] rounded-2xl object-cover" />
+                <Picture src="/images/about/daniel-leka-square" className="shrink-0" alt={p.founderAlt} sizes="72px" imgClassName="h-[72px] w-[72px] rounded-2xl object-cover" />
                 <p className="text-sm leading-relaxed text-white/85">{p.founderNote}</p>
               </div>
           </div>

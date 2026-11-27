@@ -49,13 +49,13 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           <div>
             {/* On phones the founder leads as a compact line above the headline. */}
             <div className="fade-up mb-8 flex items-center gap-3 lg:hidden">
-              <Picture src="/images/about/daniel-leka-square" alt="" priority sizes="56px" imgClassName="h-14 w-14 rounded-2xl object-cover" />
+              <Picture src="/images/about/daniel-leka-square" className="shrink-0" alt="" priority sizes="56px" imgClassName="h-14 w-14 rounded-2xl object-cover" />
               <p className="text-sm leading-snug">
                 <span className="block font-semibold">{brand.founder}</span>
                 <span className="text-steel">{h.founder.line}</span>
               </p>
             </div>
-            <h1 id="hero-title" className="rise font-display text-[2.5rem] font-semibold leading-[1.02] sm:text-6xl lg:text-[4rem] xl:text-[4.6rem]">
+            <h1 id="hero-title" className="rise font-display text-[2.5rem] font-semibold leading-[1.03] sm:text-6xl lg:text-[3.6rem] xl:text-[4rem]">
               <span className="block">{p.h1a}</span>
               <span className="text-gradient block">{p.h1b}</span>
             </h1>
@@ -251,7 +251,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           </Reveal>
           <Reveal delay={0.08} className="mt-12 grid gap-8 border-t border-white/[0.1] pt-8 md:grid-cols-[auto_1fr] md:items-start md:gap-12">
             <div className="flex items-center gap-4">
-              <Picture src="/images/about/daniel-leka-square" alt="" sizes="64px" imgClassName="h-16 w-16 rounded-2xl object-cover" />
+              <Picture src="/images/about/daniel-leka-square" className="shrink-0" alt="" sizes="64px" imgClassName="h-16 w-16 rounded-2xl object-cover" />
               <p>
                 <span className="block font-display text-lg font-semibold">{brand.founder}</span>
                 <span className="text-sm text-steel">{about.founderRole}</span>

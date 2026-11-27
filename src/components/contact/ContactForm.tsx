@@ -136,7 +136,7 @@ export function ContactForm({ t, locale, whatsappHref, defaultService }: { t: UI
         <h2 className="mt-6 font-display text-2xl font-semibold">{firstName ? t.successThanks.replace("{name}", firstName) : t.successTitle}</h2>
         <p className="mx-auto mt-3 max-w-md text-steel">{confirmation ? t.successText : t.successNoEmail}</p>
         <p className="mx-auto mt-6 flex max-w-md items-center justify-center gap-3 text-left text-sm text-white/85">
-          <Picture src="/images/about/daniel-leka-square" alt="" sizes="40px" imgClassName="h-10 w-10 rounded-xl object-cover" />
+          <Picture src="/images/about/daniel-leka-square" className="shrink-0" alt="" sizes="40px" imgClassName="h-10 w-10 rounded-xl object-cover" />
           {t.successFounder}
         </p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">

@@ -12,6 +12,10 @@ colors:
   action-end: "#7b4cf2"
   periwinkle: "#b4c2ff"
   periwinkle-link: "#b9c8ff"
+  periwinkle-soft: "#9db3ff"
+  periwinkle-light: "#c4d0ff"
+  prose: "#c9ccd6"
+  placeholder: "#9599a8"
   steel: "#a5a9b5"
   white: "#ffffff"
   whatsapp: "#25d366"
@@ -20,7 +24,7 @@ colors:
 typography:
   display:
     fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(2.4rem, 5vw, 3.9rem)"
+    fontSize: "clamp(2.5rem, 5vw, 4rem)"
     fontWeight: 600
     lineHeight: 1.04
     letterSpacing: "-0.025em"
@@ -102,9 +106,9 @@ components:
 
 **Creative North Star: "The Glass Engine"**
 
-Technology made visible. The glass 3D artwork (the LEKAVOX logo, the service illustrations, the
-navigable demo screens) carries the spectacle; the interface around it stays dark, precise and quiet
-so the artwork and the work itself read first. One electric blue-to-violet accent marks the next step
+Technology made visible. The work itself carries the spectacle: the navigable concept demos (playable
+live in the page), the glass 3D service illustrations, and Daniel, the person who builds them. The
+interface around them stays dark, precise and quiet so the work and the founder read first. One electric blue-to-violet accent marks the next step
 and almost nothing else.
 
 Density is calm: one idea per section, generous section spacing, short paragraphs. Typography is a single
@@ -113,7 +117,7 @@ reading. Depth comes from tonal ink layers and soft neutral shadows, never from 
 
 **Key Characteristics:**
 - Near-black ink surfaces in three tonal steps
-- Glass 3D artwork and real demo screens as the visual focal points
+- The founder's portrait in the first screen; real demo screens as the proof
 - One accent gradient, reserved for primary actions and small badges
 - Archivo expanded for headings, normal width for text
 - Pill-shaped controls, generously rounded cards
@@ -139,6 +143,9 @@ A night palette: ink neutrals, one electric accent, and a soft periwinkle for em
 - **Steel** (steel): secondary text, leads and metadata.
 - **White** (white): headings and primary text; borders use white at 8–16% opacity.
 
+### Reading
+- **Prose** (prose): blog and legal body text; **Placeholder** (placeholder): field placeholders (≥5.6:1).
+
 ### Functional
 - **WhatsApp Green** (whatsapp): only the WhatsApp action, with dark ink text.
 - **Problem Rose** (problem-rose) and **Error** (error): problem labels and form errors.
@@ -158,7 +165,8 @@ not as zero-offset coloured shadows or blurred spotlights.
 architectural stance of the wordmark; the normal cut keeps paragraphs compact and readable.
 
 ### Hierarchy
-- **Display** (600, 2.4rem → 3.9rem, 1.04): the home hero headline only, in sentence case.
+- **Display** (600, 2.5rem → 4rem, 1.03): the home hero headline, three lines at desktop; also the
+  final call to action (up to 4.5rem) and the founder quote (500, up to 3.1rem, 1.2).
 - **Headline** (600, 1.9rem → 2.75rem, ~1.15): section and page titles.
 - **Title** (600, 1.125–1.5rem, 1.3): card, service and FAQ titles.
 - **Body** (400, 1.125rem leads / 1rem text, 1.65–1.8): leads in steel, paragraphs at 45–75ch.
@@ -203,8 +211,8 @@ Media keeps the same radius as its card. Corner brackets frame the founder portr
 - **WhatsApp:** solid WhatsApp green with ink text, used only for WhatsApp.
 
 ### Chips
-- **Style:** high-ink pill with steel text and a white/10% border; capability and industry lists.
-- **Badges:** small accent-gradient pills ("New", "Free") with white text.
+- **Style:** pill with steel or white/80% text and a white/10–15% border; industry list, service offerings
+  (max 2 per card), tool badges ("New", "Free"). The action gradient is reserved for actions.
 
 ### Cards / Containers
 - **Corner Style:** 24px (rounded-3xl).
@@ -223,14 +231,26 @@ Media keeps the same radius as its card. Corner brackets frame the founder portr
   0.875rem, services in a dropdown; language switch and WhatsApp/primary actions on the right; full-screen
   menu on mobile.
 
-### Demo Card (signature)
-A browser-chrome frame (three dots) around a looping, real screen recording of each concept demo, labelled
-"Concept project", with "Try the demo" and "I want one like this" actions.
+### Featured Demo (signature)
+One large browser-chrome frame (three dots and the demo's name) holding a looping screen recording of the
+selected concept demo, with its kind, the "Concept project" label, title and tagline beside it. "Try it
+here" swaps the recording for the real demo in an iframe (loaded only on request, focus moves into it,
+"Back to the preview" returns); "I want one like this" pre-fills the contact form; "Open in a new tab"
+is a quiet link. Below, a strip of six poster thumbnails selects the demo (aria-pressed), crossfading in.
+
+### Founder Presence (signature)
+Daniel's portrait leads the home hero (4:5, 32px radius, caption card with name, role and "You talk to me,
+not to an account manager"); on phones a compact avatar line sits above the headline. The same square
+avatar signs the contact page, the founder quote and the form's success state.
+
+### Mobile Thumb CTA
+On phones only, "Start your project" appears pinned in the thumb zone after the hero's button scrolls away
+and hides at the final call to action, leaving room for the assistant launcher.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** let the glass 3D artwork and real demo screens be the only spectacle on a page.
+- **Do** let the founder and the real demos be the only spectacle on a page.
 - **Do** keep primary actions on the Electric Action gradient with white text (≥4.5:1).
 - **Do** label concept work as "Concept project" every time it appears.
 - **Do** keep headings in Archivo expanded and body text in Archivo normal width.
