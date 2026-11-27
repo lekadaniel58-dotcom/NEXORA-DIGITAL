@@ -58,11 +58,13 @@ export function ContactForm({ t, locale, whatsappHref, defaultService }: { t: UI
       formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
-    // Minimum fill time (anti-bot), enforced client-side on static hosting.
-    if (Date.now() - startedAt.current < MIN_FILL_TIME_MS) {
-      setStatus("error");
-      setMessage(t.errorGeneric);
-      return;
+    // Minimum fill time (anti-bot). A real person who autofills and submits quickly is not
+    // shown an error: we simply wait out the remaining time while showing "sending".
+    const remaining = MIN_FILL_TIME_MS - (Date.now() - startedAt.current);
+    if (remaining > 0) {
+      setStatus("sending");
+      setMessage("");
+      await new Promise((r) => setTimeout(r, remaining));
     }
     if (providerConfigured || STATIC_HOSTING) {
       setStatus("sending");
@@ -192,12 +194,12 @@ export function ContactForm({ t, locale, whatsappHref, defaultService }: { t: UI
         </div>
         <div>
           <Label k="country" label={t.country} />
-          <input {...fieldProps("country")} className="field" type="text" autoComplete="country-name" required maxLength={80} />
+          <input {...fieldProps("country")} className="field" type="text" autoComplete="country-name" required maxLength={80} defaultValue={t.countryDefault || undefined} />
           <Err k="country" />
         </div>
         <div>
           <Label k="phone" label={t.phone} required={false} />
-          <input {...fieldProps("phone")} className="field" type="tel" autoComplete="tel" inputMode="tel" maxLength={30} placeholder="+1 555 000 0000" />
+          <input {...fieldProps("phone")} className="field" type="tel" autoComplete="tel" inputMode="tel" maxLength={30} placeholder={t.phonePlaceholder} />
           <Err k="phone" />
         </div>
         <div>

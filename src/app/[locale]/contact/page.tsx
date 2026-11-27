@@ -33,13 +33,21 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
       />
       <section className="pb-24">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[1.5fr_1fr] lg:px-8">
+          {/* On phones the reassurance comes before the effort: who reads the request. */}
+          <div className="lg:hidden">
+            <div className="flex items-center gap-4 rounded-3xl border border-white/10 bg-white/[0.03] p-4 pr-6">
+                <Picture src="/images/about/daniel-leka-square" alt={p.founderAlt} sizes="72px" imgClassName="h-[72px] w-[72px] rounded-2xl object-cover" />
+                <p className="text-sm leading-relaxed text-white/85">{p.founderNote}</p>
+              </div>
+          </div>
           <Reveal className="relative">
             <ContactForm t={t.form} locale={locale} whatsappHref={whatsappLink(locale)} />
           </Reveal>
           <aside className="space-y-4">
             <Reveal>
-              <div className="overflow-hidden rounded-3xl border border-white/10">
-                <Picture src="/images/contact/contact" alt={p.visualAlt} priority sizes="(min-width: 1024px) 420px, 100vw" imgClassName="aspect-[16/10] h-auto w-full object-cover" />
+              <div className="hidden overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] lg:block">
+                <Picture src="/images/about/daniel-leka" alt={p.founderAlt} priority sizes="420px" imgClassName="aspect-[4/3] h-auto w-full object-cover object-[50%_25%]" />
+                <p className="p-6 text-sm leading-relaxed text-white/85">{p.founderNote}</p>
               </div>
             </Reveal>
             <Reveal delay={0.08}>
