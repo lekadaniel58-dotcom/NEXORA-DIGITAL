@@ -5,7 +5,8 @@ import { brand } from "@/config/brand";
 export interface HomeProposalDict {
   estimateBadge: string;
   estimateLink: string;
-  demos: { eyebrow: string; title: string; text: string; wantThis: string; open: string; playing: string };
+  founder: { role: string; line: string };
+  demos: { eyebrow: string; title: string; text: string; wantThis: string; open: string; playing: string; choose: string };
   services: { eyebrow: string; title: string; text: string; forLabel: string };
   problems: { title: string };
   tools: {
@@ -23,7 +24,9 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
   en: {
     estimateBadge: "Free",
     estimateLink: "Estimate your project in 1 minute",
+    founder: { role: "Founder. Designs and builds every project.", line: "You talk to me, not to an account manager." },
     demos: {
+      choose: "Choose a demo",
       eyebrow: "Live demos",
       title: "We don't just tell you. We show you.",
       text: "Six navigable concept projects: open them, click around, try them. Real client case studies will be published here as projects go live.",
@@ -58,7 +61,9 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
   it: {
     estimateBadge: "Gratis",
     estimateLink: "Stima il costo del progetto in 1 minuto",
+    founder: { role: "Fondatore. Progetta e sviluppa ogni progetto.", line: "Parli con me, non con un account manager." },
     demos: {
+      choose: "Scegli una demo",
       eyebrow: "Demo dal vivo",
       title: "Non te lo raccontiamo. Te lo mostriamo.",
       text: "Sei progetti dimostrativi navigabili: aprili, cliccali, provali. I casi studio dei clienti saranno pubblicati qui man mano che i progetti andranno online.",
