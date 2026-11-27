@@ -125,7 +125,7 @@ export function AssistantPanel({ locale, t, whatsappHref, onClose }: { locale: L
         <input id="lv-assistant-input" ref={inputRef} className="field !rounded-full !py-2.5 text-sm" placeholder={t.placeholder} maxLength={500} autoComplete="off" />
         <button type="submit" className="btn btn-primary !min-h-0 shrink-0 !px-4 !py-2.5 !text-sm">{t.send}</button>
       </form>
-      <p className="px-4 pb-3 text-[11px] leading-snug text-steel">{t.disclaimer}</p>
+      <p className="px-4 pb-3 text-xs leading-snug text-steel">{t.disclaimer}</p>
     </div>
   );
 }

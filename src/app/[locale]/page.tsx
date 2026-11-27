@@ -71,8 +71,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                 {t.cta.exploreWork}
               </Link>
             </div>
-            <Link href={`/${locale}/quote-calculator`} className="fade-up fade-up-4 group mt-6 inline-flex items-center gap-2.5 text-sm font-semibold text-white/85 hover:text-white">
-              <span className="rounded-full bg-[#386bff]/20 px-2.5 py-0.5 text-[11px] uppercase tracking-wider text-[#c4d0ff] ring-1 ring-[#386bff]/40">{h.estimateBadge}</span>
+            <Link href={`/${locale}/quote-calculator`} className="fade-up fade-up-4 group mt-3 -mb-3 inline-flex items-center gap-2.5 py-3 text-sm font-semibold text-white/85 hover:text-white">
+              <span className="rounded-full bg-[#386bff]/20 px-2.5 py-0.5 text-xs uppercase tracking-wider text-[#c4d0ff] ring-1 ring-[#386bff]/40">{h.estimateBadge}</span>
               {h.estimateLink}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
@@ -124,9 +124,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                       </div>
                       <DemoReel name={name} label={`${title} — ${h.demos.playing}`} />
                       <div className="absolute left-3 top-10 flex flex-wrap gap-2">
-                        <span className="rounded-full border border-white/15 bg-ink/80 px-2.5 py-0.5 text-[11px] text-white backdrop-blur">{item.kind[locale]}</span>
+                        <span className="rounded-full border border-white/15 bg-ink/80 px-2.5 py-0.5 text-xs text-white backdrop-blur">{item.kind[locale]}</span>
                         {item.concept && (
-                          <span className="rounded-full border border-[#8757ff]/50 bg-[#2a1c5c]/85 px-2.5 py-0.5 text-[11px] font-semibold text-[#ddd3ff] backdrop-blur">{t.conceptBadge}</span>
+                          <span className="rounded-full border border-[#8757ff]/50 bg-[#2a1c5c]/85 px-2.5 py-0.5 text-xs font-semibold text-[#ddd3ff] backdrop-blur">{t.conceptBadge}</span>
                         )}
                       </div>
                     </div>
@@ -135,7 +135,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                       <p className="mt-1.5 text-sm leading-relaxed text-steel">{item.tagline[locale]}</p>
                       <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-5 text-sm font-semibold">
                         {item.demo && (
-                          <a href={asset(item.demo)} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 text-white hover:text-[#c4d0ff]">
+                          <a href={asset(item.demo)} target="_blank" rel="noopener" className="-my-3 inline-flex items-center gap-1.5 py-3 text-white hover:text-[#c4d0ff]">
                             {h.demos.open}
                             <span className="sr-only">: {title}</span>
                             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -145,7 +145,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                           href={`/${locale}/contact?service=${SERVICE_FOR[item.category]}&message=${encodeURIComponent(
                             locale === "it" ? `Vorrei un progetto simile a "${title}".` : `I'd like a project similar to "${title}".`,
                           )}`}
-                          className="text-[#b9c8ff] hover:text-white"
+                          className="-my-3 inline-block py-3 text-[#b9c8ff] hover:text-white"
                         >
                           {h.demos.wantThis}
                           <span className="sr-only">: {title}</span>
@@ -222,7 +222,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                   <div className="bg-[#386bff]/[0.07] p-6">
                     <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#b9c8ff]">{p.problems.solutionLabel}</p>
                     <p className="mt-3 leading-relaxed text-white/90">{pr.solution}</p>
-                    <Link href={`/${locale}/${pr.service}`} className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#b9c8ff] hover:text-white">
+                    <Link href={`/${locale}/${pr.service}`} className="mt-1 -mb-3 inline-flex items-center gap-1.5 py-3 text-sm font-semibold text-[#b9c8ff] hover:text-white">
                       {svc[pr.service as keyof typeof svc].name} <ArrowRight className="h-4 w-4" />
                     </Link>
                   </div>
@@ -241,7 +241,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             {h.tools.items.map((tool, i) => {
               const inner = (
                 <>
-                  <span className="inline-flex self-start rounded-full bg-gradient-to-r from-[#386bff] to-[#8757ff] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">{tool.badge}</span>
+                  <span className="inline-flex self-start rounded-full bg-gradient-to-r from-[#3364f5] to-[#7b4cf2] px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">{tool.badge}</span>
                   <h3 className="mt-5 font-display text-2xl font-semibold">{tool.title}</h3>
                   <p className="mt-2 leading-relaxed text-steel">{tool.text}</p>
                   <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-[#c4d0ff] group-hover:text-white">

@@ -7,7 +7,7 @@ export function CookieSettingsButton({ label }: { label: string }) {
     <button
       type="button"
       onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}
-      className="text-steel transition-colors hover:text-white"
+      className="-my-2.5 py-2.5 text-left text-steel transition-colors hover:text-white"
     >
       {label}
     </button>

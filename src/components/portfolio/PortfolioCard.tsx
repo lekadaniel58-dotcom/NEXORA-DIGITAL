@@ -105,7 +105,7 @@ export function PortfolioCard({
           <div className="mt-auto pt-6">
             <ul className="flex flex-wrap gap-1.5" aria-label={labels.technologies}>
               {item.tech.map((t) => (
-                <li key={t} className="rounded-md bg-white/[0.05] px-2 py-1 font-mono text-[11px] text-white/70">{t}</li>
+                <li key={t} className="rounded-md bg-white/[0.05] px-2 py-1 font-mono text-xs text-white/70">{t}</li>
               ))}
             </ul>
             <div className="mt-5 flex flex-wrap gap-3">

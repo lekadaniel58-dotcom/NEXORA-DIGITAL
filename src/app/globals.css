@@ -163,7 +163,7 @@ body {
 .btn:active { transform: scale(0.97); }
 .btn-primary {
   color: #fff;
-  background: linear-gradient(110deg, #386bff, #6a5cff 55%, #8757ff);
+  background: linear-gradient(110deg, #3364f5, #6352f5 55%, #7b4cf2);
   box-shadow: 0 10px 30px -10px rgb(56 107 255 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.25);
   overflow: hidden;
 }
@@ -245,7 +245,7 @@ body {
   font-size: 1rem;
   transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
 }
-.field::placeholder { color: #7d8191; }
+.field::placeholder { color: #9599a8; }
 .field:hover { border-color: rgb(255 255 255 / 0.22); }
 .field:focus { outline: none; border-color: #386bff; background: rgb(56 107 255 / 0.06); box-shadow: 0 0 0 4px rgb(56 107 255 / 0.18); }
 .field[aria-invalid="true"] { border-color: #ff6b81; }
