@@ -25,7 +25,7 @@ export function Footer({ locale, t }: { locale: Locale; t: UIDict }) {
   ];
   return (
     <footer className="relative overflow-hidden border-t border-white/[0.07] bg-ink-2/60">
-      <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 left-1/2 h-80 w-[900px] -translate-x-1/2 rounded-full bg-[#386bff]/10 blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 left-1/2 h-80 w-[900px] -translate-x-1/2 rounded-full bg-[#386bff]/[0.05] blur-3xl" />
       <div className="relative mx-auto max-w-7xl px-4 pb-10 pt-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
@@ -59,7 +59,7 @@ export function Footer({ locale, t }: { locale: Locale; t: UIDict }) {
           <FooterCol title={t.footer.services} items={services} locale={locale} />
           <FooterCol title={t.footer.company} items={company} locale={locale} />
           <div>
-            <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-white/90">{t.footer.legal}</h2>
+            <h2 className="text-sm font-semibold text-white/90">{t.footer.legal}</h2>
             <ul className="mt-4 space-y-3 text-sm">
               <li><Link className="-my-2.5 inline-block py-2.5 text-steel transition-colors hover:text-white" href={`/${locale}/privacy-policy`}>{t.footer.privacy}</Link></li>
               <li><Link className="-my-2.5 inline-block py-2.5 text-steel transition-colors hover:text-white" href={`/${locale}/cookie-policy`}>{t.footer.cookies}</Link></li>
@@ -85,7 +85,7 @@ export function Footer({ locale, t }: { locale: Locale; t: UIDict }) {
 function FooterCol({ title, items, locale }: { title: string; items: { href: string; label: string }[]; locale: Locale }) {
   return (
     <div>
-      <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-white/90">{title}</h2>
+      <h2 className="text-sm font-semibold text-white/90">{title}</h2>
       <ul className="mt-4 space-y-3 text-sm">
         {items.map((i) => (
           <li key={i.href}>

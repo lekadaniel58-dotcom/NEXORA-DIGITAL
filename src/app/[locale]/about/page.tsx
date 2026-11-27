@@ -60,10 +60,9 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
       <section className="py-16 sm:py-24" aria-labelledby="founder-title">
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[0.95fr_1.05fr] lg:px-8">
           <Reveal className="relative mx-auto w-full max-w-[460px]">
-            <div aria-hidden="true" className="absolute -inset-6 rounded-[3rem] bg-gradient-to-br from-[#386bff]/45 via-transparent to-[#8757ff]/45 blur-3xl" />
             <div aria-hidden="true" className="absolute -right-3 -top-3 h-24 w-24 rounded-tr-[2.2rem] border-r-2 border-t-2 border-[#8757ff]/70" />
             <div aria-hidden="true" className="absolute -bottom-3 -left-3 h-24 w-24 rounded-bl-[2.2rem] border-b-2 border-l-2 border-[#386bff]/70" />
-            <div className="relative overflow-hidden rounded-[2.2rem] p-1.5 [background:linear-gradient(140deg,rgba(56,107,255,0.7),rgba(255,255,255,0.08)_45%,rgba(135,87,255,0.7))]">
+            <div className="relative overflow-hidden rounded-[2.2rem] p-1.5 [background:linear-gradient(140deg,rgba(56,107,255,0.23),rgba(255,255,255,0.08)_45%,rgba(135,87,255,0.23))]">
               {/* Art direction: square crop on phones, full 4:5 portrait from 640px */}
               <picture>
                 <source media="(min-width: 640px)" type="image/avif" srcSet={`${photo}-sm.avif 800w, ${photo}.avif 1600w`} sizes="460px" />
@@ -91,8 +90,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
           </Reveal>
           <div className="pt-6 lg:pt-0">
             <Reveal>
-              <p className="eyebrow">Founder & Director</p>
-              <h2 id="founder-title" className="mt-4 font-display text-4xl font-semibold tracking-tight sm:text-5xl">{site.founder}</h2>
+              <h2 id="founder-title" className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">{site.founder}</h2>
               <p className="mt-2 text-lg text-gradient-static">{p.founderRole}, {site.name}</p>
             </Reveal>
             {p.founderText.map((para, i) => (
@@ -116,7 +114,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
 
       {/* Philosophy */}
       <section className="relative overflow-hidden border-y border-white/[0.07] py-24 sm:py-32" aria-labelledby="philosophy-title">
-        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(56,107,255,0.18),transparent_65%)]" />
+        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(56,107,255,0.06),transparent_65%)]" />
         <Reveal className="relative mx-auto max-w-5xl px-4 text-center sm:px-6">
           <p id="philosophy-title" className="eyebrow justify-center">{p.philosophyEyebrow}</p>
           <blockquote className="mt-8 font-display text-2xl font-medium leading-snug tracking-tight sm:text-4xl">
@@ -168,8 +166,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
             {p.values.map((v, i) => (
               <Reveal key={v.title} delay={i * 0.06}>
                 <div className="h-full border-t border-white/15 pt-6">
-                  <p className="font-mono text-xs text-[#9db3ff]">{String(i + 1).padStart(2, "0")}</p>
-                  <h3 className="mt-3 text-lg font-semibold">{v.title}</h3>
+                  <h3 className="text-lg font-semibold">{v.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-steel">{v.text}</p>
                 </div>
               </Reveal>

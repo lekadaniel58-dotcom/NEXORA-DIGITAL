@@ -3,7 +3,6 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import type { Locale } from "@/lib/i18n";
 
 export function PageHero({
-  eyebrow,
   title,
   lead,
   locale,
@@ -11,7 +10,8 @@ export function PageHero({
   children,
   visual,
 }: {
-  eyebrow: string;
+  /** Kept for callers; no longer rendered (kicker labels retired). */
+  eyebrow?: string;
   title: string;
   lead?: string;
   locale: Locale;
@@ -22,13 +22,11 @@ export function PageHero({
   return (
     <section className="noise relative overflow-hidden pb-16 pt-32 sm:pb-20 sm:pt-40">
       <div aria-hidden="true" className="bg-grid pointer-events-none absolute inset-0" />
-      <div aria-hidden="true" className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[920px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(56,107,255,0.28),transparent)] blur-2xl" />
-      <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-20 h-[420px] w-[420px] rounded-full bg-[radial-gradient(closest-side,rgba(135,87,255,0.22),transparent)] blur-2xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[920px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(56,107,255,0.12),transparent)]" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:px-8">
         <div>
           <Breadcrumbs items={crumbs} locale={locale} />
-          <p className="eyebrow fade-up mt-8">{eyebrow}</p>
-          <h1 className="rise mt-5 max-w-3xl font-display text-4xl font-semibold leading-[1.06] tracking-tight sm:text-5xl lg:text-6xl">
+          <h1 className="rise mt-8 max-w-3xl font-display text-4xl font-semibold leading-[1.08] sm:text-5xl lg:text-6xl">
             {title}
           </h1>
           {lead && <p className="rise mt-6 max-w-2xl text-lg leading-relaxed text-steel">{lead}</p>}

@@ -46,7 +46,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       {/* 1 · HERO */}
       <section className="noise relative flex min-h-[100svh] items-center overflow-hidden pb-24 pt-28" aria-labelledby="hero-title">
         <div aria-hidden="true" className="bg-grid pointer-events-none absolute inset-0" />
-        <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-1/4 h-[520px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(56,107,255,0.22),transparent)] blur-2xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-1/4 h-[520px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(56,107,255,0.1),transparent)]" />
         <div className="pointer-events-none absolute left-1/2 top-[84px] w-full max-w-[240px] -translate-x-1/2 sm:max-w-[720px] [--fx:16%] [--fy:9%] lg:left-auto lg:right-[-5%] lg:top-1/2 lg:w-[52%] lg:max-w-[920px] lg:-translate-x-0 lg:-translate-y-1/2">
           <BrandIntro posterAlt={`${brand.name} — ${brand.payoff}`}>
             <div className="flex h-full items-center">
@@ -57,22 +57,21 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ink" />
         <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl pt-[120px] lg:max-w-[860px] sm:pt-[calc(min(56.25vw,405px)-8px)] lg:pt-0">
-            <p className="fade-up text-xs font-semibold uppercase tracking-[0.24em] text-[#b7c4ff]">{p.eyebrow}</p>
-            <h1 id="hero-title" className="rise mt-5 font-display text-[2.3rem] font-semibold uppercase leading-[1] tracking-tight sm:text-6xl lg:text-[3.8rem] xl:text-[4.25rem]">
+            <h1 id="hero-title" className="rise font-display text-[2.4rem] font-semibold leading-[1.04] sm:text-6xl lg:text-[3.3rem] xl:text-[3.5rem] 2xl:text-[3.9rem]">
               <span className="block lg:whitespace-nowrap">{p.h1a}</span>
               <span className="text-gradient block">{p.h1b}</span>
             </h1>
             <p className="rise mt-6 max-w-xl text-lg leading-relaxed text-steel sm:text-xl">{p.subtitle}</p>
             <div className="fade-up fade-up-3 mt-9 flex flex-col gap-3 sm:flex-row">
-              <Link href={`/${locale}/contact`} className="btn btn-primary uppercase tracking-wider">
+              <Link href={`/${locale}/contact`} className="btn btn-primary">
                 {t.cta.start} <ArrowRight className="arrow" />
               </Link>
-              <Link href="#demos" className="btn btn-ghost uppercase tracking-wider">
+              <Link href="#demos" className="btn btn-ghost">
                 {t.cta.exploreWork}
               </Link>
             </div>
             <Link href={`/${locale}/quote-calculator`} className="fade-up fade-up-4 group mt-3 -mb-3 inline-flex items-center gap-2.5 py-3 text-sm font-semibold text-white/85 hover:text-white">
-              <span className="rounded-full bg-[#386bff]/20 px-2.5 py-0.5 text-xs uppercase tracking-wider text-[#c4d0ff] ring-1 ring-[#386bff]/40">{h.estimateBadge}</span>
+              <span className="rounded-full bg-[#386bff]/20 px-2.5 py-0.5 text-xs font-semibold text-[#c4d0ff] ring-1 ring-[#386bff]/40">{h.estimateBadge}</span>
               {h.estimateLink}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
@@ -89,15 +88,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
       {/* capabilities marquee */}
       <section aria-label={p.servicesEyebrow} className="border-y border-white/[0.07] bg-ink-2/50 py-6">
-        <div className="marquee overflow-hidden">
-          <ul className="marquee-track flex w-max gap-10 whitespace-nowrap">
-            {[...p.capabilities, ...p.capabilities].map((c, i) => (
-              <li key={i} aria-hidden={i >= p.capabilities.length} className="flex items-center gap-10 font-display text-lg text-white/60">
-                {c} <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-[#386bff] to-[#8757ff]" />
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul className="mx-auto flex max-w-7xl flex-wrap justify-center gap-x-8 gap-y-3 px-4 sm:px-6 lg:px-8">
+          {p.capabilities.map((c) => (
+            <li key={c} className="font-display text-base text-white/65">{c}</li>
+          ))}
+        </ul>
       </section>
 
       {/* 2 · LIVE DEMOS (show, don't tell) */}
@@ -165,7 +160,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow={h.services.eyebrow} title={h.services.title} text={h.services.text} id="services-title" />
           <ul className="mt-8 flex flex-wrap items-center gap-2" aria-label={p.industries.eyebrow}>
-            <li className="mr-1 text-xs font-semibold uppercase tracking-[0.18em] text-steel">{h.services.forLabel}</li>
+            <li className="mr-1 text-sm font-semibold text-steel">{h.services.forLabel}</li>
             {p.industries.items.map((ind) => (
               <li key={ind.title} className="rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-sm text-white/80">{ind.title}</li>
             ))}
@@ -180,7 +175,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                     <article className="flex h-full flex-col">
                       <div className="relative overflow-hidden">
                         <Picture src={x.heroImage} alt={x.heroAlt} sizes="(min-width: 768px) 620px, 100vw" imgClassName="aspect-[16/8] h-auto w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.05]" />
-                        <span className="absolute left-4 top-4 rounded-full bg-ink/70 px-3 py-1 font-mono text-xs text-[#c4d0ff] backdrop-blur">{s.index}</span>
                       </div>
                       <div className="flex flex-1 flex-col p-6 sm:p-7">
                         <h3 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">{s.name}</h3>
@@ -216,11 +210,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               <Reveal key={pr.problem} delay={(i % 2) * 0.06} className="w-[86%] shrink-0 snap-start md:w-auto">
                 <div className="grid h-full overflow-hidden rounded-3xl border border-white/[0.08] sm:grid-cols-2">
                   <div className="bg-[#ff6b81]/[0.06] p-6">
-                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#ffb3be]">{p.problems.problemLabel}</p>
+                    <p className="text-sm font-semibold text-[#ffb3be]">{p.problems.problemLabel}</p>
                     <p className="mt-3 leading-relaxed text-white/90">{pr.problem}</p>
                   </div>
                   <div className="bg-[#386bff]/[0.07] p-6">
-                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#b9c8ff]">{p.problems.solutionLabel}</p>
+                    <p className="text-sm font-semibold text-[#b9c8ff]">{p.problems.solutionLabel}</p>
                     <p className="mt-3 leading-relaxed text-white/90">{pr.solution}</p>
                     <Link href={`/${locale}/${pr.service}`} className="mt-1 -mb-3 inline-flex items-center gap-1.5 py-3 text-sm font-semibold text-[#b9c8ff] hover:text-white">
                       {svc[pr.service as keyof typeof svc].name} <ArrowRight className="h-4 w-4" />
@@ -241,7 +235,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             {h.tools.items.map((tool, i) => {
               const inner = (
                 <>
-                  <span className="inline-flex self-start rounded-full bg-gradient-to-r from-[#3364f5] to-[#7b4cf2] px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">{tool.badge}</span>
+                  <span className="inline-flex self-start rounded-full bg-gradient-to-r from-[#3364f5] to-[#7b4cf2] px-3 py-1 text-xs font-semibold text-white">{tool.badge}</span>
                   <h3 className="mt-5 font-display text-2xl font-semibold">{tool.title}</h3>
                   <p className="mt-2 leading-relaxed text-steel">{tool.text}</p>
                   <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-[#c4d0ff] group-hover:text-white">
@@ -280,8 +274,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.1fr] lg:px-8">
           <div>
             <Reveal>
-              <p className="eyebrow">{p.aboutTeaser.eyebrow}</p>
-              <h2 id="about-title" className="mt-4 font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">{h.about.title}</h2>
+              <h2 id="about-title" className="font-display text-3xl font-semibold leading-tight sm:text-4xl">{h.about.title}</h2>
               <p className="mt-5 text-lg leading-relaxed text-steel">{h.about.text}</p>
             </Reveal>
             <Reveal delay={0.08}>
@@ -294,7 +287,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             </Reveal>
           </div>
           <Reveal className="relative mx-auto w-full max-w-sm lg:order-first">
-            <div aria-hidden="true" className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-br from-[#386bff]/40 via-transparent to-[#8757ff]/40 blur-2xl" />
             <div className="relative overflow-hidden rounded-[2rem] border border-white/15 p-1.5 [background:linear-gradient(140deg,rgba(56,107,255,0.6),rgba(255,255,255,0.06)_40%,rgba(135,87,255,0.6))]">
               <Picture src="/images/about/daniel-leka" alt={about.photoAlt} sizes="(min-width: 1024px) 400px, 90vw" imgClassName="aspect-[4/5] h-auto w-full rounded-[1.6rem] object-cover" />
             </div>

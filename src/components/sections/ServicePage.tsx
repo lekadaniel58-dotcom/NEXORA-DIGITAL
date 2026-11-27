@@ -46,7 +46,7 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
         locale={locale}
         crumbs={[{ name: t.breadcrumbHome, path: "" }, { name: s.name, path: `/${slug}` }]}
         visual={
-          <div className="overflow-hidden rounded-[2rem] border border-white/10 shadow-[0_40px_120px_-40px_rgba(56,107,255,0.6)]">
+          <div className="overflow-hidden rounded-[2rem] border border-white/10 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)]">
             <Picture src={x.heroImage} alt={x.heroAlt} priority sizes="(min-width: 1024px) 560px, 100vw" imgClassName="aspect-[16/11] h-auto w-full object-cover" />
           </div>
         }
@@ -108,8 +108,7 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
             {s.offerings.map((o, i) => (
               <Reveal key={o.title} delay={(i % 4) * 0.06}>
                 <SpotlightCard className="glass h-full rounded-3xl p-6">
-                  <p className="font-mono text-xs text-[#9db3ff]">{String(i + 1).padStart(2, "0")}</p>
-                  <h3 className="mt-4 text-lg font-semibold">{o.title}</h3>
+                  <h3 className="text-lg font-semibold">{o.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-steel">{o.text}</p>
                 </SpotlightCard>
               </Reveal>

@@ -103,7 +103,7 @@ export function AssistantLauncher({
           aria-controls={panel ? "lv-assistant" : "lv-contact-menu"}
           aria-label={panel ? t.close : menuLabel}
           tabIndex={shown ? 0 : -1}
-          className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#386bff] to-[#8757ff] text-white shadow-[0_12px_40px_-10px_rgba(135,87,255,0.8)] transition-transform duration-300 hover:scale-110"
+          className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#386bff] to-[#8757ff] text-white shadow-[0_10px_24px_-10px_rgba(0,0,0,0.8)] transition-transform duration-300 hover:scale-110"
         >
           {panel || menu ? <Close /> : <Chat className="h-6 w-6" />}
         </button>

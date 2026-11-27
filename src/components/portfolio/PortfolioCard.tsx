@@ -65,7 +65,7 @@ export function PortfolioCard({
           </div>
         </div>
         <div className="flex flex-1 flex-col p-5 sm:p-7">
-          <p className="text-xs uppercase tracking-[0.18em] text-steel">{categoryLabels[locale][item.category]}</p>
+          <p className="text-sm text-steel">{categoryLabels[locale][item.category]}</p>
           <H className="mt-2 font-display text-2xl font-semibold">{title}</H>
           <p className="mt-2 text-steel">{item.tagline[locale]}</p>
           {detailed && (
@@ -86,11 +86,11 @@ export function PortfolioCard({
               </div>
               <div className="mt-6 grid gap-6 sm:grid-cols-2">
                 <div>
-                  <Sub className="text-xs font-semibold uppercase tracking-[0.18em] text-[#b7c4ff]">{labels.challenge}</Sub>
+                  <Sub className="text-sm font-semibold text-[#b7c4ff]">{labels.challenge}</Sub>
                   <p className="mt-2 text-sm leading-relaxed text-steel">{item.goal[locale]}</p>
                 </div>
                 <div>
-                  <Sub className="text-xs font-semibold uppercase tracking-[0.18em] text-[#b7c4ff]">{labels.solution}</Sub>
+                  <Sub className="text-sm font-semibold text-[#b7c4ff]">{labels.solution}</Sub>
                   <ul className="mt-2 space-y-1.5">
                     {item.approach[locale].map((a) => (
                       <li key={a} className="flex gap-2 text-sm text-steel">
