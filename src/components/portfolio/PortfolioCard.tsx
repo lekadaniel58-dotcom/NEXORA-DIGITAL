@@ -58,7 +58,7 @@ export function PortfolioCard({
               {item.kind[locale]}
             </span>
             {item.concept && (
-              <span className="rounded-full border border-[#8757ff]/50 bg-[#2a1c5c]/85 px-3 py-1 text-xs font-semibold text-[#ddd3ff] backdrop-blur">
+              <span className="rounded-full border border-violet/50 bg-[#2a1c5c]/85 px-3 py-1 text-xs font-semibold text-[#ddd3ff] backdrop-blur">
                 {labels.concept}
               </span>
             )}
@@ -78,7 +78,7 @@ export function PortfolioCard({
                   <figcaption className="mt-2 text-xs text-steel">{labels.desktop}</figcaption>
                 </figure>
                 <figure className="w-[88px] sm:w-[110px]">
-                  <div className="overflow-hidden rounded-[18px] border-2 border-white/20 bg-[#0c1019] p-1">
+                  <div className="overflow-hidden rounded-[18px] border-2 border-white/20 bg-ink-2 p-1">
                     <Picture src={item.images.mobile} alt={`${title} — ${labels.mobile}`} sizes="120px" imgClassName="aspect-[390/844] h-auto w-full rounded-[13px] object-cover object-top" />
                   </div>
                   <figcaption className="mt-2 text-xs text-steel">{labels.mobile}</figcaption>
@@ -94,7 +94,7 @@ export function PortfolioCard({
                   <ul className="mt-2 space-y-1.5">
                     {item.approach[locale].map((a) => (
                       <li key={a} className="flex gap-2 text-sm text-steel">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#8757ff]" /> {a}
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-violet" /> {a}
                       </li>
                     ))}
                   </ul>

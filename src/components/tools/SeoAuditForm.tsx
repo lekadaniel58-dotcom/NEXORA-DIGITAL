@@ -90,7 +90,7 @@ export function SeoAuditForm({ t, f, locale, whatsappHref }: { t: ToolsDict["aud
   if (status === "success") {
     return (
       <div role="status" className="glass rounded-3xl p-8 text-center">
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#386bff] to-[#8757ff]"><Check className="h-7 w-7" /></span>
+        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-electric to-violet"><Check className="h-7 w-7" /></span>
         <p className="mt-5 text-lg">{t.success}</p>
       </div>
     );
@@ -110,22 +110,22 @@ export function SeoAuditForm({ t, f, locale, whatsappHref }: { t: ToolsDict["aud
       <h2 className="font-display text-2xl font-semibold">{t.title}</h2>
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         <div className="sm:col-span-2">
-          <label htmlFor="a-url" className="mb-2 block text-sm font-medium">{t.url} <span aria-hidden="true" className="text-[#9db3ff]">*</span></label>
+          <label htmlFor="a-url" className="mb-2 block text-sm font-medium">{t.url} <span aria-hidden="true" className="text-link-soft">*</span></label>
           <input {...field("url")} className="field" type="url" inputMode="url" autoComplete="url" placeholder={t.urlPlaceholder} maxLength={300} />
           <Err k="url" />
         </div>
         <div>
-          <label htmlFor="a-name" className="mb-2 block text-sm font-medium">{t.name} <span aria-hidden="true" className="text-[#9db3ff]">*</span></label>
+          <label htmlFor="a-name" className="mb-2 block text-sm font-medium">{t.name} <span aria-hidden="true" className="text-link-soft">*</span></label>
           <input {...field("name")} className="field" type="text" autoComplete="name" maxLength={100} />
           <Err k="name" />
         </div>
         <div>
-          <label htmlFor="a-email" className="mb-2 block text-sm font-medium">{t.email} <span aria-hidden="true" className="text-[#9db3ff]">*</span></label>
+          <label htmlFor="a-email" className="mb-2 block text-sm font-medium">{t.email} <span aria-hidden="true" className="text-link-soft">*</span></label>
           <input {...field("email")} className="field" type="email" autoComplete="email" inputMode="email" maxLength={160} />
           <Err k="email" />
         </div>
         <div className="sm:col-span-2">
-          <label htmlFor="a-goal" className="mb-2 block text-sm font-medium">{t.goal} <span aria-hidden="true" className="text-[#9db3ff]">*</span></label>
+          <label htmlFor="a-goal" className="mb-2 block text-sm font-medium">{t.goal} <span aria-hidden="true" className="text-link-soft">*</span></label>
           <select {...field("goal")} className="field" defaultValue="">
             <option value="" disabled>{f.select}</option>
             {AUDIT_GOALS.map((g) => <option key={g} value={g}>{t.goals[g]}</option>)}
@@ -142,15 +142,15 @@ export function SeoAuditForm({ t, f, locale, whatsappHref }: { t: ToolsDict["aud
         </div>
         <div className="sm:col-span-2">
           <label className="flex cursor-pointer items-start gap-3 text-sm text-steel">
-            <input type="checkbox" name="consent" className="mt-0.5 h-5 w-5 shrink-0 accent-[#386bff]" aria-invalid={errors.consent ? true : undefined} aria-describedby={errors.consent ? "ae-consent" : undefined} />
-            <span>{parts[0]}<Link href={`/${locale}/privacy-policy`} className="text-[#9db3ff] underline underline-offset-2" target="_blank">{f.privacyLink}</Link>{parts[1]}</span>
+            <input type="checkbox" name="consent" className="mt-0.5 h-5 w-5 shrink-0 accent-electric" aria-invalid={errors.consent ? true : undefined} aria-describedby={errors.consent ? "ae-consent" : undefined} />
+            <span>{parts[0]}<Link href={`/${locale}/privacy-policy`} className="text-link-soft underline underline-offset-2" target="_blank">{f.privacyLink}</Link>{parts[1]}</span>
           </label>
           <Err k="consent" />
         </div>
       </div>
       <div role="alert" aria-live="assertive" className="min-h-[1.5rem]">
         {status === "error" && message && (
-          <p className="mt-5 rounded-xl border border-[#ff6b81]/40 bg-[#ff6b81]/10 px-4 py-3 text-sm text-[#ffb3be]">
+          <p className="mt-5 rounded-xl border border-error/40 bg-error/10 px-4 py-3 text-sm text-rose">
             {message} {message !== f.errorFix && <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="font-semibold underline">WhatsApp →</a>}
           </p>
         )}

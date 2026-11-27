@@ -78,7 +78,7 @@ export function AssistantLauncher({
               className="glass-strong flex items-center gap-3 rounded-full py-2 pl-4 pr-2 text-sm font-semibold text-white shadow-lg"
             >
               {t.title}
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#386bff] to-[#8757ff]">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-electric to-violet">
                 <Chat className="h-5 w-5" />
               </span>
             </button>
@@ -90,7 +90,7 @@ export function AssistantLauncher({
               className="glass-strong flex items-center gap-3 rounded-full py-2 pl-4 pr-2 text-sm font-semibold text-white shadow-lg"
             >
               {whatsappLabel}
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#25d366] text-[#04120a]">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-whatsapp text-[#04120a]">
                 <WhatsApp className="h-5 w-5" />
               </span>
             </a>
@@ -103,7 +103,7 @@ export function AssistantLauncher({
           aria-controls={panel ? "lv-assistant" : "lv-contact-menu"}
           aria-label={panel ? t.close : menuLabel}
           tabIndex={shown ? 0 : -1}
-          className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#386bff] to-[#8757ff] text-white shadow-[0_10px_24px_-10px_rgba(0,0,0,0.8)] transition-transform duration-300 hover:scale-110"
+          className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-electric to-violet text-white shadow-[0_10px_24px_-10px_rgba(0,0,0,0.8)] transition-transform duration-300 hover:scale-110"
         >
           {panel || menu ? <Close /> : <Chat className="h-6 w-6" />}
         </button>

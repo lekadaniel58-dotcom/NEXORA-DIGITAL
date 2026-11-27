@@ -124,7 +124,7 @@ export function ContactForm({ t, locale, whatsappHref, defaultService }: { t: UI
   if (status === "success") {
     return (
       <div ref={statusRef} tabIndex={-1} role="status" className="glass rounded-3xl p-8 text-center outline-none sm:p-12">
-        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[#386bff] to-[#8757ff]">
+        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-electric to-violet">
           <Check className="h-8 w-8" />
         </span>
         <h2 className="mt-6 font-display text-2xl font-semibold">{t.successTitle}</h2>
@@ -159,7 +159,7 @@ export function ContactForm({ t, locale, whatsappHref, defaultService }: { t: UI
   });
   const Label = ({ k, label, required = true }: { k: keyof LeadInput; label: string; required?: boolean }) => (
     <label htmlFor={`f-${k}`} className="mb-2 block text-sm font-medium text-white/90">
-      {label} {required ? <span aria-hidden="true" className="text-[#9db3ff]">*</span> : <span className="text-xs font-normal text-steel">({t.optional})</span>}
+      {label} {required ? <span aria-hidden="true" className="text-link-soft">*</span> : <span className="text-xs font-normal text-steel">({t.optional})</span>}
     </label>
   );
   const Err = ({ k }: { k: keyof LeadInput }) =>
@@ -238,14 +238,14 @@ export function ContactForm({ t, locale, whatsappHref, defaultService }: { t: UI
               type="checkbox"
               name="consent"
               id="f-consent"
-              className="mt-0.5 h-5 w-5 shrink-0 accent-[#386bff]"
+              className="mt-0.5 h-5 w-5 shrink-0 accent-electric"
               aria-invalid={errors.consent ? true : undefined}
               aria-describedby={errors.consent ? "e-consent" : undefined}
               onChange={() => errors.consent && setErrors((p) => ({ ...p, consent: undefined }))}
             />
             <span>
               {privacyParts[0]}
-              <Link href={`/${locale}/privacy-policy`} className="text-[#9db3ff] underline underline-offset-2" target="_blank">
+              <Link href={`/${locale}/privacy-policy`} className="text-link-soft underline underline-offset-2" target="_blank">
                 {t.privacyLink}
               </Link>
               {privacyParts[1]}
@@ -264,7 +264,7 @@ export function ContactForm({ t, locale, whatsappHref, defaultService }: { t: UI
 
       <div id="form-status" role="alert" aria-live="assertive" className="min-h-[1.5rem]">
         {status === "error" && message && (
-          <p className="mt-6 rounded-xl border border-[#ff6b81]/40 bg-[#ff6b81]/10 px-4 py-3 text-sm text-[#ffb3be]">
+          <p className="mt-6 rounded-xl border border-error/40 bg-error/10 px-4 py-3 text-sm text-rose">
             {message}{" "}
             {(message === t.errorUnavailable || message === t.errorGeneric) && (
               <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="font-semibold underline">WhatsApp →</a>

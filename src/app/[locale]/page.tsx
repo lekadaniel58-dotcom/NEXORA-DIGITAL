@@ -71,14 +71,14 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               </Link>
             </div>
             <Link href={`/${locale}/quote-calculator`} className="fade-up fade-up-4 group mt-3 -mb-3 inline-flex items-center gap-2.5 py-3 text-sm font-semibold text-white/85 hover:text-white">
-              <span className="rounded-full bg-[#386bff]/20 px-2.5 py-0.5 text-xs font-semibold text-[#c4d0ff] ring-1 ring-[#386bff]/40">{h.estimateBadge}</span>
+              <span className="rounded-full bg-electric/20 px-2.5 py-0.5 text-xs font-semibold text-link-light ring-1 ring-electric/40">{h.estimateBadge}</span>
               {h.estimateLink}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
             <ul className="fade-up fade-up-4 mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-steel">
               {p.trust.map((item) => (
                 <li key={item} className="flex items-center gap-2">
-                  <Check className="h-4 w-4 text-[#8757ff]" /> {item}
+                  <Check className="h-4 w-4 text-violet" /> {item}
                 </li>
               ))}
             </ul>
@@ -110,7 +110,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               const name = demoName(item.demo);
               return (
                 <Reveal key={item.slug} delay={(i % 3) * 0.06} className="w-[86%] shrink-0 snap-start md:w-auto">
-                  <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/[0.09] bg-white/[0.02] transition-colors hover:border-[#8757ff]/50">
+                  <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/[0.09] bg-white/[0.02] transition-colors hover:border-violet/50">
                     <div className="relative overflow-hidden border-b border-white/[0.07] bg-[#0b0e17]">
                       <div className="flex items-center gap-1.5 px-3 py-2" aria-hidden="true">
                         <span className="h-2 w-2 rounded-full bg-white/20" />
@@ -121,7 +121,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                       <div className="absolute left-3 top-10 flex flex-wrap gap-2">
                         <span className="rounded-full border border-white/15 bg-ink/80 px-2.5 py-0.5 text-xs text-white backdrop-blur">{item.kind[locale]}</span>
                         {item.concept && (
-                          <span className="rounded-full border border-[#8757ff]/50 bg-[#2a1c5c]/85 px-2.5 py-0.5 text-xs font-semibold text-[#ddd3ff] backdrop-blur">{t.conceptBadge}</span>
+                          <span className="rounded-full border border-violet/50 bg-[#2a1c5c]/85 px-2.5 py-0.5 text-xs font-semibold text-[#ddd3ff] backdrop-blur">{t.conceptBadge}</span>
                         )}
                       </div>
                     </div>
@@ -130,7 +130,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                       <p className="mt-1.5 text-sm leading-relaxed text-steel">{item.tagline[locale]}</p>
                       <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-5 text-sm font-semibold">
                         {item.demo && (
-                          <a href={asset(item.demo)} target="_blank" rel="noopener" className="-my-3 inline-flex items-center gap-1.5 py-3 text-white hover:text-[#c4d0ff]">
+                          <a href={asset(item.demo)} target="_blank" rel="noopener" className="-my-3 inline-flex items-center gap-1.5 py-3 text-white hover:text-link-light">
                             {h.demos.open}
                             <span className="sr-only">: {title}</span>
                             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -140,7 +140,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                           href={`/${locale}/contact?service=${SERVICE_FOR[item.category]}&message=${encodeURIComponent(
                             locale === "it" ? `Vorrei un progetto simile a "${title}".` : `I'd like a project similar to "${title}".`,
                           )}`}
-                          className="-my-3 inline-block py-3 text-[#b9c8ff] hover:text-white"
+                          className="-my-3 inline-block py-3 text-link hover:text-white"
                         >
                           {h.demos.wantThis}
                           <span className="sr-only">: {title}</span>
@@ -181,12 +181,12 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                         <p className="mt-3 leading-relaxed text-steel">{s.short}</p>
                         <ul className="mt-5 flex flex-wrap gap-2">
                           {s.offerings.slice(0, 4).map((o) => (
-                            <li key={o.title} className="flex items-center gap-1.5 rounded-full bg-[#386bff]/10 px-3 py-1 text-xs text-white/85 ring-1 ring-[#386bff]/25">
-                              <Check className="h-3.5 w-3.5 text-[#9db3ff]" /> {o.title}
+                            <li key={o.title} className="flex items-center gap-1.5 rounded-full bg-electric/10 px-3 py-1 text-xs text-white/85 ring-1 ring-electric/25">
+                              <Check className="h-3.5 w-3.5 text-link-soft" /> {o.title}
                             </li>
                           ))}
                         </ul>
-                        <Link href={`/${locale}/${slug}`} className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-[#c4d0ff] hover:text-white">
+                        <Link href={`/${locale}/${slug}`} className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-link-light hover:text-white">
                           {t.cta.learnMore}
                           <span className="sr-only">: {s.name}</span>
                           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -209,14 +209,14 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             {p.problems.items.map((pr, i) => (
               <Reveal key={pr.problem} delay={(i % 2) * 0.06} className="w-[86%] shrink-0 snap-start md:w-auto">
                 <div className="grid h-full overflow-hidden rounded-3xl border border-white/[0.08] sm:grid-cols-2">
-                  <div className="bg-[#ff6b81]/[0.06] p-6">
-                    <p className="text-sm font-semibold text-[#ffb3be]">{p.problems.problemLabel}</p>
+                  <div className="bg-error/[0.06] p-6">
+                    <p className="text-sm font-semibold text-rose">{p.problems.problemLabel}</p>
                     <p className="mt-3 leading-relaxed text-white/90">{pr.problem}</p>
                   </div>
-                  <div className="bg-[#386bff]/[0.07] p-6">
-                    <p className="text-sm font-semibold text-[#b9c8ff]">{p.problems.solutionLabel}</p>
+                  <div className="bg-electric/[0.07] p-6">
+                    <p className="text-sm font-semibold text-link">{p.problems.solutionLabel}</p>
                     <p className="mt-3 leading-relaxed text-white/90">{pr.solution}</p>
-                    <Link href={`/${locale}/${pr.service}`} className="mt-1 -mb-3 inline-flex items-center gap-1.5 py-3 text-sm font-semibold text-[#b9c8ff] hover:text-white">
+                    <Link href={`/${locale}/${pr.service}`} className="mt-1 -mb-3 inline-flex items-center gap-1.5 py-3 text-sm font-semibold text-link hover:text-white">
                       {svc[pr.service as keyof typeof svc].name} <ArrowRight className="h-4 w-4" />
                     </Link>
                   </div>
@@ -235,15 +235,15 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             {h.tools.items.map((tool, i) => {
               const inner = (
                 <>
-                  <span className="inline-flex self-start rounded-full bg-gradient-to-r from-[#3364f5] to-[#7b4cf2] px-3 py-1 text-xs font-semibold text-white">{tool.badge}</span>
+                  <span className="inline-flex self-start rounded-full bg-gradient-to-r from-action-start to-action-end px-3 py-1 text-xs font-semibold text-white">{tool.badge}</span>
                   <h3 className="mt-5 font-display text-2xl font-semibold">{tool.title}</h3>
                   <p className="mt-2 leading-relaxed text-steel">{tool.text}</p>
-                  <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-[#c4d0ff] group-hover:text-white">
+                  <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-link-light group-hover:text-white">
                     {tool.cta} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </span>
                 </>
               );
-              const cls = "group flex h-full w-full flex-col rounded-3xl border border-white/[0.09] bg-white/[0.02] p-7 text-left transition-colors hover:border-[#8757ff]/60 hover:bg-[#8757ff]/[0.05]";
+              const cls = "group flex h-full w-full flex-col rounded-3xl border border-white/[0.09] bg-white/[0.02] p-7 text-left transition-colors hover:border-violet/60 hover:bg-violet/[0.05]";
               return (
                 <Reveal key={tool.title} delay={i * 0.06}>
                   {tool.action === "assistant" ? (
@@ -278,7 +278,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               <p className="mt-5 text-lg leading-relaxed text-steel">{h.about.text}</p>
             </Reveal>
             <Reveal delay={0.08}>
-              <blockquote className="mt-8 border-l-2 border-[#8757ff] pl-6 font-display text-xl leading-relaxed text-white/90">“{about.philosophy}”</blockquote>
+              <blockquote className="mt-8 border-l-2 border-violet pl-6 font-display text-xl leading-relaxed text-white/90">“{about.philosophy}”</blockquote>
             </Reveal>
             <Reveal delay={0.14}>
               <Link href={`/${locale}/about`} className="btn btn-ghost mt-9">
@@ -292,7 +292,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             </div>
             <div className="glass-strong absolute -bottom-5 left-6 right-6 rounded-2xl px-5 py-3.5">
               <p className="font-display text-lg font-semibold">{brand.founder}</p>
-              <p className="text-sm text-[#b9c8ff]">{about.founderRole}</p>
+              <p className="text-sm text-link">{about.founderRole}</p>
             </div>
           </Reveal>
         </div>

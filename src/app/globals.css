@@ -11,6 +11,17 @@
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --color-accent: #b4c2ff;
+  /* Links and quiet accent text on ink */
+  --color-link: #b9c8ff;
+  --color-link-soft: #9db3ff;
+  --color-link-light: #c4d0ff;
+  /* Primary action gradient stops (white text >= 4.9:1) */
+  --color-action-start: #3364f5;
+  --color-action-end: #7b4cf2;
+  /* Functional */
+  --color-whatsapp: #25d366;
+  --color-error: #ff6b81;
+  --color-rose: #ffb3be;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 

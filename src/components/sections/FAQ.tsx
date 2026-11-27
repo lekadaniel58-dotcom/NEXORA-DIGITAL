@@ -13,7 +13,7 @@ export function FAQ({ title, faqs, eyebrow = "FAQ" }: { title: string; faqs: { q
         <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
           {faqs.map((f) => (
             <details key={f.q} className="group py-2">
-              <summary className="flex cursor-pointer items-center justify-between gap-6 py-4 text-left text-lg font-medium transition-colors hover:text-[#b9c8ff]">
+              <summary className="flex cursor-pointer items-center justify-between gap-6 py-4 text-left text-lg font-medium transition-colors hover:text-link">
                 <h3 className="text-[1.05rem] font-medium sm:text-lg">{f.q}</h3>
                 <span className="faq-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 transition-transform duration-300">
                   <Plus />

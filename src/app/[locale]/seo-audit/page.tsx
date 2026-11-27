@@ -42,7 +42,7 @@ export default async function SeoAuditPage({ params }: PageProps<"/[locale]/seo-
               <h2 className="font-display text-xl font-semibold">{a.what}</h2>
               <ul className="mt-5 space-y-3">
                 {a.checks.map((c) => (
-                  <li key={c} className="flex gap-3 text-sm text-steel"><Check className="mt-0.5 h-4 w-4 shrink-0 text-[#8757ff]" /> {c}</li>
+                  <li key={c} className="flex gap-3 text-sm text-steel"><Check className="mt-0.5 h-4 w-4 shrink-0 text-violet" /> {c}</li>
                 ))}
               </ul>
             </Reveal>

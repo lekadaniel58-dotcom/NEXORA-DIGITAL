@@ -25,7 +25,7 @@ export function Footer({ locale, t }: { locale: Locale; t: UIDict }) {
   ];
   return (
     <footer className="relative overflow-hidden border-t border-white/[0.07] bg-ink-2/60">
-      <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 left-1/2 h-80 w-[900px] -translate-x-1/2 rounded-full bg-[#386bff]/[0.05] blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 left-1/2 h-80 w-[900px] -translate-x-1/2 rounded-full bg-electric/[0.05] blur-3xl" />
       <div className="relative mx-auto max-w-7xl px-4 pb-10 pt-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>

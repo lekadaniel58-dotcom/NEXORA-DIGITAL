@@ -43,8 +43,8 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
               </div>
             </Reveal>
             <Reveal delay={0.08}>
-              <div className="relative overflow-hidden rounded-3xl border border-[#25d366]/30 bg-[#25d366]/[0.07] p-7">
-                <WhatsApp className="h-9 w-9 text-[#25d366]" />
+              <div className="relative overflow-hidden rounded-3xl border border-whatsapp/30 bg-whatsapp/[0.07] p-7">
+                <WhatsApp className="h-9 w-9 text-whatsapp" />
                 <h2 className="mt-4 font-display text-xl font-semibold">{p.whatsappTitle}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-steel">{p.whatsappText}</p>
                 <a href={whatsappLink(locale)} target="_blank" rel="noopener noreferrer" className="btn btn-wa mt-6 w-full">
@@ -54,8 +54,8 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
             </Reveal>
             {site.publicEmail && (
               <Reveal delay={0.12}>
-                <a href={`mailto:${site.publicEmail}`} className="glass flex items-center gap-4 rounded-3xl p-6 transition-colors hover:border-[#386bff]/50">
-                  <Mail className="h-6 w-6 text-[#9db3ff]" />
+                <a href={`mailto:${site.publicEmail}`} className="glass flex items-center gap-4 rounded-3xl p-6 transition-colors hover:border-electric/50">
+                  <Mail className="h-6 w-6 text-link-soft" />
                   <span>
                     <span className="block text-sm text-steel">{p.emailTitle}</span>
                     <span className="font-semibold">{site.publicEmail}</span>
@@ -69,7 +69,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
                 <ol className="mt-5 space-y-4">
                   {p.next.map((n, i) => (
                     <li key={n} className="flex gap-4 text-sm text-steel">
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#3364f5] to-[#7b4cf2] text-xs font-semibold text-white">{i + 1}</span>
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-action-start to-action-end text-xs font-semibold text-white">{i + 1}</span>
                       <span className="pt-1">{n}</span>
                     </li>
                   ))}
@@ -78,7 +78,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
             </Reveal>
             <Reveal delay={0.2}>
               <p className="flex gap-3 px-2 text-xs leading-relaxed text-steel">
-                <Shield className="h-5 w-5 shrink-0 text-[#9db3ff]" /> {p.privacyNote}
+                <Shield className="h-5 w-5 shrink-0 text-link-soft" /> {p.privacyNote}
               </p>
             </Reveal>
           </aside>

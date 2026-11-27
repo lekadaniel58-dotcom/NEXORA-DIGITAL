@@ -56,15 +56,15 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
             {t.cta[x.cta]} <ArrowRight className="arrow" />
           </Link>
           <a href={whatsappLink(locale)} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-            <WhatsApp className="text-[#25d366]" /> {t.cta.whatsappShort}
+            <WhatsApp className="text-whatsapp" /> {t.cta.whatsappShort}
           </a>
         </div>
         <p className="mt-5 text-sm text-steel">
-          <Link href={`/${locale}/quote-calculator`} className="text-[#b9c8ff] underline-offset-4 hover:text-white hover:underline">{t.cta.calculator} →</Link>
+          <Link href={`/${locale}/quote-calculator`} className="text-link underline-offset-4 hover:text-white hover:underline">{t.cta.calculator} →</Link>
           {slug === "digital-growth-seo" && (
             <>
               <span className="mx-3 text-white/20">|</span>
-              <Link href={`/${locale}/seo-audit`} className="text-[#b9c8ff] underline-offset-4 hover:text-white hover:underline">{t.cta.seoAudit} →</Link>
+              <Link href={`/${locale}/seo-audit`} className="text-link underline-offset-4 hover:text-white hover:underline">{t.cta.seoAudit} →</Link>
             </>
           )}
         </p>
@@ -87,8 +87,8 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
           <div className="mt-12 grid gap-4 sm:grid-cols-2">
             {x.problems.map((pr, i) => (
               <Reveal key={pr.title} delay={(i % 2) * 0.06}>
-                <div className="flex h-full gap-5 rounded-3xl border border-[#ff6b81]/15 bg-gradient-to-br from-[#ff6b81]/[0.06] to-transparent p-6">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#ff8a9b]/40 font-mono text-sm text-[#ffb3be]">{String(i + 1).padStart(2, "0")}</span>
+                <div className="flex h-full gap-5 rounded-3xl border border-error/15 bg-gradient-to-br from-error/[0.06] to-transparent p-6">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#ff8a9b]/40 font-mono text-sm text-rose">{String(i + 1).padStart(2, "0")}</span>
                   <div>
                     <h3 className="text-lg font-semibold">{pr.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-steel">{pr.text}</p>
@@ -125,7 +125,7 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
             {x.examples.map((e, i) => (
               <Reveal key={e.title} delay={i * 0.06}>
                 <SpotlightCard className="glass h-full rounded-3xl p-7">
-                  <span className="inline-flex rounded-full border border-[#386bff]/40 bg-[#386bff]/10 px-3 py-1 text-xs font-semibold text-[#b9c8ff]">
+                  <span className="inline-flex rounded-full border border-electric/40 bg-electric/10 px-3 py-1 text-xs font-semibold text-link">
                     {locale === "it" ? "Esempio" : "Example"} {i + 1}
                   </span>
                   <h3 className="mt-5 text-lg font-semibold">{e.title}</h3>
@@ -170,7 +170,7 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
             <ul className="mt-8 grid gap-x-8 gap-y-4 sm:grid-cols-2">
               {x.features.map((f) => (
                 <li key={f} className="flex items-start gap-3 text-white/90">
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#386bff] to-[#8757ff]"><Check className="h-3.5 w-3.5" /></span>
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-electric to-violet"><Check className="h-3.5 w-3.5" /></span>
                   {f}
                 </li>
               ))}
@@ -189,7 +189,7 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
           <ul className="grid gap-6 sm:grid-cols-2">
             {s.benefits.map((b, i) => (
               <Reveal as="li" key={b.title} delay={i * 0.06} className="flex gap-4">
-                <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#386bff] to-[#8757ff]">
+                <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-electric to-violet">
                   <Check className="h-4 w-4" />
                 </span>
                 <div>
@@ -234,9 +234,9 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
             {s.related.map((r) => {
               const rs = services[locale][r];
               return (
-                <Link key={r} href={`/${locale}/${r}`} className="group glass flex items-center justify-between gap-6 rounded-3xl p-6 transition-colors hover:border-[#386bff]/50">
+                <Link key={r} href={`/${locale}/${r}`} className="group glass flex items-center justify-between gap-6 rounded-3xl p-6 transition-colors hover:border-electric/50">
                   <div>
-                    <p className="font-mono text-xs text-[#9db3ff]">{rs.index}</p>
+                    <p className="font-mono text-xs text-link-soft">{rs.index}</p>
                     <h3 className="mt-1 text-xl font-semibold">{rs.name}</h3>
                     <p className="mt-1 text-sm text-steel">{rs.short}</p>
                   </div>
