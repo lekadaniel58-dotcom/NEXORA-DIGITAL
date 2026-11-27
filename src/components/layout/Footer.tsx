@@ -61,11 +61,11 @@ export function Footer({ locale, t }: { locale: Locale; t: UIDict }) {
           <div>
             <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-white/90">{t.footer.legal}</h2>
             <ul className="mt-4 space-y-3 text-sm">
-              <li><Link className="text-steel transition-colors hover:text-white" href={`/${locale}/privacy-policy`}>{t.footer.privacy}</Link></li>
-              <li><Link className="text-steel transition-colors hover:text-white" href={`/${locale}/cookie-policy`}>{t.footer.cookies}</Link></li>
+              <li><Link className="-my-2.5 inline-block py-2.5 text-steel transition-colors hover:text-white" href={`/${locale}/privacy-policy`}>{t.footer.privacy}</Link></li>
+              <li><Link className="-my-2.5 inline-block py-2.5 text-steel transition-colors hover:text-white" href={`/${locale}/cookie-policy`}>{t.footer.cookies}</Link></li>
               <li><CookieSettingsButton label={t.footer.cookieSettings} /></li>
             </ul>
-            <Link href={`/${locale}/contact`} className="group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-white">
+            <Link href={`/${locale}/contact`} className="group mt-5 inline-flex items-center gap-2 py-3 text-sm font-semibold text-white">
               {t.footer.contactUs} <ArrowRight className="transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
@@ -89,7 +89,7 @@ function FooterCol({ title, items, locale }: { title: string; items: { href: str
       <ul className="mt-4 space-y-3 text-sm">
         {items.map((i) => (
           <li key={i.href}>
-            <Link className="text-steel transition-colors hover:text-white" href={`/${locale}${i.href}`}>
+            <Link className="-my-2.5 inline-block py-2.5 text-steel transition-colors hover:text-white" href={`/${locale}${i.href}`}>
               {i.label}
             </Link>
           </li>

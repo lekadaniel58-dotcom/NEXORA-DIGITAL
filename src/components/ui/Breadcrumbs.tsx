@@ -17,7 +17,7 @@ export function Breadcrumbs({ items, locale, label = "Breadcrumb" }: { items: { 
                   <span aria-current="page" className="text-white/90">{item.name}</span>
                 ) : (
                   <>
-                    <Link href={`/${locale}${item.path}`} className="transition-colors hover:text-white">{item.name}</Link>
+                    <Link href={`/${locale}${item.path}`} className="-my-3 inline-block py-3 transition-colors hover:text-white">{item.name}</Link>
                     <span aria-hidden="true" className="text-white/25">/</span>
                   </>
                 )}
