@@ -119,7 +119,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                 )}`,
               };
             })}
-            labels={{ open: h.demos.open, wantThis: h.demos.wantThis, playing: h.demos.playing, concept: t.conceptBadge, choose: h.demos.choose }}
+            labels={{ open: h.demos.open, wantThis: h.demos.wantThis, playing: h.demos.playing, concept: t.conceptBadge, choose: h.demos.choose, tryHere: h.demos.tryHere, backToPreview: h.demos.backToPreview, liveTitle: h.demos.liveTitle }}
           />
         </div>
       </section>

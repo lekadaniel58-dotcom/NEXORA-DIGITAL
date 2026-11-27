@@ -6,7 +6,7 @@ export interface HomeProposalDict {
   estimateBadge: string;
   estimateLink: string;
   founder: { role: string; line: string };
-  demos: { eyebrow: string; title: string; text: string; wantThis: string; open: string; playing: string; choose: string };
+  demos: { eyebrow: string; title: string; text: string; wantThis: string; open: string; playing: string; choose: string; tryHere: string; backToPreview: string; liveTitle: string };
   services: { eyebrow: string; title: string; text: string; forLabel: string };
   problems: { title: string };
   tools: {
@@ -27,11 +27,14 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
     founder: { role: "Founder. Designs and builds every project.", line: "You talk to me, not to an account manager." },
     demos: {
       choose: "Choose a demo",
+      tryHere: "Try it here",
+      backToPreview: "Back to the preview",
+      liveTitle: "{title}: live concept demo",
       eyebrow: "Live demos",
       title: "We don't just tell you. We show you.",
       text: "Six navigable concept projects: open them, click around, try them. Real client case studies will be published here as projects go live.",
       wantThis: "I want one like this",
-      open: "Try the demo",
+      open: "Open in a new tab",
       playing: "Recorded from the live demo",
     },
     services: {
@@ -64,11 +67,14 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
     founder: { role: "Fondatore. Progetta e sviluppa ogni progetto.", line: "Parli con me, non con un account manager." },
     demos: {
       choose: "Scegli una demo",
+      tryHere: "Provala qui",
+      backToPreview: "Torna all'anteprima",
+      liveTitle: "{title}: demo dimostrativa dal vivo",
       eyebrow: "Demo dal vivo",
       title: "Non te lo raccontiamo. Te lo mostriamo.",
       text: "Sei progetti dimostrativi navigabili: aprili, cliccali, provali. I casi studio dei clienti saranno pubblicati qui man mano che i progetti andranno online.",
       wantThis: "Voglio un progetto così",
-      open: "Prova la demo",
+      open: "Apri in una nuova scheda",
       playing: "Registrato dalla demo funzionante",
     },
     services: {

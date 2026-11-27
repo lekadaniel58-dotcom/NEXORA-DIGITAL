@@ -5,21 +5,23 @@ const isDev = process.env.NODE_ENV !== "production";
 const isPages = process.env.GITHUB_PAGES === "true";
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
-const csp = [
+const cspParts = (frameAncestors: string) => [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com https://challenges.cloudflare.com`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com",
   "font-src 'self' data:",
   "connect-src 'self' https://api.web3forms.com https://formspree.io https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
-  "frame-src https://challenges.cloudflare.com https://www.googletagmanager.com",
+  // 'self': the home page shows the concept demos live inside a frame.
+  "frame-src 'self' https://challenges.cloudflare.com https://www.googletagmanager.com",
   "worker-src 'self' blob:",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
-  "frame-ancestors 'none'",
+  `frame-ancestors ${frameAncestors}`,
   "upgrade-insecure-requests",
 ].join("; ");
+const csp = cspParts("'none'");
 
 const securityHeaders = [
   { key: "Content-Security-Policy", value: csp },
@@ -29,6 +31,12 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+];
+
+/** The concept demos may be framed by this site only (live demo on the home page). */
+const demoHeaders = [
+  { key: "Content-Security-Policy", value: cspParts("'self'") },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
 ];
 
 const pagesConfig: NextConfig = {
@@ -50,6 +58,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/:path*", headers: isDev ? securityHeaders.filter((h) => h.key !== "Strict-Transport-Security") : securityHeaders },
       { source: "/api/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+      // Later rules override earlier ones for the same header key.
+      { source: "/demos/:path*", headers: demoHeaders },
     ];
   },
   async redirects() {

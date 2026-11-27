@@ -6,6 +6,9 @@ const base = { fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLin
 export const ArrowRight = (p: P) => (
   <svg viewBox="0 0 24 24" width="18" height="18" {...base} {...p}><path d="M5 12h14M13 6l6 6-6 6" /></svg>
 );
+export const Play = (p: P) => (
+  <svg viewBox="0 0 24 24" width="18" height="18" {...base} {...p}><path d="M8 5.5v13l10.5-6.5L8 5.5z" /></svg>
+);
 export const Check = (p: P) => (
   <svg viewBox="0 0 24 24" width="18" height="18" {...base} {...p}><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
 );
