@@ -26,8 +26,8 @@ const en = {
     "digital-growth-seo": "Technical SEO, performance and conversion.",
   },
   cta: {
-    start: "Start Your Project",
-    explore: "Explore Our Services",
+    start: "Start your project",
+    explore: "Explore our services",
     whatsapp: "Chat on WhatsApp",
     whatsappShort: "WhatsApp",
     learnMore: "Learn more",
@@ -39,9 +39,9 @@ const en = {
     requestQuote: "Request a quote",
     letsBuild: "Let's build something",
     automate: "Automate your business",
-    contactTeam: "Contact our team",
+    contactTeam: "Talk to Daniel",
     liveDemo: "Open live demo",
-    exploreWork: "Explore Our Work",
+    exploreWork: "See the demos",
     similarProject: "Request a similar project",
     tryDemo: "Try the demo",
     calculator: "Estimate your project",
@@ -50,7 +50,7 @@ const en = {
   footer: {
     tagline: brand.payoff,
     description:
-      `${brand.name} is an international digital agency designing websites, business automation and AI solutions for companies of every size.`,
+      `${brand.name} is Daniel Leka's digital studio: websites, business automation and AI for small and medium businesses, in English and Italian.`,
     services: "Services",
     company: "Company",
     legal: "Legal",
@@ -182,9 +182,9 @@ const it: UIDict = {
     requestQuote: "Richiedi un preventivo",
     letsBuild: "Costruiamo qualcosa insieme",
     automate: "Automatizza il tuo business",
-    contactTeam: "Contatta il nostro team",
+    contactTeam: "Parla con Daniel",
     liveDemo: "Apri la demo",
-    exploreWork: "Esplora i nostri lavori",
+    exploreWork: "Guarda le demo",
     similarProject: "Richiedi un progetto simile",
     tryDemo: "Prova la demo",
     calculator: "Stima il tuo progetto",
@@ -193,7 +193,7 @@ const it: UIDict = {
   footer: {
     tagline: brand.payoff,
     description:
-      `${brand.name} è un'agenzia digitale internazionale che progetta siti web, automazioni aziendali e soluzioni di intelligenza artificiale per aziende di ogni dimensione.`,
+      `${brand.name} è lo studio digitale di Daniel Leka: siti web, automazioni e intelligenza artificiale per piccole e medie imprese, in italiano e in inglese.`,
     services: "Servizi",
     company: "Azienda",
     legal: "Note legali",

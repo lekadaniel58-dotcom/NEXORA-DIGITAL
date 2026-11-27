@@ -53,7 +53,7 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
       title: `You work directly with ${brand.founder}.`,
       text: "No account managers in between: the person you talk to is the one who designs and builds your project.",
     },
-    final: { title: "Ready to start?", text: "Tell us about your project: you'll receive a written proposal with scope, timeline and investment." },
+    final: { title: "Tell me what you need to fix.", text: "Describe the project in a few lines. I'll read it myself and send you a written proposal with scope, timeline and investment." },
   },
   it: {
     estimateBadge: "Gratis",
@@ -88,6 +88,6 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
       title: `Lavori direttamente con ${brand.founder}.`,
       text: "Nessun intermediario: la persona con cui parli è la stessa che progetta e realizza il tuo progetto.",
     },
-    final: { title: "Pronto a partire?", text: "Raccontaci il tuo progetto: riceverai una proposta scritta con perimetro, tempi e investimento." },
+    final: { title: "Dimmi cosa vuoi migliorare.", text: "Descrivi il progetto in poche righe. Lo leggo io e ti mando una proposta scritta con perimetro, tempi e investimento." },
   },
 };
