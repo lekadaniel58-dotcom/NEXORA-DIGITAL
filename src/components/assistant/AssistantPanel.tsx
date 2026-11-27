@@ -103,7 +103,7 @@ export function AssistantPanel({ locale, t, whatsappHref, onClose }: { locale: L
       <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite">
         {msgs.map((m, i) => (
           <div key={i} className={m.role === "user" ? "flex justify-end" : ""}>
-            <div className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${m.role === "user" ? "rounded-br-md bg-gradient-to-r from-electric to-[#6a5cff] text-white" : "rounded-bl-md border border-white/10 bg-white/[0.04] text-white/90"}`}>
+            <div className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${m.role === "user" ? "rounded-br-md bg-gradient-to-r from-action-start to-action-mid text-white" : "rounded-bl-md border border-white/10 bg-white/[0.04] text-white/90"}`}>
               <p className="whitespace-pre-line">{m.text}</p>
               {m.actions && m.actions.length > 0 && (
                 <div className="mt-2.5 flex flex-wrap gap-1.5">{m.actions.map((a) => <Action key={a.label + a.href} a={a} />)}</div>

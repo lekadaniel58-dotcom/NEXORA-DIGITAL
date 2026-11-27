@@ -43,8 +43,8 @@ export function DemoShowcase({
           <span className="truncate rounded-full bg-white/[0.05] px-3 py-1 text-xs text-steel">{cur.title}</span>
         </div>
         <div className="grid lg:grid-cols-[1.6fr_1fr]">
-          <div className="border-b border-white/[0.07] lg:border-b-0 lg:border-r">
-            <DemoReel key={cur.name} name={cur.name} label={`${cur.title}: ${labels.playing}`} />
+          <div key={cur.name} className="fade-in border-b border-white/[0.07] lg:border-b-0 lg:border-r">
+            <DemoReel name={cur.name} label={`${cur.title}: ${labels.playing}`} />
           </div>
           <div className="flex flex-col p-6 sm:p-8">
             <div className="flex flex-wrap gap-2 text-xs">

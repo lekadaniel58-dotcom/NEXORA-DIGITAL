@@ -100,6 +100,8 @@ const en = {
     submit: "Send request",
     sending: "Sending…",
     successTitle: "Request received",
+    successThanks: "Thanks, {name}.",
+    successFounder: "Daniel reads every request himself and will reply with the next step.",
     successText:
       "Thank you! Your request has been delivered. We will review it and reply as soon as possible. A confirmation has been sent to your email address.",
     successNoEmail: "Thank you! Your request has been received. We will review it and reply as soon as possible.",
@@ -243,6 +245,8 @@ const it: UIDict = {
     submit: "Invia richiesta",
     sending: "Invio in corso…",
     successTitle: "Richiesta ricevuta",
+    successThanks: "Grazie, {name}.",
+    successFounder: "Daniel legge personalmente ogni richiesta e ti risponderà con il passo successivo.",
     successText:
       "Grazie! La tua richiesta è stata inviata. La esamineremo e ti risponderemo il prima possibile. Ti abbiamo inviato una conferma via email.",
     successNoEmail: "Grazie! La tua richiesta è stata ricevuta. La esamineremo e ti risponderemo il prima possibile.",

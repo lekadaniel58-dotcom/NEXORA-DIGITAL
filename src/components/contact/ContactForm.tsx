@@ -7,6 +7,7 @@ import { BUDGET_OPTIONS, SERVICE_OPTIONS, normalizeLead, validateLead, type Fiel
 import type { UIDict } from "@/content/ui";
 import { ui } from "@/content/ui";
 import { MIN_FILL_TIME_MS } from "@/lib/validation";
+import { Picture } from "@/components/ui/Picture";
 import { providerConfigured, sendViaProvider } from "@/lib/form-provider";
 import type { Locale } from "@/lib/i18n";
 import { ArrowRight, Check, WhatsApp } from "@/components/ui/Icons";
@@ -20,6 +21,7 @@ type Status = "idle" | "sending" | "success" | "error";
 export function ContactForm({ t, locale, whatsappHref, defaultService }: { t: UIDict["form"]; locale: Locale; whatsappHref: string; defaultService?: string }) {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [firstName, setFirstName] = useState("");
   const [message, setMessage] = useState("");
   const [confirmation, setConfirmation] = useState(false);
   const startedAt = useRef<number>(0);
@@ -75,6 +77,7 @@ export function ContactForm({ t, locale, whatsappHref, defaultService }: { t: UI
         String(fd.get("website") || ""),
       );
       if (result.ok) {
+        setFirstName(lead.fullName.trim().split(/\s+/)[0] || "");
         setStatus("success");
         setConfirmation(false);
         formRef.current?.reset();
@@ -100,6 +103,7 @@ export function ContactForm({ t, locale, whatsappHref, defaultService }: { t: UI
       });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; fields?: FieldErrors; confirmation?: boolean };
       if (res.ok && data.ok) {
+        setFirstName(lead.fullName.trim().split(/\s+/)[0] || "");
         setStatus("success");
         setConfirmation(Boolean(data.confirmation));
         formRef.current?.reset();
@@ -129,8 +133,12 @@ export function ContactForm({ t, locale, whatsappHref, defaultService }: { t: UI
         <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-electric to-violet">
           <Check className="h-8 w-8" />
         </span>
-        <h2 className="mt-6 font-display text-2xl font-semibold">{t.successTitle}</h2>
+        <h2 className="mt-6 font-display text-2xl font-semibold">{firstName ? t.successThanks.replace("{name}", firstName) : t.successTitle}</h2>
         <p className="mx-auto mt-3 max-w-md text-steel">{confirmation ? t.successText : t.successNoEmail}</p>
+        <p className="mx-auto mt-6 flex max-w-md items-center justify-center gap-3 text-left text-sm text-white/85">
+          <Picture src="/images/about/daniel-leka-square" alt="" sizes="40px" imgClassName="h-10 w-10 rounded-xl object-cover" />
+          {t.successFounder}
+        </p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <button
             type="button"

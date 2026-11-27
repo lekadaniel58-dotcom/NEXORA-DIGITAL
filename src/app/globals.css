@@ -17,6 +17,7 @@
   --color-link-light: #c4d0ff;
   /* Primary action gradient stops (white text >= 4.9:1) */
   --color-action-start: #3364f5;
+  --color-action-mid: #6352f5;
   --color-action-end: #7b4cf2;
   /* Functional */
   --color-whatsapp: #25d366;
@@ -157,6 +158,9 @@ p, li, blockquote { text-wrap: pretty; }
 .fade-up-3 { animation-delay: 0.3s; }
 .fade-up-4 { animation-delay: 0.42s; }
 @keyframes fade-up { from { opacity: 0; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: none; } }
+/* Featured demo swap: a short crossfade-in, never a slide. */
+.fade-in { animation: fade-in 0.45s var(--ease-out-expo) both; }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 .rise { animation: rise 0.9s var(--ease-out-expo) both; }
 @keyframes rise { from { transform: translate3d(0, 22px, 0); } to { transform: none; } }
 
