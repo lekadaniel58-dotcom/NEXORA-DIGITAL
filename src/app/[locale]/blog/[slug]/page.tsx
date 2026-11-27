@@ -57,7 +57,7 @@ export default async function PostPage({ params }: PageProps<"/[locale]/blog/[sl
       <article>
         <header className="noise relative overflow-hidden pb-12 pt-32 sm:pt-40">
           <div aria-hidden="true" className="bg-grid pointer-events-none absolute inset-0" />
-          <div aria-hidden="true" className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[860px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(56,107,255,0.25),transparent)] blur-2xl" />
+          <div aria-hidden="true" className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[860px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(56,107,255,0.12),transparent)] blur-2xl" />
           <div className="relative mx-auto max-w-4xl px-4 sm:px-6">
             <Breadcrumbs
               locale={locale}
@@ -72,7 +72,7 @@ export default async function PostPage({ params }: PageProps<"/[locale]/blog/[sl
             </p>
           </div>
           <div className="relative mx-auto mt-10 max-w-5xl px-4 sm:px-6">
-            <div className="overflow-hidden rounded-[2rem] border border-white/10 shadow-[0_40px_120px_-40px_rgba(56,107,255,0.55)]">
+            <div className="overflow-hidden rounded-[2rem] border border-white/10 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)]">
               <Picture src={post.cover} alt={c.coverAlt} priority sizes="(min-width: 1024px) 1000px, 100vw" imgClassName="aspect-[16/8] h-auto w-full object-cover" />
             </div>
           </div>
@@ -117,7 +117,7 @@ export default async function PostPage({ params }: PageProps<"/[locale]/blog/[sl
           <aside className="hidden lg:col-start-2 lg:row-start-1 lg:block">
             <div className="sticky top-28 space-y-6">
               <nav aria-label={b.toc} className="glass rounded-2xl p-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#b7c4ff]">{b.toc}</p>
+                <p className="text-sm font-semibold text-[#b7c4ff]">{b.toc}</p>
                 <ol className="mt-4 space-y-2.5 text-sm">
                   {toc.map((h) => (
                     <li key={h.id}><a href={`#${h.id}`} className="text-steel transition-colors hover:text-white">{h.text}</a></li>

@@ -22,7 +22,7 @@ export function CTASection({
   return (
     <section className="px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
       <Reveal className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] border border-white/10 px-6 py-16 text-center sm:px-12 sm:py-20">
-        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(56,107,255,0.35),transparent_60%),radial-gradient(ellipse_at_bottom_right,rgba(135,87,255,0.35),transparent_55%)]" />
+        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(56,107,255,0.12),transparent_60%),radial-gradient(ellipse_at_bottom_right,rgba(135,87,255,0.12),transparent_55%)]" />
         <div aria-hidden="true" className="bg-grid absolute inset-0 opacity-60" />
         <div className="relative">
           <h2 className="mx-auto max-w-3xl font-display text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">{title}</h2>

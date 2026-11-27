@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Archivo } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { Header } from "@/components/layout/Header";
@@ -13,8 +13,9 @@ import { organizationSchema, websiteSchema } from "@/lib/seo";
 import { site, whatsappLink } from "@/lib/site";
 import { ui } from "@/content/ui";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk", display: "swap", weight: ["500", "600", "700"] });
+/* One family, two widths: Archivo at normal width for text, expanded (font-stretch in globals.css)
+   for headings, echoing the wide LEKAVOX wordmark. */
+const archivo = Archivo({ subsets: ["latin", "latin-ext"], variable: "--font-archivo", display: "swap", axes: ["wdth"] });
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -53,7 +54,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const analytics = Boolean(process.env.NEXT_PUBLIC_GA_ID || process.env.NEXT_PUBLIC_GTM_ID);
 
   return (
-    <html lang={localeMeta[locale].hreflang} className={`${inter.variable} ${grotesk.variable}`}>
+    <html lang={localeMeta[locale].hreflang} className={archivo.variable}>
       <head>
         {analytics && <script dangerouslySetInnerHTML={{ __html: consentDefaultsScript }} />}
         {/* Without JavaScript, scroll-reveal content must still be visible. */}
