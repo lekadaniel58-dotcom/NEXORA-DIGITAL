@@ -1,0 +1,225 @@
+{
+ "schemaVersion": 2,
+ "generatedAt": "2026-11-27T09:57:15Z",
+ "title": "Design System: LEKAVOX DIGITAL",
+ "extensions": {
+  "colorMeta": {
+   "ink": {
+    "role": "neutral",
+    "displayName": "Ink",
+    "tonalRamp": [
+     "#030408",
+     "#07090f",
+     "#0c1019",
+     "#121826",
+     "#1d2433",
+     "#2c3446",
+     "#4a5266",
+     "#a5a9b5"
+    ]
+   },
+   "electric": {
+    "role": "primary",
+    "displayName": "Electric Blue",
+    "tonalRamp": [
+     "#0d1a4d",
+     "#14267a",
+     "#1f3cbf",
+     "#386bff",
+     "#5e88ff",
+     "#8fa9ff",
+     "#b9c8ff",
+     "#e3e9ff"
+    ]
+   },
+   "violet": {
+    "role": "primary",
+    "displayName": "Signal Violet",
+    "tonalRamp": [
+     "#1f1240",
+     "#2a1c5c",
+     "#4a2fa8",
+     "#8757ff",
+     "#a07aff",
+     "#b9a0ff",
+     "#ddd3ff",
+     "#f1ecff"
+    ]
+   },
+   "action-mid": {
+    "role": "primary",
+    "displayName": "Electric Action",
+    "canonical": "linear-gradient(110deg, #3364f5, #6352f5 55%, #7b4cf2)"
+   },
+   "periwinkle": {
+    "role": "secondary",
+    "displayName": "Soft Periwinkle"
+   },
+   "steel": {
+    "role": "neutral",
+    "displayName": "Steel"
+   },
+   "whatsapp": {
+    "role": "functional",
+    "displayName": "WhatsApp Green"
+   }
+  },
+  "typographyMeta": {
+   "display": {
+    "displayName": "Display",
+    "purpose": "Home hero headline only."
+   },
+   "headline": {
+    "displayName": "Headline",
+    "purpose": "Section and page titles."
+   },
+   "body": {
+    "displayName": "Body",
+    "purpose": "Leads and paragraphs, 45-75ch."
+   }
+  },
+  "shadows": [
+   {
+    "name": "button-lift",
+    "value": "0 6px 18px -10px rgb(0 0 0 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.18)",
+    "purpose": "Primary and WhatsApp buttons at rest."
+   },
+   {
+    "name": "button-hover",
+    "value": "0 10px 24px -12px rgb(0 0 0 / 0.8)",
+    "purpose": "Primary button hover."
+   },
+   {
+    "name": "media-drop",
+    "value": "0 30px 60px -30px rgb(0 0 0 / 0.8)",
+    "purpose": "Hero media panels and blog covers."
+   }
+  ],
+  "motion": [
+   {
+    "name": "ease-out-expo",
+    "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "purpose": "Reveals, button arrow, hover transitions."
+   }
+  ],
+  "breakpoints": [
+   {
+    "name": "sm",
+    "value": "640px"
+   },
+   {
+    "name": "md",
+    "value": "768px"
+   },
+   {
+    "name": "lg",
+    "value": "1024px"
+   },
+   {
+    "name": "xl",
+    "value": "1280px"
+   }
+  ]
+ },
+ "components": [
+  {
+   "name": "Primary Button",
+   "kind": "button",
+   "refersTo": "button-primary",
+   "description": "Main call to action.",
+   "html": "<button class=\"ds-btn-primary\">Start Your Project <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>",
+   "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:15px 26px;border:0;border-radius:999px;color:#fff;font:600 15px Archivo,system-ui,sans-serif;background:linear-gradient(110deg,#3364f5,#6352f5 55%,#7b4cf2);box-shadow:0 6px 18px -10px rgb(0 0 0/.7),inset 0 1px 0 rgb(255 255 255/.18);transition:filter .35s,box-shadow .35s,transform .35s}.ds-btn-primary:hover{filter:brightness(1.08);box-shadow:0 10px 24px -12px rgb(0 0 0/.8)}.ds-btn-primary:active{transform:scale(.97)}.ds-btn-primary:focus-visible{outline:2px solid #8fa9ff;outline-offset:3px}"
+  },
+  {
+   "name": "Ghost Button",
+   "kind": "button",
+   "refersTo": "button-ghost",
+   "description": "Secondary action.",
+   "html": "<button class=\"ds-btn-ghost\">Explore Our Work</button>",
+   "css": ".ds-btn-ghost{min-height:48px;padding:15px 26px;border-radius:999px;color:#fff;font:600 15px Archivo,system-ui,sans-serif;background:rgb(255 255 255/.03);border:1px solid rgb(255 255 255/.16);transition:background .35s,border-color .35s}.ds-btn-ghost:hover{border-color:rgb(135 87 255/.7);background:rgb(135 87 255/.1)}.ds-btn-ghost:focus-visible{outline:2px solid #8fa9ff;outline-offset:3px}"
+  },
+  {
+   "name": "WhatsApp Button",
+   "kind": "button",
+   "refersTo": "button-whatsapp",
+   "description": "WhatsApp only.",
+   "html": "<button class=\"ds-btn-wa\">Chat on WhatsApp</button>",
+   "css": ".ds-btn-wa{min-height:48px;padding:15px 26px;border:0;border-radius:999px;color:#04120a;font:600 15px Archivo,system-ui,sans-serif;background:#25d366;box-shadow:0 6px 18px -10px rgb(0 0 0/.7)}.ds-btn-wa:hover{background:#3be27a}"
+  },
+  {
+   "name": "Text Field",
+   "kind": "input",
+   "refersTo": "field",
+   "description": "Form input.",
+   "html": "<input class=\"ds-field\" placeholder=\"+1 555 000 0000\">",
+   "css": ".ds-field{width:260px;padding:14px 16px;border-radius:14px;color:#fff;font:16px Archivo,system-ui,sans-serif;background:rgb(255 255 255/.04);border:1px solid rgb(255 255 255/.12);transition:border-color .2s,box-shadow .2s}.ds-field::placeholder{color:#9599a8}.ds-field:hover{border-color:rgb(255 255 255/.22)}.ds-field:focus{outline:none;border-color:#386bff;box-shadow:0 0 0 4px rgb(56 107 255/.18)}"
+  },
+  {
+   "name": "Card",
+   "kind": "card",
+   "refersTo": "card",
+   "description": "Tool and service card.",
+   "html": "<div class=\"ds-card\"><span class=\"ds-badge\">Free</span><h3>SEO audit</h3><p>Send us your website: we'll review its visibility.</p></div>",
+   "css": ".ds-card{width:300px;padding:28px;border-radius:24px;background:rgb(255 255 255/.02);border:1px solid rgb(255 255 255/.09);color:#fff;font-family:Archivo,system-ui,sans-serif;transition:border-color .3s}.ds-card:hover{border-color:rgb(135 87 255/.6)}.ds-card h3{font-stretch:112%;font-size:22px;margin:18px 0 6px}.ds-card p{color:#a5a9b5;margin:0;line-height:1.6}.ds-badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600;color:#fff;background:linear-gradient(90deg,#3364f5,#7b4cf2)}"
+  },
+  {
+   "name": "Chip",
+   "kind": "chip",
+   "refersTo": "chip",
+   "description": "Industry/capability chip.",
+   "html": "<span class=\"ds-chip\">Real estate</span>",
+   "css": ".ds-chip{display:inline-block;padding:4px 12px;border-radius:999px;font:14px Archivo,system-ui,sans-serif;color:#a5a9b5;background:#121826;border:1px solid rgb(255 255 255/.1)}"
+  }
+ ],
+ "narrative": {
+  "northStar": "The Glass Engine",
+  "overview": "Technology made visible. The glass 3D artwork carries the spectacle; the interface around it stays dark, precise and quiet so the artwork and the work itself read first. One electric blue-to-violet accent marks the next step and almost nothing else.",
+  "keyCharacteristics": [
+   "Near-black ink surfaces in three tonal steps",
+   "Glass 3D artwork and real demo screens as the visual focal points",
+   "One accent gradient, reserved for primary actions and small badges",
+   "Archivo expanded for headings, normal width for text",
+   "Pill-shaped controls, generously rounded cards"
+  ],
+  "rules": [
+   {
+    "name": "The One Light Rule",
+    "body": "The action gradient appears on at most one or two elements per viewport.",
+    "section": "colors"
+   },
+   {
+    "name": "The No Halo Rule",
+    "body": "Colour never glows; brand hues appear as solid marks or faint flat tints.",
+    "section": "colors"
+   },
+   {
+    "name": "The Heading Speaks Alone Rule",
+    "body": "No kicker labels or decorative numbers above headings.",
+    "section": "typography"
+   },
+   {
+    "name": "The Sentence Case Rule",
+    "body": "No tracked all-caps for headings, buttons or labels.",
+    "section": "typography"
+   },
+   {
+    "name": "The Flat Rest Rule",
+    "body": "Cards are flat at rest; hover brings a soft border light.",
+    "section": "elevation"
+   }
+  ],
+  "dos": [
+   "Do let the glass 3D artwork and real demo screens be the only spectacle on a page.",
+   "Do keep primary actions on the Electric Action gradient with white text (≥4.5:1).",
+   "Do label concept work as \"Concept project\" every time it appears.",
+   "Do keep headings in Archivo expanded and body text in Archivo normal width."
+  ],
+  "donts": [
+   "Don't use gradient-filled text; emphasis is weight, size or Soft Periwinkle.",
+   "Don't add coloured glows, blurred colour halos, grain or grid textures.",
+   "Don't put kicker labels or decorative numbers above headings.",
+   "Don't use tracked all-caps for headings, buttons or labels.",
+   "Don't alter the official LEKAVOX logo artwork; only its outer edge may fade into the page."
+  ]
+ }
+}
