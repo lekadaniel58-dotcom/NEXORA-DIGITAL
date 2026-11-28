@@ -205,11 +205,11 @@ const en = {
   portfolio: {
     metaTitle: "Portfolio — Web, Automation & AI Concept Projects",
     metaDescription:
-      `Explore ${brand.name}'s portfolio: concept projects in web development, e-commerce, business automation and AI chatbots that show our approach.`,
+      `${brand.name}'s portfolio: real client websites (Digi House, Sasà Cars) and concept projects in web development, e-commerce, automation and AI.`,
     eyebrow: "Portfolio",
     h1: "Selected work & concept projects.",
     lead:
-      `The projects below are demonstration concepts created by ${brand.name} to illustrate our approach to design, development, automation and AI. They are not client commissions. Real case studies will be added as projects are published.`,
+      `The first two are real client projects, live online: Digi House and Sasà Cars. The others are demonstration concepts created by ${brand.name} to show the approach to design, development, automation and AI, and are labelled as such.`,
     filterAll: "All",
     technologies: "Technologies",
     challenge: "Concept goal",
@@ -443,11 +443,11 @@ const it: PagesDict = {
   portfolio: {
     metaTitle: "Portfolio — Progetti Web, Automazione e AI",
     metaDescription:
-      `Esplora il portfolio di ${brand.name}: progetti dimostrativi di sviluppo web, e-commerce, automazione aziendale e chatbot AI che mostrano il nostro approccio.`,
+      `Il portfolio di ${brand.name}: siti reali per clienti (Digi House, Sasà Cars) e progetti dimostrativi di sviluppo web, e-commerce, automazione e AI.`,
     eyebrow: "Portfolio",
     h1: "Lavori selezionati e progetti dimostrativi.",
     lead:
-      `I progetti qui sotto sono concept dimostrativi realizzati da ${brand.name} per illustrare il nostro approccio a design, sviluppo, automazione e AI. Non sono lavori commissionati da clienti. I casi studio reali verranno aggiunti man mano che i progetti saranno pubblicati.`,
+      `I primi due sono lavori reali per clienti, già online: Digi House e Sasà Cars. Gli altri sono concept dimostrativi realizzati da ${brand.name} per mostrare l'approccio a design, sviluppo, automazione e AI, e sono segnalati come tali.`,
     filterAll: "Tutti",
     technologies: "Tecnologie",
     challenge: "Obiettivo del concept",

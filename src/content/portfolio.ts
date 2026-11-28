@@ -35,6 +35,52 @@ export const categoryLabels: Record<Locale, Record<PortfolioCategory, string>> =
 };
 
 export const portfolio: PortfolioItem[] = [
+  // ---------- Real client projects (published) ----------
+  {
+    slug: "digi-house",
+    concept: false,
+    category: "web",
+    tech: ["React", "TypeScript", "Vite", "Supabase"],
+    kind: { en: "Online catalogue", it: "Catalogo online" },
+    liveUrl: "https://digi-house.com/",
+    images: { cover: "/images/portfolio/digihouse-cover", desktop: "/images/portfolio/digihouse-desktop", mobile: "/images/portfolio/digihouse-mobile" },
+    title: { en: "Digi House — Building materials & windows", it: "Digi House — Materiali edili e serramenti" },
+    tagline: {
+      en: "Website and online catalogue for a building-materials, doors and windows store in Casarano (Italy): 1,347 products in 22 departments.",
+      it: "Sito e catalogo online di una rivendita di materiali edili, porte e serramenti a Casarano (LE): 1.347 prodotti in 22 reparti.",
+    },
+    goal: {
+      en: "Bring the store's whole range online, with VAT-inclusive prices always in line with the supplier's price list and a simple way to ask for availability.",
+      it: "Portare online tutto l'assortimento del negozio, con prezzi IVA inclusa sempre allineati al listino del fornitore e un modo semplice per chiedere la disponibilità.",
+    },
+    approach: {
+      en: ["Catalogue of 1,347 products in 22 departments, with filters and search", "Cart to ask for product availability", "Prices updated from the supplier's price list with a script", "Automatic checks block publishing if product data changes without being recorded"],
+      it: ["Catalogo di 1.347 prodotti in 22 reparti, con filtri e ricerca", "Carrello per chiedere la disponibilità dei prodotti", "Prezzi aggiornati dal listino del fornitore con uno script", "Controlli automatici che bloccano la pubblicazione se un dato prodotto cambia senza essere registrato"],
+    },
+  },
+  {
+    slug: "sasa-cars",
+    concept: false,
+    category: "web",
+    tech: ["HTML", "CSS", "JavaScript"],
+    kind: { en: "Showcase website", it: "Sito vetrina" },
+    liveUrl: "https://lekadaniel58-dotcom.github.io/sas-cars/",
+    images: { cover: "/images/portfolio/sasacars-cover", desktop: "/images/portfolio/sasacars-desktop", mobile: "/images/portfolio/sasacars-mobile" },
+    title: { en: "Sasà Cars — Car dealer", it: "Sasà Cars — Vendita auto" },
+    tagline: {
+      en: "Showcase website for a car dealer, with real photos of every car and a direct way to ask for information.",
+      it: "Sito vetrina per un rivenditore di auto, con foto reali di ogni vettura e un modo diretto per chiedere informazioni.",
+    },
+    goal: {
+      en: "Present the cars on sale with real photos and make it easy for interested buyers to get in touch.",
+      it: "Presentare le auto in vendita con foto vere e rendere semplice, per chi è interessato, mettersi in contatto.",
+    },
+    approach: {
+      en: ["Car pages with real photos of exterior, interior and details", "Animated opening with a Porsche Panamera, built without video", "Lightweight page in plain HTML, CSS and JavaScript", "Prominent \"Ask for information\" call to action"],
+      it: ["Schede auto con foto reali di esterni, interni e dettagli", "Apertura animata con una Porsche Panamera, senza video", "Pagina leggera in HTML, CSS e JavaScript", "Pulsante «Chiedi informazioni» in evidenza"],
+    },
+  },
+  // ---------- Concept projects (demos) ----------
   {
     slug: "aurora-architecture-studio",
     concept: true,

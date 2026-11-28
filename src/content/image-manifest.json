@@ -103,6 +103,18 @@
     780,
     1688
   ],
+  "/images/portfolio/digihouse-cover": [
+    1600,
+    1000
+  ],
+  "/images/portfolio/digihouse-desktop": [
+    1600,
+    1000
+  ],
+  "/images/portfolio/digihouse-mobile": [
+    780,
+    1688
+  ],
   "/images/portfolio/flowdesk-cover": [
     1600,
     1000
@@ -136,6 +148,18 @@
     1000
   ],
   "/images/portfolio/pulse-mobile": [
+    780,
+    1688
+  ],
+  "/images/portfolio/sasacars-cover": [
+    1600,
+    1000
+  ],
+  "/images/portfolio/sasacars-desktop": [
+    1600,
+    1000
+  ],
+  "/images/portfolio/sasacars-mobile": [
     780,
     1688
   ],

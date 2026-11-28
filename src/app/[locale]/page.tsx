@@ -102,7 +102,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             </Link>
           </div>
           <DemoShowcase
-            items={portfolio.map((item) => {
+            items={portfolio.filter((item) => item.demo).map((item) => {
               const title = item.title[locale];
               return {
                 slug: item.slug,
