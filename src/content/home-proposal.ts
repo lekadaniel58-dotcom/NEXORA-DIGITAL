@@ -3,27 +3,19 @@ import { brand } from "@/config/brand";
 
 /** Copy for the redesigned homepage (proposal). Hero h1/subtitle/trust live in pages.ts. */
 export interface HomeProposalDict {
-  estimateBadge: string;
-  estimateLink: string;
+  whatsappLine: string;
   founder: { role: string; line: string };
   demos: { eyebrow: string; title: string; text: string; wantThis: string; open: string; playing: string; choose: string; tryHere: string; backToPreview: string; liveTitle: string };
   services: { eyebrow: string; title: string; text: string; forLabel: string };
   problems: { title: string };
-  tools: {
-    eyebrow: string;
-    title: string;
-    text: string;
-    items: { badge: string; title: string; text: string; cta: string; href?: string; action?: "assistant" }[];
-  };
-  process: { title: string };
-  about: { title: string; text: string };
+  process: { title: string; toolsLead: string; calculator: string; or: string; audit: string };
+  about: { quote: string; title: string; text: string };
   final: { title: string; text: string };
 }
 
 export const homeProposal: Record<Locale, HomeProposalDict> = {
   en: {
-    estimateBadge: "Free",
-    estimateLink: "Estimate your project in 1 minute",
+    whatsappLine: "Or write to me on WhatsApp",
     founder: { role: "Founder. Designs and builds every project.", line: "You talk to me, not to an account manager." },
     demos: {
       choose: "Choose a demo",
@@ -44,26 +36,16 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
       forLabel: "For",
     },
     problems: { title: "Your problem. Our solution." },
-    tools: {
-      eyebrow: "Free tools",
-      title: "Start now, for free.",
-      text: "No commitment: get an idea of costs, check your website or ask a question before talking to us.",
-      items: [
-        { badge: "New", title: "Quote calculator", text: "Choose type, features and complexity: an indicative range and timeline in a few clicks.", cta: "Open the calculator", href: "/quote-calculator" },
-        { badge: "Free", title: "SEO audit", text: "Send us your website: we'll review its visibility and tell you where to start.", cta: "Request the audit", href: "/seo-audit" },
-        { badge: "New", title: "Virtual assistant", text: "Questions about services, timelines or how we work? Ask the assistant, any time.", cta: "Ask the assistant", action: "assistant" },
-      ],
-    },
-    process: { title: "From idea to launch in five steps." },
+    process: { title: "From idea to launch in five steps.", toolsLead: "Want a rough figure first?", calculator: "Try the quote calculator", or: "or", audit: "request a free SEO audit" },
     about: {
+      quote: "I'd rather show you a working preview than a slide deck. You see the project grow at every milestone, and you always know who to call: me.",
       title: `You work directly with ${brand.founder}.`,
       text: "No account managers in between: the person you talk to is the one who designs and builds your project.",
     },
     final: { title: "Tell me what you need to fix.", text: "Describe the project in a few lines. I'll read it myself and send you a written proposal with scope, timeline and investment." },
   },
   it: {
-    estimateBadge: "Gratis",
-    estimateLink: "Stima il costo del progetto in 1 minuto",
+    whatsappLine: "Oppure scrivimi su WhatsApp",
     founder: { role: "Fondatore. Progetta e sviluppa ogni progetto.", line: "Parli con me, non con un account manager." },
     demos: {
       choose: "Scegli una demo",
@@ -84,18 +66,9 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
       forLabel: "Per",
     },
     problems: { title: "Il tuo problema. La nostra soluzione." },
-    tools: {
-      eyebrow: "Strumenti gratuiti",
-      title: "Inizia subito, gratis.",
-      text: "Senza impegno: fatti un'idea dei costi, controlla il tuo sito o fai una domanda prima di parlare con noi.",
-      items: [
-        { badge: "Nuovo", title: "Calcolatore preventivi", text: "Scegli tipologia, funzionalità e complessità: una fascia di costo e tempi indicativi in pochi clic.", cta: "Apri il calcolatore", href: "/quote-calculator" },
-        { badge: "Gratis", title: "Audit SEO", text: "Inviaci il tuo sito: analizziamo la sua visibilità e ti diciamo da dove partire.", cta: "Richiedi l'audit", href: "/seo-audit" },
-        { badge: "Nuovo", title: "Assistente virtuale", text: "Domande su servizi, tempi o modo di lavorare? Chiedi all'assistente, a qualsiasi ora.", cta: "Chiedi all'assistente", action: "assistant" },
-      ],
-    },
-    process: { title: "Dall'idea al lancio, in cinque passi." },
+    process: { title: "Dall'idea al lancio, in cinque passi.", toolsLead: "Vuoi prima un'idea dei costi?", calculator: "Prova il calcolatore", or: "oppure", audit: "richiedi un audit SEO gratuito" },
     about: {
+      quote: "Preferisco mostrarti un'anteprima funzionante piuttosto che una presentazione. Vedi il progetto crescere a ogni tappa e sai sempre chi chiamare: me.",
       title: `Lavori direttamente con ${brand.founder}.`,
       text: "Nessun intermediario: la persona con cui parli è la stessa che progetta e realizza il tuo progetto.",
     },

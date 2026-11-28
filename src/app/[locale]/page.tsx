@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Reveal } from "@/components/ui/Reveal";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { Picture } from "@/components/ui/Picture";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
@@ -9,16 +8,14 @@ import { FAQ } from "@/components/sections/FAQ";
 import { CTASection } from "@/components/sections/CTASection";
 import { MobileCTA } from "@/components/ui/MobileCTA";
 import { DemoShowcase } from "@/components/portfolio/DemoShowcase";
-import { OpenAssistantButton } from "@/components/assistant/OpenAssistantButton";
-import { ArrowRight, Check } from "@/components/ui/Icons";
+import { ArrowRight, Check, WhatsApp } from "@/components/ui/Icons";
 import { Words, wordCount } from "@/components/motion/Words";
 import { asLocale } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/seo";
 import { serviceSlugs } from "@/lib/routes";
-import { brand, asset } from "@/config/brand";
+import { brand, asset, whatsappLink } from "@/config/brand";
 import { pages } from "@/content/pages";
 import { services } from "@/content/services";
-import { serviceExtras } from "@/content/services-extra";
 import { ui } from "@/content/ui";
 import { portfolio } from "@/content/portfolio";
 import { homeProposal } from "@/content/home-proposal";
@@ -39,7 +36,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const about = pages[locale].about;
   const t = ui[locale];
   const svc = services[locale];
-  const extra = serviceExtras[locale];
 
   return (
     <>
@@ -69,11 +65,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                 {t.cta.exploreWork}
               </Link>
             </div>
-            <Link href={`/${locale}/quote-calculator`} className="fade-up fade-up-4 group mt-3 -mb-3 inline-flex items-center gap-2.5 py-3 text-sm font-semibold text-white/85 hover:text-white">
-              <span className="rounded-full bg-electric/20 px-2.5 py-0.5 text-xs font-semibold text-link-light ring-1 ring-electric/40">{h.estimateBadge}</span>
-              {h.estimateLink}
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
+            {/* Phones only: the header WhatsApp button is hidden there, and WhatsApp is a normal business channel in Italy. */}
+            <a href={whatsappLink(locale)} target="_blank" rel="noopener noreferrer" className="fade-up fade-up-4 mt-3 -mb-3 inline-flex items-center gap-2 py-3 text-sm font-semibold text-white/85 hover:text-white lg:hidden">
+              <WhatsApp className="h-4 w-4 text-[#25d366]" /> {h.whatsappLine}
+            </a>
             <ul className="fade-up fade-up-4 mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-steel">
               {p.trust.map((item) => (
                 <li key={item} className="flex items-center gap-2">
@@ -127,53 +122,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      {/* 3 · SERVICES (compact) */}
-      <section id="services" className="scroll-mt-24 border-t border-white/[0.07] py-24 sm:py-28" aria-labelledby="services-title">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading eyebrow={h.services.eyebrow} title={h.services.title} text={h.services.text} id="services-title" />
-          <ul className="mt-8 flex flex-wrap items-center gap-2" aria-label={p.industries.eyebrow}>
-            <li className="mr-1 text-sm font-semibold text-steel">{h.services.forLabel}</li>
-            {p.industries.items.map((ind) => (
-              <li key={ind.title} className="rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-sm text-white/80">{ind.title}</li>
-            ))}
-          </ul>
-          <div className="mt-12 grid gap-5 md:grid-cols-2">
-            {serviceSlugs.map((slug) => {
-              const s = svc[slug];
-              const x = extra[slug];
-              return (
-                <Reveal key={slug}>
-                  <SpotlightCard className="group glass h-full overflow-hidden rounded-[1.75rem]">
-                    <article className="flex h-full flex-col">
-                      <div className="relative overflow-hidden">
-                        <Picture src={x.heroImage} alt={x.heroAlt} sizes="(min-width: 768px) 620px, 100vw" imgClassName="aspect-[16/8] h-auto w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.05]" />
-                      </div>
-                      <div className="flex flex-1 flex-col p-6 sm:p-7">
-                        <h3 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">{s.name}</h3>
-                        <p className="mt-3 leading-relaxed text-steel">{s.short}</p>
-                        <ul className="mt-5 flex flex-wrap gap-2">
-                          {s.offerings.slice(0, 2).map((o) => (
-                            <li key={o.title} className="flex items-center gap-1.5 rounded-full bg-electric/10 px-3 py-1 text-xs text-white/85 ring-1 ring-electric/25">
-                              <Check className="h-3.5 w-3.5 text-link-soft" /> {o.title}
-                            </li>
-                          ))}
-                        </ul>
-                        <Link href={`/${locale}/${slug}`} className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-link-light hover:text-white">
-                          {t.cta.learnMore}
-                          <span className="sr-only">: {s.name}</span>
-                          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                        </Link>
-                      </div>
-                    </article>
-                  </SpotlightCard>
-                </Reveal>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 4 · PROBLEMS & SOLUTIONS */}
+      {/* 3 · PROBLEMS & SOLUTIONS: the problem comes before the services that solve it. */}
       <section className="border-t border-white/[0.07] py-24 sm:py-28" aria-labelledby="problems-title">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow={p.problems.eyebrow} title={h.problems.title} text={p.problems.text} id="problems-title" />
@@ -203,36 +152,33 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      {/* 5 · FREE TOOLS */}
-      <section className="py-24 sm:py-28" aria-labelledby="tools-title">
+      {/* 4 · SERVICES: a compact index; the problems above already route to them. */}
+      <section id="services" className="scroll-mt-24 border-t border-white/[0.07] py-24 sm:py-28" aria-labelledby="services-title">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading eyebrow={h.tools.eyebrow} title={h.tools.title} text={h.tools.text} id="tools-title" />
-          <div className="mt-12 grid gap-4 md:grid-cols-3">
-            {h.tools.items.map((tool, i) => {
-              const inner = (
-                <>
-                  <span className="inline-flex self-start rounded-full border border-white/15 px-3 py-1 text-xs font-semibold text-white/85">{tool.badge}</span>
-                  <h3 className="mt-5 font-display text-2xl font-semibold">{tool.title}</h3>
-                  <p className="mt-2 leading-relaxed text-steel">{tool.text}</p>
-                  <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-link-light group-hover:text-white">
-                    {tool.cta} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </span>
-                </>
-              );
-              const cls = "group flex h-full w-full flex-col rounded-3xl border border-white/[0.09] bg-white/[0.02] p-7 text-left transition-colors hover:border-violet/60 hover:bg-violet/[0.05]";
+          <SectionHeading eyebrow={h.services.eyebrow} title={h.services.title} text={h.services.text} id="services-title" />
+          <ul className="mt-8 flex flex-wrap items-center gap-2" aria-label={p.industries.eyebrow}>
+            <li className="mr-1 text-sm font-semibold text-steel">{h.services.forLabel}</li>
+            {/* The last entry is a company size, not an industry. */}
+            {p.industries.items.slice(0, -1).map((ind) => (
+              <li key={ind.title} className="rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-sm text-white/80">{ind.title}</li>
+            ))}
+          </ul>
+          <ul className="mt-12 grid border-t border-white/[0.1] md:grid-cols-2 md:gap-x-12">
+            {serviceSlugs.map((slug) => {
+              const s = svc[slug];
               return (
-                <Reveal key={tool.title} delay={i * 0.06}>
-                  {tool.action === "assistant" ? (
-                    <OpenAssistantButton className={cls}>{inner}</OpenAssistantButton>
-                  ) : (
-                    <Link href={`/${locale}${tool.href}`} className={cls}>
-                      {inner}
-                    </Link>
-                  )}
-                </Reveal>
+                <li key={slug} className="border-b border-white/[0.07]">
+                  <Link href={`/${locale}/${slug}`} className="group flex h-full items-start justify-between gap-6 py-7">
+                    <div>
+                      <h3 className="font-display text-2xl font-semibold tracking-tight transition-colors group-hover:text-link-light">{s.name}</h3>
+                      <p className="mt-2 leading-relaxed text-steel">{s.short}</p>
+                    </div>
+                    <ArrowRight className="mt-2 h-5 w-5 shrink-0 text-link-light transition-transform group-hover:translate-x-1" />
+                  </Link>
+                </li>
               );
             })}
-          </div>
+          </ul>
         </div>
       </section>
 
@@ -241,15 +187,21 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow={p.processEyebrow} title={h.process.title} id="process-title" />
           <ProcessSteps steps={p.process} />
+          <p className="mt-12 text-steel">
+            {h.process.toolsLead}{" "}
+            <Link href={`/${locale}/quote-calculator`} className="font-semibold text-link-light underline underline-offset-4 hover:text-white">{h.process.calculator}</Link>{" "}
+            {h.process.or}{" "}
+            <Link href={`/${locale}/seo-audit`} className="font-semibold text-link-light underline underline-offset-4 hover:text-white">{h.process.audit}</Link>.
+          </p>
         </div>
       </section>
 
-      {/* 7 · FOUNDER: a typographic moment; his face is already in the hero. */}
-      <section className="border-t border-white/[0.07] py-28 sm:py-36" aria-labelledby="about-title">
+      {/* 7 · FOUNDER: a typographic moment in Daniel's own words; his face is already in the hero. */}
+      <section className="border-t border-white/[0.07] py-24 sm:py-28" aria-labelledby="about-title">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <blockquote data-fx="ink" style={{ "--n": wordCount(about.philosophy) } as React.CSSProperties} className="ink font-display text-[1.9rem] font-medium leading-[1.2] text-white sm:text-[2.6rem] lg:text-[3.1rem]">
-              <span className="text-accent">“</span><Words text={about.philosophy} /><span className="text-accent">”</span>
+            <blockquote data-fx="ink" style={{ "--n": wordCount(h.about.quote) } as React.CSSProperties} className="ink font-display text-[1.9rem] font-medium leading-[1.2] text-white sm:text-[2.6rem] lg:text-[3.1rem]">
+              <span className="text-accent">“</span><Words text={h.about.quote} /><span className="text-accent">”</span>
             </blockquote>
           </Reveal>
           <Reveal delay={0.08} className="mt-12 grid gap-8 border-t border-white/[0.1] pt-8 md:grid-cols-[auto_1fr] md:items-start md:gap-12">

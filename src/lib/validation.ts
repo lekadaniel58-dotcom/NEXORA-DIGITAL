@@ -52,7 +52,8 @@ export function normalizeLead(raw: Record<string, unknown>): LeadInput {
     country: clean(raw.country).replace(/\s+/g, " "),
     phone: clean(raw.phone),
     service: clean(raw.service) as ServiceOption,
-    budget: clean(raw.budget) as BudgetOption,
+    // Budget is optional: no answer is stored as "unsure" (also keeps the DB check constraint happy).
+    budget: (clean(raw.budget) || "unsure") as BudgetOption,
     description: clean(raw.description, true),
     consent: raw.consent === true || raw.consent === "true" || raw.consent === "on",
     locale: raw.locale === "it" ? "it" : "en",
@@ -69,16 +70,14 @@ export function validateLead(lead: LeadInput): FieldErrors {
   if (!lead.email) e.email = "required";
   else if (lead.email.length > LIMITS.email || !EMAIL_RE.test(lead.email)) e.email = "email";
 
-  if (!lead.country) e.country = "required";
-  else if (lead.country.length > LIMITS.country) e.country = "tooLong";
+  if (lead.country.length > LIMITS.country) e.country = "tooLong";
 
   if (lead.phone && !PHONE_RE.test(lead.phone)) e.phone = "phone";
 
   if (!lead.service) e.service = "required";
   else if (!SERVICE_OPTIONS.includes(lead.service)) e.service = "invalid";
 
-  if (!lead.budget) e.budget = "required";
-  else if (!BUDGET_OPTIONS.includes(lead.budget)) e.budget = "invalid";
+  if (!BUDGET_OPTIONS.includes(lead.budget)) e.budget = "invalid";
 
   if (!lead.description) e.description = "required";
   else if (lead.description.length < 20) e.description = "tooShort";

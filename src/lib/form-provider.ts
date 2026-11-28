@@ -94,7 +94,7 @@ export async function sendViaProvider(
       "Full name": lead.fullName,
       Company: lead.company || "—",
       "Business email": lead.email,
-      Country: lead.country,
+      Country: lead.country || "—",
       Phone: lead.phone || "—",
       Service: labels.service,
       "Estimated budget": labels.budget,

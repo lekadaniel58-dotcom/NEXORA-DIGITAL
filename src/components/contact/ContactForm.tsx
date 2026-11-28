@@ -201,8 +201,8 @@ export function ContactForm({ t, locale, whatsappHref, defaultService }: { t: UI
           <Err k="email" />
         </div>
         <div>
-          <Label k="country" label={t.country} />
-          <input {...fieldProps("country")} className="field" type="text" autoComplete="country-name" required maxLength={80} defaultValue={t.countryDefault || undefined} />
+          <Label k="country" label={t.country} required={false} />
+          <input {...fieldProps("country")} className="field" type="text" autoComplete="country-name" maxLength={80} defaultValue={t.countryDefault || undefined} />
           <Err k="country" />
         </div>
         <div>
@@ -221,9 +221,9 @@ export function ContactForm({ t, locale, whatsappHref, defaultService }: { t: UI
           <Err k="service" />
         </div>
         <div className="sm:col-span-2">
-          <Label k="budget" label={t.budget} />
-          <select {...fieldProps("budget")} className="field" required defaultValue="">
-            <option value="" disabled>{t.select}</option>
+          <Label k="budget" label={t.budget} required={false} />
+          <select {...fieldProps("budget")} className="field" defaultValue="">
+            <option value="">{t.select}</option>
             {BUDGET_OPTIONS.map((b) => (
               <option key={b} value={b}>{t.budgets[b]}</option>
             ))}
