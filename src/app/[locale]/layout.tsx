@@ -5,6 +5,7 @@ import "../globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { AssistantLauncher } from "@/components/assistant/AssistantLauncher";
+import { MotionLayer, motionScript } from "@/components/motion/MotionLayer";
 import { tools } from "@/content/tools";
 import { ConsentManager, consentDefaultsScript } from "@/components/consent/ConsentManager";
 import { JsonLd } from "@/components/JsonLd";
@@ -57,6 +58,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     <html lang={localeMeta[locale].hreflang} className={archivo.variable}>
       <head>
         {analytics && <script dangerouslySetInnerHTML={{ __html: consentDefaultsScript }} />}
+        <script dangerouslySetInnerHTML={{ __html: motionScript }} />
         {/* Without JavaScript, scroll-reveal content must still be visible. */}
         <noscript>
           <style>{`[style*="opacity:0"]{opacity:1!important;transform:none!important}`}</style>
@@ -78,6 +80,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         <Footer locale={locale} t={t} />
         <AssistantLauncher locale={locale} t={tools[locale].assistant} whatsappHref={whatsappLink(locale)} whatsappLabel={t.cta.whatsapp} menuLabel={locale === "it" ? "Contattaci" : "Contact us"} />
         <ConsentManager t={t.consent} locale={locale} />
+        <MotionLayer />
       </body>
     </html>
   );
