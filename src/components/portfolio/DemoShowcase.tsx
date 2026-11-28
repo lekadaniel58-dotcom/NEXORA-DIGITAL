@@ -80,7 +80,7 @@ export function DemoShowcase({
                   <button
                     type="button"
                     onClick={() => setLive(true)}
-                    className="group absolute inset-0 grid place-items-center bg-ink/0 transition-colors hover:bg-ink/40 focus-visible:bg-ink/40"
+                    className="group absolute inset-0 flex items-end justify-start bg-ink/0 p-4 transition-colors hover:bg-ink/40 focus-visible:bg-ink/40 sm:p-5"
                   >
                     <span className="flex items-center gap-2 rounded-full border border-white/20 bg-ink/85 px-5 py-3 text-sm font-semibold backdrop-blur transition-transform group-hover:scale-105">
                       <Play className="h-4 w-4" /> {labels.tryHere}
@@ -103,8 +103,13 @@ export function DemoShowcase({
             </h3>
             <p className="mt-3 leading-relaxed text-steel">{cur.tagline}</p>
             <div className="mt-auto flex flex-col gap-3 pt-8 sm:flex-row lg:flex-col xl:flex-row">
+              {/* The conversion is the primary action; trying the demo is already offered on the frame itself. */}
+              <Link href={cur.similarHref} className="btn btn-primary">
+                {labels.wantThis}
+                <span className="sr-only">: {cur.title}</span>
+              </Link>
               {cur.demoHref && !live && (
-                <button type="button" onClick={() => setLive(true)} className="btn btn-primary">
+                <button type="button" onClick={() => setLive(true)} className="btn btn-ghost">
                   <Play className="h-4 w-4" /> {labels.tryHere}
                   <span className="sr-only">: {cur.title}</span>
                 </button>
@@ -114,10 +119,6 @@ export function DemoShowcase({
                   {labels.backToPreview}
                 </button>
               )}
-              <Link href={cur.similarHref} className="btn btn-ghost">
-                {labels.wantThis}
-                <span className="sr-only">: {cur.title}</span>
-              </Link>
             </div>
             {cur.demoHref && (
               <a href={cur.demoHref} target="_blank" rel="noopener" className="-mb-3 mt-3 inline-flex items-center gap-1.5 py-3 text-sm font-semibold text-link hover:text-white">

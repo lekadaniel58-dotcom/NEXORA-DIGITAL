@@ -41,7 +41,7 @@ export async function sendLeadNotification(lead: LeadInput, meta: { id?: string;
     ["Full name", lead.fullName],
     ["Company", lead.company || "—"],
     ["Email", lead.email],
-    ["Country", lead.country],
+    ["Country", lead.country || "—"],
     ["Phone", lead.phone || "—"],
     ["Service", service],
     ["Budget", budget],

@@ -26,13 +26,15 @@ test("missing required fields are reported", () => {
   const errors = validateLead(normalizeLead({}));
   assert.equal(errors.fullName, "required");
   assert.equal(errors.email, "required");
-  assert.equal(errors.country, "required");
   assert.equal(errors.service, "required");
-  assert.equal(errors.budget, "required");
   assert.equal(errors.description, "required");
   assert.equal(errors.consent, "consent");
   assert.equal(errors.company, undefined);
   assert.equal(errors.phone, undefined);
+  // Country and budget are optional; an empty budget is normalised to "unsure".
+  assert.equal(errors.country, undefined);
+  assert.equal(errors.budget, undefined);
+  assert.equal(normalizeLead({}).budget, "unsure");
 });
 
 test("invalid formats and enum values are rejected", () => {

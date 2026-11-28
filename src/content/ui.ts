@@ -80,8 +80,8 @@ const en = {
     alwaysOn: "Always on",
   },
   form: {
-    title: "Tell us about your project",
-    subtitle: "Fill in the form and we will get back to you with a tailored proposal.",
+    title: "Tell me about your project",
+    subtitle: "A few lines are enough. I read every request myself and reply with a written proposal.",
     fullName: "Full Name",
     company: "Company Name",
     email: "Business Email",
@@ -225,8 +225,8 @@ const it: UIDict = {
     alwaysOn: "Sempre attivi",
   },
   form: {
-    title: "Raccontaci il tuo progetto",
-    subtitle: "Compila il modulo: ti risponderemo con una proposta su misura.",
+    title: "Raccontami il tuo progetto",
+    subtitle: "Bastano poche righe. Leggo io ogni richiesta e ti rispondo con una proposta scritta.",
     fullName: "Nome e cognome",
     company: "Nome azienda",
     email: "Email aziendale",
