@@ -11,6 +11,7 @@ import { MobileCTA } from "@/components/ui/MobileCTA";
 import { DemoShowcase } from "@/components/portfolio/DemoShowcase";
 import { OpenAssistantButton } from "@/components/assistant/OpenAssistantButton";
 import { ArrowRight, Check } from "@/components/ui/Icons";
+import { Words, wordCount } from "@/components/motion/Words";
 import { asLocale } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/seo";
 import { serviceSlugs } from "@/lib/routes";
@@ -45,7 +46,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       {/* 1 · HERO: the founder is the product, so the first screen shows the person. */}
       <section className="relative overflow-hidden pb-20 pt-28 sm:pt-32 lg:flex lg:min-h-[100svh] lg:items-center lg:pb-24" aria-labelledby="hero-title">
         <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-1/4 h-[520px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(56,107,255,0.1),transparent)]" />
-        <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16 lg:px-8">
+        <div data-fx="lift" className="fx-lift relative mx-auto grid w-full max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16 lg:px-8">
           <div>
             {/* On phones the founder leads as a compact line above the headline. */}
             <div className="fade-up mb-8 flex items-center gap-3 lg:hidden">
@@ -55,9 +56,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                 <span className="text-steel">{h.founder.line}</span>
               </p>
             </div>
-            <h1 id="hero-title" className="rise font-display text-[2.5rem] font-semibold leading-[1.03] sm:text-6xl lg:text-[3.6rem] xl:text-[4rem]">
-              <span className="block">{p.h1a}</span>
-              <span className="text-gradient block">{p.h1b}</span>
+            <h1 id="hero-title" className="hero-lines font-display text-[2.5rem] font-semibold leading-[1.03] sm:text-6xl lg:text-[3.6rem] xl:text-[4rem]">
+              <span className="ln"><span>{p.h1a}</span></span>
+              <span className="ln"><span className="text-gradient">{p.h1b}</span></span>
             </h1>
             <p className="rise mt-7 max-w-xl text-lg leading-relaxed text-steel sm:text-xl">{p.subtitle}</p>
             <div className="fade-up fade-up-3 mt-9 flex flex-col gap-3 sm:flex-row">
@@ -83,7 +84,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           </div>
           <figure className="rise relative mx-auto hidden w-full max-w-[440px] lg:block">
             <div className="overflow-hidden rounded-[2rem] border border-white/10 bg-ink-2 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)]">
-              <Picture src="/images/about/daniel-leka" alt={about.photoAlt} priority sizes="440px" imgClassName="aspect-[4/5] h-auto w-full object-cover" />
+              <div data-fx="zoom" className="fx-zoom">
+                <Picture src="/images/about/daniel-leka" alt={about.photoAlt} priority sizes="440px" imgClassName="aspect-[4/5] h-auto w-full object-cover" />
+              </div>
             </div>
             <figcaption className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/10 bg-ink/80 p-5 backdrop-blur">
               <span className="block font-display text-lg font-semibold">{brand.founder}</span>
@@ -180,7 +183,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           </div>
           <ul className="mt-6 md:mt-0">
             {p.problems.items.map((pr) => (
-              <li key={pr.problem} className="grid gap-3 border-b border-white/[0.07] py-6 md:grid-cols-[1fr_1fr] md:gap-8">
+              <li key={pr.problem} data-fx="row" className="fx-row grid gap-3 border-b border-white/[0.07] py-6 md:grid-cols-[1fr_1fr] md:gap-8">
                 <p className="text-lg leading-relaxed text-white/90">
                   <span className="mb-1 block text-sm font-semibold text-rose md:hidden">{p.problems.problemLabel}</span>
                   {pr.problem}
@@ -245,8 +248,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <section className="border-t border-white/[0.07] py-28 sm:py-36" aria-labelledby="about-title">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <blockquote className="font-display text-[1.9rem] font-medium leading-[1.2] text-white sm:text-[2.6rem] lg:text-[3.1rem]">
-              <span className="text-accent">“</span>{about.philosophy}<span className="text-accent">”</span>
+            <blockquote data-fx="ink" style={{ "--n": wordCount(about.philosophy) } as React.CSSProperties} className="ink font-display text-[1.9rem] font-medium leading-[1.2] text-white sm:text-[2.6rem] lg:text-[3.1rem]">
+              <span className="text-accent">“</span><Words text={about.philosophy} /><span className="text-accent">”</span>
             </blockquote>
           </Reveal>
           <Reveal delay={0.08} className="mt-12 grid gap-8 border-t border-white/[0.1] pt-8 md:grid-cols-[auto_1fr] md:items-start md:gap-12">
