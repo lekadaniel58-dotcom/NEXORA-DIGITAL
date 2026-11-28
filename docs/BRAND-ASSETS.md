@@ -14,7 +14,8 @@ All brand files live in `public/brand/`. Paths are configured once in `src/confi
 | File | Use |
 |---|---|
 | `lekavox-logo.avif/.webp` (1600 px) + `-sm` (800 px) | full logo: footer, About, hero end frame, no-JS / reduced-motion fallback |
-| `lekavox-logo-1200.jpg` | Open Graph image, Organization schema `logo` |
+| `lekavox-logo-1200.jpg` | Organization schema `logo` |
+| `public/og/lekavox-en.jpg`, `public/og/lekavox-it.jpg` (1200×630, ~50 KB) | social preview image (Open Graph / Twitter) per language: official logo + payoff |
 | `lekavox-symbol.avif/.webp` (+ `-sm`) | LV symbol only (area of the official logo, not redrawn) |
 | `lekavox-mark-64/128.avif/.webp` | LV symbol for header/navigation (1x / 2x) |
 | `lekavox-icon-192.png`, `lekavox-icon-512.png` | web app manifest icons (symbol on the logo's own background colour) |

@@ -45,7 +45,7 @@ src/
       page.tsx                # Home
       web-development/ business-automation/ artificial-intelligence/ digital-growth-seo/
       portfolio/ about/ contact/ blog/ blog/[slug]/ privacy-policy/ cookie-policy/
-      not-found.tsx [...rest]/ opengraph-image.tsx layout.tsx
+      not-found.tsx [...rest]/ layout.tsx
     api/contact/route.ts      # lead endpoint (validation, anti-spam, email, storage)
     sitemap.ts robots.ts manifest.ts icon.svg globals.css
   proxy.ts                    # locale detection & 301s for unprefixed URLs

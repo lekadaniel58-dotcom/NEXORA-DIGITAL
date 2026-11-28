@@ -12,6 +12,9 @@ export function absoluteUrl(path = ""): string {
   return `${site.url}${p}`;
 }
 
+/** Static social preview image (JPEG 1200×630) per language, in /public/og/. */
+export const ogImage = (locale: Locale) => absoluteUrl(`/og/lekavox-${locale}.jpg`);
+
 export function alternatesFor(path: string, locale: Locale): Metadata["alternates"] {
   const languages: Record<string, string> = {};
   for (const l of locales) languages[localeMeta[l].hreflang] = absoluteUrl(lp(l, path));
@@ -48,14 +51,14 @@ export function buildMetadata(input: BuildMetaInput): Metadata {
       siteName: site.name,
       locale: localeMeta[locale].ogLocale,
       alternateLocale: locales.filter((l) => l !== locale).map((l) => localeMeta[l].ogLocale),
-      images: [{ url: absoluteUrl(`/${locale}/opengraph-image`), width: 1200, height: 630, alt: site.name }],
+      images: [{ url: ogImage(locale), width: 1200, height: 630, alt: `${site.name} — ${brand.payoff}`, type: "image/jpeg" }],
       ...(type === "article" ? { publishedTime: input.publishedTime, modifiedTime: input.modifiedTime, authors: [site.founder] } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [absoluteUrl(`/${locale}/opengraph-image`)],
+      images: [ogImage(locale)],
     },
     robots: input.noindex || process.env.NEXT_PUBLIC_NOINDEX === "true" ? { index: false, follow: true } : undefined,
   };
@@ -172,7 +175,7 @@ export function articleSchema(opts: {
     datePublished: opts.published,
     dateModified: opts.modified,
     mainEntityOfPage: absoluteUrl(lp(opts.locale, opts.path)),
-    image: opts.image ? absoluteUrl(opts.image) : absoluteUrl(`/${opts.locale}/opengraph-image`),
+    image: opts.image ? absoluteUrl(opts.image) : ogImage(opts.locale),
     author: { "@type": "Person", name: site.founder },
     publisher: { "@id": orgId() },
   };
