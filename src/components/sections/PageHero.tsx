@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { AuroraCanvas, type AuroraTone } from "@/components/premium/AuroraCanvas";
 import { FluidHeading } from "@/components/premium/FluidHeading";
+import { ParticleScene, type ParticleShape } from "@/components/premium/ParticleScene";
 import type { Locale } from "@/lib/i18n";
 
 /** Each section gets its own shade of the aurora, chosen from the page path. */
@@ -18,6 +19,16 @@ const TONE_BY_PATH: Record<string, AuroraTone> = {
   "/blog": "blog",
   "/privacy-policy": "legal",
   "/cookie-policy": "legal",
+};
+
+/** Pages without their own visual get a live 3D object (legal pages stay text only). */
+const SCENE_BY_PATH: Record<string, ParticleShape> = {
+  "/portfolio": "knot",
+  "/about": "orb",
+  "/contact": "galaxy",
+  "/quote-calculator": "knot",
+  "/blog": "galaxy",
+  "/seo-audit": "wave",
 };
 
 export function PageHero({
@@ -40,7 +51,9 @@ export function PageHero({
   /** Aurora shade; by default it follows the page path. */
   tone?: AuroraTone;
 }) {
-  const shade = tone ?? TONE_BY_PATH[crumbs[crumbs.length - 1]?.path ?? ""] ?? "brand";
+  const path = crumbs[crumbs.length - 1]?.path ?? "";
+  const shade = tone ?? TONE_BY_PATH[path] ?? "brand";
+  const scene = visual ?? (SCENE_BY_PATH[path] ? <ParticleScene shape={SCENE_BY_PATH[path]} tone={shade} className="scene-box mx-auto max-w-[460px]" /> : null);
   return (
     <section className={`hero-premium page-hero tone-${shade} relative isolate overflow-hidden pb-16 pt-32 sm:pb-20 sm:pt-40`}>
       <AuroraCanvas tone={shade} />
@@ -52,7 +65,7 @@ export function PageHero({
           {lead && <p className="rise mt-6 max-w-2xl text-lg leading-relaxed text-steel">{lead}</p>}
           {children && <div className="fade-up fade-up-3 mt-9">{children}</div>}
         </div>
-        {visual && <div className="relative">{visual}</div>}
+        {scene && <div className="relative">{scene}</div>}
       </div>
     </section>
   );

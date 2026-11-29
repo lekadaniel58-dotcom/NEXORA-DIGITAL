@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { PageHero } from "./PageHero";
 import { SectionHeading } from "./SectionHeading";
 import { Picture, BrowserFrame } from "@/components/ui/Picture";
+import { ParticleScene, type ParticleShape } from "@/components/premium/ParticleScene";
 import { serviceExtras } from "@/content/services-extra";
 import { ProcessSteps } from "./ProcessSteps";
 import { FAQ } from "./FAQ";
@@ -29,6 +30,15 @@ export function serviceMetadata(locale: Locale, slug: ServiceSlug): Metadata {
   return buildMetadata({ locale, path: `/${slug}`, title: s.metaTitle, description: s.metaDescription });
 }
 
+/** Each service gets its own live 3D object. */
+const SCENE: Record<ServiceSlug, ParticleShape> = {
+  "web-development": "layers",
+  "business-automation": "network",
+  "artificial-intelligence": "brain",
+  "digital-growth-seo": "wave",
+};
+const TONE = { "web-development": "web", "business-automation": "automation", "artificial-intelligence": "ai", "digital-growth-seo": "seo" } as const;
+
 export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlug }) {
   const s = services[locale][slug];
   const t = ui[locale];
@@ -46,9 +56,11 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
         locale={locale}
         crumbs={[{ name: t.breadcrumbHome, path: "" }, { name: s.name, path: `/${slug}` }]}
         visual={
-          <div className="overflow-hidden rounded-[2rem] border border-white/10 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)]">
-            <Picture src={x.heroImage} alt={x.heroAlt} priority sizes="(min-width: 1024px) 560px, 100vw" imgClassName="aspect-[16/11] h-auto w-full object-cover" />
-          </div>
+          <ParticleScene shape={SCENE[slug]} tone={TONE[slug]} className="scene-wide">
+            <div className="overflow-hidden rounded-[2rem] border border-white/10 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)]">
+              <Picture src={x.heroImage} alt={x.heroAlt} priority sizes="(min-width: 1024px) 560px, 100vw" imgClassName="aspect-[16/11] h-auto w-full object-cover" />
+            </div>
+          </ParticleScene>
         }
       >
         <div className="flex flex-col gap-3 sm:flex-row">

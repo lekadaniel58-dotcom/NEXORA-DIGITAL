@@ -14,6 +14,7 @@ import { AuroraCanvas } from "@/components/premium/AuroraCanvas";
 import { FluidHeading } from "@/components/premium/FluidHeading";
 import { Preloader, preloaderScript } from "@/components/premium/Preloader";
 import { WorkRail } from "@/components/premium/WorkRail";
+import { ParticleScene } from "@/components/premium/ParticleScene";
 import { asLocale } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/seo";
 import { serviceSlugs } from "@/lib/routes";
@@ -56,7 +57,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <div aria-hidden="true" className="hero-fade" />
         <div data-fx="lift" className="fx-lift relative mx-auto grid w-full max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.3fr_0.7fr] lg:gap-16 lg:px-8">
           <div>
-            <div className="fade-up mb-8 flex items-center gap-3 lg:hidden">
+            <div className="fade-up mb-8 flex items-center gap-3">
               <Picture src="/images/about/daniel-leka-square" className="shrink-0" alt="" priority sizes="56px" imgClassName="h-14 w-14 rounded-2xl object-cover" />
               <p className="text-sm leading-snug">
                 <span className="block font-semibold">{brand.founder}</span>
@@ -85,18 +86,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               ))}
             </ul>
           </div>
-          <figure className="rise relative mx-auto hidden w-full max-w-[380px] lg:block">
-            <div className="overflow-hidden rounded-[2rem] border border-white/10 bg-ink-2/60 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)] backdrop-blur">
-              <div data-fx="zoom" className="fx-zoom">
-                <Picture src="/images/about/daniel-leka" alt={about.photoAlt} priority sizes="380px" imgClassName="aspect-[4/5] h-auto w-full object-cover" />
-              </div>
-            </div>
-            <figcaption className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/10 bg-ink/75 p-5 backdrop-blur">
-              <span className="block font-display text-lg font-semibold">{brand.founder}</span>
-              <span className="mt-0.5 block text-sm text-steel">{h.founder.role}</span>
-              <span className="mt-3 block text-[0.95rem] leading-snug text-white/90">{h.founder.line}</span>
-            </figcaption>
-          </figure>
+          {/* A living orb of light: the brand's 3D object, it leans towards the pointer. */}
+          <ParticleScene shape="orb" tone="brand" className="scene-box mx-auto -my-6 max-w-[340px] sm:max-w-[420px] lg:max-w-[540px]" />
         </div>
         <a href="#work" className="scroll-cue fade-up fade-up-4 absolute bottom-8 left-1/2 hidden -translate-x-1/2 py-3 lg:inline-flex">
           <i /> {k.scroll}

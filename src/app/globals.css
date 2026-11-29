@@ -439,3 +439,12 @@ details[open] .faq-icon { transform: rotate(45deg); }
 }
 @media (prefers-reduced-motion: reduce) { .consent-in { animation: none; } }
 .consent-card { background: rgb(10 13 22 / 0.96); }
+
+/* ---------- Particle scenes ---------- */
+.particles { position: relative; }
+.particles-canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; opacity: 0; transition: opacity 1.4s ease; }
+.particles.is-live .particles-canvas { opacity: 1; }
+.particles-fallback { transition: opacity 0.9s ease; }
+.particles.is-live .particles-fallback { opacity: 0; }
+.scene-box { aspect-ratio: 1 / 1; width: 100%; }
+.scene-wide { aspect-ratio: 16 / 11; width: 100%; }
