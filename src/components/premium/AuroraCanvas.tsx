@@ -16,6 +16,9 @@ precision mediump float;
 uniform vec2 r;      // resolution
 uniform float t;     // time, seconds
 uniform vec2 m;      // pointer, 0..1
+uniform vec3 ca;     // first hue
+uniform vec3 cb;     // second hue
+uniform float amt;   // overall strength
 
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p){
@@ -41,13 +44,11 @@ void main(){
   float f = fbm(p + 2.4 * w + (m - 0.5) * 0.6);
 
   vec3 ink    = vec3(0.027, 0.035, 0.059);
-  vec3 blue   = vec3(0.20, 0.40, 1.00);
-  vec3 violet = vec3(0.50, 0.32, 1.00);
-  vec3 ice    = vec3(0.70, 0.76, 1.00);
+  vec3 ice    = mix(ca, vec3(1.0), 0.6);
 
-  vec3 col = mix(ink, blue, smoothstep(0.42, 0.95, f) * 0.62);
-  col = mix(col, violet, smoothstep(0.45, 1.0, w.x) * 0.50);
-  col += ice * pow(smoothstep(0.62, 1.0, f), 3.0) * 0.30;
+  vec3 col = mix(ink, ca, smoothstep(0.42, 0.95, f) * 0.62 * amt);
+  col = mix(col, cb, smoothstep(0.45, 1.0, w.x) * 0.50 * amt);
+  col += ice * pow(smoothstep(0.62, 1.0, f), 3.0) * 0.30 * amt;
 
   // Soft light under the pointer.
   float d = distance(uv, m);
@@ -63,7 +64,26 @@ void main(){
   gl_FragColor = vec4(col, 1.0);
 }`;
 
-export function AuroraCanvas() {
+/**
+ * Every section of the site has its own shade, always inside the brand family.
+ * a / b: the two hues; amount: strength; speed: how fast the silk flows.
+ */
+export const AURORA_TONES = {
+  brand: { a: [0.2, 0.4, 1.0], b: [0.5, 0.32, 1.0], amount: 1, speed: 1 },
+  web: { a: [0.18, 0.45, 1.0], b: [0.22, 0.78, 1.0], amount: 1, speed: 1 },
+  automation: { a: [0.1, 0.5, 0.9], b: [0.15, 0.85, 0.75], amount: 0.95, speed: 1.1 },
+  ai: { a: [0.48, 0.3, 1.0], b: [0.85, 0.35, 0.95], amount: 1, speed: 0.9 },
+  seo: { a: [0.2, 0.48, 1.0], b: [0.3, 0.85, 0.5], amount: 0.95, speed: 1 },
+  portfolio: { a: [0.3, 0.4, 1.0], b: [0.95, 0.45, 0.65], amount: 0.95, speed: 1 },
+  about: { a: [0.42, 0.34, 1.0], b: [0.95, 0.58, 0.42], amount: 0.9, speed: 0.9 },
+  contact: { a: [0.2, 0.42, 1.0], b: [0.15, 0.8, 0.55], amount: 0.9, speed: 0.9 },
+  calculator: { a: [0.25, 0.45, 1.0], b: [0.95, 0.72, 0.3], amount: 0.9, speed: 1 },
+  blog: { a: [0.3, 0.38, 0.95], b: [0.55, 0.45, 0.95], amount: 0.7, speed: 0.6 },
+  legal: { a: [0.35, 0.45, 0.8], b: [0.45, 0.5, 0.85], amount: 0.5, speed: 0.45 },
+} as const;
+export type AuroraTone = keyof typeof AURORA_TONES;
+
+export function AuroraCanvas({ tone = "brand" }: { tone?: AuroraTone }) {
   const canvas = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -98,6 +118,10 @@ export function AuroraCanvas() {
     const uR = gl.getUniformLocation(prog, "r");
     const uT = gl.getUniformLocation(prog, "t");
     const uM = gl.getUniformLocation(prog, "m");
+    const palette = AURORA_TONES[tone];
+    gl.uniform3fv(gl.getUniformLocation(prog, "ca"), palette.a as unknown as number[]);
+    gl.uniform3fv(gl.getUniformLocation(prog, "cb"), palette.b as unknown as number[]);
+    gl.uniform1f(gl.getUniformLocation(prog, "amt"), palette.amount);
 
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const mouse = { x: 0.7, y: 0.6, tx: 0.7, ty: 0.6 };
@@ -117,7 +141,7 @@ export function AuroraCanvas() {
       mouse.x += (mouse.tx - mouse.x) * 0.04;
       mouse.y += (mouse.ty - mouse.y) * 0.04;
       gl.uniform2f(uR, cv.width, cv.height);
-      gl.uniform1f(uT, calm ? 20 : (now - start) / 1000 + 20);
+      gl.uniform1f(uT, calm ? 20 : ((now - start) / 1000) * palette.speed + 20);
       gl.uniform2f(uM, mouse.x, mouse.y);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       cv.classList.add("on");
@@ -165,7 +189,7 @@ export function AuroraCanvas() {
       document.removeEventListener("visibilitychange", onVisibility);
       gl.getExtension("WEBGL_lose_context")?.loseContext();
     };
-  }, []);
+  }, [tone]);
 
   return <canvas ref={canvas} className="aurora" aria-hidden="true" />;
 }

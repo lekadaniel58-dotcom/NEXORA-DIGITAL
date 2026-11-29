@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { AuroraCanvas } from "@/components/premium/AuroraCanvas";
+import { FluidHeading } from "@/components/premium/FluidHeading";
 import { RichText } from "@/components/ui/RichText";
 import { JsonLd } from "@/components/JsonLd";
 import { PostCard, formatDate } from "@/components/blog/PostCard";
@@ -55,16 +57,16 @@ export default async function PostPage({ params }: PageProps<"/[locale]/blog/[sl
     <>
       <JsonLd data={articleSchema({ title: c.title, description: c.description, path: `/blog/${slug}`, locale, published: post.published, modified: post.updated, image: `${post.cover}.webp` })} />
       <article>
-        <header className="noise relative overflow-hidden pb-12 pt-32 sm:pt-40">
-          <div aria-hidden="true" className="bg-grid pointer-events-none absolute inset-0" />
-          <div aria-hidden="true" className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[860px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(56,107,255,0.12),transparent)] blur-2xl" />
+        <header className="hero-premium relative isolate overflow-hidden pb-12 pt-32 sm:pt-40">
+          <AuroraCanvas tone="blog" />
+          <div aria-hidden="true" className="hero-fade" />
           <div className="relative mx-auto max-w-4xl px-4 sm:px-6">
             <Breadcrumbs
               locale={locale}
               items={[{ name: t.breadcrumbHome, path: "" }, { name: t.nav.blog, path: "/blog" }, { name: c.title, path: `/blog/${slug}` }]}
             />
             <p className="eyebrow mt-8">{blogCategoryLabels[locale][post.category]}</p>
-            <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">{c.title}</h1>
+            <FluidHeading id="post-title" lines={[c.title]} className="mt-5 text-4xl sm:text-5xl" />
             <p className="mt-6 text-lg leading-relaxed text-steel">{c.description}</p>
             <p className="mt-6 text-sm text-steel">
               {b.by} <span className="text-white">{site.founder}</span> · {b.published}{" "}

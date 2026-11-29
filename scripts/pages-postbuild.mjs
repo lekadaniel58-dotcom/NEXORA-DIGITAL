@@ -19,7 +19,13 @@ p{color:#A5A9B5;line-height:1.6;margin:12px 0}.lang{display:grid;gap:18px;margin
 a{color:#c4d0ff;text-decoration:none;display:block;padding:4px 0}a:hover{color:#fff}
 .btn{display:inline-block;margin-top:10px;padding:10px 18px;border-radius:999px;color:#fff;background:linear-gradient(110deg,#386bff,#6a5cff 55%,#8757ff);font-weight:600}
 small{display:block;margin-top:28px;color:#6f7484;letter-spacing:.12em;text-transform:uppercase;font-size:11px}
-@media(max-width:480px){.lang{grid-template-columns:1fr}}`;
+@media(max-width:480px){.lang{grid-template-columns:1fr}}
+body{position:relative;overflow-x:hidden;isolation:isolate}
+body::before,body::after{content:"";position:fixed;z-index:-1;width:70vmax;height:70vmax;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none}
+body::before{left:-20vmax;top:-25vmax;background:radial-gradient(closest-side,rgba(56,107,255,.55),transparent);animation:aur1 18s ease-in-out infinite alternate}
+body::after{right:-25vmax;bottom:-30vmax;background:radial-gradient(closest-side,rgba(135,87,255,.5),transparent);animation:aur2 22s ease-in-out infinite alternate}
+@keyframes aur1{to{transform:translate(18vmax,12vmax) scale(1.15)}}@keyframes aur2{to{transform:translate(-16vmax,-10vmax) scale(1.2)}}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}`;
 
 const page = (title, body, script = "") => `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">

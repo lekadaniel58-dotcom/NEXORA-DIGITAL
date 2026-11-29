@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { AuroraCanvas } from "@/components/premium/AuroraCanvas";
 import { usePathname } from "next/navigation";
 import { ui } from "@/content/ui";
 import { ArrowRight } from "@/components/ui/Icons";
@@ -12,8 +13,9 @@ export default function NotFound() {
   const locale = asLocale(pathname.split("/")[1] || "en");
   const t = ui[locale].notFound;
   return (
-    <section className="relative flex min-h-[80vh] items-center justify-center overflow-hidden px-4 pt-24 text-center">
-      <div aria-hidden="true" className="bg-grid absolute inset-0" />
+    <section className="hero-premium relative isolate flex min-h-[80vh] items-center justify-center overflow-hidden px-4 pt-24 text-center">
+      <AuroraCanvas tone="ai" />
+      <div aria-hidden="true" className="hero-fade" />
       <div className="relative">
         <p className="font-display text-[7rem] font-semibold leading-none text-gradient sm:text-[10rem]">404</p>
         <h1 className="mt-4 font-display text-3xl font-semibold">{t.title}</h1>

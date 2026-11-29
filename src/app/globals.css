@@ -423,3 +423,19 @@ details[open] .faq-icon { transform: rotate(45deg); }
   .aurora { transition: none; }
   .scroll-cue i::after { animation: none; }
 }
+
+/* ---------- Inner-page heroes and cookie banner ---------- */
+.page-hero .fluid { line-height: 1.04; }
+.tone-legal .fluid, .tone-blog .fluid { font-weight: 600; }
+
+.consent-in { animation: consent-in 0.8s var(--ease-out-expo) 0.6s both; }
+@keyframes consent-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.consent-card { position: relative; isolation: isolate; }
+.consent-card::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; z-index: -1;
+  background: linear-gradient(120deg, rgb(56 107 255 / 0.7), rgb(135 87 255 / 0.5) 40%, transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) { .consent-in { animation: none; } }
+.consent-card { background: rgb(10 13 22 / 0.96); }

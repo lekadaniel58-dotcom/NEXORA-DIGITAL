@@ -1,6 +1,24 @@
 import type { ReactNode } from "react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { AuroraCanvas, type AuroraTone } from "@/components/premium/AuroraCanvas";
+import { FluidHeading } from "@/components/premium/FluidHeading";
 import type { Locale } from "@/lib/i18n";
+
+/** Each section gets its own shade of the aurora, chosen from the page path. */
+const TONE_BY_PATH: Record<string, AuroraTone> = {
+  "/web-development": "web",
+  "/business-automation": "automation",
+  "/artificial-intelligence": "ai",
+  "/digital-growth-seo": "seo",
+  "/seo-audit": "seo",
+  "/portfolio": "portfolio",
+  "/about": "about",
+  "/contact": "contact",
+  "/quote-calculator": "calculator",
+  "/blog": "blog",
+  "/privacy-policy": "legal",
+  "/cookie-policy": "legal",
+};
 
 export function PageHero({
   title,
@@ -9,6 +27,7 @@ export function PageHero({
   crumbs,
   children,
   visual,
+  tone,
 }: {
   /** Kept for callers; no longer rendered (kicker labels retired). */
   eyebrow?: string;
@@ -18,17 +37,18 @@ export function PageHero({
   crumbs: { name: string; path: string }[];
   children?: ReactNode;
   visual?: ReactNode;
+  /** Aurora shade; by default it follows the page path. */
+  tone?: AuroraTone;
 }) {
+  const shade = tone ?? TONE_BY_PATH[crumbs[crumbs.length - 1]?.path ?? ""] ?? "brand";
   return (
-    <section className="noise relative overflow-hidden pb-16 pt-32 sm:pb-20 sm:pt-40">
-      <div aria-hidden="true" className="bg-grid pointer-events-none absolute inset-0" />
-      <div aria-hidden="true" className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[920px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(56,107,255,0.12),transparent)]" />
+    <section className={`hero-premium page-hero tone-${shade} relative isolate overflow-hidden pb-16 pt-32 sm:pb-20 sm:pt-40`}>
+      <AuroraCanvas tone={shade} />
+      <div aria-hidden="true" className="hero-fade" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:px-8">
         <div>
           <Breadcrumbs items={crumbs} locale={locale} />
-          <h1 className="rise mt-8 max-w-3xl font-display text-4xl font-semibold leading-[1.08] sm:text-5xl lg:text-6xl">
-            {title}
-          </h1>
+          <FluidHeading id="page-title" lines={[title]} className="mt-8 max-w-3xl text-4xl sm:text-5xl lg:text-6xl" />
           {lead && <p className="rise mt-6 max-w-2xl text-lg leading-relaxed text-steel">{lead}</p>}
           {children && <div className="fade-up fade-up-3 mt-9">{children}</div>}
         </div>

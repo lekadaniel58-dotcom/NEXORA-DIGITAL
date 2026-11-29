@@ -78,6 +78,9 @@ const en = {
     analyticsDesc: "Anonymous statistics on visits and usage (Google Analytics 4).",
     policy: "Read the Cookie Policy",
     alwaysOn: "Always on",
+    infoTitle: "Cookies on this site",
+    infoText: "This site uses only technical cookies that it needs to work, for example to remember your language and this choice. No analytics or advertising cookies.",
+    ok: "Got it",
   },
   form: {
     title: "Tell me about your project",
@@ -223,6 +226,9 @@ const it: UIDict = {
     analyticsDesc: "Statistiche anonime su visite e utilizzo (Google Analytics 4).",
     policy: "Leggi la Cookie Policy",
     alwaysOn: "Sempre attivi",
+    infoTitle: "Cookie su questo sito",
+    infoText: "Questo sito usa solo cookie tecnici, necessari al suo funzionamento: per esempio per ricordare la lingua e questa scelta. Nessun cookie statistico o pubblicitario.",
+    ok: "Ho capito",
   },
   form: {
     title: "Raccontami il tuo progetto",
