@@ -11,20 +11,11 @@ export interface HomeProposalDict {
   process: { title: string; toolsLead: string; calculator: string; or: string; audit: string };
   about: { quote: string; title: string; text: string };
   final: { title: string; text: string };
-  /** Kinetic layer: 3D hero, ticker, ring of sites, scroll statement. */
-  kinetic: {
-    pre: string;
-    words: string[];
-    post: string;
-    srTitle: string;
-    lead: string;
-    stackLabel: string;
-    pause: string;
-    play: string;
-    liveBadge: string;
-    ticker: string[];
-    ring: { title: string; text: string; all: string; live: string; concepts: string; prev: string; next: string; hint: string; openLive: string; openDemo: string; similar: string };
-    statement: string;
+  /** Premium layer: preloader word, scroll cue, selected-work rail. */
+  premium: {
+    preloader: string;
+    scroll: string;
+    work: { titleA: string; titleB: string; text: string; cursor: string; visit: string; demo: string; details: string };
   };
 }
 
@@ -58,31 +49,18 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
       text: "No account managers in between: the person you talk to is the one who designs and builds your project.",
     },
     final: { title: "Tell me what you need to fix.", text: "Describe the project in a few lines. I'll read it myself and send you a written proposal with scope, timeline and investment." },
-    kinetic: {
-      pre: "Websites for",
-      words: ["car dealers.", "hardware stores.", "architects.", "online shops.", "startups.", "your business."],
-      post: "Written line by line.",
-      srTitle: "Websites for every kind of business, written line by line.",
-      lead: "I'm Daniel. I design and code every site myself, from the first sketch to the last line: showcases, catalogues, e-commerce, web apps, automations and AI. No templates.",
-      stackLabel: "Some of the sites I've built",
-      pause: "Pause the carousel",
-      play: "Play the carousel",
-      liveBadge: "Live",
-      ticker: ["Showcase sites", "Online catalogues", "E-commerce", "Landing pages", "Web apps", "Dashboards", "Automations", "AI chatbots"],
-      ring: {
-        title: "Every business, its own site.",
-        text: "Live client sites and navigable concepts, side by side. Drag to spin the ring, then open the one in front.",
-        all: "All",
-        live: "Live sites",
-        concepts: "Concepts",
-        prev: "Previous site",
-        next: "Next site",
-        hint: "Drag or use the arrows · click a site to bring it to the front",
-        openLive: "Visit the live site",
-        openDemo: "Try the demo",
-        similar: "I want one like this",
+    premium: {
+      preloader: "Lekavox",
+      scroll: "Scroll",
+      work: {
+        titleA: "Selected work.",
+        titleB: "Every one a different kind of site.",
+        text: "Live client sites and navigable concepts: a car dealer, a building-supplies catalogue, an architecture studio, a fashion shop, a dashboard, a launch page, an automation and an AI assistant.",
+        cursor: "Open",
+        visit: "Visit the live site",
+        demo: "Try the demo",
+        details: "See the project",
       },
-      statement: "Your site could be the next one.",
     },
   },
   it: {
@@ -114,31 +92,18 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
       text: "Nessun intermediario: la persona con cui parli è la stessa che progetta e realizza il tuo progetto.",
     },
     final: { title: "Dimmi cosa vuoi migliorare.", text: "Descrivi il progetto in poche righe. Lo leggo io e ti mando una proposta scritta con perimetro, tempi e investimento." },
-    kinetic: {
-      pre: "Siti per",
-      words: ["concessionarie.", "rivendite edili.", "architetti.", "negozi online.", "startup.", "la tua azienda."],
-      post: "Scritti riga per riga.",
-      srTitle: "Siti per ogni tipo di attività, scritti riga per riga.",
-      lead: "Sono Daniel. Progetto e scrivo io ogni sito, dal primo schizzo all'ultima riga di codice: vetrine, cataloghi, e-commerce, web app, automazioni e AI. Niente template.",
-      stackLabel: "Alcuni dei siti che ho realizzato",
-      pause: "Metti in pausa il carosello",
-      play: "Riprendi il carosello",
-      liveBadge: "Online",
-      ticker: ["Siti vetrina", "Cataloghi online", "E-commerce", "Landing page", "Web app", "Dashboard", "Automazioni", "Chatbot AI"],
-      ring: {
-        title: "Ogni attività, il suo sito.",
-        text: "Siti di clienti già online e concept navigabili, uno accanto all'altro. Trascina per far girare l'anello, poi apri quello davanti.",
-        all: "Tutti",
-        live: "Online",
-        concepts: "Concept",
-        prev: "Sito precedente",
-        next: "Sito successivo",
-        hint: "Trascina o usa le frecce · clicca un sito per portarlo davanti",
-        openLive: "Visita il sito",
-        openDemo: "Prova la demo",
-        similar: "Voglio un sito così",
+    premium: {
+      preloader: "Lekavox",
+      scroll: "Scorri",
+      work: {
+        titleA: "Lavori selezionati.",
+        titleB: "Ognuno è un tipo di sito diverso.",
+        text: "Siti di clienti già online e concept navigabili: una concessionaria, il catalogo di una rivendita edile, uno studio di architettura, un negozio di moda, una dashboard, una pagina di lancio, un'automazione e un assistente AI.",
+        cursor: "Apri",
+        visit: "Visita il sito",
+        demo: "Prova la demo",
+        details: "Guarda il progetto",
       },
-      statement: "Il prossimo sito potrebbe essere il tuo.",
     },
   },
 };

@@ -10,11 +10,10 @@ import { MobileCTA } from "@/components/ui/MobileCTA";
 import { DemoShowcase } from "@/components/portfolio/DemoShowcase";
 import { ArrowRight, Check, WhatsApp } from "@/components/ui/Icons";
 import { Words, wordCount } from "@/components/motion/Words";
-import { WordCube } from "@/components/kinetic/WordCube";
-import { HeroStack } from "@/components/kinetic/HeroStack";
-import { Ticker } from "@/components/kinetic/Ticker";
-import { SiteRing } from "@/components/kinetic/SiteRing";
-import { Statement3D } from "@/components/kinetic/Statement3D";
+import { AuroraCanvas } from "@/components/premium/AuroraCanvas";
+import { FluidHeading } from "@/components/premium/FluidHeading";
+import { Preloader, preloaderScript } from "@/components/premium/Preloader";
+import { WorkRail } from "@/components/premium/WorkRail";
 import { asLocale } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/seo";
 import { serviceSlugs } from "@/lib/routes";
@@ -33,8 +32,8 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
 
 const SERVICE_FOR: Record<string, string> = { web: "website", ecommerce: "ecommerce", automation: "automation", ai: "ai" };
 const demoName = (path?: string) => (path ? path.split("/")[2] : "");
-/** Sites shown in the hero stack, in this order: live client work first. */
-const STACK = ["sasa-cars", "digi-house", "aurora-architecture-studio", "vela-fashion-store", "pulse-business-dashboard", "orbit-product-landing"];
+/** Order of the selected-work rail: live client sites first, then one concept per kind. */
+const RAIL = ["sasa-cars", "digi-house", "aurora-architecture-studio", "vela-fashion-store", "pulse-business-dashboard", "orbit-product-landing", "flowdesk-quote-automation", "atlas-ai-support"];
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const locale = asLocale((await params).locale);
@@ -43,40 +42,34 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const about = pages[locale].about;
   const t = ui[locale];
   const svc = services[locale];
-  const k = h.kinetic;
-  const similar = (title: string, category: string) =>
-    `/${locale}/contact?service=${SERVICE_FOR[category]}&message=${encodeURIComponent(
-      locale === "it" ? `Vorrei un progetto simile a "${title}".` : `I'd like a project similar to "${title}".`,
-    )}`;
+  const k = h.premium;
 
   return (
     <>
-      {/* 1 · HERO: who builds it, what kinds of sites, and the sites themselves in a 3D stack. */}
-      <section className="relative overflow-hidden pb-16 pt-28 sm:pt-32 lg:flex lg:min-h-[100svh] lg:items-center lg:pb-20" aria-labelledby="hero-title">
-        <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-1/4 h-[520px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(56,107,255,0.12),transparent)]" />
-        <div aria-hidden="true" className="pointer-events-none absolute -right-32 bottom-0 h-[460px] w-[460px] rounded-full bg-[radial-gradient(closest-side,rgba(135,87,255,0.12),transparent)]" />
-        <div data-fx="lift" className="fx-lift relative mx-auto grid w-full max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14 lg:px-8">
+      {/* Opening: wordmark and a 00→100 counter, once per visit (decided before first paint). */}
+      <script dangerouslySetInnerHTML={{ __html: preloaderScript }} />
+      <Preloader word={k.preloader} />
+
+      {/* 1 · HERO: living type over a hand-written aurora shader; the founder is in the first screen. */}
+      <section className="hero-premium relative isolate overflow-hidden pb-16 pt-28 sm:pt-32 lg:flex lg:min-h-[100svh] lg:items-center lg:pb-24" aria-labelledby="hero-title">
+        <AuroraCanvas />
+        <div aria-hidden="true" className="hero-fade" />
+        <div data-fx="lift" className="fx-lift relative mx-auto grid w-full max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.3fr_0.7fr] lg:gap-16 lg:px-8">
           <div>
-            {/* The founder leads: the person who builds every site. */}
-            <div className="fade-up mb-7 flex items-center gap-3">
+            <div className="fade-up mb-8 flex items-center gap-3 lg:hidden">
               <Picture src="/images/about/daniel-leka-square" className="shrink-0" alt="" priority sizes="56px" imgClassName="h-14 w-14 rounded-2xl object-cover" />
               <p className="text-sm leading-snug">
                 <span className="block font-semibold">{brand.founder}</span>
-                <span className="text-steel">{h.founder.role}</span>
+                <span className="text-steel">{h.founder.line}</span>
               </p>
             </div>
-            <h1 id="hero-title" className="hero-kinetic font-display text-[2.35rem] font-bold leading-[1.02] sm:text-6xl lg:text-[3.5rem] xl:text-[3.9rem]">
-              <span className="sr-only">{k.srTitle}</span>
-              <span aria-hidden="true" className="flip3d block"><Words text={k.pre} /></span>
-              <span aria-hidden="true" className="block"><WordCube words={k.words} /></span>
-              <span aria-hidden="true" className="flip3d mt-1 block text-[0.62em] font-semibold text-white/85"><Words text={k.post} /></span>
-            </h1>
-            <p className="fade-up fade-up-3 mt-7 max-w-xl text-lg leading-relaxed text-steel sm:text-xl">{k.lead}</p>
-            <div className="fade-up fade-up-3 mt-9 flex flex-col gap-3 sm:flex-row">
+            <FluidHeading id="hero-title" lines={[p.h1a, p.h1b]} accentLine={1} className="text-[2.6rem] sm:text-6xl lg:text-[4.3rem] xl:text-[4.8rem]" />
+            <p className="fade-up fade-up-3 mt-8 max-w-xl text-lg leading-relaxed text-steel sm:text-xl">{p.subtitle}</p>
+            <div className="fade-up fade-up-3 mt-10 flex flex-col gap-3 sm:flex-row">
               <Link href={`/${locale}/contact`} className="btn btn-primary">
                 {t.cta.start} <ArrowRight className="arrow" />
               </Link>
-              <Link href="#sites" className="btn btn-ghost">
+              <Link href="#work" className="btn btn-ghost">
                 {t.cta.exploreWork}
               </Link>
             </div>
@@ -84,7 +77,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             <a href={whatsappLink(locale)} target="_blank" rel="noopener noreferrer" className="fade-up fade-up-4 mt-3 -mb-3 inline-flex items-center gap-2 py-3 text-sm font-semibold text-white/85 hover:text-white lg:hidden">
               <WhatsApp className="h-4 w-4 text-[#25d366]" /> {h.whatsappLine}
             </a>
-            <ul className="fade-up fade-up-4 mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-steel">
+            <ul className="fade-up fade-up-4 mt-9 flex flex-wrap gap-x-6 gap-y-3 text-sm text-steel">
               {p.trust.map((item) => (
                 <li key={item} className="flex items-center gap-2">
                   <Check className="h-4 w-4 text-violet" /> {item}
@@ -92,51 +85,46 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               ))}
             </ul>
           </div>
-          <div className="hero-stack-in mx-auto w-full max-w-[600px]">
-            <HeroStack
-              label={k.stackLabel}
-              pauseLabel={k.pause}
-              playLabel={k.play}
-              items={STACK.map((slug) => portfolio.find((it) => it.slug === slug)!).map((it, i) => ({
-                slug: it.slug,
-                title: it.title[locale],
-                kind: it.kind[locale],
-                href: it.liveUrl ?? `/${locale}/portfolio`,
-                external: Boolean(it.liveUrl),
-                live: !it.concept,
-                badge: it.concept ? t.conceptBadge : k.liveBadge,
-                image: <Picture src={it.images.cover} alt="" priority={i === 0} sizes="(min-width: 1024px) 560px, 92vw" imgClassName="w-full h-auto" />,
-              }))}
-            />
-          </div>
+          <figure className="rise relative mx-auto hidden w-full max-w-[380px] lg:block">
+            <div className="overflow-hidden rounded-[2rem] border border-white/10 bg-ink-2/60 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)] backdrop-blur">
+              <div data-fx="zoom" className="fx-zoom">
+                <Picture src="/images/about/daniel-leka" alt={about.photoAlt} priority sizes="380px" imgClassName="aspect-[4/5] h-auto w-full object-cover" />
+              </div>
+            </div>
+            <figcaption className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/10 bg-ink/75 p-5 backdrop-blur">
+              <span className="block font-display text-lg font-semibold">{brand.founder}</span>
+              <span className="mt-0.5 block text-sm text-steel">{h.founder.role}</span>
+              <span className="mt-3 block text-[0.95rem] leading-snug text-white/90">{h.founder.line}</span>
+            </figcaption>
+          </figure>
         </div>
+        <a href="#work" className="scroll-cue fade-up fade-up-4 absolute bottom-8 left-1/2 hidden -translate-x-1/2 py-3 lg:inline-flex">
+          <i /> {k.scroll}
+        </a>
       </section>
 
-      {/* Kinetic band: the kinds of sites, in big moving type. */}
-      <Ticker words={k.ticker} />
-
-      {/* Every project on a 3D ring: live client sites and concepts, side by side. */}
-      <section id="sites" className="scroll-mt-20 pt-20 pb-24 sm:pt-24" aria-labelledby="sites-title">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading title={k.ring.title} text={k.ring.text} id="sites-title" />
-        </div>
-        <div className="mt-10">
-          <SiteRing
-            labels={k.ring}
-            items={portfolio.map((it) => ({
-              slug: it.slug,
-              title: it.title[locale],
-              kind: it.kind[locale],
-              tagline: it.tagline[locale],
-              live: !it.concept,
-              badge: it.concept ? t.conceptBadge : k.liveBadge,
-              href: it.liveUrl ?? (it.demo ? asset(it.demo) : undefined),
-              similarHref: similar(it.title[locale], it.category),
-              image: <Picture src={it.images.cover} alt="" sizes="330px" imgClassName="w-full h-auto" />,
-            }))}
-          />
-        </div>
-      </section>
+      {/* Selected work: a pinned horizontal rail, every card a different kind of site. */}
+      <WorkRail
+        title={
+          <>
+            {k.work.titleA} <span className="text-accent">{k.work.titleB}</span>
+          </>
+        }
+        text={k.work.text}
+        cursorLabel={k.work.cursor}
+        items={RAIL.map((slug) => portfolio.find((it) => it.slug === slug)!).map((it) => ({
+          slug: it.slug,
+          title: it.title[locale],
+          kind: it.kind[locale],
+          tagline: it.tagline[locale],
+          live: !it.concept,
+          badge: it.concept ? t.conceptBadge : (locale === "it" ? "Online" : "Live"),
+          href: it.liveUrl ?? (it.demo ? asset(it.demo) : `/${locale}/portfolio`),
+          external: Boolean(it.liveUrl || it.demo),
+          cta: it.liveUrl ? k.work.visit : it.demo ? k.work.demo : k.work.details,
+          image: <Picture src={it.images.cover} alt="" sizes="(min-width: 900px) 860px, 84vw" imgClassName="w-full h-auto" />,
+        }))}
+      />
 
       {/* 2 · LIVE DEMOS (show, don't tell) */}
       <section id="demos" className="scroll-mt-20 border-t border-white/[0.07] py-24 sm:py-28" aria-labelledby="demos-title">
@@ -271,9 +259,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
       {/* 8 · FAQ */}
       <FAQ title={p.faqTitle} faqs={p.faqs} eyebrow="FAQ" />
-
-      {/* A sentence that rises from the depth while you scroll, right before the last step. */}
-      <Statement3D text={k.statement} accentFrom={locale === "it" ? 4 : 4} />
 
       {/* 9 · FINAL CTA */}
       <MobileCTA href={`/${locale}/contact`} label={t.cta.start} />

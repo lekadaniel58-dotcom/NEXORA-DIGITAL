@@ -262,19 +262,23 @@ and hides at the final call to action, leaving room for the assistant launcher.
 - **Don't** use tracked all-caps for headings, buttons or labels.
 - **Don't** alter the official LEKAVOX logo artwork; only its outer edge may fade into the page.
 
-## Kinetic Layer
 
-Added on the home page to show many kinds of sites with movement, in the same hand-written spirit as the
-Sasà Cars project (no animation library, `src/components/kinetic/`):
+## Premium Layer
 
-- **Hero:** words flip in on load in 3D; the kind of business turns on a 3D word cube (screen readers get
-  one plain sentence); a 3D stack of real and concept sites leans to the pointer and changes every 3.4 s,
-  with dots and a pause button.
-- **Ticker:** two bands of big italic words that speed up and skew with scroll velocity.
-- **Site ring:** every portfolio project on a 3D cylinder (drag with momentum, arrows, keyboard), filters
-  All / Live / Concepts; live sites carry a green "Live" badge, concepts keep their concept badge.
-- **Statement:** one sentence pinned while its words rise from the depth with scroll.
-- **Section headings:** words now flip up in 3D instead of sliding.
+Home page motion, hand-written without animation libraries (`src/components/premium/`):
 
-Under reduced motion everything is still and visible. `body` uses `overflow-x: clip` (not `hidden`) so
-`position: sticky` keeps working.
+- **Aurora:** the hero background is a small WebGL fragment shader (domain-warped noise in electric blue
+  and violet over ink, film grain), half resolution, paused off screen; it leans towards the pointer.
+  This is the one deliberate exception to the No Halo Rule, kept away from the text side of the hero.
+  No WebGL → CSS gradient; reduced motion → one still frame.
+- **Living headline:** each letter of the h1 rises from a mask on load; with a mouse, letters near the
+  pointer widen and gain weight through Archivo's `wdth` and `wght` axes. Screen readers get one sentence.
+- **Preloader:** wordmark and a 00→100 counter, about 1.3 s, once per session, skippable; decided before
+  first paint so it never flashes.
+- **Selected work rail:** on wide screens the section pins and vertical scroll moves the projects sideways,
+  with a counter and progress line; frames wipe open with clip-path and the centre card comes into focus.
+  Phones and reduced motion get a swipeable row with snap.
+- **Cursor:** a trailing ring that becomes a dot over controls and an "Open" disc over projects; the system
+  cursor stays visible. Mouse only.
+
+`body` uses `overflow-x: clip` (not `hidden`) so `position: sticky` keeps working.

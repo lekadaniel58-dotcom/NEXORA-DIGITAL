@@ -6,6 +6,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { AssistantLauncher } from "@/components/assistant/AssistantLauncher";
 import { MotionLayer, motionScript } from "@/components/motion/MotionLayer";
+import { Cursor } from "@/components/premium/Cursor";
 import { tools } from "@/content/tools";
 import { ConsentManager, consentDefaultsScript } from "@/components/consent/ConsentManager";
 import { JsonLd } from "@/components/JsonLd";
@@ -81,6 +82,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         <AssistantLauncher locale={locale} t={tools[locale].assistant} whatsappHref={whatsappLink(locale)} whatsappLabel={t.cta.whatsapp} menuLabel={locale === "it" ? "Contattaci" : "Contact us"} />
         <ConsentManager t={t.consent} locale={locale} />
         <MotionLayer />
+        <Cursor />
       </body>
     </html>
   );
