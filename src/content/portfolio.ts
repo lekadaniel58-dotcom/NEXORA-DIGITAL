@@ -76,8 +76,8 @@ export const portfolio: PortfolioItem[] = [
       it: "Presentare le auto in vendita con foto vere e rendere semplice, per chi è interessato, mettersi in contatto.",
     },
     approach: {
-      en: ["Car pages with real photos of exterior, interior and details", "Animated opening with a Porsche Panamera, built without video", "Lightweight page in plain HTML, CSS and JavaScript", "Prominent \"Ask for information\" call to action"],
-      it: ["Schede auto con foto reali di esterni, interni e dettagli", "Apertura animata con una Porsche Panamera, senza video", "Pagina leggera in HTML, CSS e JavaScript", "Pulsante «Chiedi informazioni» in evidenza"],
+      en: ["Car cards that flip in 3D to show the interior", "3D ring gallery of all the real photos, with drag and keyboard", "Kinetic headlines and type, written by hand in plain HTML, CSS and JavaScript", "Prominent \"Ask for the price\" call to action on every car"],
+      it: ["Schede auto che si girano in 3D per mostrare gli interni", "Galleria ad anello 3D con tutte le foto reali, da trascinare o usare con la tastiera", "Titoli e scritte in movimento, scritti a mano in HTML, CSS e JavaScript", "Pulsante «Chiedi il prezzo» su ogni auto"],
     },
   },
   // ---------- Concept projects (demos) ----------

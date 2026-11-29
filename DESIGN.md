@@ -261,3 +261,20 @@ and hides at the final call to action, leaving room for the assistant launcher.
 - **Don't** put kicker labels or decorative numbers above headings.
 - **Don't** use tracked all-caps for headings, buttons or labels.
 - **Don't** alter the official LEKAVOX logo artwork; only its outer edge may fade into the page.
+
+## Kinetic Layer
+
+Added on the home page to show many kinds of sites with movement, in the same hand-written spirit as the
+Sasà Cars project (no animation library, `src/components/kinetic/`):
+
+- **Hero:** words flip in on load in 3D; the kind of business turns on a 3D word cube (screen readers get
+  one plain sentence); a 3D stack of real and concept sites leans to the pointer and changes every 3.4 s,
+  with dots and a pause button.
+- **Ticker:** two bands of big italic words that speed up and skew with scroll velocity.
+- **Site ring:** every portfolio project on a 3D cylinder (drag with momentum, arrows, keyboard), filters
+  All / Live / Concepts; live sites carry a green "Live" badge, concepts keep their concept badge.
+- **Statement:** one sentence pinned while its words rise from the depth with scroll.
+- **Section headings:** words now flip up in 3D instead of sliding.
+
+Under reduced motion everything is still and visible. `body` uses `overflow-x: clip` (not `hidden`) so
+`position: sticky` keeps working.

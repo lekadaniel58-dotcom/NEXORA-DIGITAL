@@ -53,7 +53,8 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden turns body into a scroll container and breaks position: sticky */
+  overflow-x: clip;
 }
 
 ::selection { background: rgb(56 107 255 / 0.45); color: #fff; }
@@ -234,9 +235,11 @@ details[open] .faq-icon { transform: rotate(45deg); }
 /* ---------- Scroll motion (driven by components/motion/MotionLayer) ----------
    Start states apply only under html.fx, which is set before paint when motion is allowed,
    so without JavaScript or with reduced motion everything is simply visible. */
-.split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.12em; margin-bottom: -0.12em; }
-.split .w > span { display: inline-block; }
-.fx .split .w > span { transform: translateY(108%) rotate(3deg); transition: transform 0.95s var(--ease-out-expo) calc(var(--i, 0) * 45ms); }
+.split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.12em; margin-bottom: -0.12em; perspective: 600px; }
+.split .w > span { display: inline-block; transform-origin: 50% 100% -0.4em; }
+/* Headings: each word flips up from below in 3D, one after another. */
+.fx .split .w > span { transform: translateY(100%) rotateX(-75deg); opacity: 0; transition: transform 1s var(--ease-out-expo) calc(var(--i, 0) * 55ms), opacity 0.6s ease calc(var(--i, 0) * 55ms); }
+.fx .split.in .w > span { opacity: 1; }
 .fx .split.in .w > span { transform: none; }
 
 /* hero headline: each line rises from behind a mask on load (CSS only, no wait for JS) */
@@ -267,7 +270,196 @@ details[open] .faq-icon { transform: rotate(45deg); }
 .btn-primary { transition: translate 0.35s var(--ease-out-expo), transform 0.35s var(--ease-out-expo), box-shadow 0.35s, background-color 0.35s, border-color 0.35s; }
 
 @media (prefers-reduced-motion: reduce) {
-  .fx .split .w > span, .fx .hero-lines .ln > span, .fx .fx-row > * { transform: none !important; opacity: 1 !important; animation: none !important; }
+  .fx .split .w > span, .fx .hero-lines .ln > span, .fx .fx-row > *, .fx .flip3d .w > span { transform: none !important; opacity: 1 !important; animation: none !important; }
   .fx .fx-lift, .fx .fx-zoom, .fx .fx-draw { transform: none !important; opacity: 1 !important; }
   .fx .ink .w { opacity: 1 !important; }
+}
+
+/* ==========================================================================
+   Kinetic layer — 3D hero, ticker, ring of sites, scroll statement.
+   Written by hand, no animation library. Everything rests under reduced motion.
+   ========================================================================== */
+
+/* ---------- Hero headline: words flip in on load ---------- */
+.flip3d .w { display: inline-block; perspective: 700px; vertical-align: top; }
+.flip3d .w > span { display: inline-block; transform-origin: 50% 100% -0.5em; }
+.fx .flip3d .w > span { animation: flip-in 1.1s var(--ease-out-expo) both; animation-delay: calc(0.15s + var(--i, 0) * 70ms); }
+@keyframes flip-in { from { opacity: 0; transform: translateY(0.6em) rotateX(-85deg); } to { opacity: 1; transform: none; } }
+
+/* ---------- Word cube ---------- */
+.cube {
+  position: relative;
+  display: inline-grid;
+  vertical-align: bottom;
+  perspective: 500px;
+  transition: width 0.6s var(--ease-out-expo);
+  height: 1.12em;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.cube-face {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+  font-style: italic;
+  font-stretch: 125%;
+  background: linear-gradient(100deg, #8fa9ff, #b4c2ff 40%, #c7b5ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  backface-visibility: hidden;
+  transform-origin: 50% 50% -0.56em;
+  transform: rotateX(90deg);
+  opacity: 0;
+  transition: transform 0.75s var(--ease-out-expo), opacity 0.5s;
+}
+.cube-face.on { transform: rotateX(0deg); opacity: 1; }
+.cube-face.off { transform: rotateX(-90deg); opacity: 0; }
+/* the first word is visible at once, before JavaScript */
+.cube-face:first-child:not(.off) { opacity: 1; transform: none; }
+.cube-face:first-child.off { opacity: 0; }
+
+/* ---------- Hero stack of browser windows ---------- */
+.stack-wrap { position: relative; }
+.stack {
+  --rx: 0deg; --ry: 0deg;
+  position: relative;
+  aspect-ratio: 16 / 12;
+  perspective: 1600px;
+  transform-style: preserve-3d;
+}
+.stack-card {
+  --d: 0;
+  position: absolute;
+  inset: 6% 8% auto 0;
+  display: block;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  background: #0c1019;
+  box-shadow: 0 40px 70px -30px rgb(0 0 0 / 0.9);
+  transform:
+    rotateX(var(--rx)) rotateY(calc(var(--ry) - 16deg))
+    translate3d(calc(var(--d) * 7%), calc(var(--d) * -5.5%), calc(var(--d) * -120px));
+  opacity: calc(1 - var(--d) * 0.2);
+  filter: brightness(calc(1 - var(--d) * 0.16));
+  z-index: calc(10 - var(--d));
+  transition: transform 0.9s var(--ease-out-expo), opacity 0.6s, filter 0.6s;
+}
+.stack-card[aria-hidden="true"] { pointer-events: none; }
+.stack-card:focus-visible { outline-offset: 4px; }
+.stack-bar { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-bottom: 1px solid rgb(255 255 255 / 0.08); background: rgb(255 255 255 / 0.04); }
+.stack-bar i { width: 9px; height: 9px; border-radius: 50%; background: rgb(255 255 255 / 0.2); }
+.stack-url { margin-left: 10px; font-size: 12px; color: var(--color-steel); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stack-shot { display: block; overflow: hidden; }
+.stack-shot img { width: 100%; height: auto; display: block; transition: transform 1.2s var(--ease-out-expo); }
+.stack-card:hover .stack-shot img { transform: scale(1.03); }
+.stack-meta { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 8px; align-items: center; }
+.stack-badge, .ring-badge {
+  border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 600;
+  background: rgb(7 9 15 / 0.82); color: #c4d0ff; border: 1px solid rgb(255 255 255 / 0.14);
+  backdrop-filter: blur(8px);
+}
+.stack-badge.live, .ring-badge.live { color: #04120a; background: #25d366; border-color: transparent; }
+.stack-kind { border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 600; background: rgb(7 9 15 / 0.82); color: #fff; backdrop-filter: blur(8px); }
+.stack-dots { display: flex; align-items: center; justify-content: center; gap: 2px; margin-top: 8px; }
+.stack-dots button { position: relative; width: 28px; height: 44px; }
+.stack-dots button::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px;
+  border-radius: 999px; background: rgb(255 255 255 / 0.25); transition: width 0.4s var(--ease-out-expo), margin 0.4s var(--ease-out-expo), background-color 0.3s;
+}
+.stack-dots button.on::before { width: 22px; margin-left: -11px; background: #8fa9ff; }
+.stack-dots .stack-pause { width: 44px; font-size: 11px; color: var(--color-steel); }
+.stack-dots .stack-pause::before { display: none; }
+.stack-dots .stack-pause:hover { color: #fff; }
+
+.fx .hero-stack-in { animation: stack-in 1.4s var(--ease-out-expo) 0.3s both; }
+@keyframes stack-in { from { opacity: 0; transform: translateY(50px) rotateY(-25deg) scale(0.92); } to { opacity: 1; transform: none; } }
+
+/* ---------- Ticker ---------- */
+.tk { overflow: hidden; padding-block: 28px; }
+.tk-band {
+  transform: rotate(-2.5deg) scale(1.05);
+  border-block: 1px solid rgb(255 255 255 / 0.08);
+  background: linear-gradient(90deg, rgb(51 100 245 / 0.08), rgb(123 76 242 / 0.08));
+  padding: 26px 0;
+}
+.tk-row {
+  display: flex; width: max-content; align-items: center;
+  font-family: var(--font-display); font-weight: 800; font-style: italic; font-stretch: 125%;
+  font-size: clamp(2.2rem, 6vw, 5.2rem); line-height: 1.05; letter-spacing: -0.02em; text-transform: uppercase;
+  white-space: nowrap; will-change: transform;
+}
+.tk-small { font-size: clamp(1.2rem, 2.6vw, 2.2rem); color: var(--color-steel); margin-top: 10px; }
+.tk-item { display: inline-flex; align-items: center; }
+.tk-item i { font-style: normal; font-size: 0.5em; margin: 0 0.8em; color: #8757ff; }
+.tk-outline { color: transparent; -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.9); }
+.tk-small .tk-outline { -webkit-text-stroke-color: var(--color-steel); }
+
+/* ---------- Ring of sites ---------- */
+.ring-filter {
+  min-height: 44px; padding: 0 18px; border-radius: 999px; font-size: 0.9rem; font-weight: 600;
+  border: 1px solid rgb(255 255 255 / 0.14); background: rgb(255 255 255 / 0.03);
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.ring-filter:hover { border-color: rgb(255 255 255 / 0.35); }
+.ring-filter[aria-pressed="true"] { background: #fff; color: #07090f; border-color: #fff; }
+.ring-view {
+  position: relative; height: clamp(250px, 30vw, 360px); margin-top: 8px;
+  perspective: 1700px; perspective-origin: 50% 35%;
+  cursor: grab; touch-action: pan-y; user-select: none; overflow: hidden;
+}
+.ring3d {
+  --angle: 0deg;
+  position: absolute; left: 50%; top: 50%;
+  width: var(--cw); height: calc(var(--cw) * 0.68);
+  margin: calc(var(--cw) * -0.34) 0 0 calc(var(--cw) * -0.5);
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--r) * -1)) rotateY(var(--angle));
+}
+.ring-card {
+  position: absolute; inset: 0; display: block; padding: 0; text-align: left;
+  border-radius: 14px; overflow: hidden; border: 1px solid rgb(255 255 255 / 0.12); background: #0c1019;
+  transform: rotateY(var(--a)) translateZ(var(--r));
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  filter: brightness(0.5) saturate(0.7);
+  box-shadow: 0 30px 50px -24px rgb(0 0 0 / 0.9);
+  transition: filter 0.4s, box-shadow 0.4s, border-color 0.4s;
+}
+.ring-card.front { filter: none; border-color: #8fa9ff; box-shadow: 0 0 0 1px #8fa9ff, 0 40px 70px -24px rgb(0 0 0 / 0.95); }
+.ring-bar { display: flex; gap: 5px; align-items: center; height: 22px; padding: 0 10px; background: rgb(255 255 255 / 0.05); border-bottom: 1px solid rgb(255 255 255 / 0.08); }
+.ring-bar i { width: 7px; height: 7px; border-radius: 50%; background: rgb(255 255 255 / 0.22); }
+.ring-shot { display: block; }
+.ring-shot img { width: 100%; height: auto; display: block; pointer-events: none; }
+.ring-badge { position: absolute; left: 10px; bottom: 10px; }
+.ring-arrow {
+  flex: none; width: 52px; height: 52px; border-radius: 50%; font-size: 1.2rem;
+  border: 1px solid rgb(255 255 255 / 0.14); background: #0c1019;
+  transition: background-color 0.2s, transform 0.2s var(--ease-out-expo);
+}
+.ring-arrow:hover { background: linear-gradient(110deg, #3364f5, #6352f5 55%, #7b4cf2); border-color: transparent; }
+.ring-arrow:active { transform: scale(0.92); }
+
+/* ---------- Scroll statement ---------- */
+.st { position: relative; height: 220vh; }
+.st-sticky { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; overflow: hidden; perspective: 900px; }
+.st-text {
+  margin: 0; padding-inline: 16px; text-align: center;
+  font-size: clamp(2.8rem, 9.5vw, 9.5rem); font-weight: 800; font-style: italic; font-stretch: 125%;
+  line-height: 0.98; letter-spacing: -0.03em; transform-style: preserve-3d; max-width: 16ch;
+}
+.st-word {
+  --p: 0; display: inline-block;
+  opacity: calc(0.1 + var(--p) * 0.9);
+  transform: translateZ(calc((1 - var(--p)) * -600px)) rotateX(calc((1 - var(--p)) * 60deg));
+}
+.st-accent { background: linear-gradient(100deg, #8fa9ff, #c7b5ff); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.06em; }
+.st.calm { height: auto; }
+.st.calm .st-sticky { position: static; height: auto; padding: 120px 0; }
+.st.calm .st-word { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cube-face { transition: none; }
+  .fx .hero-stack-in { animation: none; }
+  .stack-card { transition: none; }
 }
