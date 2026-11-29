@@ -13,11 +13,11 @@ const TYPES = Object.keys(pricing.types) as ProjectType[];
 const FEATURES = Object.keys(pricing.features) as FeatureKey[];
 const LEVELS: Complexity[] = ["basic", "standard", "advanced"];
 const BAND_RANGE: Record<BudgetOption, [number, number]> = {
-  "lt-2500": [0, 2500],
+  "lt-1000": [0, 1000],
+  "1000-2500": [1000, 2500],
   "2500-5000": [2500, 5000],
   "5000-10000": [5000, 10000],
-  "10000-25000": [10000, 25000],
-  "gt-25000": [25000, Infinity],
+  "gt-10000": [10000, Infinity],
   unsure: [0, Infinity],
 };
 
@@ -94,13 +94,14 @@ export function QuoteCalculator({ t, f, locale, serviceNames }: { t: ToolsDict["
           <p className="mt-4 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
             {fmt.format(est.min)} <span className="text-steel">–</span> {fmt.format(est.max)}
           </p>
+          <p className="mt-2 text-sm font-semibold text-link">{t.priceNote}</p>
           <p className="mt-3 text-steel">{t.timeline}: <b className="text-white">{est.weeksMin}–{est.weeksMax} {t.weeks}</b></p>
           <ul className="mt-5 space-y-2 text-sm text-white/85">
             <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 text-violet" /> {t.types[type][0]} · {t.complexity[level][0]}</li>
             {features.map((k) => <li key={k} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 text-violet" /> {t.features[k]}</li>)}
           </ul>
           {fit && <p className="mt-5 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm">{fit}</p>}
-          <p className="mt-5 text-xs leading-relaxed text-steel">{t.disclaimer}</p>
+          <p className="mt-5 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm leading-relaxed text-white/85">{t.disclaimer}</p>
           <Link href={contactHref} className="btn btn-primary mt-6 w-full">{t.cta} <ArrowRight className="arrow" /></Link>
           <Link href={`/${locale}${typeInfo.page}`} className="mt-4 block text-center text-sm text-link hover:text-white">
             {t.service}: {serviceNames[typeInfo.page.slice(1)]} →

@@ -53,7 +53,7 @@ export function buildKB(locale: Locale): KBEntry[] {
       id: `svc-${s}`,
       keywords: KW[s][locale],
       answer: `${svc[s].name}: ${svc[s].short} ${it ? "Tra le soluzioni" : "Solutions include"}: ${svc[s].offerings.slice(0, 5).map((o) => o.title.toLowerCase()).join(", ")}.`,
-      actions: [{ label: it ? `Scopri ${svc[s].name}` : `Explore ${svc[s].name}`, href: `/${s}` }, { label: it ? "Richiedi un preventivo" : "Request a quote", href: "/contact" }],
+      actions: [{ label: it ? `Scopri ${svc[s].name}` : `Explore ${svc[s].name}`, href: `/${s}` }, { label: it ? "Fissiamo il prezzo insieme" : "Set the price together", href: "/contact" }],
     });
     for (const f of svc[s].faqs) entries.push({ id: `faq-${s}-${f.q.slice(0, 20)}`, keywords: [], question: f.q, answer: f.a, actions: [{ label: svc[s].name, href: `/${s}` }] });
   }
@@ -64,9 +64,9 @@ export function buildKB(locale: Locale): KBEntry[] {
       id: "price",
       keywords: it ? ["costo", "costa", "prezzo", "prezzi", "budget", "preventivo", "quanto"] : ["cost", "price", "pricing", "budget", "quote", "how much", "estimate"],
       answer: it
-        ? "Ogni progetto viene preventivato su misura. Con il calcolatore online puoi ottenere una stima orientativa in pochi clic; per una proposta precisa compila il modulo di contatto."
-        : "Every project is quoted individually. With the online calculator you can get an indicative estimate in a few clicks; for an exact proposal, fill in the contact form.",
-      actions: [{ label: it ? "Apri il calcolatore" : "Open the calculator", href: "/quote-calculator" }, { label: it ? "Richiedi un preventivo" : "Request a quote", href: "/contact" }],
+        ? "Con il calcolatore online ottieni in pochi clic un prezzo stimato, in linea con il mercato. È solo una stima: il prezzo definitivo si fissa direttamente con Daniel, dopo che ha capito nel dettaglio come dev'essere il tuo sito."
+        : "With the online calculator you get an estimated price in a few clicks, in line with market rates. It is only an estimate: the final price is set directly with Daniel, once he has understood in detail how your site needs to be.",
+      actions: [{ label: it ? "Apri il calcolatore" : "Open the calculator", href: "/quote-calculator" }, { label: it ? "Fissiamo il prezzo insieme" : "Set the price together", href: "/contact" }],
     },
     {
       id: "start",

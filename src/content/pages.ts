@@ -84,7 +84,7 @@ const en = {
     },
     finalOptions: [
       { title: "Request a consultation", text: "Tell us about your project and receive a tailored proposal.", cta: "Start your project", href: "/contact" },
-      { title: "Estimate your project", text: "Use the calculator for an indicative range in a few clicks.", cta: "Open the calculator", href: "/quote-calculator" },
+      { title: "Estimate your project", text: "Use the calculator for an estimated price in a few clicks; we set the final one together.", cta: "Open the calculator", href: "/quote-calculator" },
       { title: "Free preliminary SEO audit", text: "Ask us for a first analysis of your website's visibility.", cta: "Request the audit", href: "/seo-audit" },
     ],
     servicesEyebrow: "What we do",
@@ -322,7 +322,7 @@ const it: PagesDict = {
     },
     finalOptions: [
       { title: "Richiedi una consulenza", text: "Raccontaci il tuo progetto e ricevi una proposta su misura.", cta: "Inizia il tuo progetto", href: "/contact" },
-      { title: "Stima il tuo progetto", text: "Usa il calcolatore per una fascia indicativa in pochi clic.", cta: "Apri il calcolatore", href: "/quote-calculator" },
+      { title: "Stima il tuo progetto", text: "Usa il calcolatore per un prezzo stimato in pochi clic; il definitivo lo fissiamo insieme.", cta: "Apri il calcolatore", href: "/quote-calculator" },
       { title: "Audit SEO preliminare gratuito", text: "Chiedici una prima analisi della visibilità del tuo sito.", cta: "Richiedi l'audit", href: "/seo-audit" },
     ],
     servicesEyebrow: "Cosa facciamo",

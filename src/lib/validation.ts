@@ -3,7 +3,7 @@
  * API route (authoritative server-side validation). Dependency-free on purpose.
  */
 export const SERVICE_OPTIONS = ["website", "ecommerce", "automation", "ai", "seo", "other"] as const;
-export const BUDGET_OPTIONS = ["lt-2500", "2500-5000", "5000-10000", "10000-25000", "gt-25000", "unsure"] as const;
+export const BUDGET_OPTIONS = ["lt-1000", "1000-2500", "2500-5000", "5000-10000", "gt-10000", "unsure"] as const;
 
 export type ServiceOption = (typeof SERVICE_OPTIONS)[number];
 export type BudgetOption = (typeof BUDGET_OPTIONS)[number];
