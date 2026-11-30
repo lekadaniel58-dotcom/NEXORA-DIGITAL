@@ -6,6 +6,7 @@
 #   CUSTOM_DOMAIN           e.g. www.lekavox.com  → served at the domain root, CNAME file written
 #   FORM_PROVIDER/FORM_KEY  web3forms|formspree + public key → real form delivery
 #   GA_ID, GTM_ID, GOOGLE_SITE_VERIFICATION, CONTACT_EMAIL (optional)
+#   LEGAL_ENTITY, LEGAL_ADDRESS, VAT_NUMBER  business data shown in footer and legal pages
 #   ASSISTANT_ENDPOINT      optional LLM endpoint for the assistant (e.g. https://<vercel-app>/api/assistant)
 #   INDEXABLE=true          allow search engines (default: true only with CUSTOM_DOMAIN)
 #
@@ -35,6 +36,10 @@ export NEXT_PUBLIC_GA_ID="${GA_ID:-}"
 export NEXT_PUBLIC_GTM_ID="${GTM_ID:-}"
 export GOOGLE_SITE_VERIFICATION="${GOOGLE_SITE_VERIFICATION:-}"
 export NEXT_PUBLIC_CONTACT_EMAIL="${CONTACT_EMAIL:-}"
+# Business data required on Italian business websites (ragione sociale, sede, P.IVA).
+export NEXT_PUBLIC_LEGAL_ENTITY="${LEGAL_ENTITY:-${NEXT_PUBLIC_LEGAL_ENTITY:-}}"
+export NEXT_PUBLIC_LEGAL_ADDRESS="${LEGAL_ADDRESS:-${NEXT_PUBLIC_LEGAL_ADDRESS:-}}"
+export NEXT_PUBLIC_VAT_NUMBER="${VAT_NUMBER:-${NEXT_PUBLIC_VAT_NUMBER:-}}"
 export NEXT_PUBLIC_ASSISTANT_ENDPOINT="${ASSISTANT_ENDPOINT:-}"
 
 echo "Base path: '${NEXT_PUBLIC_BASE_PATH}' · Site URL: ${NEXT_PUBLIC_SITE_URL} · noindex: ${NEXT_PUBLIC_NOINDEX} · form: ${NEXT_PUBLIC_FORM_PROVIDER:-not configured}"

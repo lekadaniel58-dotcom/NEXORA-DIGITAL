@@ -1,26 +1,12 @@
 import type { NextConfig } from "next";
+import { buildCsp } from "./src/lib/csp";
 
 const isDev = process.env.NODE_ENV !== "production";
 /** GitHub Pages preview: static export under a sub-path (see scripts/build-pages.sh). */
 const isPages = process.env.GITHUB_PAGES === "true";
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
-const cspParts = (frameAncestors: string) => [
-  "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com https://challenges.cloudflare.com`,
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com",
-  "font-src 'self' data:",
-  "connect-src 'self' https://api.web3forms.com https://formspree.io https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
-  // 'self': the home page shows the concept demos live inside a frame.
-  "frame-src 'self' https://challenges.cloudflare.com https://www.googletagmanager.com",
-  "worker-src 'self' blob:",
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-  `frame-ancestors ${frameAncestors}`,
-  "upgrade-insecure-requests",
-].join("; ");
+const cspParts = (frameAncestors: string) => buildCsp({ frameAncestors, dev: isDev });
 const csp = cspParts("'none'");
 
 const securityHeaders = [

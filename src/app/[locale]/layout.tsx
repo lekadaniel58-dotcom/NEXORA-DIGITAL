@@ -14,6 +14,10 @@ import { isLocale, locales, localeMeta } from "@/lib/i18n";
 import { organizationSchema, websiteSchema } from "@/lib/seo";
 import { site, whatsappLink } from "@/lib/site";
 import { ui } from "@/content/ui";
+import { buildCsp } from "@/lib/csp";
+
+/** Static GitHub Pages export: no HTTP headers there, so the security policy travels in the page. */
+const staticCsp = process.env.GITHUB_PAGES === "true" ? buildCsp({ meta: true }) : "";
 
 /* One family, two widths: Archivo at normal width for text, expanded (font-stretch in globals.css)
    for headings, echoing the wide LEKAVOX wordmark. */
@@ -58,6 +62,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   return (
     <html lang={localeMeta[locale].hreflang} className={archivo.variable}>
       <head>
+        {staticCsp && <meta httpEquiv="Content-Security-Policy" content={staticCsp} />}
+        {staticCsp && <meta name="referrer" content="strict-origin-when-cross-origin" />}
         {analytics && <script dangerouslySetInnerHTML={{ __html: consentDefaultsScript }} />}
         <script dangerouslySetInnerHTML={{ __html: motionScript }} />
         {/* Without JavaScript, scroll-reveal content must still be visible. */}

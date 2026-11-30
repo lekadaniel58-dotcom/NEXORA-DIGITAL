@@ -11,6 +11,7 @@ export function LegalPage({ doc, locale, crumbs, updatedLabel }: { doc: LegalDoc
           {doc.sections.map((s) => (
             <div key={s.h}>
               <h2>{s.h}</h2>
+              {s.lead && <p>{s.lead}</p>}
               {s.ul && <ul>{s.ul.map((x) => <li key={x}>{x}</li>)}</ul>}
               {s.p?.map((x) => <p key={x}>{x}</p>)}
             </div>
