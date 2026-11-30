@@ -54,8 +54,8 @@ export const portfolio: PortfolioItem[] = [
       it: "Portare online tutto l'assortimento del negozio, con prezzi IVA inclusa sempre allineati al listino del fornitore e un modo semplice per chiedere la disponibilità.",
     },
     approach: {
-      en: ["Catalogue of 1,347 products in 22 departments, with filters and search", "Cart to ask for product availability", "Prices updated from the supplier's price list with a script", "Automatic checks block publishing if product data changes without being recorded"],
-      it: ["Catalogo di 1.347 prodotti in 22 reparti, con filtri e ricerca", "Carrello per chiedere la disponibilità dei prodotti", "Prezzi aggiornati dal listino del fornitore con uno script", "Controlli automatici che bloccano la pubblicazione se un dato prodotto cambia senza essere registrato"],
+      en: ["Catalogue of 1,347 products in 22 departments, with filters and search", "Cart to ask for product availability", "Prices updated from the supplier's price list with a script", "Department cards with rotating 3D objects made from the real catalogue photos", "Light motion: gold glow, headlines and cards that appear as you scroll", "Automatic checks block publishing if product data changes without being recorded"],
+      it: ["Catalogo di 1.347 prodotti in 22 reparti, con filtri e ricerca", "Carrello per chiedere la disponibilità dei prodotti", "Prezzi aggiornati dal listino del fornitore con uno script", "Card dei reparti con oggetti 3D che ruotano, ricavati dalle foto vere del catalogo", "Movimento leggero: bagliore oro, titoli e card che compaiono scorrendo", "Controlli automatici che bloccano la pubblicazione se un dato prodotto cambia senza essere registrato"],
     },
   },
   {
@@ -76,8 +76,8 @@ export const portfolio: PortfolioItem[] = [
       it: "Presentare le auto in vendita con foto vere e rendere semplice, per chi è interessato, mettersi in contatto.",
     },
     approach: {
-      en: ["Car cards that flip in 3D to show the interior", "3D ring gallery of all the real photos, with drag and keyboard", "Kinetic headlines and type, written by hand in plain HTML, CSS and JavaScript", "Prominent \"Ask for the price\" call to action on every car"],
-      it: ["Schede auto che si girano in 3D per mostrare gli interni", "Galleria ad anello 3D con tutte le foto reali, da trascinare o usare con la tastiera", "Titoli e scritte in movimento, scritti a mano in HTML, CSS e JavaScript", "Pulsante «Chiedi il prezzo» su ogni auto"],
+      en: ["Car cards that flip in 3D to show the interior", "3D ring gallery of all the real photos, with drag and keyboard", "Exterior photos set in a digital showroom with the logo, cars left exactly as photographed", "Kinetic headlines and type, written by hand in plain HTML, CSS and JavaScript", "Prominent \"Ask for the price\" call to action on every car"],
+      it: ["Schede auto che si girano in 3D per mostrare gli interni", "Galleria ad anello 3D con tutte le foto reali, da trascinare o usare con la tastiera", "Foto esterne ambientate in uno showroom digitale con il logo, auto lasciate come sono state fotografate", "Titoli e scritte in movimento, scritti a mano in HTML, CSS e JavaScript", "Pulsante «Chiedi il prezzo» su ogni auto"],
     },
   },
   // ---------- Concept projects (demos) ----------
