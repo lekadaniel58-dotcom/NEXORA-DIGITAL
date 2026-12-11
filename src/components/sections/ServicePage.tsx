@@ -73,6 +73,12 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
         </div>
         <p className="mt-5 text-sm text-steel">
           <Link href={`/${locale}/quote-calculator`} className="text-link underline-offset-4 hover:text-white hover:underline">{t.cta.calculator} →</Link>
+          {slug === "web-development" && (
+            <>
+              <span className="mx-3 text-white/20">|</span>
+              <Link href={`/${locale}/project-questionnaire`} className="text-link underline-offset-4 hover:text-white hover:underline">{t.cta.questionnaire} →</Link>
+            </>
+          )}
           {slug === "digital-growth-seo" && (
             <>
               <span className="mx-3 text-white/20">|</span>

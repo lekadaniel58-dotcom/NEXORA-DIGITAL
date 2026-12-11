@@ -201,6 +201,9 @@ const en = {
     ],
     visualAlt: "3D globe made of light connections and nodes, representing international communication",
     privacyNote: "Your data is used only to reply to your request and is never sold to third parties.",
+    questionnaireTitle: "Planning a new website?",
+    questionnaireText: "Fill in the full project questionnaire: it helps me prepare a quote tailored to your business.",
+    questionnaireCta: "Open the questionnaire",
   },
   portfolio: {
     metaTitle: "Portfolio — Web, Automation & AI Concept Projects",
@@ -439,6 +442,9 @@ const it: PagesDict = {
     ],
     visualAlt: "Globo 3D composto da connessioni luminose e nodi, simbolo della comunicazione internazionale",
     privacyNote: "I tuoi dati sono usati solo per rispondere alla tua richiesta e non vengono mai venduti a terzi.",
+    questionnaireTitle: "Ti serve un nuovo sito web?",
+    questionnaireText: "Compila il questionario di progetto completo: mi aiuta a prepararti un preventivo su misura per la tua attività.",
+    questionnaireCta: "Apri il questionario",
   },
   portfolio: {
     metaTitle: "Portfolio — Progetti Web, Automazione e AI",

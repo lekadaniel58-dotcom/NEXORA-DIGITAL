@@ -46,6 +46,7 @@ const en = {
     tryDemo: "Try the demo",
     calculator: "Estimate your project",
     seoAudit: "Free SEO audit",
+    questionnaire: "Website questionnaire",
   },
   footer: {
     tagline: brand.payoff,
@@ -194,6 +195,7 @@ const it: UIDict = {
     tryDemo: "Prova la demo",
     calculator: "Stima il tuo progetto",
     seoAudit: "Audit SEO gratuito",
+    questionnaire: "Questionario sito web",
   },
   footer: {
     tagline: brand.payoff,

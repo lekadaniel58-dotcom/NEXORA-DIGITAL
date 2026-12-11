@@ -4,7 +4,8 @@ import { ContactForm } from "@/components/contact/ContactForm";
 import { Reveal } from "@/components/ui/Reveal";
 import { Picture } from "@/components/ui/Picture";
 import { JsonLd } from "@/components/JsonLd";
-import { Mail, Shield, WhatsApp } from "@/components/ui/Icons";
+import Link from "next/link";
+import { ArrowRight, Mail, Shield, WhatsApp } from "@/components/ui/Icons";
 import { asLocale, lp } from "@/lib/i18n";
 import { absoluteUrl, buildMetadata, orgId } from "@/lib/seo";
 import { site, whatsappLink } from "@/lib/site";
@@ -71,6 +72,15 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
                 </a>
               </Reveal>
             )}
+            <Reveal delay={0.14}>
+              <div className="glass rounded-3xl p-7">
+                <h2 className="font-display text-xl font-semibold">{p.questionnaireTitle}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-steel">{p.questionnaireText}</p>
+                <Link href={`/${locale}/project-questionnaire`} className="btn btn-ghost mt-5 w-full">
+                  {p.questionnaireCta} <ArrowRight className="arrow" />
+                </Link>
+              </div>
+            </Reveal>
             <Reveal delay={0.16}>
               <div className="glass rounded-3xl p-7">
                 <h2 className="font-display text-xl font-semibold">{p.nextTitle}</h2>

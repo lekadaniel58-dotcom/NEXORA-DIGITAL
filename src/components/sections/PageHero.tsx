@@ -16,6 +16,7 @@ const TONE_BY_PATH: Record<string, AuroraTone> = {
   "/about": "about",
   "/contact": "contact",
   "/quote-calculator": "calculator",
+  "/project-questionnaire": "web",
   "/blog": "blog",
   "/privacy-policy": "legal",
   "/cookie-policy": "legal",
@@ -29,6 +30,7 @@ const SCENE_BY_PATH: Record<string, ParticleShape> = {
   "/quote-calculator": "knot",
   "/blog": "galaxy",
   "/seo-audit": "wave",
+  "/project-questionnaire": "layers",
 };
 
 export function PageHero({

@@ -3,6 +3,8 @@ import type { LeadInput } from "@/lib/validation";
 import { ui } from "@/content/ui";
 import { site, whatsappLink } from "@/lib/site";
 import { brand } from "@/config/brand";
+import type { QuestionnaireInput } from "@/lib/questionnaire";
+import { questionnaireRows, questionnaireSubject } from "@/lib/questionnaire-format";
 
 /**
  * Transactional email through the Resend HTTP API (https://resend.com).
@@ -112,5 +114,28 @@ export async function sendAuditNotification(a: import("@/lib/validation").AuditI
       .map(([k, v]) => `<tr><td style="background:#f2f4fa;width:140px"><b>${esc(k)}</b></td><td>${esc(v)}</td></tr>`)
       .join("")}</table><h3>Notes</h3><p style="white-space:pre-wrap">${esc(a.notes || "—")}</p></div>`,
     text: rows.map(([k, v]) => `${k}: ${v}`).join("\n") + `\n\nNotes:\n${a.notes || "—"}`,
+  });
+}
+
+export async function sendQuestionnaireNotification(a: QuestionnaireInput) {
+  const groups = questionnaireRows(a);
+  const html = `<div style="font-family:Arial,sans-serif;color:#0b0d14;max-width:680px">
+    <h2 style="margin:0 0 12px">Nuovo questionario sito web — ${esc(site.name)}</h2>
+    ${groups
+      .map(
+        (g) => `<h3 style="margin:22px 0 8px">${esc(g.title)}</h3><table cellpadding="8" style="border-collapse:collapse;width:100%">${g.rows
+          .map(([k, v]) => `<tr><td style="background:#f2f4fa;width:240px;vertical-align:top"><b>${esc(k)}</b></td><td style="border-bottom:1px solid #eee;white-space:pre-wrap">${esc(v)}</td></tr>`)
+          .join("")}</table>`,
+      )
+      .join("")}
+  </div>`;
+  const text = groups.map((g) => `${g.title}\n` + g.rows.map(([k, v]) => `- ${k}: ${v}`).join("\n")).join("\n\n");
+  await send({
+    from: process.env.CONTACT_FROM_EMAIL,
+    to: process.env.CONTACT_TO_EMAIL!.split(",").map((x) => x.trim()),
+    reply_to: a.email,
+    subject: questionnaireSubject(a),
+    html,
+    text,
   });
 }
