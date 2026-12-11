@@ -6,7 +6,6 @@ Report precedenti nella cronologia Git di questo file.
 ## 1. Modifiche effettuate
 
 **Fotografia del fondatore**
-- File originale (JPEG 1610×2000, 147 KB, buona qualità) conservato intatto in `public/images/about/original/daniel-leka.jpg`.
 - Versioni web senza filtri né ritocchi: ritratto 4:5 (desktop) e ritaglio quadrato centrato sul volto (smartphone), AVIF/WebP in 2 dimensioni (12–76 KB).
 - About: sezione "Founder & Director" con foto in cornice blu/viola, presentazione, approccio a tecnologia e innovazione, link a Contatti e Portfolio.
   Home: sezione About con la foto. Alt text descrittivo in EN e IT. Ruolo aggiornato ovunque in **Founder & Director**.
@@ -36,7 +35,7 @@ assistente (locale; Anthropic solo se attivata la modalità AI), calcolatore (so
 Creati: `src/components/assistant/AssistantLauncher.tsx`, `AssistantPanel.tsx`, `src/lib/assistant-kb.ts`,
 `src/app/api/assistant/route.ts`, `src/components/tools/QuoteCalculator.tsx`, `SeoAuditForm.tsx`, `src/config/pricing.ts`,
 `src/content/tools.ts`, `src/app/[locale]/quote-calculator/page.tsx`, `src/app/[locale]/seo-audit/page.tsx`,
-`src/app/api/seo-audit/route.ts`, `src/components/blog/BlogList.tsx`, `public/images/about/daniel-leka*` (+ originale).
+`src/app/api/seo-audit/route.ts`, `src/components/blog/BlogList.tsx`.
 
 Modificati: homepage, About, Blog (indice e articolo), Portfolio, `ServicePage.tsx`, `PortfolioCard.tsx`, `CTASection.tsx`,
 `ContactForm.tsx` (precompilazione), `Footer.tsx`, `layout.tsx`, `Icons.tsx`, `content/pages.ts`, `services.ts`, `services-extra.ts`,

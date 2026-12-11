@@ -16,7 +16,7 @@ a proposal. International SMEs and startups are a secondary audience (the site i
 
 ## Product Purpose
 
-The marketing and lead-generation site for DANTON DIGITAL, a one-founder digital agency (Daniel Leka)
+The marketing and lead-generation site for DANTON DIGITAL, a small digital studio run by two partners
 offering four services: web development, business automation, artificial intelligence, and digital
 growth & SEO. Success is a qualified project request through the **contact form** (service, budget and
 project description). WhatsApp and the quote calculator are supporting paths that lead to the same
@@ -47,7 +47,7 @@ rather than separate vendors. Custom-built, no generic templates. English and It
 ## Brand Commitments
 
 - Name **DANTON DIGITAL** (wordmark DANTON + DIGITAL), payoff "We Build. We Automate. We Innovate."
-- Founder-led voice: direct, plain, practical; "we" for the agency, Daniel named as the person you work with.
+- Founder-led voice: direct, plain, practical; "we" for the studio; partners' names and photos are added later.
 - Official logo artwork in `public/brand/` must not be altered (only its outer edge may fade into the page).
 - The repository is named NEXORA-DIGITAL; the brand is DANTON DIGITAL.
 

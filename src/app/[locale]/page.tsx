@@ -61,7 +61,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             <div className="fade-up mb-8 flex items-center gap-3">
               <LogoMark size={56} />
               <p className="text-sm leading-snug">
-                <span className="block font-semibold">{brand.founder}</span>
+                <span className="block font-semibold">{brand.name}</span>
                 <span className="text-steel">{h.founder.line}</span>
               </p>
             </div>
@@ -222,7 +222,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      {/* 7 · FOUNDER: a typographic moment in Daniel's own words. */}
+      {/* 7 · STUDIO: a typographic moment in the studio's own words. */}
       <section className="border-t border-white/[0.07] py-24 sm:py-28" aria-labelledby="about-title">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <Reveal>
@@ -234,7 +234,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             <div className="flex items-center gap-4">
               <LogoMark size={64} />
               <p>
-                <span className="block font-display text-lg font-semibold">{brand.founder}</span>
+                <span className="block font-display text-lg font-semibold">{brand.name}</span>
                 <span className="text-sm text-steel">{about.founderRole}</span>
               </p>
             </div>

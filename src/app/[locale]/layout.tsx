@@ -37,8 +37,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     metadataBase: new URL(site.url),
     title: { default: site.name, template: `%s | ${site.name}` },
     applicationName: site.name,
-    authors: [{ name: site.founder }],
-    creator: site.founder,
+    authors: [{ name: site.name }],
+    creator: site.name,
     publisher: site.name,
     formatDetection: { telephone: false },
     verification: {

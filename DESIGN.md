@@ -107,7 +107,7 @@ components:
 **Creative North Star: "The Glass Engine"**
 
 Technology made visible. The work itself carries the spectacle: the navigable concept demos (playable
-live in the page), the glass 3D service illustrations, and Daniel, the person who builds them. The
+live in the page), the glass 3D service illustrations. The
 interface around them stays dark, precise and quiet so the work and the founder read first. One electric blue-to-violet accent marks the next step
 and almost nothing else.
 
@@ -238,10 +238,10 @@ here" swaps the recording for the real demo in an iframe (loaded only on request
 "Back to the preview" returns); "I want one like this" pre-fills the contact form; "Open in a new tab"
 is a quiet link. Below, a strip of six poster thumbnails selects the demo (aria-pressed), crossfading in.
 
-### Founder Presence (signature)
-Daniel's portrait leads the home hero (4:5, 32px radius, caption card with name, role and "You talk to me,
-not to an account manager"); on phones a compact avatar line sits above the headline. The same square
-avatar signs the contact page, the founder quote and the form's success state.
+### Studio Presence (signature)
+The square "d." monogram leads the home hero next to the studio name and "You talk to the people who
+build it, not to an account manager". The same monogram signs the contact page, the studio quote and the
+form's success state. Partners' names and photos will be added later.
 
 ### Mobile Thumb CTA
 On phones only, "Start your project" appears pinned in the thumb zone after the hero's button scrolls away

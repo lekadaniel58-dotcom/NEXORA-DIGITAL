@@ -39,7 +39,7 @@ const en = {
     requestQuote: "Request a quote",
     letsBuild: "Let's build something",
     automate: "Automate your business",
-    contactTeam: "Talk to Daniel",
+    contactTeam: "Talk to us",
     liveDemo: "Open live demo",
     exploreWork: "See the demos",
     similarProject: "Request a similar project",
@@ -51,7 +51,7 @@ const en = {
   footer: {
     tagline: brand.payoff,
     description:
-      `${brand.name} is Daniel Leka's digital studio: websites, business automation and AI for small and medium businesses, in English and Italian.`,
+      `${brand.name} is a digital studio: websites, business automation and AI for small and medium businesses, in English and Italian.`,
     services: "Services",
     company: "Company",
     legal: "Legal",
@@ -59,7 +59,7 @@ const en = {
     cookies: "Cookie Policy",
     cookieSettings: "Cookie settings",
     rights: "All rights reserved.",
-    founded: "Founded by Daniel Leka.",
+    founded: "",
     contactUs: "Get in touch",
   },
   scroll: "Scroll",
@@ -84,8 +84,8 @@ const en = {
     ok: "Got it",
   },
   form: {
-    title: "Tell me about your project",
-    subtitle: "A few lines are enough. I read every request myself and reply with a written proposal.",
+    title: "Tell us about your project",
+    subtitle: "A few lines are enough. We read every request ourselves and reply with a written proposal.",
     fullName: "Full Name",
     company: "Company Name",
     email: "Business Email",
@@ -105,7 +105,7 @@ const en = {
     sending: "Sending…",
     successTitle: "Request received",
     successThanks: "Thanks, {name}.",
-    successFounder: "Daniel reads every request himself and will reply with the next step.",
+    successFounder: "We read every request ourselves and will reply with the next step.",
     successText:
       "Thank you! Your request has been delivered. We will review it and reply as soon as possible. A confirmation has been sent to your email address.",
     successNoEmail: "Thank you! Your request has been received. We will review it and reply as soon as possible.",
@@ -188,7 +188,7 @@ const it: UIDict = {
     requestQuote: "Richiedi un preventivo",
     letsBuild: "Costruiamo qualcosa insieme",
     automate: "Automatizza il tuo business",
-    contactTeam: "Parla con Daniel",
+    contactTeam: "Parla con noi",
     liveDemo: "Apri la demo",
     exploreWork: "Guarda le demo",
     similarProject: "Richiedi un progetto simile",
@@ -200,7 +200,7 @@ const it: UIDict = {
   footer: {
     tagline: brand.payoff,
     description:
-      `${brand.name} è lo studio digitale di Daniel Leka: siti web, automazioni e intelligenza artificiale per piccole e medie imprese, in italiano e in inglese.`,
+      `${brand.name} è uno studio digitale: siti web, automazioni e intelligenza artificiale per piccole e medie imprese, in italiano e in inglese.`,
     services: "Servizi",
     company: "Azienda",
     legal: "Note legali",
@@ -208,7 +208,7 @@ const it: UIDict = {
     cookies: "Cookie Policy",
     cookieSettings: "Preferenze cookie",
     rights: "Tutti i diritti riservati.",
-    founded: "Fondata da Daniel Leka.",
+    founded: "",
     contactUs: "Contattaci",
   },
   scroll: "Scorri",
@@ -233,8 +233,8 @@ const it: UIDict = {
     ok: "Ho capito",
   },
   form: {
-    title: "Raccontami il tuo progetto",
-    subtitle: "Bastano poche righe. Leggo io ogni richiesta e ti rispondo con una proposta scritta.",
+    title: "Raccontaci il tuo progetto",
+    subtitle: "Bastano poche righe. Leggiamo noi ogni richiesta e ti rispondiamo con una proposta scritta.",
     fullName: "Nome e cognome",
     company: "Nome azienda",
     email: "Email aziendale",
@@ -254,7 +254,7 @@ const it: UIDict = {
     sending: "Invio in corso…",
     successTitle: "Richiesta ricevuta",
     successThanks: "Grazie, {name}.",
-    successFounder: "Daniel legge personalmente ogni richiesta e ti risponderà con il passo successivo.",
+    successFounder: "Leggiamo personalmente ogni richiesta e ti risponderemo con il passo successivo.",
     successText:
       "Grazie! La tua richiesta è stata inviata. La esamineremo e ti risponderemo il prima possibile. Ti abbiamo inviato una conferma via email.",
     successNoEmail: "Grazie! La tua richiesta è stata ricevuta. La esamineremo e ti risponderemo il prima possibile.",

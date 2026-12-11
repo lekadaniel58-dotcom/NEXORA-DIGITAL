@@ -52,7 +52,7 @@ export function buildMetadata(input: BuildMetaInput): Metadata {
       locale: localeMeta[locale].ogLocale,
       alternateLocale: locales.filter((l) => l !== locale).map((l) => localeMeta[l].ogLocale),
       images: [{ url: ogImage(locale), width: 1200, height: 630, alt: `${site.name} — ${brand.payoff}`, type: "image/jpeg" }],
-      ...(type === "article" ? { publishedTime: input.publishedTime, modifiedTime: input.modifiedTime, authors: [site.founder] } : {}),
+      ...(type === "article" ? { publishedTime: input.publishedTime, modifiedTime: input.modifiedTime, authors: [site.name] } : {}),
     },
     twitter: {
       card: "summary_large_image",
@@ -80,7 +80,6 @@ export function organizationSchema() {
     image: absoluteUrl(brand.logo.jpg),
     ...(socialLinks().length ? { sameAs: socialLinks().map(([, u]) => u) } : {}),
     slogan: brand.payoff,
-    founder: { "@type": "Person", name: site.founder },
     areaServed: "Worldwide",
     knowsAbout: [
       "Web Development",
@@ -176,7 +175,7 @@ export function articleSchema(opts: {
     dateModified: opts.modified,
     mainEntityOfPage: absoluteUrl(lp(opts.locale, opts.path)),
     image: opts.image ? absoluteUrl(opts.image) : ogImage(opts.locale),
-    author: { "@type": "Person", name: site.founder },
+    author: { "@type": "Organization", name: site.name },
     publisher: { "@id": orgId() },
   };
 }

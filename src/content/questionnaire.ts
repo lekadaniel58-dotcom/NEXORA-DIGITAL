@@ -28,7 +28,7 @@ export interface QuestionnaireDict {
 const en: QuestionnaireDict = {
   metaTitle: "New Website Questionnaire — Tell Me About Your Project",
   metaDescription:
-    "Fill in the project questionnaire: your business, audience, content, style, features, budget and timeline. Daniel reads every answer and replies with a tailored proposal.",
+    "Fill in the project questionnaire: your business, audience, content, style, features, budget and timeline. We read every answer and reply with a tailored proposal.",
   eyebrow: "Project questionnaire",
   h1: "Questionnaire for your new website.",
   lead: "Your answers let me design a website built around your business, not a template like everyone else's. It takes 15–20 minutes. Only name and email are required: leave blank anything you're unsure about and we'll discuss it together.",
@@ -40,8 +40,8 @@ const en: QuestionnaireDict = {
   ],
   afterTitle: "What happens next",
   after: [
-    "I read your answers myself.",
-    "I contact you to clear up any open points.",
+    "We read your answers ourselves.",
+    "We contact you to clear up any open points.",
     "You receive a written, tailored quote.",
   ],
   contactTitle: "Your details",
@@ -129,9 +129,9 @@ const en: QuestionnaireDict = {
 };
 
 const it: QuestionnaireDict = {
-  metaTitle: "Questionario per il Nuovo Sito Web — Raccontami il Progetto",
+  metaTitle: "Questionario per il Nuovo Sito Web — Raccontaci il Progetto",
   metaDescription:
-    "Compila il questionario di progetto: attività, pubblico, contenuti, stile, funzionalità, budget e tempi. Daniel legge ogni risposta e ti propone un preventivo su misura.",
+    "Compila il questionario di progetto: attività, pubblico, contenuti, stile, funzionalità, budget e tempi. Leggiamo ogni risposta e ti proponiamo un preventivo su misura.",
   eyebrow: "Questionario di progetto",
   h1: "Questionario per il tuo nuovo sito web.",
   lead: "Le tue risposte mi servono per progettare un sito costruito sulla tua attività, non un modello uguale per tutti. Bastano 15-20 minuti. Sono obbligatori solo nome ed email: se una domanda non ti riguarda o non sai rispondere, lasciala vuota e ne parliamo insieme.",
@@ -143,8 +143,8 @@ const it: QuestionnaireDict = {
   ],
   afterTitle: "Cosa succede dopo",
   after: [
-    "Leggo personalmente le tue risposte.",
-    "Ti contatto per chiarire eventuali punti aperti.",
+    "Leggiamo personalmente le tue risposte.",
+    "Ti contattiamo per chiarire eventuali punti aperti.",
     "Ricevi un preventivo scritto e su misura.",
   ],
   contactTitle: "I tuoi dati",

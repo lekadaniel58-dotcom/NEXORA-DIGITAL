@@ -64,8 +64,8 @@ export function buildKB(locale: Locale): KBEntry[] {
       id: "price",
       keywords: it ? ["costo", "costa", "prezzo", "prezzi", "budget", "preventivo", "quanto"] : ["cost", "price", "pricing", "budget", "quote", "how much", "estimate"],
       answer: it
-        ? "Con il calcolatore online ottieni in pochi clic un prezzo stimato, in linea con il mercato. È solo una stima: il prezzo definitivo si fissa direttamente con Daniel, dopo che ha capito nel dettaglio come dev'essere il tuo sito."
-        : "With the online calculator you get an estimated price in a few clicks, in line with market rates. It is only an estimate: the final price is set directly with Daniel, once he has understood in detail how your site needs to be.",
+        ? "Con il calcolatore online ottieni in pochi clic un prezzo stimato, in linea con il mercato. È solo una stima: il prezzo definitivo si fissa direttamente con noi, dopo che abbiamo capito nel dettaglio come dev'essere il tuo sito."
+        : "With the online calculator you get an estimated price in a few clicks, in line with market rates. It is only an estimate: the final price is set directly with us, once we have understood in detail how your site needs to be.",
       actions: [{ label: it ? "Apri il calcolatore" : "Open the calculator", href: "/quote-calculator" }, { label: it ? "Fissiamo il prezzo insieme" : "Set the price together", href: "/contact" }],
     },
     {
@@ -94,10 +94,10 @@ export function buildKB(locale: Locale): KBEntry[] {
     },
     {
       id: "founder",
-      keywords: it ? ["fondatore", "founder", "daniel", "leka", "chi siete", "chi sei", "team"] : ["founder", "daniel", "leka", "who are you", "about", "team"],
+      keywords: it ? ["fondatore", "founder", "chi siete", "chi sei", "team"] : ["founder", "who are you", "about", "team"],
       answer: it
-        ? `${brand.name} è stata fondata da ${brand.founder}, Founder & Director, che segue personalmente i progetti dalla prima call al lancio.`
-        : `${brand.name} was founded by ${brand.founder}, Founder & Director, who personally follows projects from the first call to launch.`,
+        ? `${brand.name} è uno studio digitale: chi ti risponde è chi segue personalmente il tuo progetto, dalla prima call al lancio.`
+        : `${brand.name} is a digital studio: the people you talk to are the ones who personally follow your project, from the first call to launch.`,
       actions: [{ label: it ? "Chi siamo" : "About us", href: "/about" }],
     },
     {

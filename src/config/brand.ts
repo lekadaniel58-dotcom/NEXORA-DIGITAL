@@ -35,7 +35,6 @@ export const brand = {
   /** Two parts used by the wordmark. */
   wordmark: { primary: "danton", secondary: "digital" },
   shortName: "DANTON",
-  founder: "Daniel Leka",
   payoff: "We Build. We Automate. We Innovate.",
 
   /** Public URL (canonical, sitemap, OG). Set NEXT_PUBLIC_SITE_URL when the own domain is ready. */

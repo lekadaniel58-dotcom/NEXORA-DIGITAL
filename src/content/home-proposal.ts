@@ -22,7 +22,7 @@ export interface HomeProposalDict {
 export const homeProposal: Record<Locale, HomeProposalDict> = {
   en: {
     whatsappLine: "Or write to me on WhatsApp",
-    founder: { role: "Founder. Designs and builds every project.", line: "You talk to me, not to an account manager." },
+    founder: { role: "Digital studio. We design and build every project.", line: "You talk to the people who build it, not to an account manager." },
     demos: {
       choose: "Choose a demo",
       tryHere: "Try it here",
@@ -38,17 +38,17 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
     services: {
       eyebrow: "What we do",
       title: "Four services. One partner.",
-      text: "Website, automation and AI designed to work together — and one person following your project from start to finish.",
+      text: "Website, automation and AI designed to work together — and the same people following your project from start to finish.",
       forLabel: "For",
     },
     problems: { title: "Your problem. Our solution." },
     process: { title: "From idea to launch in five steps.", toolsLead: "Want a rough figure first?", calculator: "Try the quote calculator", or: "or", audit: "request a free SEO audit" },
     about: {
-      quote: "I'd rather show you a working preview than a slide deck. You see the project grow at every milestone, and you always know who to call: me.",
-      title: `You work directly with ${brand.founder}.`,
-      text: "No account managers in between: the person you talk to is the one who designs and builds your project.",
+      quote: "We'd rather show you a working preview than a slide deck. You see the project grow at every milestone, and you always know who to call: us.",
+      title: "You work directly with the people who build it.",
+      text: "No account managers in between: the people you talk to are the ones who design and build your project.",
     },
-    final: { title: "Tell me what you need to fix.", text: "Describe the project in a few lines. I'll read it myself and send you a written proposal with scope, timeline and investment." },
+    final: { title: "Tell us what you need to fix.", text: "Describe the project in a few lines. We read it ourselves and send you a written proposal with scope, timeline and investment." },
     premium: {
       preloader: "danton.",
       scroll: "Scroll",
@@ -65,7 +65,7 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
   },
   it: {
     whatsappLine: "Oppure scrivimi su WhatsApp",
-    founder: { role: "Fondatore. Progetta e sviluppa ogni progetto.", line: "Parli con me, non con un account manager." },
+    founder: { role: "Studio digitale. Progettiamo e sviluppiamo ogni progetto.", line: "Parli con chi sviluppa il tuo progetto, non con un account manager." },
     demos: {
       choose: "Scegli una demo",
       tryHere: "Provala qui",
@@ -87,11 +87,11 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
     problems: { title: "Il tuo problema. La nostra soluzione." },
     process: { title: "Dall'idea al lancio, in cinque passi.", toolsLead: "Vuoi prima un'idea dei costi?", calculator: "Prova il calcolatore", or: "oppure", audit: "richiedi un audit SEO gratuito" },
     about: {
-      quote: "Preferisco mostrarti un'anteprima funzionante piuttosto che una presentazione. Vedi il progetto crescere a ogni tappa e sai sempre chi chiamare: me.",
-      title: `Lavori direttamente con ${brand.founder}.`,
-      text: "Nessun intermediario: la persona con cui parli è la stessa che progetta e realizza il tuo progetto.",
+      quote: "Preferiamo mostrarti un'anteprima funzionante piuttosto che una presentazione. Vedi il progetto crescere a ogni tappa e sai sempre chi chiamare: noi.",
+      title: "Lavori direttamente con chi realizza il tuo progetto.",
+      text: "Nessun intermediario: le persone con cui parli sono le stesse che progettano e realizzano il tuo progetto.",
     },
-    final: { title: "Dimmi cosa vuoi migliorare.", text: "Descrivi il progetto in poche righe. Lo leggo io e ti mando una proposta scritta con perimetro, tempi e investimento." },
+    final: { title: "Dicci cosa vuoi migliorare.", text: "Descrivi il progetto in poche righe. Lo leggiamo noi e ti mandiamo una proposta scritta con perimetro, tempi e investimento." },
     premium: {
       preloader: "danton.",
       scroll: "Scorri",

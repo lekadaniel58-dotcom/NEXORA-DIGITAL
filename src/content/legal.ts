@@ -12,7 +12,7 @@ export interface LegalDoc {
 }
 
 const controller = () => {
-  const parts = [site.legal.entity || `${site.name} — ${site.founder}`];
+  const parts = [site.legal.entity || site.name];
   if (site.legal.address) parts.push(site.legal.address);
   if (site.legal.vat) parts.push(`VAT/P.IVA ${site.legal.vat}`);
   return parts.join(", ");

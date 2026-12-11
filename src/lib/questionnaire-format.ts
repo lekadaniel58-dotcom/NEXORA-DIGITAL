@@ -8,7 +8,7 @@ export interface QRowGroup {
 
 /**
  * Turns a questionnaire into labelled rows for the notification (email or form provider).
- * Labels are in Italian by default: the notification is read by Daniel, whatever language the client used.
+ * Labels are in Italian by default: the notification is read by the studio, whatever language the client used.
  * Only answered items are listed, so the email stays short.
  */
 export function questionnaireRows(a: QuestionnaireInput, d: QuestionnaireDict = questionnaire.it): QRowGroup[] {

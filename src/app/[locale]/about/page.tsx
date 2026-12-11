@@ -35,12 +35,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
           "@context": "https://schema.org",
           "@type": "AboutPage",
           url: absoluteUrl(lp(locale, "/about")),
-          mainEntity: {
-            "@type": "Person",
-            name: site.founder,
-            jobTitle: p.founderRole,
-            worksFor: { "@id": orgId() },
-          },
+          mainEntity: { "@id": orgId() },
         }}
       />
       <PageHero
@@ -51,7 +46,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
         crumbs={[{ name: t.breadcrumbHome, path: "" }, { name: t.nav.about, path: "/about" }]}
       />
 
-      {/* Founder */}
+      {/* Studio */}
       <section className="py-16 sm:py-24" aria-labelledby="founder-title">
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[0.95fr_1.05fr] lg:px-8">
           <Reveal className="relative mx-auto w-full max-w-[460px]">
@@ -65,15 +60,15 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
             <div className="glass-strong absolute -bottom-6 left-6 right-6 flex items-center gap-3 rounded-2xl px-5 py-4">
               <LogoMark size={30} />
               <div>
-                <p className="font-display text-lg font-semibold leading-tight">{site.founder}</p>
-                <p className="text-sm text-link">{p.founderRole} · {site.name}</p>
+                <p className="font-display text-lg font-semibold leading-tight">{site.name}</p>
+                <p className="text-sm text-link">{p.founderRole}</p>
               </div>
             </div>
           </Reveal>
           <div className="pt-6 lg:pt-0">
             <Reveal>
-              <h2 id="founder-title" className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">{site.founder}</h2>
-              <p className="mt-2 text-lg text-gradient-static">{p.founderRole}, {site.name}</p>
+              <h2 id="founder-title" className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">{site.name}</h2>
+              <p className="mt-2 text-lg text-gradient-static">{p.founderRole}</p>
             </Reveal>
             {p.founderText.map((para, i) => (
               <Reveal key={i} delay={0.06 * (i + 1)}>
@@ -104,7 +99,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
             {p.philosophy}
             <span className="text-gradient-static">”</span>
           </blockquote>
-          <p className="mt-8 text-steel">— {site.founder}, {p.founderRole}</p>
+          <p className="mt-8 text-steel">— {site.name}</p>
         </Reveal>
       </section>
 

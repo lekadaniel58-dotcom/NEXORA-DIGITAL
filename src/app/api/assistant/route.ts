@@ -30,7 +30,7 @@ const json = (status: number, body: Record<string, unknown>, origin: string | nu
   NextResponse.json(body, { status, headers: { "Cache-Control": "no-store", ...cors(origin) } });
 
 function systemPrompt(locale: Locale): string {
-  return `You are the virtual assistant on the website of ${brand.name}, an international digital agency (web development, business automation, artificial intelligence, digital growth & SEO) founded by ${brand.founder}.
+  return `You are the virtual assistant on the website of ${brand.name}, an international digital agency (web development, business automation, artificial intelligence, digital growth & SEO).
 
 Answer visitors' questions using only the website information below. Reply in ${locale === "it" ? "Italian" : "English"}, in at most 4 short sentences, in a professional and friendly tone.
 - Do not invent prices, timelines, clients, case studies, certifications or results. For costs, point to the quote calculator (indicative estimate) and the contact form.

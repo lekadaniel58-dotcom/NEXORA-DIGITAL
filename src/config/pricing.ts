@@ -3,7 +3,7 @@
  * Calibrated on the Italian market for a founder-led studio / experienced freelancer
  * (not a large agency), so the figures stay realistic and never inflated.
  * The calculator always presents the result as an estimated price: the final price is
- * agreed directly with Daniel once the project is understood in detail.
+ * agreed directly with the client once the project is understood in detail.
  */
 export type ProjectType = "landing" | "corporate" | "ecommerce" | "webapp" | "automation" | "ai" | "seo";
 export type FeatureKey =

@@ -69,7 +69,7 @@ export default async function PostPage({ params }: PageProps<"/[locale]/blog/[sl
             <FluidHeading id="post-title" lines={[c.title]} className="mt-5 text-4xl sm:text-5xl" />
             <p className="mt-6 text-lg leading-relaxed text-steel">{c.description}</p>
             <p className="mt-6 text-sm text-steel">
-              {b.by} <span className="text-white">{site.founder}</span> · {b.published}{" "}
+              {b.by} <span className="text-white">{site.name}</span> · {b.published}{" "}
               <time dateTime={post.published}>{formatDate(post.published, locale)}</time> · {post.readingTime[locale]} {b.readingTime}
             </p>
           </div>

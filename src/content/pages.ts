@@ -11,7 +11,7 @@ const en = {
     h1b: "that win you clients.",
     subtitle:
       "We build fast websites that convert, automate repetitive work and bring artificial intelligence into your business. One point of contact, from the first call to launch.",
-    trust: ["You work directly with the founder", "English & Italian, remote-friendly", "Custom-built, no generic templates"],
+    trust: ["You work directly with the people who build it", "English & Italian, remote-friendly", "Custom-built, no generic templates"],
     capabilities: [
       "Web Development",
       "E-commerce",
@@ -40,7 +40,7 @@ const en = {
     processImageAlt: "Illuminated 3D pathway of connected steps rising towards a glowing goal, representing the project process",
     aboutTeaser: {
       eyebrow: "About us",
-      title: "Founded by Daniel Leka, built around a clear philosophy.",
+      title: "A small studio, built around a clear philosophy.",
       cta: "Discover our story",
       imageAlt: "Futuristic 3D crystal structure in blue and violet light representing the vision of the company",
     },
@@ -131,19 +131,19 @@ const en = {
     finalText: "Tell us where you want to go. We'll design the digital path to get there.",
   },
   about: {
-    metaTitle: `About Us — Daniel Leka, Founder of ${brand.name}`,
+    metaTitle: `About Us — ${brand.name}`,
     metaDescription:
-      `Meet ${brand.name}, the international digital agency founded by Daniel Leka: technology that simplifies work and creates growth.`,
+      `Meet ${brand.name}, the international digital studio for websites, automation and AI: technology that simplifies work and creates growth.`,
     eyebrow: "About us",
     h1: "Technology that simplifies work and creates growth.",
     lead:
       `${brand.name} is an international digital agency specialised in web development, business automation and artificial intelligence, built to help companies transform with confidence.`,
-    founderRole: "Founder & Director",
+    founderRole: "Digital studio",
     founderText: [
-      `Daniel Leka founded ${brand.name} with a clear vision: give companies of every size access to digital solutions that are modern, well engineered and focused on results.`,
-      "He leads every project personally, from understanding the business goals to the design, development and launch of the solution, with direct and transparent communication with each client.",
+      `${brand.name} was born with a clear vision: give companies of every size access to digital solutions that are modern, well engineered and focused on results.`,
+      "We lead every project personally, from understanding the business goals to the design, development and launch of the solution, with direct and transparent communication with each client.",
     ],
-    photoAlt: "Portrait of Daniel Leka, Founder & Director of DANTON DIGITAL, in a modern office with blue and violet lighting",
+    photoAlt: "DANTON DIGITAL logo",
     approachTitle: "Approach to technology and innovation",
     approach: [
       "Technology is a means, not the goal. Every project starts from a concrete business question: what needs to work better, faster or more simply.",
@@ -192,8 +192,8 @@ const en = {
     whatsappText: "Message us on WhatsApp: it's the fastest way to start the conversation.",
     emailTitle: "Email",
     nextTitle: "What happens next",
-    founderNote: "Daniel reads every request personally and replies with the next step. No sales team in between.",
-    founderAlt: "Daniel Leka, founder of DANTON DIGITAL",
+    founderNote: "We read every request personally and reply with the next step. No sales team in between.",
+    founderAlt: "DANTON DIGITAL logo",
     next: [
       "We review your request carefully.",
       "We reply to schedule a short discovery call.",
@@ -252,7 +252,7 @@ const it: PagesDict = {
     h1b: "che portano clienti.",
     subtitle:
       "Realizziamo siti veloci che convertono, automatizziamo il lavoro ripetitivo e portiamo l'intelligenza artificiale nella tua azienda. Un unico referente, dalla prima call al lancio.",
-    trust: ["Parli direttamente con il fondatore", "Italiano e inglese, anche da remoto", "Su misura, nessun template generico"],
+    trust: ["Parli direttamente con chi realizza il progetto", "Italiano e inglese, anche da remoto", "Su misura, nessun template generico"],
     capabilities: [
       "Sviluppo Web",
       "E-commerce",
@@ -281,7 +281,7 @@ const it: PagesDict = {
     processImageAlt: "Percorso 3D illuminato di passaggi collegati che salgono verso un obiettivo luminoso, simbolo del processo di progetto",
     aboutTeaser: {
       eyebrow: "Chi siamo",
-      title: "Fondata da Daniel Leka, costruita attorno a una filosofia chiara.",
+      title: "Uno studio piccolo, costruito attorno a una filosofia chiara.",
       cta: "Scopri la nostra storia",
       imageAlt: "Struttura di cristallo 3D futuristica in luce blu e viola che rappresenta la visione dell'azienda",
     },
@@ -372,19 +372,19 @@ const it: PagesDict = {
     finalText: "Dicci dove vuoi arrivare. Progetteremo il percorso digitale per arrivarci.",
   },
   about: {
-    metaTitle: `Chi Siamo — Daniel Leka, Founder di ${brand.name}`,
+    metaTitle: `Chi Siamo — ${brand.name}`,
     metaDescription:
-      `${brand.name}, agenzia digitale internazionale fondata da Daniel Leka: tecnologia che semplifica il lavoro e crea nuove opportunità di crescita.`,
+      `${brand.name}, studio digitale internazionale per siti web, automazioni e AI: tecnologia che semplifica il lavoro e crea nuove opportunità di crescita.`,
     eyebrow: "Chi siamo",
     h1: "Tecnologia che semplifica il lavoro e crea crescita.",
     lead:
       `${brand.name} è un'agenzia digitale internazionale specializzata in sviluppo web, automazione aziendale e intelligenza artificiale, nata per aiutare le aziende a trasformarsi con sicurezza.`,
-    founderRole: "Founder & Director",
+    founderRole: "Studio digitale",
     founderText: [
-      `Daniel Leka ha fondato ${brand.name} con una visione chiara: dare alle aziende di ogni dimensione accesso a soluzioni digitali moderne, ben progettate e orientate ai risultati.`,
-      "Segue personalmente ogni progetto, dalla comprensione degli obiettivi di business alla progettazione, allo sviluppo e al lancio della soluzione, con una comunicazione diretta e trasparente con ogni cliente.",
+      `${brand.name} nasce con una visione chiara: dare alle aziende di ogni dimensione accesso a soluzioni digitali moderne, ben progettate e orientate ai risultati.`,
+      "Seguiamo personalmente ogni progetto, dalla comprensione degli obiettivi di business alla progettazione, allo sviluppo e al lancio della soluzione, con una comunicazione diretta e trasparente con ogni cliente.",
     ],
-    photoAlt: "Ritratto di Daniel Leka, Founder & Director di DANTON DIGITAL, in un ufficio moderno con luci blu e viola",
+    photoAlt: "Logo DANTON DIGITAL",
     approachTitle: "Approccio alla tecnologia e all'innovazione",
     approach: [
       "La tecnologia è un mezzo, non l'obiettivo. Ogni progetto parte da una domanda di business concreta: cosa deve funzionare meglio, più velocemente o in modo più semplice.",
@@ -433,8 +433,8 @@ const it: PagesDict = {
     whatsappText: "Scrivici su WhatsApp: è il modo più rapido per iniziare la conversazione.",
     emailTitle: "Email",
     nextTitle: "Cosa succede dopo",
-    founderNote: "Daniel legge personalmente ogni richiesta e risponde con il passo successivo. Nessun commerciale in mezzo.",
-    founderAlt: "Daniel Leka, fondatore di DANTON DIGITAL",
+    founderNote: "Leggiamo personalmente ogni richiesta e rispondiamo con il passo successivo. Nessun commerciale in mezzo.",
+    founderAlt: "Logo DANTON DIGITAL",
     next: [
       "Esaminiamo con attenzione la tua richiesta.",
       "Ti ricontattiamo per fissare una breve call conoscitiva.",

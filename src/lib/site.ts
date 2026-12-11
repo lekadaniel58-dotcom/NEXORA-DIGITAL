@@ -9,7 +9,6 @@ export { whatsappLink, asset, basePath };
 export const site = {
   name: brand.name,
   shortName: brand.shortName,
-  founder: brand.founder,
   url: brand.url,
   whatsappNumber: brand.whatsapp.number,
   whatsappDisplay: brand.whatsapp.display,
