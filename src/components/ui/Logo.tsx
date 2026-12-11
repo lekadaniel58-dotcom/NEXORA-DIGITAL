@@ -1,58 +1,47 @@
-import { brand, asset } from "@/config/brand";
-import { Picture } from "@/components/ui/Picture";
-
 /**
- * Official LEKAVOX DIGITAL symbol (LV), from the supplied logo file.
- * The artwork sits on its own dark background: `mix-blend-mode: lighten`
- * lets that background merge with the site's dark surfaces without editing the image.
+ * DANTON DIGITAL logo — wordmark "danton." with the brand-coloured full stop.
+ * Drawn as live text (the site's display font), so it stays crisp at every size,
+ * needs no image download and is read correctly by screen readers.
  */
-export function LogoMark({ size = 36, className = "" }: { size?: number; className?: string }) {
-  const h = size;
-  const w = Math.round((size * 1020) / 714);
-  const m = asset(brand.logo.mark);
-  return (
-    <picture className={`inline-block shrink-0 ${className}`} aria-hidden="true">
-      <source type="image/avif" srcSet={`${m}-64.avif 1x, ${m}-128.avif 2x`} />
-      <img src={`${m}-64.webp`} srcSet={`${m}-64.webp 1x, ${m}-128.webp 2x`} width={w} height={h} alt="" decoding="async" className="soft-edges block mix-blend-lighten [--fx:5%] [--fy:6%]" style={{ width: w, height: h }} />
-    </picture>
-  );
+
+/** The coloured full stop that signs the wordmark. */
+function Dot() {
+  return <span className="text-electric">.</span>;
 }
 
-/** Header/navigation lockup: official symbol + brand name as live text (accessible, crisp at small sizes). */
-export function Logo({ className = "" }: { className?: string }) {
+/** Square monogram "d." for small placements (assistant panel, About card). */
+export function LogoMark({ size = 36, className = "" }: { size?: number; className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-2 ${className}`}>
-      <LogoMark size={38} />
-      <span className="font-display text-[1.02rem] font-semibold leading-none tracking-[0.18em]">
-        {brand.wordmark.primary} <span className="font-normal text-steel">{brand.wordmark.secondary}</span>
-      </span>
+    <span
+      aria-hidden="true"
+      className={`inline-flex shrink-0 items-center justify-center rounded-[28%] border border-white/15 bg-white/[0.06] font-display font-bold lowercase leading-none tracking-tight ${className}`}
+      style={{ width: size, height: size, fontSize: Math.round(size * 0.58) }}
+    >
+      d<Dot />
     </span>
   );
 }
 
-/** Full official logo (symbol + wordmark) for larger placements (footer, About, hero end frame). */
-export function BrandLogo({
-  className = "",
-  sizes = "320px",
-  priority = false,
-  alt = `${brand.name} logo`,
-  edges = "[--fx:7%] [--fy:6%]",
-}: {
-  className?: string;
-  sizes?: string;
-  priority?: boolean;
-  alt?: string;
-  /** Tailwind custom properties controlling the soft-edge fade. */
-  edges?: string;
-}) {
+/** Header/navigation lockup: "danton." + "digital". */
+export function Logo({ className = "" }: { className?: string }) {
   return (
-    <Picture
-      src={brand.logo.full}
-      alt={alt}
-      sizes={sizes}
-      priority={priority}
-      className={`block ${className}`}
-      imgClassName={`soft-edges block h-auto w-full mix-blend-lighten ${edges}`}
-    />
+    <span className={`inline-flex items-baseline gap-2 ${className}`}>
+      <span className="font-display text-[1.45rem] font-bold lowercase leading-none tracking-tight">
+        danton<Dot />
+      </span>
+      <span className="text-[0.7rem] font-semibold uppercase leading-none tracking-[0.32em] text-steel">digital</span>
+    </span>
+  );
+}
+
+/** Large stacked wordmark for bigger placements (footer, hero end frames). */
+export function BrandLogo({ className = "", alt = "" }: { className?: string; alt?: string; sizes?: string; priority?: boolean; edges?: string }) {
+  return (
+    <span role={alt ? "img" : undefined} aria-label={alt || undefined} aria-hidden={alt ? undefined : true} className={`inline-flex flex-col items-start gap-2 ${className}`}>
+      <span className="font-display text-5xl font-bold lowercase leading-none tracking-tight">
+        danton<Dot />
+      </span>
+      <span className="pl-1 text-xs font-semibold uppercase tracking-[0.42em] text-steel">digital</span>
+    </span>
   );
 }

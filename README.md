@@ -1,8 +1,8 @@
-# LEKAVOX DIGITAL — Website
+# DANTON DIGITAL — Website
 
 **We Build. We Automate. We Innovate.**
 
-International website for LEKAVOX DIGITAL (founder: Daniel Leka): web development, business
+International website for DANTON DIGITAL (founder: Daniel Leka): web development, business
 automation, artificial intelligence and digital growth. Bilingual (English default, Italian),
 SEO-first, with a WebGL 3D hero and a working lead-generation system.
 

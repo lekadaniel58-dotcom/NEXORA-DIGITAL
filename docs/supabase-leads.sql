@@ -1,4 +1,4 @@
--- Lead storage for the LEKAVOX DIGITAL contact form (Supabase / PostgreSQL).
+-- Lead storage for the DANTON DIGITAL contact form (Supabase / PostgreSQL).
 -- Run in Supabase → SQL Editor. The API route inserts with the service role key (server-side only).
 create table if not exists public.leads (
   id          uuid primary key default gen_random_uuid(),

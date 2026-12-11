@@ -156,7 +156,7 @@ main > .intro { padding-top: 64px; padding-bottom: 72px; }
 .price em { font: 600 1rem var(--mono); font-style: normal; color: var(--red); white-space: nowrap; }
 
 /* chi sono */
-.about { display: grid; grid-template-columns: 320px 1fr; gap: 56px; align-items: center; }
+.about { display: grid; grid-template-columns: 1fr; gap: 56px; align-items: center; }
 .pic { margin: 0; position: relative; }
 .pic picture { display: block; transform: rotate(calc(-5deg + var(--p, 0) * 5deg)); }
 .pic img { border: 10px solid #fff; border-bottom-width: 46px; box-shadow: calc(-4px - var(--p, 0) * 6px) calc(6px + var(--p, 0) * 6px) 0 var(--red); }

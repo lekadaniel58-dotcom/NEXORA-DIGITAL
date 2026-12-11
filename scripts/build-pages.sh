@@ -3,7 +3,7 @@
 # Output: ./out — used by .github/workflows/pages.yml
 #
 # Configuration comes from environment variables (in CI: GitHub repository *variables*):
-#   CUSTOM_DOMAIN           e.g. www.lekavox.com  → served at the domain root, CNAME file written
+#   CUSTOM_DOMAIN           e.g. www.example.com  → served at the domain root, CNAME file written
 #   FORM_PROVIDER/FORM_KEY  web3forms|formspree + public key → real form delivery
 #   GA_ID, GTM_ID, GOOGLE_SITE_VERIFICATION, CONTACT_EMAIL (optional)
 #   ASSISTANT_ENDPOINT      optional LLM endpoint for the assistant (e.g. https://<vercel-app>/api/assistant)

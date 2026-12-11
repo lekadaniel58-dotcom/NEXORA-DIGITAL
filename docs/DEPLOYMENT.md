@@ -1,4 +1,4 @@
-# Pubblicazione e configurazione — LEKAVOX DIGITAL
+# Pubblicazione e configurazione — DANTON DIGITAL
 
 Il sito supporta due modalità di pubblicazione dallo stesso codice:
 
@@ -26,7 +26,7 @@ Tutte le impostazioni si fanno con **variabili del repository** (non segrete):
 |---|---|---|
 | `FORM_PROVIDER` | `web3forms` | attiva l'invio reale del modulo |
 | `FORM_KEY` | access key Web3Forms / ID form Formspree | chiave pubblica del provider |
-| `CUSTOM_DOMAIN` | `www.lekavox.com` | sito servito alla radice del dominio, file CNAME generato |
+| `CUSTOM_DOMAIN` | `www.example.com` | sito servito alla radice del dominio, file CNAME generato |
 | `INDEXABLE` | `true` | consente l'indicizzazione (default: sì solo con dominio proprio) |
 | `GA_ID` | `G-XXXXXXXXXX` | Google Analytics 4 (caricato solo dopo il consenso) |
 | `GTM_ID` | `GTM-XXXXXXX` | Google Tag Manager (in alternativa a GA_ID) |
@@ -58,11 +58,11 @@ la conferma di ricezione è mostrata subito dopo l'invio.
 
 ### 1.2 Dominio proprio (quando sarà pronto)
 
-1. Acquista il dominio (es. `lekavox.com` — verificare disponibilità).
+1. Acquista il dominio (es. `danton.it` — verificare disponibilità).
 2. Presso il registrar crea i record DNS:
    - `CNAME  www  →  lekadaniel58-dotcom.github.io`
    - per il dominio "nudo": 4 record `A` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-3. Crea la variabile `CUSTOM_DOMAIN = www.lekavox.com` ed esegui il workflow.
+3. Crea la variabile `CUSTOM_DOMAIN = www.example.com` ed esegui il workflow.
 4. **Settings → Pages → Custom domain**: inserisci lo stesso dominio, poi spunta **Enforce HTTPS**.
 5. Canonical, hreflang, sitemap e Open Graph useranno automaticamente il nuovo dominio, e il sito
    diventa indicizzabile.
@@ -126,5 +126,4 @@ redirect 301 e header di sicurezza.
 - [ ] Email pubblica (`CONTACT_EMAIL`) e dati legali (ragione sociale, indirizzo, P.IVA) — per Vercel come
       `NEXT_PUBLIC_LEGAL_*`; per GitHub Pages da aggiungere al workflow se necessari
 - [ ] Privacy e Cookie Policy riviste da un professionista
-- [ ] Foto del founder in `public/images/daniel-leka.webp` (opzionale)
 - [ ] Progetti reali in `src/content/portfolio.ts` (`concept: false`, `liveUrl`)

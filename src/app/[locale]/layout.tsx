@@ -16,7 +16,7 @@ import { site, whatsappLink } from "@/lib/site";
 import { ui } from "@/content/ui";
 
 /* One family, two widths: Archivo at normal width for text, expanded (font-stretch in globals.css)
-   for headings, echoing the wide LEKAVOX wordmark. */
+   for headings, echoing the wide DANTON wordmark. */
 const archivo = Archivo({ subsets: ["latin", "latin-ext"], variable: "--font-archivo", display: "swap", axes: ["wdth"] });
 
 export const dynamicParams = false;

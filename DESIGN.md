@@ -1,5 +1,5 @@
 ---
-name: LEKAVOX DIGITAL
+name: DANTON DIGITAL
 description: Founder-led digital agency site. Dark ink surfaces, glass 3D artwork, one electric accent.
 colors:
   ink: "#07090f"
@@ -100,7 +100,7 @@ components:
     padding: "4px 10px"
 ---
 
-# Design System: LEKAVOX DIGITAL
+# Design System: DANTON DIGITAL
 
 ## Overview
 
@@ -112,7 +112,7 @@ interface around them stays dark, precise and quiet so the work and the founder 
 and almost nothing else.
 
 Density is calm: one idea per section, generous section spacing, short paragraphs. Typography is a single
-family, Archivo, used at two widths: expanded for headings, echoing the wide LEKAVOX wordmark, normal for
+family, Archivo, used at two widths: expanded for headings, echoing the wide DANTON wordmark, normal for
 reading. Depth comes from tonal ink layers and soft neutral shadows, never from coloured glows.
 
 **Key Characteristics:**
@@ -260,7 +260,7 @@ and hides at the final call to action, leaving room for the assistant launcher.
 - **Don't** add coloured glows, blurred colour halos, grain or grid textures.
 - **Don't** put kicker labels or decorative numbers above headings.
 - **Don't** use tracked all-caps for headings, buttons or labels.
-- **Don't** alter the official LEKAVOX logo artwork; only its outer edge may fade into the page.
+- **Don't** alter the official DANTON logo artwork; only its outer edge may fade into the page.
 
 
 ## Premium Layer

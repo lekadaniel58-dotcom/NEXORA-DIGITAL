@@ -143,7 +143,7 @@ const en = {
       `Daniel Leka founded ${brand.name} with a clear vision: give companies of every size access to digital solutions that are modern, well engineered and focused on results.`,
       "He leads every project personally, from understanding the business goals to the design, development and launch of the solution, with direct and transparent communication with each client.",
     ],
-    photoAlt: "Portrait of Daniel Leka, Founder & Director of LEKAVOX DIGITAL, in a modern office with blue and violet lighting",
+    photoAlt: "Portrait of Daniel Leka, Founder & Director of DANTON DIGITAL, in a modern office with blue and violet lighting",
     approachTitle: "Approach to technology and innovation",
     approach: [
       "Technology is a means, not the goal. Every project starts from a concrete business question: what needs to work better, faster or more simply.",
@@ -193,7 +193,7 @@ const en = {
     emailTitle: "Email",
     nextTitle: "What happens next",
     founderNote: "Daniel reads every request personally and replies with the next step. No sales team in between.",
-    founderAlt: "Daniel Leka, founder of LEKAVOX DIGITAL",
+    founderAlt: "Daniel Leka, founder of DANTON DIGITAL",
     next: [
       "We review your request carefully.",
       "We reply to schedule a short discovery call.",
@@ -384,7 +384,7 @@ const it: PagesDict = {
       `Daniel Leka ha fondato ${brand.name} con una visione chiara: dare alle aziende di ogni dimensione accesso a soluzioni digitali moderne, ben progettate e orientate ai risultati.`,
       "Segue personalmente ogni progetto, dalla comprensione degli obiettivi di business alla progettazione, allo sviluppo e al lancio della soluzione, con una comunicazione diretta e trasparente con ogni cliente.",
     ],
-    photoAlt: "Ritratto di Daniel Leka, Founder & Director di LEKAVOX DIGITAL, in un ufficio moderno con luci blu e viola",
+    photoAlt: "Ritratto di Daniel Leka, Founder & Director di DANTON DIGITAL, in un ufficio moderno con luci blu e viola",
     approachTitle: "Approccio alla tecnologia e all'innovazione",
     approach: [
       "La tecnologia è un mezzo, non l'obiettivo. Ogni progetto parte da una domanda di business concreta: cosa deve funzionare meglio, più velocemente o in modo più semplice.",
@@ -434,7 +434,7 @@ const it: PagesDict = {
     emailTitle: "Email",
     nextTitle: "Cosa succede dopo",
     founderNote: "Daniel legge personalmente ogni richiesta e risponde con il passo successivo. Nessun commerciale in mezzo.",
-    founderAlt: "Daniel Leka, fondatore di LEKAVOX DIGITAL",
+    founderAlt: "Daniel Leka, fondatore di DANTON DIGITAL",
     next: [
       "Esaminiamo con attenzione la tua richiesta.",
       "Ti ricontattiamo per fissare una breve call conoscitiva.",

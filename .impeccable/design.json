@@ -1,7 +1,7 @@
 {
  "schemaVersion": 2,
  "generatedAt": "2026-11-27T09:57:15Z",
- "title": "Design System: LEKAVOX DIGITAL",
+ "title": "Design System: DANTON DIGITAL",
  "extensions": {
   "colorMeta": {
    "ink": {
@@ -219,7 +219,7 @@
    "Don't add coloured glows, blurred colour halos, grain or grid textures.",
    "Don't put kicker labels or decorative numbers above headings.",
    "Don't use tracked all-caps for headings, buttons or labels.",
-   "Don't alter the official LEKAVOX logo artwork; only its outer edge may fade into the page."
+   "Don't alter the official DANTON logo artwork; only its outer edge may fade into the page."
   ]
  }
 }

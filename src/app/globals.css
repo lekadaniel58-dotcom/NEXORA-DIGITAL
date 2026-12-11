@@ -328,7 +328,7 @@ details[open] .faq-icon { transform: rotate(45deg); }
 .pl-out .preloader { clip-path: inset(0 0 100% 0); }
 .pre-word {
   align-self: end; font-family: var(--font-display); font-weight: 700; font-stretch: 125%;
-  font-size: clamp(2.4rem, 9vw, 7rem); letter-spacing: -0.04em; text-transform: uppercase;
+  font-size: clamp(2.4rem, 9vw, 7rem); letter-spacing: -0.04em; text-transform: lowercase;
   background: linear-gradient(100deg, #fff, #c4d0ff 60%, #9db3ff); -webkit-background-clip: text; background-clip: text; color: transparent;
   animation: pre-in 0.9s var(--ease-out-expo) both;
 }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/sections/PageHero";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { Reveal } from "@/components/ui/Reveal";
-import { Picture } from "@/components/ui/Picture";
+import { LogoMark } from "@/components/ui/Logo";
 import { JsonLd } from "@/components/JsonLd";
 import Link from "next/link";
 import { ArrowRight, Mail, Shield, WhatsApp } from "@/components/ui/Icons";
@@ -37,7 +37,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
           {/* On phones the reassurance comes before the effort: who reads the request. */}
           <div className="lg:hidden">
             <div className="flex items-center gap-4 rounded-3xl border border-white/10 bg-white/[0.03] p-4 pr-6">
-                <Picture src="/images/about/daniel-leka-square" className="shrink-0" alt={p.founderAlt} sizes="72px" imgClassName="h-[72px] w-[72px] rounded-2xl object-cover" />
+                <LogoMark size={56} />
                 <p className="text-sm leading-relaxed text-white/85">{p.founderNote}</p>
               </div>
           </div>
@@ -47,8 +47,10 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
           <aside className="space-y-4">
             <Reveal>
               <div className="hidden overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] lg:block">
-                <Picture src="/images/about/daniel-leka" alt={p.founderAlt} priority sizes="420px" imgClassName="aspect-[4/3] h-auto w-full object-cover object-[50%_25%]" />
-                <p className="p-6 text-sm leading-relaxed text-white/85">{p.founderNote}</p>
+                <div className="flex items-center gap-4 p-6">
+                  <LogoMark size={56} />
+                  <p className="text-sm leading-relaxed text-white/85">{p.founderNote}</p>
+                </div>
               </div>
             </Reveal>
             <Reveal delay={0.08}>

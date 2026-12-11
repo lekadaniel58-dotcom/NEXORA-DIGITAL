@@ -36,7 +36,7 @@ const srvA = await startServer(3100, {
   ...common,
   RESEND_API_KEY: "re_test_key",
   CONTACT_TO_EMAIL: "owner@example.com",
-  CONTACT_FROM_EMAIL: "LEKAVOX DIGITAL <noreply@example.com>",
+  CONTACT_FROM_EMAIL: "DANTON DIGITAL <noreply@example.com>",
   EMAIL_API_URL: "http://localhost:4010/emails",
 });
 const srvB = await startServer(3101, common);
@@ -263,7 +263,7 @@ try {
 
   /* ---------------- WhatsApp ---------------- */
   const wa = await page.evaluate(() => [...document.querySelectorAll('a[href*="wa.me"]')].map((a) => a.href));
-  ok(wa.length >= 3 && wa.every((h) => h.startsWith("https://wa.me/393883231455?text=Hello%20LEKAVOX")), `WhatsApp links (${wa.length}) use +393883231455 with prefilled message`);
+  ok(wa.length >= 3 && wa.every((h) => h.startsWith("https://wa.me/393883231455?text=Hello%20DANTON")), `WhatsApp links (${wa.length}) use +393883231455 with prefilled message`);
 
   console.log("\nConsole errors");
   ok(consoleErrors.length === 0, `no console errors across ${urls.length} pages ${consoleErrors.slice(0, 3).join(" | ")}`);

@@ -1,4 +1,4 @@
-# LEKAVOX DIGITAL — SEO Content Strategy
+# DANTON DIGITAL — SEO Content Strategy
 
 Goal: build topical authority in the four service areas (web development, business automation,
 AI, digital growth/SEO) with **original, in-depth articles** that answer real buyer questions and
@@ -79,7 +79,7 @@ Status: ✅ published (EN + IT) · ⬜ to write
 - **H2**: Why prices vary so much · Scope and number of templates · Custom features and integrations · Content and copywriting · Multilingual sites · E-commerce specifics · Maintenance and hosting · How to prepare a brief for an accurate quote
 - **Internal links**: /web-development, /contact (quote form), article #1
 - **Cover image**: 3D stacked glass blocks of different sizes (cost components) with a glowing total bar
-- ⚠️ Do not publish invented price tables; explain factors and ranges only if they reflect LEKAVOX's real pricing.
+- ⚠️ Do not publish invented price tables; explain factors and ranges only if they reflect DANTON's real pricing.
 
 ### 6. ⬜ E-commerce Development: Shopify vs WooCommerce vs Headless
 - **Category**: E-commerce · **Primary**: e-commerce development

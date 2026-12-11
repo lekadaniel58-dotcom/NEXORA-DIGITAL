@@ -1,4 +1,4 @@
-# LEKAVOX DIGITAL — Report revisione completa e foto del fondatore
+# DANTON DIGITAL — Report revisione completa e foto del fondatore
 
 Data: 23 novembre 2026 · Branch: `claude/zealous-brahmagupta-nq9h3m` · Base: `main` (`c02a7ea`, dopo le PR #3 e #4).
 Report precedenti nella cronologia Git di questo file.

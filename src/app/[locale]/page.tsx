@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Reveal } from "@/components/ui/Reveal";
 import { Picture } from "@/components/ui/Picture";
+import { LogoMark } from "@/components/ui/Logo";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { FAQ } from "@/components/sections/FAQ";
@@ -51,14 +52,14 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <script dangerouslySetInnerHTML={{ __html: preloaderScript }} />
       <Preloader word={k.preloader} />
 
-      {/* 1 · HERO: living type over a hand-written aurora shader; the founder is in the first screen. */}
+      {/* 1 · HERO: living type over a hand-written aurora shader. */}
       <section className="hero-premium relative isolate overflow-hidden pb-16 pt-28 sm:pt-32 lg:flex lg:min-h-[100svh] lg:items-center lg:pb-24" aria-labelledby="hero-title">
         <AuroraCanvas />
         <div aria-hidden="true" className="hero-fade" />
         <div data-fx="lift" className="fx-lift relative mx-auto grid w-full max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.3fr_0.7fr] lg:gap-16 lg:px-8">
           <div>
             <div className="fade-up mb-8 flex items-center gap-3">
-              <Picture src="/images/about/daniel-leka-square" className="shrink-0" alt="" priority sizes="56px" imgClassName="h-14 w-14 rounded-2xl object-cover" />
+              <LogoMark size={56} />
               <p className="text-sm leading-snug">
                 <span className="block font-semibold">{brand.founder}</span>
                 <span className="text-steel">{h.founder.line}</span>
@@ -221,7 +222,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      {/* 7 · FOUNDER: a typographic moment in Daniel's own words; his face is already in the hero. */}
+      {/* 7 · FOUNDER: a typographic moment in Daniel's own words. */}
       <section className="border-t border-white/[0.07] py-24 sm:py-28" aria-labelledby="about-title">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <Reveal>
@@ -231,7 +232,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           </Reveal>
           <Reveal delay={0.08} className="mt-12 grid gap-8 border-t border-white/[0.1] pt-8 md:grid-cols-[auto_1fr] md:items-start md:gap-12">
             <div className="flex items-center gap-4">
-              <Picture src="/images/about/daniel-leka-square" className="shrink-0" alt="" sizes="64px" imgClassName="h-16 w-16 rounded-2xl object-cover" />
+              <LogoMark size={64} />
               <p>
                 <span className="block font-display text-lg font-semibold">{brand.founder}</span>
                 <span className="text-sm text-steel">{about.founderRole}</span>

@@ -50,7 +50,7 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
     },
     final: { title: "Tell me what you need to fix.", text: "Describe the project in a few lines. I'll read it myself and send you a written proposal with scope, timeline and investment." },
     premium: {
-      preloader: "Lekavox",
+      preloader: "danton.",
       scroll: "Scroll",
       work: {
         titleA: "Selected work.",
@@ -93,7 +93,7 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
     },
     final: { title: "Dimmi cosa vuoi migliorare.", text: "Descrivi il progetto in poche righe. Lo leggo io e ti mando una proposta scritta con perimetro, tempi e investimento." },
     premium: {
-      preloader: "Lekavox",
+      preloader: "danton.",
       scroll: "Scorri",
       work: {
         titleA: "Lavori selezionati.",

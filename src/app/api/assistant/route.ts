@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
  * Optional LLM backend for the website assistant (server deployments such as Vercel).
  * - ANTHROPIC_API_KEY: server-side secret, never sent to the browser.
  * - ASSISTANT_ALLOWED_ORIGINS: comma-separated origins allowed to call this endpoint
- *   (e.g. "https://lekadaniel58-dotcom.github.io,https://www.lekavox.com").
+ *   (e.g. "https://lekadaniel58-dotcom.github.io,https://www.example.com").
  * The browser widget uses it only when NEXT_PUBLIC_ASSISTANT_ENDPOINT points here;
  * otherwise it answers from the local knowledge base.
  */

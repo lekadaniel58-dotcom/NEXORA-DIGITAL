@@ -10,9 +10,9 @@ const NAME = (brandSrc.match(/^\s*name:\s*"([^"]+)"/m) || [])[1];
 const PAYOFF = (brandSrc.match(/^\s*payoff:\s*"([^"]+)"/m) || [])[1] || "";
 if (!NAME) throw new Error("Could not read brand.name from src/config/brand.ts");
 
-const logo = `${base}/brand/lekavox-logo-sm.webp`;
+const logo = `${base}/brand/danton-logo-sm.png`;
 const css = `*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:32px 16px;background:radial-gradient(ellipse at 30% 20%,rgba(56,107,255,.18),transparent 55%),radial-gradient(ellipse at 75% 80%,rgba(135,87,255,.18),transparent 55%),#07090F;color:#fff;font-family:Inter,system-ui,-apple-system,sans-serif;text-align:center}
-main{max-width:560px}img{width:min(320px,80vw);height:auto;mix-blend-mode:lighten;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent);mask-image:radial-gradient(closest-side,#000 70%,transparent)}
+main{max-width:560px}img{width:min(320px,80vw);height:auto}
 h1{font-size:clamp(3.5rem,14vw,6rem);margin:8px 0 0;line-height:1;background:linear-gradient(90deg,#386BFF,#8757FF);-webkit-background-clip:text;background-clip:text;color:transparent}
 p{color:#A5A9B5;line-height:1.6;margin:12px 0}.lang{display:grid;gap:18px;margin-top:28px;grid-template-columns:1fr 1fr}
 .lang div{border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:18px;background:rgba(255,255,255,.03)}.lang b{display:block;margin-bottom:8px}

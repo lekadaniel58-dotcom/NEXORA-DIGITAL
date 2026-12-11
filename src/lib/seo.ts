@@ -13,7 +13,7 @@ export function absoluteUrl(path = ""): string {
 }
 
 /** Static social preview image (JPEG 1200×630) per language, in /public/og/. */
-export const ogImage = (locale: Locale) => absoluteUrl(`/og/lekavox-${locale}.jpg`);
+export const ogImage = (locale: Locale) => absoluteUrl(`/og/danton-${locale}.jpg`);
 
 export function alternatesFor(path: string, locale: Locale): Metadata["alternates"] {
   const languages: Record<string, string> = {};
