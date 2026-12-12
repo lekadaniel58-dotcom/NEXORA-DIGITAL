@@ -2,7 +2,7 @@ import type { Locale } from "@/lib/i18n";
 
 export type ArchvizCategory = "interior" | "exterior" | "concept";
 
-/** Gallery images. shortcut: generated clay placeholders (scripts/image-studio/archviz.html), replace with real project renders. */
+/** Gallery images. shortcut: path-traced placeholders (scripts/image-studio/archviz_blender.py), replace with real project renders. */
 export const archvizGallery: { src: string; category: ArchvizCategory; alt: Record<Locale, string> }[] = [
   { src: "/images/archviz/exterior-villa", category: "exterior", alt: { en: "Exterior render of a two-storey modern villa with a pool", it: "Render esterno di una villa moderna su due livelli con piscina" } },
   { src: "/images/archviz/interior-living", category: "interior", alt: { en: "Interior render of a living room with full-height windows and morning light", it: "Render d'interni di un soggiorno con vetrate a tutta altezza e luce del mattino" } },
