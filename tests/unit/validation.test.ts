@@ -48,6 +48,17 @@ test("invalid formats and enum values are rejected", () => {
   assert.equal(errors.description, "tooShort");
 });
 
+test("archviz: 3D service is required, extras are enum-checked and dropped for other services", () => {
+  assert.equal(validateLead(normalizeLead({ ...valid, service: "archviz" })).archService, "required");
+  const ok = normalizeLead({ ...valid, service: "archviz", archService: "render", timeline: "2-weeks", fileFormat: "revit" });
+  assert.deepEqual(validateLead(ok), {});
+  const bad = validateLead(normalizeLead({ ...valid, service: "archviz", archService: "x", timeline: "y", fileFormat: "z" }));
+  assert.deepEqual([bad.archService, bad.timeline, bad.fileFormat], ["invalid", "invalid", "invalid"]);
+  const web = normalizeLead({ ...valid, archService: "render", fileFormat: "dwg" });
+  assert.equal(web.archService, "");
+  assert.equal(web.fileFormat, "");
+});
+
 test("control characters are stripped and locale defaults to en", () => {
   const lead = normalizeLead({ ...valid, fullName: "Jane\u0000\u0007 Doe", locale: "xx" });
   assert.equal(lead.fullName, "Jane Doe");

@@ -14,6 +14,7 @@ export function Footer({ locale, t }: { locale: Locale; t: UIDict }) {
     { href: "/business-automation", label: t.nav.businessAutomation },
     { href: "/artificial-intelligence", label: t.nav.artificialIntelligence },
     { href: "/digital-growth-seo", label: t.nav.digitalGrowth },
+    { href: "/architecture-3d", label: t.nav.architecture3d },
   ];
   const company = [
     { href: "/portfolio", label: t.nav.portfolio },

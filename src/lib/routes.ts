@@ -5,6 +5,7 @@ export const staticRoutes = [
   { path: "/business-automation", priority: 0.9, changeFrequency: "monthly" },
   { path: "/artificial-intelligence", priority: 0.9, changeFrequency: "monthly" },
   { path: "/digital-growth-seo", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/architecture-3d", priority: 0.9, changeFrequency: "monthly" },
   { path: "/portfolio", priority: 0.8, changeFrequency: "monthly" },
   { path: "/about", priority: 0.7, changeFrequency: "yearly" },
   { path: "/contact", priority: 0.8, changeFrequency: "yearly" },

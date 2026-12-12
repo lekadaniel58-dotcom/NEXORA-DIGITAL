@@ -61,7 +61,7 @@ try {
   console.log("\nSitemap & robots");
   const sm = await (await fetch(`${A}/sitemap.xml`)).text();
   const urls = [...sm.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-  ok(urls.length === 32, `sitemap lists ${urls.length} URLs (expected 32)`);
+  ok(urls.length === 36, `sitemap lists ${urls.length} URLs (expected 36)`);
   ok(sm.includes('hreflang="it"') && sm.includes('hreflang="x-default"'), "sitemap contains hreflang alternates");
   const robots = await (await fetch(`${A}/robots.txt`)).text();
   ok(robots.includes("Sitemap:") && robots.includes("Disallow: /api/"), "robots.txt allows site, blocks /api, links sitemap");

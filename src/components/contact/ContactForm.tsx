@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Script from "next/script";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { BUDGET_OPTIONS, SERVICE_OPTIONS, normalizeLead, validateLead, type FieldErrors, type LeadInput } from "@/lib/validation";
+import { ARCH_SERVICE_OPTIONS, BUDGET_OPTIONS, FILE_FORMAT_OPTIONS, SERVICE_OPTIONS, TIMELINE_OPTIONS, normalizeLead, validateLead, type FieldErrors, type LeadInput } from "@/lib/validation";
 import type { UIDict } from "@/content/ui";
 import { ui } from "@/content/ui";
 import { MIN_FILL_TIME_MS } from "@/lib/validation";
@@ -18,7 +18,26 @@ const STATIC_HOSTING = process.env.NEXT_PUBLIC_STATIC_PREVIEW === "true";
 
 type Status = "idle" | "sending" | "success" | "error";
 
-export function ContactForm({ t, locale, whatsappHref, defaultService }: { t: UIDict["form"]; locale: Locale; whatsappHref: string; defaultService?: string }) {
+export function ContactForm({
+  t,
+  locale,
+  whatsappHref,
+  defaultService,
+  title,
+  subtitle,
+  descriptionPlaceholder,
+}: {
+  t: UIDict["form"];
+  locale: Locale;
+  whatsappHref: string;
+  defaultService?: string;
+  /** Overrides for page-specific variants (e.g. Architecture & 3D). */
+  title?: string;
+  subtitle?: string;
+  descriptionPlaceholder?: string;
+}) {
+  const initialService = defaultService && (SERVICE_OPTIONS as readonly string[]).includes(defaultService) ? defaultService : "";
+  const [service, setService] = useState(initialService);
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [firstName, setFirstName] = useState("");
@@ -41,6 +60,7 @@ export function ContactForm({ t, locale, whatsappHref, defaultService }: { t: UI
     set("service", q.get("service"), SERVICE_OPTIONS);
     set("budget", q.get("budget"), BUDGET_OPTIONS);
     set("description", q.get("message"));
+    setService((form.elements.namedItem("service") as HTMLSelectElement | null)?.value || "");
   }, []);
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -73,7 +93,13 @@ export function ContactForm({ t, locale, whatsappHref, defaultService }: { t: UI
       setMessage("");
       const result = await sendViaProvider(
         lead,
-        { service: ui.en.form.services[lead.service], budget: ui.en.form.budgets[lead.budget] },
+        {
+          service: ui.en.form.services[lead.service],
+          budget: ui.en.form.budgets[lead.budget],
+          archService: lead.archService && ui.en.form.archServices[lead.archService],
+          timeline: lead.timeline && ui.en.form.timelines[lead.timeline],
+          fileFormat: lead.fileFormat && ui.en.form.fileFormats[lead.fileFormat],
+        },
         String(fd.get("website") || ""),
       );
       if (result.ok) {
@@ -81,6 +107,7 @@ export function ContactForm({ t, locale, whatsappHref, defaultService }: { t: UI
         setStatus("success");
         setConfirmation(false);
         formRef.current?.reset();
+        setService(initialService);
         requestAnimationFrame(() => statusRef.current?.focus());
       } else {
         setStatus("error");
@@ -107,6 +134,7 @@ export function ContactForm({ t, locale, whatsappHref, defaultService }: { t: UI
         setStatus("success");
         setConfirmation(Boolean(data.confirmation));
         formRef.current?.reset();
+        setService(initialService);
         requestAnimationFrame(() => statusRef.current?.focus());
         return;
       }
@@ -181,8 +209,8 @@ export function ContactForm({ t, locale, whatsappHref, defaultService }: { t: UI
 
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate className="glass rounded-3xl p-6 sm:p-10" aria-describedby="form-status">
-      <h2 className="font-display text-2xl font-semibold sm:text-3xl">{t.title}</h2>
-      <p className="mt-2 text-steel">{t.subtitle}</p>
+      <h2 className="font-display text-2xl font-semibold sm:text-3xl">{title ?? t.title}</h2>
+      <p className="mt-2 text-steel">{subtitle ?? t.subtitle}</p>
 
       <div className="mt-8 grid gap-5 sm:grid-cols-2">
         <div>
@@ -212,7 +240,7 @@ export function ContactForm({ t, locale, whatsappHref, defaultService }: { t: UI
         </div>
         <div>
           <Label k="service" label={t.service} />
-          <select {...fieldProps("service")} className="field" required defaultValue={defaultService && (SERVICE_OPTIONS as readonly string[]).includes(defaultService) ? defaultService : ""}>
+          <select {...fieldProps("service")} className="field" required defaultValue={initialService} onChange={(e) => setService(e.target.value)}>
             <option value="" disabled>{t.select}</option>
             {SERVICE_OPTIONS.map((s) => (
               <option key={s} value={s}>{t.services[s]}</option>
@@ -220,6 +248,40 @@ export function ContactForm({ t, locale, whatsappHref, defaultService }: { t: UI
           </select>
           <Err k="service" />
         </div>
+        {service === "archviz" && (
+          <>
+            <div className="sm:col-span-2">
+              <Label k="archService" label={t.archService} />
+              <select {...fieldProps("archService")} className="field" required defaultValue="">
+                <option value="" disabled>{t.select}</option>
+                {ARCH_SERVICE_OPTIONS.map((o) => (
+                  <option key={o} value={o}>{t.archServices[o]}</option>
+                ))}
+              </select>
+              <Err k="archService" />
+            </div>
+            <div>
+              <Label k="timeline" label={t.timeline} required={false} />
+              <select {...fieldProps("timeline")} className="field" defaultValue="">
+                <option value="">{t.select}</option>
+                {TIMELINE_OPTIONS.map((o) => (
+                  <option key={o} value={o}>{t.timelines[o]}</option>
+                ))}
+              </select>
+              <Err k="timeline" />
+            </div>
+            <div>
+              <Label k="fileFormat" label={t.fileFormat} required={false} />
+              <select {...fieldProps("fileFormat")} className="field" defaultValue="">
+                <option value="">{t.select}</option>
+                {FILE_FORMAT_OPTIONS.map((o) => (
+                  <option key={o} value={o}>{t.fileFormats[o]}</option>
+                ))}
+              </select>
+              <Err k="fileFormat" />
+            </div>
+          </>
+        )}
         <div className="sm:col-span-2">
           <Label k="budget" label={t.budget} required={false} />
           <select {...fieldProps("budget")} className="field" defaultValue="">
@@ -232,7 +294,7 @@ export function ContactForm({ t, locale, whatsappHref, defaultService }: { t: UI
         </div>
         <div className="sm:col-span-2">
           <Label k="description" label={t.description} />
-          <textarea {...fieldProps("description")} className="field min-h-[150px] resize-y" required maxLength={4000} placeholder={t.descriptionPlaceholder} />
+          <textarea {...fieldProps("description")} className="field min-h-[150px] resize-y" required maxLength={4000} placeholder={descriptionPlaceholder ?? t.descriptionPlaceholder} />
           <Err k="description" />
         </div>
 

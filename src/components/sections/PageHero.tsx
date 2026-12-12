@@ -11,6 +11,7 @@ const TONE_BY_PATH: Record<string, AuroraTone> = {
   "/business-automation": "automation",
   "/artificial-intelligence": "ai",
   "/digital-growth-seo": "seo",
+  "/architecture-3d": "about",
   "/seo-audit": "seo",
   "/portfolio": "portfolio",
   "/about": "about",
