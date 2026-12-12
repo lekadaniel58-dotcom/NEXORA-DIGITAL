@@ -22,7 +22,10 @@ export function Header({ locale, t, whatsappHref }: { locale: Locale; t: UIDict;
     "business-automation": t.nav.businessAutomation,
     "artificial-intelligence": t.nav.artificialIntelligence,
     "digital-growth-seo": t.nav.digitalGrowth,
+    "architecture-3d": t.nav.architecture3d,
   };
+  // Architecture & 3D is its own page, not one of the four core service pages (serviceSlugs).
+  const menuSlugs = [...serviceSlugs, "architecture-3d"] as const;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -100,8 +103,8 @@ export function Header({ locale, t, whatsappHref }: { locale: Locale; t: UIDict;
               }`}
             >
               <ul className="glass-strong grid grid-cols-2 gap-1 rounded-2xl p-2 shadow-2xl shadow-black/50">
-                {serviceSlugs.map((slug) => (
-                  <li key={slug}>
+                {menuSlugs.map((slug) => (
+                  <li key={slug} className={slug === "architecture-3d" ? "col-span-2" : undefined}>
                     <Link
                       href={`/${locale}/${slug}`}
                       className="group block rounded-xl p-4 transition-colors hover:bg-white/[0.06]"
@@ -173,7 +176,7 @@ export function Header({ locale, t, whatsappHref }: { locale: Locale; t: UIDict;
         <nav aria-label={t.nav.mainNav} className="mx-auto max-w-lg">
           <p className="eyebrow mb-3 mt-2">{t.nav.services}</p>
           <ul className="grid gap-2">
-            {serviceSlugs.map((slug) => (
+            {menuSlugs.map((slug) => (
               <li key={slug}>
                 <Link href={`/${locale}/${slug}`} className="glass block rounded-2xl px-4 py-3.5">
                   <span className="block font-semibold">{serviceLabels[slug]}</span>

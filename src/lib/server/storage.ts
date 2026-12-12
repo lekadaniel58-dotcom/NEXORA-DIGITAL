@@ -30,6 +30,8 @@ export async function storeLead(lead: LeadInput, meta: { ip: string; userAgent: 
       service: lead.service,
       budget: lead.budget,
       description: lead.description,
+      // Only sent for 3D requests, so other leads keep working on a table without these columns.
+      ...(lead.service === "archviz" && { arch_service: lead.archService, timeline: lead.timeline || null, file_format: lead.fileFormat || null }),
       locale: lead.locale,
       consent: lead.consent,
       ip_hash: await hashIp(meta.ip),

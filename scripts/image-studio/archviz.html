@@ -1,0 +1,147 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;overflow:hidden}canvas{display:block}</style>
+<!-- Placeholder "clay" renders for the Architecture & 3D gallery. Served from the repo root (see render.cjs). Swap for real project renders. -->
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script></head><body>
+<script type="module">
+import * as T from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const q = new URLSearchParams(location.search);
+const W = +(q.get('w') || 1600), H = +(q.get('h') || 1000), S = q.get('s');
+const r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setSize(W, H); r.setPixelRatio(1);
+r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.0;
+r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap;
+document.body.appendChild(r.domElement);
+const scene = new T.Scene();
+scene.environment = new T.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.35;
+
+const mat = (color, rough = 0.85, metal = 0) => new T.MeshStandardMaterial({ color, roughness: rough, metalness: metal });
+const M = {
+  clay: mat('#eceae6'), clay2: mat('#d9d6d0'), dark: mat('#2b2f3a', 0.7), wood: mat('#b88a5e', 0.6), oak: mat('#cfa77a', 0.55),
+  fabric: mat('#8d93a6', 0.95), accent: mat('#386bff', 0.5), concrete: mat('#bdbab4', 0.95), grass: mat('#7f9466', 1),
+  water: new T.MeshPhysicalMaterial({ color: '#4b7fd6', roughness: 0.05, metalness: 0, clearcoat: 1 }),
+  glass: new T.MeshPhysicalMaterial({ color: '#a9c2e6', roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.35 }),
+  leaf: mat('#6f8a5a', 0.9), metal: mat('#9aa0ab', 0.35, 0.8), slab: mat('#c9c5bd'),
+};
+function box(w, h, d, x, y, z, m = M.clay, parent = scene) {
+  const b = new T.Mesh(new T.BoxGeometry(w, h, d), m); b.position.set(x, y + h / 2, z);
+  b.castShadow = b.receiveShadow = m !== M.glass; parent.add(b); return b;
+}
+function cyl(rt, rb, h, x, y, z, m, seg = 24) { const c = new T.Mesh(new T.CylinderGeometry(rt, rb, h, seg), m); c.position.set(x, y + h / 2, z); c.castShadow = c.receiveShadow = true; scene.add(c); return c; }
+function ball(rad, x, y, z, m) { const s = new T.Mesh(new T.IcosahedronGeometry(rad, 2), m); s.position.set(x, y, z); s.castShadow = true; scene.add(s); return s; }
+function tree(x, z, h = 4) { cyl(0.12, 0.16, h * 0.5, x, 0, z, M.wood, 8); ball(h * 0.32, x, h * 0.72, z, M.leaf); ball(h * 0.22, x + h * 0.15, h * 0.6, z + 0.2, M.leaf); }
+function sky(top, bottom) {
+  const c = document.createElement('canvas'); c.width = 4; c.height = 256; const g = c.getContext('2d');
+  const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, top); gr.addColorStop(1, bottom); g.fillStyle = gr; g.fillRect(0, 0, 4, 256);
+  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; scene.background = t;
+}
+function sun(x, y, z, color = '#fff1dc', i = 3.2, span = 30) {
+  const s = new T.DirectionalLight(color, i); s.position.set(x, y, z); s.castShadow = true;
+  s.shadow.mapSize.set(4096, 4096); s.shadow.bias = -0.0004; s.shadow.normalBias = 0.02;
+  Object.assign(s.shadow.camera, { left: -span, right: span, top: span, bottom: -span, near: 0.5, far: 200 });
+  scene.add(s); scene.add(new T.HemisphereLight('#dfe8ff', '#c9b9a0', 0.6)); return s;
+}
+let cam = new T.PerspectiveCamera(40, W / H, 0.1, 400);
+const look = (p, t, fov = 40) => { cam.fov = fov; cam.updateProjectionMatrix(); cam.position.set(...p); cam.lookAt(...t); };
+function ortho(size, p, t) { const a = W / H; cam = new T.OrthographicCamera(-size * a, size * a, size, -size, 0.1, 400); cam.position.set(...p); cam.lookAt(...t); }
+
+/* A room: floor, ceiling, back wall with a large window, left wall. */
+function room(w = 10, d = 8, h = 3.2) {
+  box(w, 0.1, d, 0, -0.1, 0, M.oak);
+  box(w, 0.1, d, 0, h, 0, M.clay);
+  box(0.2, h, d, -w / 2, 0, 0, M.clay);
+  // back wall with a 6m window opening
+  box((w - 6) / 2, h, 0.2, -w / 2 + (w - 6) / 4, 0, -d / 2);
+  box((w - 6) / 2, h, 0.2, w / 2 - (w - 6) / 4, 0, -d / 2);
+  box(6, 0.4, 0.2, 0, h - 0.4, -d / 2);
+  box(6, 0.02, 0.05, 0, 0, -d / 2, M.glass);
+  for (let i = 0; i <= 3; i++) box(0.05, h - 0.4, 0.08, -3 + i * 2, 0, -d / 2, M.dark);
+}
+function sofa(x, z, rot = 0) {
+  const g = new T.Group(); g.position.set(x, 0, z); g.rotation.y = rot; scene.add(g);
+  box(2.6, 0.42, 1, 0, 0, 0, M.fabric, g); box(2.6, 0.45, 0.25, 0, 0.42, -0.38, M.fabric, g);
+  box(0.25, 0.25, 1, -1.3, 0.42, 0, M.fabric, g); box(0.25, 0.25, 1, 1.3, 0.42, 0, M.fabric, g);
+}
+
+const scenes = {
+  'interior-living'() {
+    sky('#cfe0f5', '#f4ede2'); room();
+    sun(-6, 9, -14, '#ffe6c4', 4.5, 12);
+    box(5, 0.02, 3.4, 0.3, 0, -0.6, M.clay2); sofa(0.3, 0.6);
+    box(1.4, 0.38, 0.8, 0.3, 0, -0.9, M.wood);
+    box(0.5, 2.6, 4.5, -4.6, 0, 0.5, M.oak); for (let i = 1; i < 5; i++) box(0.48, 0.03, 4.4, -4.55, i * 0.55, 0.5, M.clay);
+    cyl(0.02, 0.02, 1.2, 2.6, 2, -1, M.dark, 8); cyl(0.05, 0.35, 0.3, 2.6, 1.7, -1, M.accent);
+    tree(3.6, -2.8, 1.6);
+    look([3.6, 1.5, 3.6], [-0.6, 1.2, -2.4], 56);
+  },
+  'interior-kitchen'() {
+    sky('#d6e4f3', '#f2ebe0'); room(11, 8, 3.2);
+    sun(8, 10, -14, '#fff0d6', 4.2, 12);
+    box(4.6, 0.92, 1.1, 0.2, 0, -0.2, M.clay2); box(4.7, 0.05, 1.2, 0.2, 0.92, -0.2, M.concrete);
+    box(0.6, 2.4, 6, -5.1, 0, 0, M.wood); box(0.62, 0.05, 6, -5.1, 0.92, 0, M.concrete);
+    for (let i = 0; i < 4; i++) { cyl(0.18, 0.18, 0.05, -1.4 + i * 1.1, 0.68, 0.8, M.dark); cyl(0.02, 0.02, 0.68, -1.4 + i * 1.1, 0, 0.8, M.metal, 8); }
+    for (let i = 0; i < 3; i++) { cyl(0.01, 0.01, 1, -1 + i * 1.2, 2.2, -0.2, M.dark, 6); ball(0.16, -1 + i * 1.2, 2.1, -0.2, M.accent); }
+    look([4.2, 1.8, 4.2], [-0.8, 0.9, -1.6], 50);
+  },
+  'exterior-villa'() {
+    sky('#8fb6e8', '#eef3f7'); sun(14, 16, 10, '#fff2df', 3.6, 28);
+    box(80, 0.1, 80, 0, -0.1, 0, M.grass);
+    box(14, 0.05, 6, 1, 0, 5, M.concrete); box(9, 0.06, 3.5, 2, 0, 5.2, M.water);
+    box(12, 3, 7, 0, 0, -2, M.clay); box(8, 0.02, 0.05, -0.5, 0.3, 1.52, M.glass); box(11.6, 2.6, 0.05, 0, 0.2, 1.53, M.glass);
+    box(9, 2.8, 8, 3.5, 3, -3, M.clay); box(8.6, 2.2, 0.05, 3.5, 3.3, 1.03, M.glass);
+    box(0.3, 2.8, 8, -1, 3, -3, M.wood);
+    for (let i = 0; i < 9; i++) box(0.12, 2.6, 0.12, -6 + i * 1.4, 0.2, 1.6, M.dark);
+    tree(-9, -1, 5); tree(-10, 4, 4); tree(11, -6, 6); tree(12, 3, 4.5);
+    look([-14, 4.5, 18], [1.5, 2.4, -1], 38);
+  },
+  'exterior-residential'() {
+    sky('#a8c4e6', '#f1efe9'); sun(-16, 22, 12, '#fff3e2', 3.4, 34);
+    box(90, 0.1, 90, 0, -0.1, 0, M.concrete);
+    for (let f = 0; f < 6; f++) {
+      box(18, 0.3, 9, 0, f * 3, 0, M.slab);
+      box(17.4, 2.7, 8.4, 0, f * 3 + 0.3, 0, M.glass);
+      box(18, 0.3, 1.6, 0, f * 3, 5.2, M.slab);
+      box(18, 1, 0.05, 0, f * 3 + 0.3, 6, M.glass);
+      for (let i = 0; i < 7; i++) box(0.35, 2.7, 0.35, -8.6 + i * 2.87, f * 3 + 0.3, 4.6, M.clay);
+    }
+    box(18, 0.4, 9, 0, 18, 0, M.slab);
+    for (let i = 0; i < 6; i++) tree(-14 + i * 5.6, 12, 3.5 + (i % 2));
+    look([-24, 6, 30], [0, 8, 0], 40);
+  },
+  'exterior-pavilion'() {
+    sky('#f0b98a', '#f6e7d4'); sun(-20, 6, 8, '#ffc58a', 4.2, 30);
+    box(80, 0.1, 80, 0, -0.1, 0, M.grass); box(20, 0.4, 12, 0, 0, 0, M.concrete);
+    box(22, 0.35, 14, 0, 3.6, 0, M.clay);
+    for (const x of [-9, -3, 3, 9]) for (const z of [-5, 5]) cyl(0.12, 0.12, 3.2, x, 0.4, z, M.metal, 12);
+    box(12, 3.2, 6, 1, 0.4, 0, M.glass); box(4, 3.2, 6, -6, 0.4, 0, M.wood);
+    box(8, 0.05, 4, 6, 0.4, 7.5, M.water);
+    tree(-14, -4, 6); tree(14, -6, 5); tree(-12, 8, 4);
+    look([16, 3.2, 20], [-1, 2, 0], 42);
+  },
+  'concept-massing'() {
+    scene.background = new T.Color('#f2f1ee'); sun(-12, 20, 8, '#ffffff', 3, 30);
+    box(60, 0.1, 60, 0, -0.1, 0, M.clay2);
+    box(18, 0.5, 14, 0, 0, 0, M.clay);
+    [[-4, 0, -2, 6, 9, 6], [3, 0, -3, 5, 15, 5], [4, 0, 4, 7, 5, 4], [-5, 9, -2, 4, 2.5, 4]].forEach(([x, y, z, w, h, d]) => box(w, h, d, x, y + 0.5, z, M.clay));
+    box(5, 15, 0.08, 3, 0.5, -0.45, M.accent);
+    for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; box(4 + (i % 3), 2 + (i * 7 % 6), 4, Math.cos(a) * 20, 0, Math.sin(a) * 20, M.clay2); }
+    ortho(19, [30, 30, 30], [0, 3, 0]);
+  },
+  'concept-section'() {
+    scene.background = new T.Color('#f2f1ee'); sun(10, 14, 20, '#ffffff', 2.8, 24);
+    box(40, 0.1, 30, 0, -0.1, 0, M.clay2);
+    for (let f = 0; f < 4; f++) {
+      box(16, 0.35, 10, 0, f * 3.2, 0, f === 0 ? M.accent : M.clay);
+      box(0.3, 2.85, 10, -8, f * 3.2 + 0.35, 0); box(0.3, 2.85, 10, 8, f * 3.2 + 0.35, 0); box(16, 2.85, 0.3, 0, f * 3.2 + 0.35, -5);
+      box(3, 0.6, 1.2, -3, f * 3.2 + 0.35, -2, M.oak); box(1.8, 0.8, 0.8, 3, f * 3.2 + 0.35, -1, M.clay2);
+    }
+    box(16, 0.4, 10, 0, 12.8, 0);
+    for (let i = 0; i < 10; i++) box(1.2, 0.18, 2, 6, i * 0.32, 3.5 - i * 0.28 + 2, M.clay2);
+    ortho(11, [22, 14, 34], [0, 6, 0]);
+  },
+};
+scenes[S]();
+r.render(scene, cam);
+window.done = true;
+</script></body></html>

@@ -25,6 +25,7 @@ import { services } from "@/content/services";
 import { ui } from "@/content/ui";
 import { portfolio } from "@/content/portfolio";
 import { homeProposal } from "@/content/home-proposal";
+import { archviz, archvizGallery } from "@/content/archviz";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const locale = asLocale((await params).locale);
@@ -45,6 +46,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const t = ui[locale];
   const svc = services[locale];
   const k = h.premium;
+  const av = archviz[locale];
 
   return (
     <>
@@ -205,6 +207,22 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               );
             })}
           </ul>
+          {/* Architecture & 3D: a separate audience, signposted here without competing with the four core services. */}
+          <Reveal>
+            <Link href={`/${locale}/architecture-3d`} className="group glass mt-10 grid items-center gap-6 rounded-3xl p-3 transition-colors hover:border-electric/50 sm:grid-cols-[220px_1fr_auto] sm:pr-8">
+              <span className="block overflow-hidden rounded-2xl">
+                <Picture src={archvizGallery[0].src} alt="" sizes="(min-width: 640px) 220px, 100vw" imgClassName="aspect-[16/10] h-auto w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+              </span>
+              <span className="block px-3 pb-3 sm:p-0">
+                <span className="text-xs font-semibold text-link-soft">{av.homeEyebrow}</span>
+                <span className="mt-1 block font-display text-xl font-semibold tracking-tight sm:text-2xl">{av.homeTitle}</span>
+                <span className="mt-1.5 block text-sm leading-relaxed text-steel">{av.homeText}</span>
+              </span>
+              <span className="flex items-center gap-2 px-3 pb-3 text-sm font-semibold text-link-light sm:p-0">
+                {av.homeLink} <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+              </span>
+            </Link>
+          </Reveal>
         </div>
       </section>
 

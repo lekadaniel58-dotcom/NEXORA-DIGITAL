@@ -2,8 +2,16 @@
  * Lead form validation — shared by the browser (instant feedback) and the
  * API route (authoritative server-side validation). Dependency-free on purpose.
  */
-export const SERVICE_OPTIONS = ["website", "ecommerce", "automation", "ai", "seo", "other"] as const;
+export const SERVICE_OPTIONS = ["website", "ecommerce", "automation", "ai", "seo", "archviz", "other"] as const;
 export const BUDGET_OPTIONS = ["lt-1000", "1000-2500", "2500-5000", "5000-10000", "gt-10000", "unsure"] as const;
+
+/** Extra details asked only when service is "archviz" (Architecture & 3D). */
+export const ARCH_SERVICE_OPTIONS = ["render", "modeling", "tour", "photomontage", "competition"] as const;
+export const TIMELINE_OPTIONS = ["urgent", "2-weeks", "1-month", "flexible"] as const;
+export const FILE_FORMAT_OPTIONS = ["dwg", "revit", "sketchup", "rhino", "pdf", "other"] as const;
+export type ArchServiceOption = (typeof ARCH_SERVICE_OPTIONS)[number];
+export type TimelineOption = (typeof TIMELINE_OPTIONS)[number];
+export type FileFormatOption = (typeof FILE_FORMAT_OPTIONS)[number];
 
 export type ServiceOption = (typeof SERVICE_OPTIONS)[number];
 export type BudgetOption = (typeof BUDGET_OPTIONS)[number];
@@ -17,6 +25,10 @@ export interface LeadInput {
   service: ServiceOption;
   budget: BudgetOption;
   description: string;
+  /** Empty unless service is "archviz". */
+  archService: ArchServiceOption | "";
+  timeline: TimelineOption | "";
+  fileFormat: FileFormatOption | "";
   consent: boolean;
   locale: "en" | "it";
 }
@@ -55,6 +67,9 @@ export function normalizeLead(raw: Record<string, unknown>): LeadInput {
     // Budget is optional: no answer is stored as "unsure" (also keeps the DB check constraint happy).
     budget: (clean(raw.budget) || "unsure") as BudgetOption,
     description: clean(raw.description, true),
+    archService: (clean(raw.service) === "archviz" ? clean(raw.archService) : "") as LeadInput["archService"],
+    timeline: (clean(raw.service) === "archviz" ? clean(raw.timeline) : "") as LeadInput["timeline"],
+    fileFormat: (clean(raw.service) === "archviz" ? clean(raw.fileFormat) : "") as LeadInput["fileFormat"],
     consent: raw.consent === true || raw.consent === "true" || raw.consent === "on",
     locale: raw.locale === "it" ? "it" : "en",
   };
@@ -82,6 +97,13 @@ export function validateLead(lead: LeadInput): FieldErrors {
   if (!lead.description) e.description = "required";
   else if (lead.description.length < 20) e.description = "tooShort";
   else if (lead.description.length > LIMITS.description) e.description = "tooLong";
+
+  if (lead.service === "archviz") {
+    if (!lead.archService) e.archService = "required";
+    else if (!ARCH_SERVICE_OPTIONS.includes(lead.archService)) e.archService = "invalid";
+    if (lead.timeline && !TIMELINE_OPTIONS.includes(lead.timeline)) e.timeline = "invalid";
+    if (lead.fileFormat && !FILE_FORMAT_OPTIONS.includes(lead.fileFormat)) e.fileFormat = "invalid";
+  }
 
   if (!lead.consent) e.consent = "consent";
   return e;

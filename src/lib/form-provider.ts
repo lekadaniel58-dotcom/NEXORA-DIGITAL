@@ -82,7 +82,7 @@ export async function deliverViaProvider(opts: {
 
 export async function sendViaProvider(
   lead: LeadInput,
-  labels: { service: string; budget: string },
+  labels: { service: string; budget: string; archService?: string; timeline?: string; fileFormat?: string },
   honeypot: string,
 ): Promise<ProviderResult> {
   return deliverViaProvider({
@@ -98,6 +98,7 @@ export async function sendViaProvider(
       Phone: lead.phone || "—",
       Service: labels.service,
       "Estimated budget": labels.budget,
+      ...(labels.archService && { "3D service": labels.archService, Timeline: labels.timeline || "—", "Source files": labels.fileFormat || "—" }),
       Language: lead.locale.toUpperCase(),
       "Project description": lead.description,
       "Privacy consent": lead.consent ? "Yes" : "No",

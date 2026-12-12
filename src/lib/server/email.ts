@@ -47,6 +47,13 @@ export async function sendLeadNotification(lead: LeadInput, meta: { id?: string;
     ["Phone", lead.phone || "—"],
     ["Service", service],
     ["Budget", budget],
+    ...(lead.archService
+      ? ([
+          ["3D service", ui.en.form.archServices[lead.archService]],
+          ["Timeline", lead.timeline ? ui.en.form.timelines[lead.timeline] : "—"],
+          ["Source files", lead.fileFormat ? ui.en.form.fileFormats[lead.fileFormat] : "—"],
+        ] as [string, string][])
+      : []),
     ["Language", lead.locale.toUpperCase()],
   ];
   const html = `
