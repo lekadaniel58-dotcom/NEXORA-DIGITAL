@@ -76,8 +76,8 @@ la conferma di ricezione è mostrata subito dopo l'invio.
 2. **Sitemap** → invia `https://<dominio>/sitemap.xml` (28 URL EN + IT con hreflang).
 3. **Controllo URL** → richiedi l'indicizzazione di `/en/` e `/it/`.
 
-> Anche sull'indirizzo `github.io/NEXORA-DIGITAL` il sito è indicizzabile. Per nasconderlo ai motori di
-> ricerca imposta la variabile `INDEXABLE = false`.
+> Sull'indirizzo `github.io/NEXORA-DIGITAL` il sito è attualmente `noindex`: l'URL contiene ancora il
+> vecchio nome e verrà sostituito dal dominio proprio. Per indicizzarlo comunque: `INDEXABLE = true`.
 
 ### 1.4 Google Analytics 4 / Tag Manager + Consent Mode v2
 

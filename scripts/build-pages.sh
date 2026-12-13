@@ -7,7 +7,7 @@
 #   FORM_PROVIDER/FORM_KEY  web3forms|formspree + public key → real form delivery
 #   GA_ID, GTM_ID, GOOGLE_SITE_VERIFICATION, CONTACT_EMAIL (optional)
 #   ASSISTANT_ENDPOINT      optional LLM endpoint for the assistant (e.g. https://<vercel-app>/api/assistant)
-#   INDEXABLE=false         hide from search engines (default: indexable)
+#   INDEXABLE=true          allow search engines (default: true only with CUSTOM_DOMAIN)
 #
 # Server-only files (proxy, API routes, catch-all 404) are moved aside during the build
 # and restored automatically afterwards, so the script is safe to run locally.
@@ -25,7 +25,7 @@ if [[ -n "${CUSTOM_DOMAIN:-}" ]]; then
 else
   export NEXT_PUBLIC_BASE_PATH="/${REPO_NAME}"
   export NEXT_PUBLIC_SITE_URL="https://${OWNER,,}.github.io/${REPO_NAME}"
-  INDEXABLE="${INDEXABLE:-true}"
+  INDEXABLE="${INDEXABLE:-false}"
 fi
 [[ "${INDEXABLE}" == "true" ]] && export NEXT_PUBLIC_NOINDEX=false || export NEXT_PUBLIC_NOINDEX=true
 
