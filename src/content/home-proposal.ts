@@ -18,6 +18,8 @@ export interface HomeProposalDict {
     work: { titleA: string; titleB: string; text: string; cursor: string; visit: string; demo: string; details: string };
     /** Pinned full-screen statement after the hero; its words light up while you scroll. */
     manifesto: string;
+    /** First of the two paths under the hero; the architects path reuses the archviz home copy. */
+    web: { eyebrow: string; title: string; text: string; link: string };
   };
 }
 
@@ -63,7 +65,8 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
         demo: "Try the demo",
         details: "See the project",
       },
-      manifesto: "We design your website, automations and AI as one connected system that works to bring you clients.",
+      manifesto: "One studio, two crafts: websites, automation and AI for businesses, renders, surveys and cost plans for architects.",
+      web: { eyebrow: "For businesses", title: "Websites, automation and AI", text: "Fast sites that convert, workflows that run on their own and AI assistants that answer your clients.", link: "Discover web services" },
     },
   },
   it: {
@@ -107,7 +110,8 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
         demo: "Prova la demo",
         details: "Guarda il progetto",
       },
-      manifesto: "Progettiamo sito, automazioni e AI come un unico sistema connesso, che lavora per portarti clienti.",
+      manifesto: "Uno studio, due mestieri: siti, automazioni e AI per le aziende, render, rilievi e computi per gli architetti.",
+      web: { eyebrow: "Per le aziende", title: "Siti web, automazioni e AI", text: "Siti veloci che convertono, flussi di lavoro che vanno da soli e assistenti AI che rispondono ai tuoi clienti.", link: "Scopri i servizi web" },
     },
   },
 };

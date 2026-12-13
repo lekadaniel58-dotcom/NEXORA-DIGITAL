@@ -32,6 +32,8 @@ const en = {
     { title: "360° virtual tours and animations", text: "Walk-throughs and fly-overs that let clients understand space and sequence before a single wall is built." },
     { title: "Photomontages and site context", text: "Your project placed into real photos of the site, with matched perspective, light and shadows." },
     { title: "Presentations and competitions", text: "Hero images, diagrams and boards that tell the concept clearly, delivered to the competition deadline." },
+    { title: "Surveys and as-built drawings", text: "On-site surveys turned into accurate plans, sections and elevations of the existing building, ready to design on." },
+    { title: "Bills of quantities and estimates", text: "Priced bills of quantities and specifications, so you know the cost of the project before it goes to tender." },
   ],
   galleryTitle: "Selected visualisations",
   galleryText: "Placeholder images: real project renders are shared on request.",
@@ -51,8 +53,8 @@ const en = {
   ctaTitle: "Have a deadline coming up?",
   ctaText: "Send us the drawings today: we confirm feasibility, price and delivery date within one working day.",
   homeEyebrow: "For architects & design studios",
-  homeTitle: "Renders and 3D models for your projects",
-  homeText: "Photorealistic interiors and exteriors, 360° tours and competition boards, built from your CAD and BIM files.",
+  homeTitle: "Renders, surveys and cost plans",
+  homeText: "Photorealistic renders and 3D models, on-site surveys and bills of quantities, built from your CAD and BIM files.",
   homeLink: "Discover Architecture & 3D",
 };
 
@@ -75,6 +77,8 @@ const it: typeof en = {
     { title: "Tour virtuali 360° e animazioni", text: "Percorsi e sorvoli che fanno capire spazi e sequenze al cliente prima di costruire un solo muro." },
     { title: "Fotoinserimenti e ambientazioni", text: "Il progetto inserito nelle foto reali del sito, con prospettiva, luce e ombre coerenti." },
     { title: "Presentazioni e concorsi", text: "Immagini chiave, schemi e tavole che raccontano il concept con chiarezza, consegnati entro la scadenza del bando." },
+    { title: "Rilievi e restituzioni", text: "Rilievi sul posto restituiti in piante, sezioni e prospetti dello stato di fatto, precisi e pronti per progettare." },
+    { title: "Computi metrici e preventivi", text: "Computi metrici estimativi e capitolati, per conoscere il costo dell'opera prima di andare in gara o in cantiere." },
   ],
   galleryTitle: "Visualizzazioni selezionate",
   galleryText: "Immagini segnaposto: i render dei progetti reali sono disponibili su richiesta.",
@@ -94,8 +98,8 @@ const it: typeof en = {
   ctaTitle: "Hai una scadenza in arrivo?",
   ctaText: "Inviaci i disegni oggi: ti confermiamo fattibilità, prezzo e data di consegna entro un giorno lavorativo.",
   homeEyebrow: "Per architetti e studi di progettazione",
-  homeTitle: "Render e modelli 3D per i tuoi progetti",
-  homeText: "Interni ed esterni fotorealistici, tour 360° e tavole per concorsi, realizzati dai tuoi file CAD e BIM.",
+  homeTitle: "Render, rilievi e computi",
+  homeText: "Render fotorealistici e modelli 3D, rilievi dello stato di fatto e computi metrici, dai tuoi file CAD e BIM.",
   homeLink: "Scopri Architettura & 3D",
 };
 
