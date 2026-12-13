@@ -97,6 +97,16 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </a>
       </section>
 
+      {/* Manifesto: pinned full screen, its words light up one by one as you scroll. */}
+      <section data-fx="pin" className="fx-pin relative">
+        <div className="pin-stage">
+          <div aria-hidden="true" className="pin-glow" />
+          <p style={{ "--n": wordCount(k.manifesto) } as React.CSSProperties} className="ink pin-text relative mx-auto max-w-6xl px-4 text-center font-display text-[2.1rem] font-semibold leading-[1.1] tracking-tight text-white sm:px-6 sm:text-5xl lg:px-8 lg:text-[4.4rem]">
+            <Words text={k.manifesto} />
+          </p>
+        </div>
+      </section>
+
       {/* Selected work: a pinned horizontal rail, every card a different kind of site. */}
       <WorkRail
         title={
@@ -151,7 +161,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </section>
 
       {/* 3 · PROBLEMS & SOLUTIONS: the problem comes before the services that solve it. */}
-      <section className="border-t border-white/[0.07] py-24 sm:py-28" aria-labelledby="problems-title">
+      {/* Light panel: grows from an inset card to full bleed, the page turns from night to day. */}
+      <section data-fx="expand" className="fx-expand panel-light py-24 sm:py-32" aria-labelledby="problems-title">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow={p.problems.eyebrow} title={h.problems.title} text={p.problems.text} id="problems-title" />
           <div className="mt-12 hidden grid-cols-[1fr_1fr] gap-8 border-b border-white/[0.1] pb-3 text-sm font-semibold md:grid" aria-hidden="true">

@@ -16,6 +16,8 @@ export interface HomeProposalDict {
     preloader: string;
     scroll: string;
     work: { titleA: string; titleB: string; text: string; cursor: string; visit: string; demo: string; details: string };
+    /** Pinned full-screen statement after the hero; its words light up while you scroll. */
+    manifesto: string;
   };
 }
 
@@ -61,6 +63,7 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
         demo: "Try the demo",
         details: "See the project",
       },
+      manifesto: "We design your website, automations and AI as one connected system that works to bring you clients.",
     },
   },
   it: {
@@ -104,6 +107,7 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
         demo: "Prova la demo",
         details: "Guarda il progetto",
       },
+      manifesto: "Progettiamo sito, automazioni e AI come un unico sistema connesso, che lavora per portarti clienti.",
     },
   },
 };

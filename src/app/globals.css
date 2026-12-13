@@ -264,6 +264,31 @@ details[open] .faq-icon { transform: rotate(45deg); }
 .ink .w { transition: opacity 0.25s linear; }
 .fx .ink .w { opacity: clamp(0.18, calc(var(--p, 0) * (var(--n) + 3) - var(--i, 0)), 1); }
 
+/* manifesto: a full-screen statement that stays pinned while its words light up.
+   Without motion it is an ordinary section with every word lit. */
+.pin-stage { position: relative; display: flex; align-items: center; overflow: hidden; padding: 7rem 0; }
+.pin-glow { position: absolute; inset: -20%; pointer-events: none; background: radial-gradient(closest-side at 50% 55%, rgb(56 107 255 / 0.32), rgb(135 87 255 / 0.18) 45%, transparent 75%); opacity: 0.6; }
+.fx .fx-pin { height: 250vh; }
+.fx .fx-pin .pin-stage { position: sticky; top: 0; height: 100svh; padding: 0; }
+.fx .fx-pin .pin-glow { opacity: calc(0.15 + var(--p, 0) * 0.85); transform: scale(calc(0.55 + var(--p, 0) * 0.65)); }
+.fx .fx-pin .pin-text { transform: scale(calc(0.94 + var(--p, 0) * 0.06)); }
+
+/* light panel: flips the palette, so the dark-theme utilities inside it read as ink on paper */
+.panel-light {
+  color-scheme: light;
+  background: #eef1f7;
+  color: #0b0e16;
+  --color-white: #0b0e16;
+  --color-steel: #4b5163;
+  --color-link: #2f45c8;
+  --color-link-soft: #2f45c8;
+  --color-link-light: #2f45c8;
+  --color-accent: #3b4fd8;
+  --color-rose: #b4233f;
+}
+/* it enters as an inset rounded card on the dark page and grows to full bleed */
+.fx .fx-expand { clip-path: inset(0 calc((1 - var(--p, 0)) * 5vw) round calc((1 - var(--p, 0)) * 40px)); }
+
 /* magnetic buttons glide back smoothly */
 .btn-primary { transition: translate 0.35s var(--ease-out-expo), transform 0.35s var(--ease-out-expo), box-shadow 0.35s, background-color 0.35s, border-color 0.35s; }
 
