@@ -192,6 +192,28 @@ export const portfolio: PortfolioItem[] = [
     },
   },
   {
+    slug: "ritorno-barber-loyalty",
+    concept: true,
+    category: "automation",
+    tech: ["Apple Wallet (PassKit)", "Google Wallet API", "Next.js", "PostgreSQL", "Scheduled jobs"],
+    kind: { en: "Digital loyalty card", it: "Tessera fedeltà digitale" },
+    demo: "/demos/loyalty/index.html",
+    images: { cover: "/images/portfolio/ritorno-cover", desktop: "/images/portfolio/ritorno-desktop", mobile: "/images/portfolio/ritorno-mobile" },
+    title: { en: "Ritorno — Loyalty card for barber shops", it: "Ritorno — Tessera fedeltà per barbieri" },
+    tagline: {
+      en: "Loyalty card concept that lives in the phone's wallet: one stamp per haircut, the tenth is free, with automatic reminders and refer-a-friend.",
+      it: "Concept di tessera fedeltà che vive nel wallet del telefono: un timbro a taglio, il decimo è gratis, con promemoria automatici e invita un amico.",
+    },
+    goal: {
+      en: "Show how a barber shop could bring clients back before their fade grows out, without paper cards, without an app to download and without sending messages by hand.",
+      it: "Mostrare come un barber shop potrebbe far tornare i clienti prima che la sfumatura si rovini, senza tessere di carta, senza app da scaricare e senza mandare messaggi a mano.",
+    },
+    approach: {
+      en: ["QR code at the counter: the card opens in Apple or Google Wallet in seconds", "One stamp per haircut, the tenth is free and the card starts again", "Automatic reminder after a chosen number of days without a haircut", "Refer-a-friend: one stamp each at the friend's first haircut", "Barber panel with clients, stamps, reminders sent and message editor"],
+      it: ["QR al bancone: la tessera si apre nel wallet di iPhone o Android in pochi secondi", "Un timbro a taglio, il decimo è gratis e la tessera riparte", "Promemoria automatico dopo i giorni scelti senza taglio", "Invita un amico: un timbro a testa al primo taglio dell'amico", "Pannello del barbiere con clienti, timbri, promemoria inviati e testo del messaggio"],
+    },
+  },
+  {
     slug: "atlas-ai-support",
     concept: true,
     category: "ai",

@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ritorno — Tessera fedeltà digitale per barbieri · concept demo by DANTON DIGITAL</title>
+<link rel="stylesheet" href="../demo.css">
+<style>
+:root{--bg:#08070d;--p1:#110e1c;--p2:#17132a;--line:rgba(255,255,255,.08);--ink:#f2effa;--mut:#9a93b3;--v:#8b5cff;--v2:#b69bff;--gold:#f2b84b;--gold2:#ffd98a;--g:#35d39a;--r:22px}
+body{background:radial-gradient(1200px 700px at 70% -10%,rgba(139,92,255,.22),transparent 60%),radial-gradient(900px 600px at -10% 40%,rgba(242,184,75,.07),transparent 60%),var(--bg);color:var(--ink);font-size:15px;min-height:100vh}
+header{display:flex;align-items:center;gap:20px;padding:0 24px;height:64px;border-bottom:1px solid var(--line);backdrop-filter:blur(10px);background:rgba(8,7,13,.7);position:sticky;top:33px;z-index:50}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;font-size:17px}
+.logo i{width:30px;height:30px;border-radius:9px;background:conic-gradient(from 200deg,var(--v),var(--gold),var(--v));display:grid;place-items:center;font-style:normal;color:#160f26;font-weight:900}
+.logo small{font-weight:500;color:var(--mut);font-size:12px;letter-spacing:0}
+.tabs{display:flex;gap:4px;margin-left:auto;background:rgba(255,255,255,.04);border:1px solid var(--line);padding:4px;border-radius:999px}
+.tabs button{border:0;background:none;color:var(--mut);padding:8px 16px;border-radius:999px;font-weight:600;font-size:14px;white-space:nowrap}
+.tabs button[aria-selected=true]{background:linear-gradient(110deg,var(--v),#6d46e0);color:#fff}
+main{max-width:1180px;margin:0 auto;padding:40px 24px 80px}
+.view{display:none}.view.on{display:block;animation:in .45s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(34px,5.4vw,64px);line-height:1.02;letter-spacing:-.035em;font-weight:800}
+h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.025em;line-height:1.1}
+.hl{color:var(--gold)}.hv{color:var(--v2)}
+.lead{color:var(--mut);font-size:18px;line-height:1.6;max-width:560px;margin-top:18px}
+.btn{border:0;border-radius:999px;padding:13px 22px;font-weight:700;color:#fff;background:linear-gradient(110deg,var(--v),#6d46e0);box-shadow:0 10px 30px -10px rgba(139,92,255,.7);transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:none}
+.btn.gold{background:linear-gradient(110deg,var(--gold),#e59a2b);color:#1a1205;box-shadow:0 10px 30px -10px rgba(242,184,75,.6)}
+.btn.s{background:rgba(255,255,255,.06);border:1px solid var(--line);box-shadow:none}
+.btn:disabled{opacity:.45;transform:none;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;min-height:520px}
+.hero .row{margin-top:30px}
+.proof{display:flex;gap:28px;margin-top:38px;color:var(--mut);font-size:13px}.proof b{display:block;color:#fff;font-size:26px;letter-spacing:-.02em}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:70px}
+.step{background:linear-gradient(180deg,var(--p2),var(--p1));border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative;overflow:hidden}
+.step .n{width:30px;height:30px;border-radius:50%;background:var(--v);display:grid;place-items:center;font-weight:800;font-size:14px;margin-bottom:16px}
+.step h3{font-size:17px;margin-bottom:6px}.step p{color:var(--mut);line-height:1.55;font-size:14px}
+.problem{margin-top:70px;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;background:var(--p1);border:1px solid var(--line);border-radius:28px;padding:34px}
+.timeline{display:flex;flex-direction:column;gap:10px}
+.tl{display:flex;align-items:center;gap:14px}.tl span{width:110px;color:var(--mut);font-size:13px}
+.tl .b{flex:1;height:10px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden}.tl .b i{display:block;height:100%;border-radius:inherit}
+/* phone */
+.phone{width:300px;height:620px;border-radius:46px;background:#000;padding:12px;box-shadow:0 0 0 2px #2a2540,0 40px 80px -30px rgba(139,92,255,.55);position:relative;margin:0 auto;flex-shrink:0}
+.scr{width:100%;height:100%;border-radius:36px;background:#0b0a10;overflow:hidden;position:relative}
+.isl{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:92px;height:26px;border-radius:20px;background:#000;z-index:5}
+.sb{display:flex;justify-content:space-between;padding:14px 26px 0;font-size:12px;font-weight:700;height:40px}
+.wh{display:flex;justify-content:space-between;align-items:center;padding:6px 18px 10px}.wh b{font-size:24px}.wh i{width:24px;height:24px;border-radius:50%;background:#1d1b26;display:grid;place-items:center;font-style:normal;color:var(--v2)}
+.cc{margin:0 12px;height:46px;border-radius:14px 14px 0 0;padding:10px 14px;font-size:11px;font-weight:700;display:flex;justify-content:space-between}
+.cc.a{background:linear-gradient(110deg,#1d3a8a,#2858d8)}.cc.b{background:linear-gradient(110deg,#262330,#363244);margin-top:-14px}
+.card{margin:-14px 12px 0;border-radius:16px;background:linear-gradient(160deg,#241a3d,#140f22 60%);border:1px solid rgba(182,155,255,.22);padding:14px;position:relative;box-shadow:0 -10px 24px -12px rgba(0,0,0,.8)}
+.card .top{display:flex;align-items:center;gap:8px}.card .top>div:nth-child(2){min-width:0}.card .top .m{width:30px;height:30px;border-radius:50%;background:#f4f1ff;display:grid;place-items:center}
+.card .top b{font-size:12px;letter-spacing:.05em;white-space:nowrap}.card .top small{display:block;color:var(--mut);font-size:9px;letter-spacing:.12em}
+.card .cnt{margin-left:auto;text-align:right;font-size:9px;color:var(--mut);letter-spacing:.1em}.card .cnt b{display:block;color:#fff;font-size:18px;letter-spacing:0}
+.st{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}
+.stp{aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(255,255,255,.18);display:grid;place-items:center;color:rgba(255,255,255,.18);transition:all .3s}
+.stp svg{width:56%;height:56%}
+.stp.on{border:1.5px solid var(--v2);background:radial-gradient(circle,rgba(139,92,255,.45),rgba(139,92,255,.12));color:#fff}
+.stp.pop{animation:pop .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.3)}100%{transform:scale(1)}}
+.stp.free{border:1.5px dashed rgba(242,184,75,.6);color:var(--gold);font-size:8px;font-weight:800;line-height:1.05;text-align:center}
+.stp.free.on{background:radial-gradient(circle,var(--gold2),var(--gold));color:#2a1800;border-style:solid;box-shadow:0 0 18px rgba(242,184,75,.6)}
+.meta{display:flex;justify-content:space-between;font-size:8.5px;color:var(--mut);letter-spacing:.08em;border-top:1px solid var(--line);padding-top:9px}.meta b{display:block;color:#fff;font-size:13px;letter-spacing:0;margin-top:2px}
+.qr{width:96px;height:96px;margin:14px auto 4px;background:#fff;border-radius:10px;padding:7px}
+.qrn{text-align:center;font-size:9px;color:var(--mut)}
+.inv{display:block;margin:10px auto 0;border:0;border-radius:999px;background:var(--v);color:#fff;font-size:11px;font-weight:700;padding:6px 12px}
+/* lock screen */
+.lock{position:absolute;inset:0;background:radial-gradient(circle at 50% 0,#6b3fd6,#2a1460 60%,#120a28);display:flex;flex-direction:column;align-items:center;padding-top:58px;z-index:4;opacity:0;pointer-events:none;transition:opacity .4s}
+.lock.on{opacity:1;pointer-events:auto}
+.lock .d{font-size:13px;font-weight:600;opacity:.85}.lock .t{font-size:74px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.notif{margin:30px 12px 0;background:rgba(245,243,252,.92);color:#16121f;border-radius:18px;padding:12px;display:flex;gap:10px;font-size:12px;line-height:1.35;transform:translateY(-20px);opacity:0;transition:all .5s .3s cubic-bezier(.2,1.3,.5,1)}
+.lock.on .notif{transform:none;opacity:1}
+.notif .m{width:30px;height:30px;border-radius:8px;background:#16121f;flex-shrink:0;display:grid;place-items:center}
+.notif small{display:flex;justify-content:space-between;font-size:10px;color:#6c667e;font-weight:700;letter-spacing:.06em}
+.lock .x{margin-top:auto;margin-bottom:26px;background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:999px;padding:8px 16px;font-size:12px}
+/* client view */
+.cv{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:start}
+.ctrl{background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.ctrl h2{margin-bottom:6px}.ctrl>p{color:var(--mut);line-height:1.6;margin-bottom:22px}
+.act{display:grid;gap:10px}
+.a{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-align:left;color:var(--ink);width:100%;transition:border-color .2s,background .2s}
+.a:hover:not(:disabled){border-color:rgba(182,155,255,.45);background:rgba(139,92,255,.07)}
+.a:disabled{opacity:.4;cursor:not-allowed}
+.a .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex-shrink:0;background:rgba(139,92,255,.16)}
+.a b{display:block;font-size:15px}.a small{color:var(--mut);font-size:13px}
+.feed{margin-top:22px;font-size:13px;color:var(--mut);display:grid;gap:8px;max-height:200px;overflow:auto}
+.feed div{display:flex;gap:10px}.feed time{color:#5f5878;font-variant-numeric:tabular-nums;width:52px;flex-shrink:0}
+.feed .ok{color:var(--g)}.feed .gd{color:var(--gold)}
+.duo{display:flex;gap:18px}.duo .phone{width:270px;height:560px;border-radius:40px;padding:10px}.duo .scr{border-radius:30px}
+.duo .card .top b{font-size:10.5px}.duo .card .cnt b{font-size:15px}.friend{display:none}.friend.on{display:block;animation:in .5s ease}
+/* shop */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}
+.k{background:linear-gradient(180deg,var(--p2),var(--p1));border:1px solid var(--line);border-radius:18px;padding:18px}
+.k small{color:var(--mut);font-size:13px}.k b{display:block;font-size:30px;letter-spacing:-.03em;margin-top:6px}.k em{font-style:normal;color:var(--g);font-size:12px}
+.shop{display:grid;grid-template-columns:1fr 340px;gap:16px}
+.panel{background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.panel h3{font-size:15px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mut);font-weight:500;font-size:12px;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:11px 6px;border-bottom:1px solid var(--line)}
+.mini{display:flex;gap:3px}.mini i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.1)}.mini i.on{background:var(--v2)}.mini i.f{background:var(--gold)}
+.tag{font-size:11px;font-weight:700;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.tag.ok{background:rgba(53,211,154,.12);color:var(--g)}.tag.w{background:rgba(242,184,75,.14);color:var(--gold)}.tag.v{background:rgba(139,92,255,.16);color:var(--v2)}
+label.f{display:block;font-size:13px;color:var(--mut);margin:14px 0 8px}
+input[type=range]{width:100%;accent-color:var(--v)}
+textarea{width:100%;background:#0b0a12;border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:12px;font:inherit;font-size:13px;line-height:1.5;resize:vertical;min-height:90px}
+.prev{margin-top:12px;background:rgba(245,243,252,.92);color:#16121f;border-radius:14px;padding:10px 12px;font-size:12px;line-height:1.4}
+.poster{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;margin-top:16px}
+.poster .pc{width:150px;background:#fff;color:#111;border-radius:14px;padding:12px;text-align:center;font-size:10px;font-weight:700}
+.poster .pc b{display:block;letter-spacing:.1em;font-size:11px;margin-bottom:6px}.poster .pc em{display:block;font-style:normal;color:var(--v);font-size:8.5px;letter-spacing:.08em;margin-top:6px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:200}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;background:#1b1630;border:1px solid rgba(182,155,255,.3);border-radius:999px;padding:12px 20px;font-weight:600;transition:all .35s;z-index:150;max-width:90vw}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:960px){.hero,.cv,.shop,.problem{grid-template-columns:1fr}.steps,.kpis{grid-template-columns:1fr 1fr}.hero .phone{display:none}.duo{justify-content:center}}
+@media (max-width:620px){header{padding:0 12px;gap:8px}.logo small,.logo span{display:none}.tabs{margin-left:auto}.tabs button{padding:7px 11px;font-size:13px}.steps,.kpis{grid-template-columns:1fr}.duo .phone:last-child{display:none}.duo .phone{width:280px;height:580px}main{padding:28px 16px 70px}.proof{gap:18px}table .hide{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><i>R</i><span>Ritorno <small>tessera fedeltà digitale</small></span></div>
+  <nav class="tabs" role="tablist" aria-label="Sezioni">
+    <button role="tab" aria-selected="true" data-v="how">Come funziona</button>
+    <button role="tab" aria-selected="false" data-v="client">Il cliente</button>
+    <button role="tab" aria-selected="false" data-v="shop">Il barbiere</button>
+  </nav>
+</header>
+
+<main>
+<!-- ================= COME FUNZIONA ================= -->
+<section class="view on" id="how" role="tabpanel">
+  <div class="hero">
+    <div>
+      <h1>Il tuo barber shop cresce con chi <span class="hl">torna</span>.<br><span class="hv">Non con chi passa.</span></h1>
+      <p class="lead">Una tessera fedeltà che vive nel wallet del telefono. Il cliente la attiva inquadrando un QR al bancone, senza scaricare nessuna app. Al resto pensa lei: timbri, premio, promemoria e passaparola.</p>
+      <div class="row"><button class="btn gold" data-go="client">Prova la tessera</button><button class="btn s" data-go="shop">Vedi il pannello del barbiere</button></div>
+      <div class="proof"><div><b>0</b>app da scaricare</div><div><b>10 s</b>per attivarla</div><div><b>14 gg</b>e parte il promemoria</div></div>
+    </div>
+    <div class="phone" aria-hidden="true"><div class="scr"><div class="isl"></div><div id="heroCard"></div></div></div>
+  </div>
+
+  <div class="problem">
+    <div>
+      <h2>Una sfumatura è perfetta per <span class="hl">10 giorni</span>.</h2>
+      <p class="lead" style="font-size:16px">Poi ricresce. Se il cliente se ne dimentica per sei settimane, hai perso due tagli. Ritorno gli scrive al momento giusto, prima che la sfumatura si rovini.</p>
+    </div>
+    <div class="timeline" aria-label="Senza promemoria il cliente torna dopo 6 settimane, con Ritorno dopo circa 3">
+      <div class="tl"><span>Giorno 1</span><div class="b"><i style="width:100%;background:var(--g)"></i></div></div>
+      <div class="tl"><span>Giorno 10</span><div class="b"><i style="width:70%;background:var(--gold)"></i></div></div>
+      <div class="tl"><span>Senza tessera</span><div class="b"><i style="width:22%;background:#ff6b81"></i></div></div>
+      <div class="tl"><span>Con Ritorno</span><div class="b"><i style="width:100%;background:linear-gradient(90deg,var(--v),var(--v2))"></i></div></div>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>QR al bancone</h3><p>Il cliente inquadra il cartellino con la fotocamera. La tessera finisce nel wallet del telefono. Niente app, niente registrazione lunga.</p></div>
+    <div class="step"><div class="n">2</div><h3>Un timbro a taglio</h3><p>Al bancone scansioni il codice della tessera: +1 timbro. Il decimo taglio è gratis e la tessera si ricarica da sola.</p></div>
+    <div class="step"><div class="n">3</div><h3>Promemoria automatico</h3><p>Quando manca da due settimane gli arriva una notifica sul telefono, con il tuo nome. Tu non devi fare niente.</p></div>
+    <div class="step"><div class="n">4</div><h3>Porta un amico</h3><p>Ogni cliente può invitare un amico. Al suo primo taglio arriva un timbro a tutti e due.</p></div>
+  </div>
+</section>
+
+<!-- ================= CLIENTE ================= -->
+<section class="view" id="client" role="tabpanel">
+  <div class="cv">
+    <div class="duo">
+      <div class="phone"><div class="scr"><div class="isl"></div><div id="cardMain"></div>
+        <div class="lock" id="lock" aria-live="polite">
+          <div class="d" id="lockDate">martedì 16 dicembre</div><div class="t">10:24</div>
+          <div class="notif"><div class="m"><svg viewBox="0 0 24 24" width="18" fill="none" stroke="#fff" stroke-width="2"><use href="#sc"/></svg></div>
+            <div><small><span>LAMA BARBER CLUB</span><span>ora</span></small><span id="notifTxt"></span></div></div>
+          <button class="x" id="lockClose">Apri la tessera</button>
+        </div>
+      </div></div>
+      <div class="phone friend" id="friendPhone"><div class="scr"><div class="isl"></div><div id="cardFriend"></div></div></div>
+    </div>
+
+    <div class="ctrl">
+      <h2>Prova la tessera di <span class="hv">Marco</span></h2>
+      <p>Lama Barber Club (barberia di fantasia) usa Ritorno. Fai tu il barbiere: aggiungi timbri, fai passare il tempo, fai portare un amico.</p>
+      <div class="act">
+        <button class="a" id="aStamp"><span class="ic">✂️</span><span><b>Taglio fatto: scansiona la tessera</b><small>+1 timbro, come al bancone</small></span></button>
+        <button class="a" id="aTime"><span class="ic">⏳</span><span><b>Fai passare 2 settimane</b><small>Ritorno manda il promemoria da solo</small></span></button>
+        <button class="a" id="aInvite"><span class="ic">🎁</span><span><b>Marco invita Luca</b><small>Luca attiva la sua tessera dal link</small></span></button>
+        <button class="a" id="aFriend" disabled><span class="ic">🤝</span><span><b>Primo taglio di Luca</b><small>Timbro a tutti e due</small></span></button>
+        <button class="a" id="aRedeem" disabled><span class="ic">⭐</span><span><b>Usa il taglio gratis</b><small>Si sblocca al decimo timbro</small></span></button>
+      </div>
+      <div class="row" style="margin-top:14px"><button class="btn s" id="aReset">Ricomincia</button></div>
+      <div class="feed" id="feed" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BARBIERE ================= -->
+<section class="view" id="shop" role="tabpanel">
+  <h2>Buongiorno, <span class="hv">Lama Barber Club</span></h2>
+  <p class="lead" style="font-size:16px;margin-top:8px">Tutto quello che succede con le tessere, senza fogli di carta e senza messaggi da mandare a mano.</p>
+  <div class="kpis">
+    <div class="k"><small>Tessere attive</small><b id="kCards">0</b><em>+18 questo mese</em></div>
+    <div class="k"><small>Ritorno medio</small><b>19 gg</b><em>prima: 31 gg</em></div>
+    <div class="k"><small>Promemoria inviati</small><b id="kRem">0</b><em id="kRemB">automatici</em></div>
+    <div class="k"><small>Clienti portati da amici</small><b id="kRef">0</b><em>con un timbro a testa</em></div>
+  </div>
+  <div class="shop">
+    <div class="panel">
+      <h3>Clienti <span class="tag v" id="toCall"></span></h3>
+      <table><thead><tr><th>Cliente</th><th>Timbri</th><th class="hide">Ultimo taglio</th><th>Stato</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+    <div>
+      <div class="panel">
+        <h3>Promemoria automatico</h3>
+        <label class="f" for="days">Scrivi al cliente dopo <b id="daysOut">14</b> giorni senza taglio</label>
+        <input type="range" id="days" min="7" max="35" value="14">
+        <label class="f" for="tpl">Messaggio ({nome} diventa il nome del cliente)</label>
+        <textarea id="tpl">{nome}, la tua sfumatura sta ricrescendo ✂️ Ti teniamo una poltrona questa settimana?</textarea>
+        <div class="prev" id="prev"></div>
+      </div>
+      <div class="panel" style="margin-top:16px">
+        <h3>Il cartellino da bancone</h3>
+        <div class="poster"><div class="pc"><b>LAMA BARBER CLUB</b>Inquadra e ricevi la tua tessera fedeltà<div class="qr" id="qrPoster" style="margin:8px auto 0"></div><em>NIENTE APP DA SCARICARE</em></div>
+          <p style="color:var(--mut);font-size:13px;line-height:1.55">Lo stampiamo noi. Il cliente inquadra, la tessera si apre nel wallet di iPhone o Android. Da lì timbri e notifiche arrivano da soli.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sc" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></symbol></svg>
+<canvas class="confetti" id="cf"></canvas>
+<div class="toast" id="toast" role="status"></div>
+<script src="../bar.js"></script>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var MAX=10;
+// Decorative QR-like pattern (not a scannable code).
+function qr(seed){var n=21,c='',r=seed;function rnd(){r=(r*9301+49297)%233280;return r/233280}
+  function finder(x,y){return '<rect x="'+x+'" y="'+y+'" width="7" height="7"/><rect x="'+(x+1)+'" y="'+(y+1)+'" width="5" height="5" fill="#fff"/><rect x="'+(x+2)+'" y="'+(y+2)+'" width="3" height="3"/>'}
+  for(var y=0;y<n;y++)for(var x=0;x<n;x++){var f=(x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12);if(!f&&rnd()>.52)c+='<rect x="'+x+'" y="'+y+'" width="1" height="1"/>'}
+  return '<svg viewBox="0 0 21 21" shape-rendering="crispEdges" aria-hidden="true">'+finder(0,0)+finder(14,0)+finder(0,14)+c+'</svg>'}
+var SC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#sc"/></svg>';
+function card(p,o){o=o||{};var s='';for(var i=0;i<MAX;i++){var last=i===MAX-1,on=i<p.stamps;
+    s+='<div class="stp'+(last?' free':'')+(on?' on':'')+(on&&i===p.stamps-1&&o.pop?' pop':'')+'">'+(last?'10°<br>GRATIS':SC)+'</div>'}
+  return '<div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="wh"><b>Wallet</b><i>+</i></div>'+
+  '<div class="cc a"><span>•••• 4821</span><span>VISA</span></div><div class="cc b"><span>•••• 9035</span><span>●●</span></div>'+
+  '<div class="card"><div class="top"><div class="m" style="color:#16121f">'+SC.replace('stroke-width="2"','stroke-width="2.2" width="16"')+'</div><div><b>LAMA BARBER CLUB</b><small>TAGLI · SFUMATURE</small></div><div class="cnt">TIMBRI<b>'+p.stamps+'/'+MAX+'</b></div></div>'+
+  '<div class="st">'+s+'</div><div class="meta"><div>ULTIMO TAGLIO<b>'+p.last+'</b></div><div>INVITI<b>'+p.inv+'</b></div><div>PREMI<b>'+p.prizes+'</b></div></div></div>'+
+  (o.invite?'<button class="inv" tabindex="-1">🎁 Invita un amico</button>':'')+
+  '<div class="qr">'+qr(p.seed)+'</div><div class="qrn">'+p.name+'</div>'}
+
+var state,day;
+function fmt(d){var t=new Date(2026,11,2+d);return ('0'+t.getDate()).slice(-2)+'/'+('0'+(t.getMonth()+1)).slice(-2)}
+function longDate(d){return new Date(2026,11,2+d).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})}
+function reset(){day=0;state={m:{name:'Marco R.',stamps:3,last:fmt(0),lastDay:0,inv:0,prizes:0,seed:7},l:null,rem:0,ref:0,invited:false};
+  $('#feed').innerHTML='';$('#friendPhone').classList.remove('on');$('#lock').classList.remove('on');log('Marco ha già 3 timbri. Ultimo taglio oggi.','');render()}
+function log(t,c){var d=document.createElement('div');d.innerHTML='<time>'+fmt(day)+'</time><span class="'+(c||'')+'">'+t+'</span>';$('#feed').prepend(d)}
+function render(pop,popF){if(pop)$('#cardMain').scrollIntoView({behavior:'smooth',block:'nearest'});$('#cardMain').innerHTML=card(state.m,{pop:pop,invite:true});
+  if(state.l)$('#cardFriend').innerHTML=card(state.l,{pop:popF});
+  $('#aRedeem').disabled=state.m.stamps<MAX;$('#aInvite').disabled=state.invited;$('#aFriend').disabled=!state.l||state.l.stamps>0;$('#aStamp').disabled=state.m.stamps>=MAX;
+  shop()}
+function stamp(p){p.stamps=Math.min(MAX,p.stamps+1);p.last=fmt(day);p.lastDay=day}
+$('#aStamp').onclick=function(){day+=1;stamp(state.m);log('+1 timbro a Marco ('+state.m.stamps+'/'+MAX+')','ok');render(true);
+  if(state.m.stamps===MAX){burst();toast('Decimo timbro: il prossimo taglio è gratis!');log('Taglio gratis sbloccato','gd')}else toast('Timbro aggiunto ✂️')};
+$('#aTime').onclick=function(){day+=14;$('#lockDate').textContent=longDate(day);
+  $('#notifTxt').textContent=msg('Marco');$('#lock').classList.add('on');$('#lock').scrollIntoView({behavior:'smooth',block:'nearest'});state.rem++;log('Nessun taglio da 14 giorni → promemoria inviato in automatico','gd');shop()};
+$('#lockClose').onclick=function(){$('#lock').classList.remove('on');toast('Marco prenota per giovedì')};
+$('#aInvite').onclick=function(){state.invited=true;state.m.inv=1;state.l={name:'Luca B.',stamps:0,last:'—',lastDay:day,inv:0,prizes:0,seed:42};
+  $('#friendPhone').classList.add('on');log('Marco invita Luca: tessera attivata dal link','ok');toast('Luca ha la sua tessera');render()};
+$('#aFriend').onclick=function(){day+=1;stamp(state.l);stamp(state.m);state.ref++;log('Primo taglio di Luca → un timbro a Luca e uno a Marco','ok');render(true,true);burst(40);
+  toast('Timbro a tutti e due 🤝');if(state.m.stamps===MAX)log('Taglio gratis sbloccato','gd')};
+$('#aRedeem').onclick=function(){state.m.stamps=0;state.m.prizes++;state.m.last=fmt(day);log('Taglio gratis usato. La tessera ricomincia da capo','gd');toast('Buon taglio, offre la casa ⭐');render()};
+$('#aReset').onclick=reset;
+
+// shop panel
+var people=[['Andrea C.',7,3],['Giuseppe M.',2,9],['Davide L.',9,12],['Simone P.',4,16],['Francesco T.',1,22],['Matteo V.',6,27],['Alessio R.',3,41]];
+function msg(n){return $('#tpl').value.replace(/\{nome\}/g,n)}
+function shop(){var lim=+$('#days').value,rows='',call=0;
+  var list=[[state.m.name,state.m.stamps,day-state.m.lastDay]].concat(state.l?[[state.l.name,state.l.stamps,state.l.stamps?day-state.l.lastDay:0,1]]:[]).concat(people);
+  list.forEach(function(r){var mini='';for(var i=0;i<MAX;i++)mini+='<i class="'+(i<r[1]?(i===MAX-1?'f':'on'):'')+'"></i>';
+    var st=r[3]&&!r[1]?'<span class="tag v">Nuovo, da un amico</span>':r[1]>=MAX?'<span class="tag w">Taglio gratis</span>':r[2]>=lim?'<span class="tag w">Promemoria inviato</span>':'<span class="tag ok">Tutto ok</span>';
+    if(r[2]>=lim)call++;
+    rows+='<tr><td>'+r[0]+'</td><td><div class="mini" aria-label="'+r[1]+' timbri su 10">'+mini+'</div></td><td class="hide">'+(r[3]&&!r[1]?'—':r[2]===0?'oggi':r[2]+' giorni fa')+'</td><td>'+st+'</td></tr>'});
+  $('#rows').innerHTML=rows;$('#toCall').textContent=call+' da richiamare: già fatto';
+  $('#kCards').textContent=212+(state.l?1:0);$('#kRem').textContent=46+state.rem;$('#kRef').textContent=11+state.ref;
+  $('#daysOut').textContent=lim;$('#prev').innerHTML='<b style="font-size:10px;letter-spacing:.06em;color:#6c667e">LAMA BARBER CLUB · ora</b><br>'+msg('Marco').replace(/</g,'&lt;')}
+$('#days').oninput=shop;$('#tpl').oninput=shop;
+$('#qrPoster').innerHTML=qr(3);
+
+// tabs
+function go(v){document.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.v===v)});
+  document.querySelectorAll('.view').forEach(function(s){s.classList.toggle('on',s.id===v)});window.scrollTo({top:0});history.replaceState(null,'','#'+v)}
+document.querySelectorAll('[data-v],[data-go]').forEach(function(b){b.onclick=function(){go(b.dataset.v||b.dataset.go)}});
+if(/^#(client|shop)$/.test(location.hash))go(location.hash.slice(1));
+
+// hero card: fills itself up slowly
+var hp={name:'Marco R.',stamps:0,last:'02/12',inv:0,prizes:0,seed:7};
+function heroTick(){hp.stamps=hp.stamps>=MAX?0:hp.stamps+1;$('#heroCard').innerHTML=card(hp,{pop:true,invite:true})}
+heroTick();if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(heroTick,1300);else{hp.stamps=6;heroTick()}
+
+var tt;function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('on')},2200)}
+function burst(n){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;var c=$('#cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  var ps=[],cols=['#f2b84b','#ffd98a','#8b5cff','#b69bff','#fff'];for(var i=0;i<(n||120);i++)ps.push({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,s:Math.random()*6+3,c:cols[i%5],r:Math.random()*6});
+  var f=0;(function loop(){x.clearRect(0,0,c.width,c.height);ps.forEach(function(p){p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});
+    if(++f<110)requestAnimationFrame(loop);else x.clearRect(0,0,c.width,c.height)})()}
+reset();
+})();
+</script>
+</body>
+</html>
