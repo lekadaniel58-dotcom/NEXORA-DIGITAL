@@ -332,7 +332,10 @@ details[open] .faq-icon { transform: rotate(45deg); }
 .run-card h2 { font-size: 2rem; line-height: 1.05; }
 .run-h1 { font-size: clamp(1.9rem, 5.1vw, 5.4rem); }
 @media (max-width: 799px) {
-  .run-stage { background: #060200; }
+  /* The picture sits above the chapters, so white text slides behind it instead of over it. */
+  .run { background: #060200; }
+  .run-stage { z-index: 1; background: none; pointer-events: none; }
+  .run-h1 { position: relative; z-index: 2; }
   .run-stage img, .run-stage canvas { height: 62%; object-position: 50% 0; }
   .run-ch { align-items: flex-end; padding-bottom: 15svh; }
   .run-ch:first-child { padding-bottom: 0; }
