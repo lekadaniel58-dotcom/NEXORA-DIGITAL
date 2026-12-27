@@ -1,35 +1,71 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { asset } from "@/config/brand";
 import camera from "./run-camera.json";
+import { createRenderer, ENVELOPES, FORWARD, type Renderer } from "./run-shader";
 
 /**
  * Pre-rendered in Blender (scripts/marble-run), in public/run: d = wide screens, m = phones.
  * - NNN.webp: the scene without the marble ("plates")
- * - ball-K.bin: small cut-outs of the marble and its shadow, many more per second of scroll
+ * - map-K.bin: distance and sunlight around the marble's path, one map per plate
+ * - ball-K.bin: the marble and the envelopes alone, many more per second of scroll
  */
-const SETS = { d: { plates: 191, balls: 381 }, m: { plates: 95, balls: 377 } } as const;
-const PACK = 96; // cut-outs per ball-K.bin
+const SETS = { d: { plates: 191, balls: 381, size: [1440, 810] }, m: { plates: 95, balls: 377, size: [720, 960] } } as const;
+const PACK = 96; // pictures per .bin
 const PHONE = "(max-width: 799px)";
 type SetName = keyof typeof SETS;
-type Cut = { blob: Blob; x: number; y: number };
+type Vec = number[];
+type Cut = { blob: Blob; box: Vec }; // x, y, width, height in the whole picture
 const url = (set: SetName, file: string) => asset(`/run/${set}/${file}`);
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 
-/** Camera at progress t: where it looks on the wall (x, z) and from how far. */
-function pose(set: SetName, t: number) {
-  const { at } = camera[set];
-  const f = t * (at.length / 3 - 1);
-  const i = Math.min(Math.floor(f), at.length / 3 - 2);
-  const mix = (k: number) => at[i * 3 + k] + (at[i * 3 + 3 + k] - at[i * 3 + k]) * (f - i);
-  return { x: mix(0), z: mix(1), dist: mix(2) };
+/** The three numbers at progress t of a list of triplets. */
+function along(list: number[], t: number): Vec {
+  const f = t * (list.length / 3 - 1);
+  const i = Math.min(Math.floor(f), list.length / 3 - 2);
+  return [0, 1, 2].map((k) => list[i * 3 + k] + (list[i * 3 + 3 + k] - list[i * 3 + k]) * (f - i));
 }
 
-/** Decoded pictures around the current position only: all of them would not fit in a phone's memory. */
+/** Camera at progress t: the spot it looks at, from how far, and where it stands. */
+function pose(set: SetName, t: number) {
+  const [x, z, dist] = along(camera[set].at, t);
+  const look = [x, 0, z];
+  return { look, dist, eye: look.map((v, i) => v - FORWARD[i] * dist) };
+}
+
+const dot = (a: Vec, b: Vec) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const unit = (a: Vec) => a.map((v) => v / Math.hypot(...a));
+const AHEAD = unit(FORWARD);
+const RIGHT = unit([AHEAD[1], -AHEAD[0], 0]);
+const UP = [RIGHT[1] * AHEAD[2], -RIGHT[0] * AHEAD[2], RIGHT[0] * AHEAD[1] - RIGHT[1] * AHEAD[0]];
+const focal = (set: SetName) => (Math.max(...SETS[set].size) * 50) / 36;
+
+/** Where a point of the room is in the picture taken from `eye`, in pixels, and how deep. */
+function project(set: SetName, eye: Vec, p: Vec) {
+  const v = p.map((c, i) => c - eye[i]);
+  const depth = dot(v, AHEAD);
+  const [W, H] = SETS[set].size;
+  return { x: W / 2 + (focal(set) * dot(v, RIGHT)) / depth, y: H / 2 - (focal(set) * dot(v, UP)) / depth, depth };
+}
+
+/** Envelopes behind the marble on the belt, as placed by scene.py: centre and 1 = there, 0 = not. */
+function envelopes(t: number, marbleX: number) {
+  const T = t * 5;
+  return Array.from({ length: ENVELOPES }, (_, i) => {
+    const x = marbleX - 0.85 * (i + 1);
+    const on = T > 1.62 && T < 2.75 && x > 13.7 && x < 20.3;
+    return [T > 2.3 ? Math.min(x, 19.8 - 0.85 * i) : x, 0.05, -8.87, on ? 1 : 0];
+  });
+}
+
+/** Pictures on the graphics card around the current position only: all of them would not fit in a phone's memory. */
 class Decoded {
-  private map = new Map<number, ImageBitmap | null>(); // null = being decoded
+  private map = new Map<number, WebGLTexture | null>(); // null = being decoded
+  private closed = false;
   constructor(
+    private gl: WebGL2RenderingContext,
+    private renderer: Renderer,
     private source: (i: number) => Blob | undefined,
     private ready: () => void,
   ) {}
@@ -43,36 +79,42 @@ class Decoded {
       }
     for (const [i, b] of this.map)
       if (b && Math.abs(i - f) > reach) {
-        b.close();
+        this.gl.deleteTexture(b);
         this.map.delete(i);
       }
     for (const i of want) {
       const blob = this.map.has(i) ? undefined : this.source(i);
       if (!blob) continue;
       this.map.set(i, null);
-      createImageBitmap(blob).then(
+      // Maps hold numbers, not colours: the browser must not touch them.
+      createImageBitmap(blob, { premultiplyAlpha: "premultiply", colorSpaceConversion: "none" }).then(
         (b) => {
-          this.map.set(i, b);
+          if (!this.closed) this.map.set(i, this.renderer.texture(b));
+          b.close();
           this.ready();
         },
         () => {}, // stays null: the nearest picture is used instead
       );
     }
   }
-  /** The decoded pictures just before and after position f. */
+  get(i: number) {
+    return this.map.get(i) ?? null;
+  }
+  /** The pictures just before and after position f. */
   around(f: number) {
     let a = -1;
     let b = Infinity;
-    for (const [i, bmp] of this.map) if (bmp) {
+    for (const [i, texture] of this.map) if (texture) {
       if (i <= f && i > a) a = i;
       if (i > f && i < b) b = i;
     }
     // Too far apart to blend: just the nearest.
     const pick = b - a <= 4 ? [a, b] : [f - a < b - f && a >= 0 ? a : b];
-    return pick.filter((i) => this.map.get(i)).map((i) => ({ i, bmp: this.map.get(i) as ImageBitmap }));
+    return pick.filter((i) => this.map.get(i));
   }
   clear() {
-    for (const b of this.map.values()) b?.close();
+    this.closed = true;
+    for (const b of this.map.values()) this.gl.deleteTexture(b);
     this.map.clear();
   }
 }
@@ -83,19 +125,22 @@ class Decoded {
  * `.run-chapters` is one station, and the scroll position between two of them sets the progress.
  *
  * The Blender camera only slides and zooms, so each picture is moved to where the camera is right
- * now and cross-faded with the next: motion is continuous, not one step per picture. Plates load
- * coarse to fine. With reduced motion the picture jumps from station to station; without
- * JavaScript the first picture stays.
+ * now and cross-faded with the next: motion is continuous, not one step per picture. The marble's
+ * shadow is worked out per pixel (run-shader.ts). Plates load coarse to fine. With reduced motion
+ * the picture jumps from station to station; without JavaScript or WebGL 2 the first picture stays.
  */
 export function MarbleRun({ alt, children }: { alt: string; children: React.ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
 
+  const [restarts, restart] = useState(0); // the browser may take the graphics card away and give it back
+
   useEffect(() => {
     const el = root.current;
     const cv = canvas.current;
-    const g = cv?.getContext("2d");
-    if (!el || !cv || !g) return;
+    const gl = cv?.getContext("webgl2", { antialias: false, depth: false });
+    const renderer = gl && createRenderer(gl);
+    if (!el || !cv || !gl || !renderer) return;
     const chapters = [...el.querySelectorAll<HTMLElement>(".run-ch")];
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const phone = matchMedia(PHONE);
@@ -107,7 +152,9 @@ export function MarbleRun({ alt, children }: { alt: string; children: React.Reac
     let drawn = false;
     let abort = new AbortController();
     let cuts: Cut[] = [];
+    let mapCuts: Cut[] = [];
     let plates: Decoded | undefined;
+    let maps: Decoded | undefined;
     let balls: Decoded | undefined;
 
     const goal = () => {
@@ -118,66 +165,72 @@ export function MarbleRun({ alt, children }: { alt: string; children: React.Reac
     };
 
     const draw = (t: number) => {
-      if (!set || !plates || !balls) return;
-      const n = SETS[set];
+      if (!set || !plates || !maps || !balls) return;
+      const which = set;
+      const n = SETS[which];
       const pf = t * (n.plates - 1);
       const bf = t * (n.balls - 1);
       plates.keep(pf, 2, 8);
+      maps.keep(pf, 2, 8);
       balls.keep(bf, 8, 16);
       const pp = plates.around(pf);
       const bb = balls.around(bf);
-      if (!pp.length || (!drawn && !bb.length)) return; // keep the previous picture
+      if (!pp.length || (!drawn && !(bb.length && maps.get(pp[0])))) return; // keep the previous picture
       drawn = true;
 
-      const [W, H] = set === "d" ? [1440, 810] : [720, 960];
-      const m = camera[set].m;
-      const c = pose(set, t);
+      const [W, H] = n.size;
+      const now = pose(which, t);
       // A little overscan, easing in from the exact first picture, hides the edges of moved plates.
       const k = Math.max(cv.width / W, cv.height / H) * (1 + 0.04 * clamp(t * 30));
       // Wide frames keep their subject right of centre: crop more from the left. Phones crop from
       // the bottom only: the headline needs the wall above the wordmark.
-      const left = (cv.width - W * k) * (set === "d" ? 0.68 : 0.5);
-      const top = set === "d" ? (cv.height - H * k) / 2 : 0;
-      /** Scale and shift that bring a picture taken at progress `at` to the camera of right now. */
-      const place = (at: number) => {
-        const p = pose(set as SetName, at);
-        const s = p.dist / c.dist;
-        const dx = (m[0] * (p.x - c.x) + m[3] * (p.z - c.z)) / c.dist;
-        const dy = (m[1] * (p.z - c.z) + m[2] * (p.x - c.x)) / c.dist;
-        return { s: k * s, x: left + k * W * (0.5 - 0.5 * s + dx), y: top + k * H * (0.5 - 0.5 * s + dy) };
-      };
-      const put = (bmp: ImageBitmap, to: { s: number; x: number; y: number }, x: number, y: number, alpha: number) => {
-        g.globalAlpha = alpha;
-        g.setTransform(to.s, 0, 0, to.s, to.x, to.y);
-        g.drawImage(bmp, x, y);
-      };
-      const mix = (f: number, p: { i: number }[]) => (p.length < 2 ? 1 : (f - p[0].i) / (p[1].i - p[0].i));
-      const pm = clamp((mix(pf, pp) - 0.2) / 0.6);
-      g.setTransform(1, 0, 0, 1, 0, 0);
-      g.clearRect(0, 0, cv.width, cv.height);
-      pp.forEach(({ i, bmp }, j) => {
-        const to = place(i / (n.plates - 1));
-        if (j) {
-          // Where the first plate has already moved out of the picture, the second one fills in.
-          g.globalCompositeOperation = "destination-over";
-          put(bmp, to, 0, 0, 1);
-          g.globalCompositeOperation = "source-over";
-        }
-        put(bmp, to, 0, 0, j ? pm : 1);
+      const left = (cv.width - W * k) * (which === "d" ? 0.68 : 0.5);
+      const top = which === "d" ? (cv.height - H * k) / 2 : 0;
+      const mix = (f: number, p: number[]) => (p.length < 2 ? 0 : (f - p[0]) / (p[1] - p[0]));
+      const two = <T,>(p: T[]) => [p[0], p[p.length - 1]];
+
+      const marble = along(camera[which].ball, t);
+      const shots = two(pp).map((i) => {
+        const p = pose(which, i / (n.plates - 1));
+        const s = p.dist / now.dist;
+        const mid = project(which, now.eye, p.look); // the middle of that picture, seen from here
+        return { eye: p.eye, place: [left + k * (mid.x - (W / 2) * s), top + k * (mid.y - (H / 2) * s), k * s] };
       });
-      const bm = mix(bf, bb);
-      // Both cut-outs are also shifted so that their marbles meet at the point in between: one marble, not two.
-      const spots = bb.map(({ i }) => {
-        const to = place(i / (n.balls - 1));
-        const [x, y] = camera[set as SetName].ball.slice(i * 2, i * 2 + 2);
-        return { to, x: to.x + x * to.s, y: to.y + y * to.s };
+      const at = project(which, now.eye, marble);
+      const cutBoxes = two(bb).map((i) => {
+        if (i === undefined) return [0, 0, 0, 0];
+        const own = along(camera[which].ball, i / (n.balls - 1));
+        const was = project(which, pose(which, i / (n.balls - 1)).eye, own);
+        const s = (k * was.depth) / at.depth;
+        const [x, y, w, h] = cuts[i].box;
+        // Both cut-outs meet on the marble of right now: one marble, not two.
+        return [left + k * at.x + (x - was.x) * s, top + k * at.y + (y - was.y) * s, w * s, h * s];
       });
-      const [a, b = a] = spots;
-      bb.forEach(({ i, bmp }, j) => {
-        const { to, x, y } = spots[j];
-        const at = { s: to.s, x: to.x + a.x + (b.x - a.x) * bm - x, y: to.y + a.y + (b.y - a.y) * bm - y };
-        put(bmp, bb.length > 1 ? at : to, cuts[i].x, cuts[i].y, j ? bm : 1);
-      });
+      const mixCuts = mix(bf, bb);
+      const letters = envelopes(t, marble[0]);
+      if (bb.length) {
+        // An envelope's shadow comes and goes together with its picture.
+        const [a, b] = two(bb).map((i) => envelopes(i / (n.balls - 1), along(camera[which].ball, i / (n.balls - 1))[0]));
+        letters.forEach((e, i) => (e[3] = a[i][3] + (b[i][3] - a[i][3]) * mixCuts));
+      }
+      const [i0, i1] = two(pp);
+      const mapAt = (i: number) => (maps?.get(i) ? mapCuts[i].box : [0, 0, 0, 0]);
+      renderer.draw(
+        [plates.get(i0), plates.get(i1), maps.get(i0), maps.get(i1), ...two(bb).map((i) => balls?.get(i) ?? null)],
+        {
+          place: shots.flatMap((p) => p.place),
+          eye: shots.flatMap((p) => p.eye),
+          mapBox: [...mapAt(i0), ...mapAt(i1)],
+          cutBox: cutBoxes.flat(),
+          envelopes: letters.flat(),
+          size: [W, H],
+          marble,
+          focal: focal(which),
+          height: cv.height,
+          mixPlates: clamp((mix(pf, pp) - 0.2) / 0.6),
+          mixCuts,
+        },
+      );
     };
 
     const frame = (time: number) => {
@@ -199,31 +252,37 @@ export function MarbleRun({ alt, children }: { alt: string; children: React.Reac
       const { signal } = abort;
       const files: Blob[] = [];
       const cutouts: Cut[] = (cuts = []);
-      plates?.clear();
-      balls?.clear();
-      plates = new Decoded((i) => files[i], kick);
-      balls = new Decoded((i) => cutouts[i]?.blob, kick);
+      const mapFiles: Cut[] = (mapCuts = []);
+      for (const d of [plates, maps, balls]) d?.clear();
+      drawn = false;
+      plates = new Decoded(gl, renderer, (i) => files[i], kick);
+      maps = new Decoded(gl, renderer, (i) => mapFiles[i]?.blob, kick);
+      balls = new Decoded(gl, renderer, (i) => cutouts[i]?.blob, kick);
       const n = SETS[which];
 
       const plate = async (i: number) => {
         files[i] = await (await fetchOk(url(which, `${String(i).padStart(3, "0")}.webp`), signal)).blob();
       };
-      const pack = async (p: number) => {
-        // Uint32 header size, JSON [[x, y, bytes], …], then the WebP files one after the other.
-        const buf = await (await fetchOk(url(which, `ball-${p}.bin`), signal)).arrayBuffer();
+      const pack = async (kind: "ball" | "map", p: number) => {
+        // Uint32 header size, JSON [[x, y, width, height, bytes], …], then the WebP files one after the other.
+        const buf = await (await fetchOk(url(which, `${kind}-${p}.bin`), signal)).arrayBuffer();
         const head = new DataView(buf).getUint32(0, true);
         let from = 4 + head;
-        (JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, head))) as number[][]).forEach(([x, y, size], i) => {
-          if (size) cutouts[p * PACK + i] = { blob: new Blob([new Uint8Array(buf, from, size)], { type: "image/webp" }), x, y };
+        (JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, head))) as number[][]).forEach(([x, y, w, h, size], i) => {
+          const blob = new Blob([new Uint8Array(buf, from, size)], { type: "image/webp" });
+          if (size) (kind === "ball" ? cutouts : mapFiles)[p * PACK + i] = { blob, box: [x, y, w, h] };
           from += size;
         });
       };
       const every = (step: number) => Array.from({ length: Math.ceil(n.plates / step) }, (_, i) => i * step);
-      const packs = Array.from({ length: Math.ceil(n.balls / PACK) }, (_, p) => () => pack(p));
+      const packs = (["ball", "map"] as const)
+        .flatMap((kind) => Array.from({ length: Math.ceil(n[`${kind === "ball" ? "ball" : "plate"}s`] / PACK) }, (_, p) => ({ kind, p })))
+        .sort((a, b) => a.p - b.p)
+        .map(({ kind, p }) => () => pack(kind, p));
       const seen = new Set<number>();
       const pass = (step: number) =>
         every(step).filter((i) => !seen.has(i) && seen.add(i)).map((i) => () => plate(i));
-      const queue = [() => plate(0), packs[0], ...pass(16).slice(1), ...packs.slice(1), ...pass(4), ...pass(2), ...pass(1)];
+      const queue = [() => plate(0), ...packs.slice(0, 2), ...pass(16).slice(1), ...packs.slice(2), ...pass(4), ...pass(2), ...pass(1)];
       const work = async () => {
         for (let job = queue.shift(); job && !signal.aborted; job = queue.shift()) {
           await job().then(kick, () => {}); // a file that fails is skipped: its neighbours cover for it
@@ -257,15 +316,20 @@ export function MarbleRun({ alt, children }: { alt: string; children: React.Reac
     ro.observe(el);
     ro.observe(cv);
     addEventListener("scroll", kick, { passive: true });
+    const lost = (e: Event) => e.preventDefault(); // asks for it back
+    const back = () => restart((n) => n + 1);
+    cv.addEventListener("webglcontextlost", lost);
+    cv.addEventListener("webglcontextrestored", back);
     return () => {
       abort.abort();
       ro.disconnect();
       cancelAnimationFrame(raf);
       removeEventListener("scroll", kick);
-      plates?.clear();
-      balls?.clear();
+      cv.removeEventListener("webglcontextlost", lost);
+      cv.removeEventListener("webglcontextrestored", back);
+      for (const d of [plates, maps, balls]) d?.clear();
     };
-  }, []);
+  }, [restarts]);
 
   return (
     <div ref={root} className="run">
