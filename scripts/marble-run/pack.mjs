@@ -14,12 +14,12 @@ const webp = { quality: 82, effort: 6 };
 
 /** Distance in red, sunlight in green. Lossless: a blurred distance would invent surfaces at every edge. */
 async function map(file) {
-  const grey = async (k) => sharp(`${src}/${file(k)}.png`).extractChannel(0).raw().toBuffer({ resolveWithObject: true });
-  const [{ data: y, info }, { data: g }] = await Promise.all([grey("y"), grey("g")]);
+  const grey = async (k, soften) => sharp(`${src}/${file(k)}.png`).blur(soften).extractChannel(0).raw().toBuffer({ resolveWithObject: true });
+  const [{ data: y, info }, { data: g }] = await Promise.all([grey("y", false), grey("g", 1.1)]);
   const rgb = Buffer.alloc(y.length * 3);
   for (let i = 0; i < y.length; i++) {
     rgb[i * 3] = y[i];
-    rgb[i * 3 + 1] = Math.min(255, Math.round(g[i] / 12) * 12); // the eye does not need more steps
+    rgb[i * 3 + 1] = Math.min(255, Math.round(g[i] / 12) * 12); // softened like the edges in the plates
   }
   return sharp(rgb, { raw: { width: info.width, height: info.height, channels: 3 } }).webp({ lossless: true, effort: 6 }).toBuffer();
 }

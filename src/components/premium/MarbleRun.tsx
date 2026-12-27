@@ -150,6 +150,8 @@ export function MarbleRun({ alt, children }: { alt: string; children: React.Reac
     let last = 0;
     let raf = 0;
     let drawn = false;
+    let slow = 0; // frames in a row over 25 ms, more or less
+    let detail = 1; // canvas resolution, lowered where there is no graphics card to speak of
     let abort = new AbortController();
     let cuts: Cut[] = [];
     let mapCuts: Cut[] = [];
@@ -197,22 +199,28 @@ export function MarbleRun({ alt, children }: { alt: string; children: React.Reac
         return { eye: p.eye, place: [left + k * (mid.x - (W / 2) * s), top + k * (mid.y - (H / 2) * s), k * s] };
       });
       const at = project(which, now.eye, marble);
-      const cutBoxes = two(bb).map((i) => {
-        if (i === undefined) return [0, 0, 0, 0];
+      const letters = envelopes(t, marble[0]);
+      const letter = project(which, now.eye, letters[0].slice(0, 3));
+      const cutouts = two(bb).map((i) => {
+        if (i === undefined) return { box: [0, 0, 0, 0], shift: [0, 0], there: [] };
         const own = along(camera[which].ball, i / (n.balls - 1));
-        const was = project(which, pose(which, i / (n.balls - 1)).eye, own);
+        const { eye } = pose(which, i / (n.balls - 1));
+        const was = project(which, eye, own);
+        const there = envelopes(i / (n.balls - 1), own[0]);
+        const wasLetter = project(which, eye, there[0].slice(0, 3));
         const s = (k * was.depth) / at.depth;
         const [x, y, w, h] = cuts[i].box;
         // Both cut-outs meet on the marble of right now: one marble, not two.
-        return [left + k * at.x + (x - was.x) * s, top + k * at.y + (y - was.y) * s, w * s, h * s];
+        return {
+          box: [left + k * at.x + (x - was.x) * s, top + k * at.y + (y - was.y) * s, w * s, h * s],
+          shift: [k * (letter.x - at.x) - (wasLetter.x - was.x) * s, k * (letter.y - at.y) - (wasLetter.y - was.y) * s],
+          there: there.map((e) => e[3]),
+        };
       });
       const mixCuts = mix(bf, bb);
-      const letters = envelopes(t, marble[0]);
-      if (bb.length) {
-        // An envelope's shadow comes and goes together with its picture.
-        const [a, b] = two(bb).map((i) => envelopes(i / (n.balls - 1), along(camera[which].ball, i / (n.balls - 1))[0]));
-        letters.forEach((e, i) => (e[3] = a[i][3] + (b[i][3] - a[i][3]) * mixCuts));
-      }
+      // An envelope's shadow comes and goes together with its picture.
+      const [a, b] = cutouts.map((c) => c.there);
+      letters.forEach((e, i) => (e[3] = bb.length ? a[i] + (b[i] - a[i]) * mixCuts : 0));
       const [i0, i1] = two(pp);
       const mapAt = (i: number) => (maps?.get(i) ? mapCuts[i].box : [0, 0, 0, 0]);
       renderer.draw(
@@ -221,7 +229,9 @@ export function MarbleRun({ alt, children }: { alt: string; children: React.Reac
           place: shots.flatMap((p) => p.place),
           eye: shots.flatMap((p) => p.eye),
           mapBox: [...mapAt(i0), ...mapAt(i1)],
-          cutBox: cutBoxes.flat(),
+          cutBox: cutouts.flatMap((c) => c.box),
+          letterShift: cutouts.flatMap((c) => c.shift),
+          split: left + (k * (at.x + letter.x)) / 2,
           envelopes: letters.flat(),
           size: [W, H],
           marble,
@@ -237,10 +247,16 @@ export function MarbleRun({ alt, children }: { alt: string; children: React.Reac
       raf = 0;
       const to = goal();
       const dt = last ? Math.min(time - last, 50) : 16;
+      slow = Math.max(0, slow + (dt > 25 ? 1 : -1));
+      if (slow > 12 && detail > 0.5) {
+        slow = 0;
+        detail -= 0.25;
+        layout();
+      }
       now = now < 0 || calm || Math.abs(to - now) < 0.00005 ? to : now + (to - now) * (1 - Math.exp(-dt / 110));
       last = now === to ? 0 : time;
       draw(now);
-      if (now !== to) raf = requestAnimationFrame(frame);
+      if (now !== to) kick();
     };
     const kick = () => {
       if (!raf) raf = requestAnimationFrame(frame);
@@ -294,7 +310,7 @@ export function MarbleRun({ alt, children }: { alt: string; children: React.Reac
     const layout = () => {
       const next = phone.matches ? "m" : "d";
       // The pictures are 1440 or 720 wide: a finer canvas would only cost time.
-      const scale = Math.min(devicePixelRatio, 2, (next === "d" ? 1800 : 1080) / Math.max(cv.clientWidth, 1));
+      const scale = Math.min(devicePixelRatio, 2, (next === "d" ? 1800 : 1080) / Math.max(cv.clientWidth, 1)) * detail;
       const w = Math.round(cv.clientWidth * scale);
       const h = Math.round(cv.clientHeight * scale);
       if (cv.width !== w || cv.height !== h) {

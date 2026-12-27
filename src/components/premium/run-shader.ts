@@ -22,6 +22,8 @@ uniform vec3 eye[2];
 uniform vec2 size;          // of the pictures
 uniform float focal, height, mixPlates, mixCuts;
 uniform vec4 cutBox[2];     // on the canvas
+uniform vec2 letterShift[2]; // the envelopes to the left of split do not always keep up with the marble
+uniform float split;
 uniform vec3 marble;
 uniform vec4 envelopes[${ENVELOPES}]; // centre, w = how visible
 out vec4 color;
@@ -68,9 +70,10 @@ vec4 spot(sampler2D m, vec4 box, vec3 cam, vec3 ray, ivec2 at) {
 vec4 scene(sampler2D pic, sampler2D m, vec3 to, vec4 box, vec3 cam, vec2 canvas, out float inside) {
   vec2 q = (canvas - to.xy) / to.z;
   inside = step(0., q.x) * step(0., q.y) * step(q.x, size.x) * step(q.y, size.y);
-  vec3 c = texture(pic, q / size).rgb;
-  vec3 ray = F + (X * (q.x - size.x * .5) - Y * (q.y - size.y * .5)) / focal;
+  vec3 c = textureLod(pic, q / size, 0.).rgb;
   vec2 f = q - box.xy - .5;
+  if (any(lessThan(f, vec2(-1.))) || any(greaterThan(f, box.zw))) return vec4(c, 1.); // most of the picture: nothing to work out
+  vec3 ray = F + (X * (q.x - size.x * .5) - Y * (q.y - size.y * .5)) / focal;
   ivec2 i = ivec2(floor(f));
   f -= vec2(i);
   // Four map pixels, blended after the maths: blending distances would invent surfaces at every edge.
@@ -82,23 +85,28 @@ vec4 scene(sampler2D pic, sampler2D m, vec3 to, vec4 box, vec3 cam, vec2 canvas,
 
 vec4 cutOut(sampler2D t, vec4 box, vec2 canvas) {
   vec2 q = (canvas - box.xy) / box.zw;
-  return q == clamp(q, 0., 1.) ? texture(t, q) : vec4(0.);
+  return q == clamp(q, 0., 1.) ? textureLod(t, q, 0.) : vec4(0.);
 }
 
 void main() {
   vec2 canvas = vec2(gl_FragCoord.x, height - gl_FragCoord.y);
   float in0, in1;
-  vec4 a = scene(plate[0], map[0], place[0], mapBox[0], eye[0], canvas, in0);
-  vec4 b = scene(plate[1], map[1], place[1], mapBox[1], eye[1], canvas, in1);
-  // Where one picture has already moved out of the frame the other one fills in.
-  vec4 s = mix(a, b, in0 * in1 > 0. ? mixPlates : in1);
-  vec4 ball = mix(cutOut(cut[0], cutBox[0], canvas), cutOut(cut[1], cutBox[1], canvas), mixCuts) * s.a;
+  vec4 s = scene(plate[0], map[0], place[0], mapBox[0], eye[0], canvas, in0);
+  if (mixPlates > 0. || in0 < 1.) {
+    vec4 b = scene(plate[1], map[1], place[1], mapBox[1], eye[1], canvas, in1);
+    // Where one picture has already moved out of the frame the other one fills in.
+    s = mix(s, b, in0 * in1 > 0. ? mixPlates : in1);
+  }
+  float letters = step(canvas.x, split);
+  vec4 ball = s.a * mix(
+    cutOut(cut[0], cutBox[0], canvas - letterShift[0] * letters),
+    cutOut(cut[1], cutBox[1], canvas - letterShift[1] * letters), mixCuts);
   color = vec4(s.rgb * (1. - ball.a) + ball.rgb, 1.);
 }`;
 
 export type Uniforms = Record<string, number | number[]>;
 const VEC3 = new Set(["place", "eye", "marble"]);
-const VEC2 = new Set(["size"]);
+const VEC2 = new Set(["size", "letterShift"]);
 
 /** Compiles the shader; `draw` takes the six textures (plates, maps, cut-outs) and the uniforms by name. */
 export function createRenderer(gl: WebGL2RenderingContext) {
