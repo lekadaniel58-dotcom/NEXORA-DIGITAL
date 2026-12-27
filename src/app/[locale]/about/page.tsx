@@ -50,10 +50,8 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
       <section className="py-16 sm:py-24" aria-labelledby="founder-title">
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[0.95fr_1.05fr] lg:px-8">
           <Reveal className="relative mx-auto w-full max-w-[460px]">
-            <div aria-hidden="true" className="absolute -right-3 -top-3 h-24 w-24 rounded-tr-[2.2rem] border-r-2 border-t-2 border-violet/70" />
-            <div aria-hidden="true" className="absolute -bottom-3 -left-3 h-24 w-24 rounded-bl-[2.2rem] border-b-2 border-l-2 border-electric/70" />
-            <div className="relative overflow-hidden rounded-[2.2rem] p-1.5 [background:linear-gradient(140deg,rgba(56,107,255,0.23),rgba(255,255,255,0.08)_45%,rgba(135,87,255,0.23))]">
-              <div className="flex aspect-square w-full flex-col items-center justify-center rounded-[1.8rem] bg-[radial-gradient(ellipse_at_30%_20%,rgba(56,107,255,0.22),transparent_60%),radial-gradient(ellipse_at_75%_85%,rgba(135,87,255,0.22),transparent_60%),#0B0E17] sm:aspect-[4/5]">
+            <div className="panel-dark relative overflow-hidden rounded-[2.2rem] p-1.5">
+              <div className="flex aspect-square w-full flex-col items-center justify-center rounded-[1.8rem] bg-ink sm:aspect-[4/5]">
                 <BrandLogo className="items-center scale-125 sm:scale-150" alt={site.name} />
               </div>
             </div>
@@ -91,7 +89,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
 
       {/* Philosophy */}
       <section className="relative overflow-hidden border-y border-white/[0.07] py-24 sm:py-32" aria-labelledby="philosophy-title">
-        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(56,107,255,0.06),transparent_65%)]" />
+        <div aria-hidden="true" className="absolute inset-0 " />
         <Reveal className="relative mx-auto max-w-5xl px-4 text-center sm:px-6">
           <p id="philosophy-title" className="eyebrow justify-center">{p.philosophyEyebrow}</p>
           <blockquote className="mt-8 font-display text-2xl font-medium leading-snug tracking-tight sm:text-4xl">

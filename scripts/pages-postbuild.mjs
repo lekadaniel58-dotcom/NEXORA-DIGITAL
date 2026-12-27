@@ -11,21 +11,15 @@ const PAYOFF = (brandSrc.match(/^\s*payoff:\s*"([^"]+)"/m) || [])[1] || "";
 if (!NAME) throw new Error("Could not read brand.name from src/config/brand.ts");
 
 const logo = `${base}/brand/danton-logo-sm.png`;
-const css = `*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:32px 16px;background:radial-gradient(ellipse at 30% 20%,rgba(56,107,255,.18),transparent 55%),radial-gradient(ellipse at 75% 80%,rgba(135,87,255,.18),transparent 55%),#07090F;color:#fff;font-family:Inter,system-ui,-apple-system,sans-serif;text-align:center}
+const css = `*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:32px 16px;background:#B1DEF1;color:#060200;font-family:Inter,system-ui,-apple-system,sans-serif;text-align:center}
 main{max-width:560px}img{width:min(320px,80vw);height:auto}
-h1{font-size:clamp(3.5rem,14vw,6rem);margin:8px 0 0;line-height:1;background:linear-gradient(90deg,#386BFF,#8757FF);-webkit-background-clip:text;background-clip:text;color:transparent}
-p{color:#A5A9B5;line-height:1.6;margin:12px 0}.lang{display:grid;gap:18px;margin-top:28px;grid-template-columns:1fr 1fr}
-.lang div{border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:18px;background:rgba(255,255,255,.03)}.lang b{display:block;margin-bottom:8px}
-a{color:#c4d0ff;text-decoration:none;display:block;padding:4px 0}a:hover{color:#fff}
-.btn{display:inline-block;margin-top:10px;padding:10px 18px;border-radius:999px;color:#fff;background:linear-gradient(110deg,#386bff,#6a5cff 55%,#8757ff);font-weight:600}
-small{display:block;margin-top:28px;color:#6f7484;letter-spacing:.12em;text-transform:uppercase;font-size:11px}
-@media(max-width:480px){.lang{grid-template-columns:1fr}}
-body{position:relative;overflow-x:hidden;isolation:isolate}
-body::before,body::after{content:"";position:fixed;z-index:-1;width:70vmax;height:70vmax;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none}
-body::before{left:-20vmax;top:-25vmax;background:radial-gradient(closest-side,rgba(56,107,255,.55),transparent);animation:aur1 18s ease-in-out infinite alternate}
-body::after{right:-25vmax;bottom:-30vmax;background:radial-gradient(closest-side,rgba(135,87,255,.5),transparent);animation:aur2 22s ease-in-out infinite alternate}
-@keyframes aur1{to{transform:translate(18vmax,12vmax) scale(1.15)}}@keyframes aur2{to{transform:translate(-16vmax,-10vmax) scale(1.2)}}
-@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}`;
+h1{font-size:clamp(3.5rem,14vw,6rem);margin:8px 0 0;line-height:1;color:#DF0A21}
+p{color:#2B4250;line-height:1.6;margin:12px 0}.lang{display:grid;gap:18px;margin-top:28px;grid-template-columns:1fr 1fr}
+.lang div{border-radius:20px;padding:18px;background:#E0F2FA}.lang b{display:block;margin-bottom:8px}
+a{color:#060200;text-decoration:none;display:block;padding:4px 0}a:hover{text-decoration:underline}
+.btn{display:inline-block;margin-top:10px;padding:10px 18px;border-radius:999px;color:#fff;background:#DF0A21;font-weight:600}
+small{display:block;margin-top:28px;color:#2B4250;letter-spacing:.12em;text-transform:uppercase;font-size:11px}
+@media(max-width:480px){.lang{grid-template-columns:1fr}}`;
 
 const page = (title, body, script = "") => `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">

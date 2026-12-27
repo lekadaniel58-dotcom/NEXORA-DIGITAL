@@ -10,8 +10,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: brand.payoff,
     start_url: `${basePath}/`,
     display: "standalone",
-    background_color: "#07090F",
-    theme_color: "#07090F",
+    background_color: "#B1DEF1",
+    theme_color: "#B1DEF1",
     icons: [
       { src: asset(brand.logo.icon192), sizes: "192x192", type: "image/png" },
       { src: asset(brand.logo.icon512), sizes: "512x512", type: "image/png", purpose: "any" },

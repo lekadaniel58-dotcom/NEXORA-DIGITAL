@@ -11,15 +11,13 @@ export interface HomeProposalDict {
   process: { title: string; toolsLead: string; calculator: string; or: string; audit: string };
   about: { quote: string; title: string; text: string };
   final: { title: string; text: string };
-  /** Premium layer: preloader word, scroll cue, selected-work rail. */
+  /** Premium layer: marble run, selected-work rail. */
   premium: {
-    preloader: string;
-    scroll: string;
+    run: { alt: string };
     work: { titleA: string; titleB: string; text: string; cursor: string; visit: string; demo: string; details: string };
     /** Pinned full-screen statement after the hero; its words light up while you scroll. */
     manifesto: string;
     /** First of the two paths under the hero; the architects path reuses the archviz home copy. */
-    web: { eyebrow: string; title: string; text: string; link: string };
   };
 }
 
@@ -54,8 +52,7 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
     },
     final: { title: "Tell us what you need to fix.", text: "Describe the project in a few lines. We read it ourselves and send you a written proposal with scope, timeline and investment." },
     premium: {
-      preloader: "danton.",
-      scroll: "Scroll",
+      run: { alt: "The word danton in black letters on a white shelf; its full stop is a red marble" },
       work: {
         titleA: "Selected work.",
         titleB: "Every one a different kind of site.",
@@ -66,7 +63,6 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
         details: "See the project",
       },
       manifesto: "One studio, two crafts: websites, automation and AI for businesses, renders, surveys and cost plans for architects.",
-      web: { eyebrow: "For businesses", title: "Websites, automation and AI", text: "Fast sites that convert, workflows that run on their own and AI assistants that answer your clients.", link: "Discover web services" },
     },
   },
   it: {
@@ -99,8 +95,7 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
     },
     final: { title: "Dicci cosa vuoi migliorare.", text: "Descrivi il progetto in poche righe. Lo leggiamo noi e ti mandiamo una proposta scritta con perimetro, tempi e investimento." },
     premium: {
-      preloader: "danton.",
-      scroll: "Scorri",
+      run: { alt: "La parola danton in lettere nere su una mensola bianca; il punto finale è una biglia rossa" },
       work: {
         titleA: "Lavori selezionati.",
         titleB: "Ognuno è un tipo di sito diverso.",
@@ -111,7 +106,6 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
         details: "Guarda il progetto",
       },
       manifesto: "Uno studio, due mestieri: siti, automazioni e AI per le aziende, render, rilievi e computi per gli architetti.",
-      web: { eyebrow: "Per le aziende", title: "Siti web, automazioni e AI", text: "Siti veloci che convertono, flussi di lavoro che vanno da soli e assistenti AI che rispondono ai tuoi clienti.", link: "Scopri i servizi web" },
     },
   },
 };

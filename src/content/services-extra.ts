@@ -3,8 +3,6 @@ import type { ServiceSlug } from "@/lib/routes";
 
 /** Extra service-page content: problems solved, features, illustrated gallery and the CTA to use. */
 export interface ServiceExtra {
-  heroImage: string;
-  heroAlt: string;
   problemsTitle: string;
   problems: { title: string; text: string }[];
   featuresTitle: string;
@@ -18,8 +16,6 @@ export interface ServiceExtra {
 
 const en: Record<ServiceSlug, ServiceExtra> = {
   "web-development": {
-    heroImage: "/images/services/web-development",
-    heroAlt: "3D render of floating glass browser windows and interface panels lit in blue and violet",
     problemsTitle: "Problems we solve",
     problems: [
       { title: "An outdated website that loses credibility", text: "Old design, slow pages and unclear messages make visitors doubt your company before they even contact you." },
@@ -56,8 +52,6 @@ const en: Record<ServiceSlug, ServiceExtra> = {
     cta: "letsBuild",
   },
   "business-automation": {
-    heroImage: "/images/services/automation",
-    heroAlt: "3D render of glowing nodes connected by flowing light paths, representing automated workflows",
     problemsTitle: "Problems we solve",
     problems: [
       { title: "Hours lost on repetitive tasks", text: "Copying data, sending the same emails and updating spreadsheets by hand takes time away from valuable work." },
@@ -92,8 +86,6 @@ const en: Record<ServiceSlug, ServiceExtra> = {
     cta: "automate",
   },
   "artificial-intelligence": {
-    heroImage: "/images/services/artificial-intelligence",
-    heroAlt: "3D render of a luminous neural sphere made of connected nodes in blue and violet light",
     problemsTitle: "Problems we solve",
     problems: [
       { title: "Customers waiting for answers", text: "The same questions arrive every day, outside office hours and in different languages, and response times grow." },
@@ -128,8 +120,6 @@ const en: Record<ServiceSlug, ServiceExtra> = {
     cta: "requestQuote",
   },
   "digital-growth-seo": {
-    heroImage: "/images/services/seo",
-    heroAlt: "3D render of rising luminous bars and a growth curve, representing digital growth and search visibility",
     problemsTitle: "Problems we solve",
     problems: [
       { title: "Invisible on Google", text: "Potential clients search for your services but find competitors, because pages are not structured for search intent." },
@@ -168,7 +158,6 @@ const en: Record<ServiceSlug, ServiceExtra> = {
 const it: Record<ServiceSlug, ServiceExtra> = {
   "web-development": {
     ...en["web-development"],
-    heroAlt: "Render 3D di finestre del browser e pannelli di interfaccia in vetro illuminati di blu e viola",
     problemsTitle: "I problemi che risolviamo",
     problems: [
       { title: "Un sito datato che fa perdere credibilità", text: "Design vecchio, pagine lente e messaggi poco chiari fanno dubitare della tua azienda prima ancora del contatto." },
@@ -205,7 +194,6 @@ const it: Record<ServiceSlug, ServiceExtra> = {
   },
   "business-automation": {
     ...en["business-automation"],
-    heroAlt: "Render 3D di nodi luminosi collegati da percorsi di luce, simbolo di workflow automatizzati",
     problemsTitle: "I problemi che risolviamo",
     problems: [
       { title: "Ore perse in attività ripetitive", text: "Copiare dati, inviare sempre le stesse email e aggiornare fogli di calcolo a mano sottrae tempo al lavoro di valore." },
@@ -240,7 +228,6 @@ const it: Record<ServiceSlug, ServiceExtra> = {
   },
   "artificial-intelligence": {
     ...en["artificial-intelligence"],
-    heroAlt: "Render 3D di una sfera neurale luminosa composta da nodi collegati in luce blu e viola",
     problemsTitle: "I problemi che risolviamo",
     problems: [
       { title: "Clienti in attesa di risposte", text: "Le stesse domande arrivano ogni giorno, anche fuori orario e in lingue diverse, e i tempi di risposta si allungano." },
@@ -275,7 +262,6 @@ const it: Record<ServiceSlug, ServiceExtra> = {
   },
   "digital-growth-seo": {
     ...en["digital-growth-seo"],
-    heroAlt: "Render 3D di barre luminose in crescita e di una curva ascendente, simbolo di crescita digitale e visibilità",
     problemsTitle: "I problemi che risolviamo",
     problems: [
       { title: "Invisibili su Google", text: "I potenziali clienti cercano i tuoi servizi ma trovano i concorrenti, perché le pagine non rispondono all'intento di ricerca." },

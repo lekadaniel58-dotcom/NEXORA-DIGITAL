@@ -102,7 +102,7 @@ export function Header({ locale, t, whatsappHref }: { locale: Locale; t: UIDict;
                 svcOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
               }`}
             >
-              <ul className="glass-strong grid grid-cols-2 gap-1 rounded-2xl p-2 shadow-2xl shadow-black/50">
+              <ul className="glass-strong grid grid-cols-2 gap-1 rounded-2xl p-2 ">
                 {menuSlugs.map((slug) => (
                   <li key={slug} className={slug === "architecture-3d" ? "col-span-2" : undefined}>
                     <Link
@@ -145,7 +145,7 @@ export function Header({ locale, t, whatsappHref }: { locale: Locale; t: UIDict;
             target="_blank"
             rel="noopener noreferrer"
             aria-label={t.cta.whatsapp}
-            className="hidden h-10 w-10 items-center justify-center rounded-full border border-whatsapp/40 sm:flex bg-whatsapp/10 text-whatsapp transition-colors hover:bg-whatsapp hover:text-[#04120a] xl:w-auto xl:gap-2 xl:px-4"
+            className="hidden h-10 w-10 items-center justify-center rounded-full border border-whatsapp/40 sm:flex bg-whatsapp/10 text-whatsapp transition-colors hover:bg-whatsapp hover:text-ink xl:w-auto xl:gap-2 xl:px-4"
           >
             <WhatsApp className="h-[18px] w-[18px]" />
             <span className="hidden text-sm font-semibold xl:inline">{t.cta.whatsappShort}</span>

@@ -90,7 +90,7 @@ export function SeoAuditForm({ t, f, locale, whatsappHref }: { t: ToolsDict["aud
   if (status === "success") {
     return (
       <div role="status" className="glass rounded-3xl p-8 text-center">
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-electric to-violet"><Check className="h-7 w-7" /></span>
+        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-electric text-[#fff]"><Check className="h-7 w-7" /></span>
         <p className="mt-5 text-lg">{t.success}</p>
       </div>
     );
@@ -102,7 +102,7 @@ export function SeoAuditForm({ t, f, locale, whatsappHref }: { t: ToolsDict["aud
     "aria-invalid": errors[k] ? true : undefined,
     "aria-describedby": errors[k] ? `ae-${k}` : undefined,
   });
-  const Err = ({ k }: { k: keyof AuditInput }) => (errors[k] ? <p id={`ae-${k}`} className="mt-1.5 text-sm text-[#ff8a9b]">{msg(k)}</p> : null);
+  const Err = ({ k }: { k: keyof AuditInput }) => (errors[k] ? <p id={`ae-${k}`} className="mt-1.5 text-sm text-error">{msg(k)}</p> : null);
   const parts = f.privacy.split("{privacy}");
 
   return (

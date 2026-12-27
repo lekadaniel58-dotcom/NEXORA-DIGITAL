@@ -6,12 +6,12 @@ export const aiChatbot: Post = {
   published: "2026-11-15",
   updated: "2026-11-15",
   readingTime: { en: 8, it: 8 },
-  cover: "/images/blog/ai-chatbot",
+  cover: "/images/run/ai",
   relatedService: "artificial-intelligence",
   content: {
     en: {
       title: "AI Chatbots for Business: How to Implement One That Actually Helps",
-      coverAlt: "3D render of glass chat bubbles next to a glowing AI sphere",
+      coverAlt: "A red marble rolling down a black wire spiral around a network of connected spheres",
       metaTitle: "AI Chatbot for Business: Implementation Guide That Works",
       description:
         "How to plan, build and launch an AI chatbot for your business: use cases, knowledge base, RAG, guardrails, human hand-off, GDPR and how to measure results.",
@@ -48,7 +48,7 @@ export const aiChatbot: Post = {
     },
     it: {
       title: "Chatbot AI per aziende: come realizzarne uno davvero utile",
-      coverAlt: "Render 3D di fumetti di chat in vetro accanto a una sfera AI luminosa",
+      coverAlt: "Una biglia rossa scende lungo una spirale di filo nero attorno a una rete di sfere collegate",
       metaTitle: "Chatbot AI per Aziende: Guida all'Implementazione",
       description:
         "Come pianificare e lanciare un chatbot AI per la tua azienda: casi d'uso, knowledge base, RAG, regole, passaggio all'operatore, GDPR e risultati.",

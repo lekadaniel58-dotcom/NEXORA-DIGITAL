@@ -75,7 +75,7 @@ export const brand = {
     vat: process.env.NEXT_PUBLIC_VAT_NUMBER || "",
   },
 
-  colors: { bg: "#07090F", blue: "#386BFF", violet: "#8757FF", white: "#FFFFFF", grey: "#A5A9B5" },
+  colors: { black: "#060200", blue: "#B1DEF1", red: "#DF0A21", white: "#FFFFFF" },
 } as const;
 
 export const socialLinks = () =>

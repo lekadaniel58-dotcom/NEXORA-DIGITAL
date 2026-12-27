@@ -47,7 +47,7 @@ export function DemoShowcase({
 
   return (
     <div className="mt-12">
-      <article className="overflow-hidden rounded-[2rem] border border-white/10 bg-ink-2 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)]">
+      <article className="overflow-hidden rounded-[2rem] border border-white/10 bg-ink-2 shadow-[0_30px_60px_-34px_rgba(6,2,0,0.55)]">
         <div className="flex items-center gap-3 border-b border-white/[0.07] px-4 py-3" aria-hidden="true">
           <span className="flex gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
@@ -95,7 +95,7 @@ export function DemoShowcase({
             <div className="flex flex-wrap gap-2 text-xs">
               <span className="rounded-full border border-white/15 px-2.5 py-0.5 text-white/85">{cur.kind}</span>
               {cur.concept && (
-                <span className="rounded-full border border-violet/50 bg-[#2a1c5c]/85 px-2.5 py-0.5 font-semibold text-[#ddd3ff]">{labels.concept}</span>
+                <span className="rounded-full border border-white/30 bg-ink-3 px-2.5 py-0.5 font-semibold text-white">{labels.concept}</span>
               )}
             </div>
             <h3 className="mt-5 font-display text-3xl font-semibold leading-tight" aria-live="polite">

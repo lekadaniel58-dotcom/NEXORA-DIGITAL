@@ -9,23 +9,21 @@ import { FAQ } from "@/components/sections/FAQ";
 import { CTASection } from "@/components/sections/CTASection";
 import { MobileCTA } from "@/components/ui/MobileCTA";
 import { DemoShowcase } from "@/components/portfolio/DemoShowcase";
-import { ArrowRight, Check, WhatsApp } from "@/components/ui/Icons";
+import { ArrowRight } from "@/components/ui/Icons";
 import { Words, wordCount } from "@/components/motion/Words";
-import { AuroraCanvas } from "@/components/premium/AuroraCanvas";
 import { FluidHeading } from "@/components/premium/FluidHeading";
-import { Preloader, preloaderScript } from "@/components/premium/Preloader";
+import { MarbleRun } from "@/components/premium/MarbleRun";
 import { WorkRail } from "@/components/premium/WorkRail";
-import { ParticleScene } from "@/components/premium/ParticleScene";
 import { asLocale } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/seo";
 import { serviceSlugs } from "@/lib/routes";
-import { brand, asset, whatsappLink } from "@/config/brand";
+import { brand, asset } from "@/config/brand";
 import { pages } from "@/content/pages";
 import { services } from "@/content/services";
 import { ui } from "@/content/ui";
 import { portfolio } from "@/content/portfolio";
 import { homeProposal } from "@/content/home-proposal";
-import { archviz, archvizGallery } from "@/content/archviz";
+import { archviz } from "@/content/archviz";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const locale = asLocale((await params).locale);
@@ -47,84 +45,48 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const svc = services[locale];
   const k = h.premium;
   const av = archviz[locale];
+  /** Same order as the stations in the rendered run: web, automation, AI, architecture, growth. */
+  const [web, automation, ai, growth] = serviceSlugs.map((slug) => ({ href: `/${locale}/${slug}`, name: svc[slug].name, text: svc[slug].short }));
+  const stations = [web, automation, ai, { href: `/${locale}/architecture-3d`, name: av.homeTitle, text: av.homeText }, growth];
 
   return (
     <>
-      {/* Opening: wordmark and a 00→100 counter, once per visit (decided before first paint). */}
-      <script dangerouslySetInnerHTML={{ __html: preloaderScript }} />
-      <Preloader word={k.preloader} />
-
-      {/* 1 · HERO: living type over a hand-written aurora shader. */}
-      <section className="hero-premium relative isolate overflow-hidden pb-16 pt-28 sm:pt-32 lg:flex lg:min-h-[100svh] lg:items-center lg:pb-24" aria-labelledby="hero-title">
-        <AuroraCanvas />
-        <div aria-hidden="true" className="hero-fade" />
-        <div data-fx="lift" className="fx-lift relative mx-auto grid w-full max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.3fr_0.7fr] lg:gap-16 lg:px-8">
-          <div>
-            <div className="fade-up mb-8 flex items-center gap-3">
-              <LogoMark size={56} />
-              <p className="text-sm leading-snug">
-                <span className="block font-semibold">{brand.name}</span>
-                <span className="text-steel">{h.founder.line}</span>
-              </p>
+      {/* 1 · THE MARBLE RUN: the full stop of the wordmark rolls through one station per service. */}
+      <MarbleRun alt={k.run.alt}>
+        <section className="run-ch run-hero" aria-labelledby="hero-title">
+          <div className="mx-auto flex h-full w-full max-w-7xl flex-col justify-between px-4 pt-[84px] sm:px-6 lg:justify-start lg:px-8 lg:pt-[13svh]">
+            <FluidHeading id="hero-title" lines={[p.h1a, p.h1b]} className="run-h1" />
+            <div className="run-lead lg:mt-7 lg:flex lg:items-center lg:gap-10">
+              <p className="fade-up fade-up-3 max-w-xl leading-relaxed text-white lg:text-lg">{p.subtitle}</p>
+              <div className="fade-up fade-up-3 mt-5 flex gap-3 lg:mt-0 lg:shrink-0">
+                <Link href={`/${locale}/contact`} className="btn btn-primary">
+                  {t.cta.start} <ArrowRight className="arrow" />
+                </Link>
+                <Link href="#work" className="btn btn-ghost">
+                  {t.cta.exploreWork}
+                </Link>
+              </div>
             </div>
-            <FluidHeading id="hero-title" lines={[p.h1a, p.h1b]} accentLine={1} className="text-[2.6rem] sm:text-6xl lg:text-[4.3rem] xl:text-[4.8rem]" />
-            <p className="fade-up fade-up-3 mt-8 max-w-xl text-lg leading-relaxed text-steel sm:text-xl">{p.subtitle}</p>
-            <div className="fade-up fade-up-3 mt-10 flex flex-col gap-3 sm:flex-row">
-              <Link href={`/${locale}/contact`} className="btn btn-primary">
-                {t.cta.start} <ArrowRight className="arrow" />
-              </Link>
-              <Link href="#work" className="btn btn-ghost">
-                {t.cta.exploreWork}
-              </Link>
-            </div>
-            {/* Phones only: the header WhatsApp button is hidden there, and WhatsApp is a normal business channel in Italy. */}
-            <a href={whatsappLink(locale)} target="_blank" rel="noopener noreferrer" className="fade-up fade-up-4 mt-3 -mb-3 inline-flex items-center gap-2 py-3 text-sm font-semibold text-white/85 hover:text-white lg:hidden">
-              <WhatsApp className="h-4 w-4 text-[#25d366]" /> {h.whatsappLine}
-            </a>
-            <ul className="fade-up fade-up-4 mt-9 flex flex-wrap gap-x-6 gap-y-3 text-sm text-steel">
-              {p.trust.map((item) => (
-                <li key={item} className="flex items-center gap-2">
-                  <Check className="h-4 w-4 text-violet" /> {item}
-                </li>
-              ))}
-            </ul>
           </div>
-          {/* A living orb of light: the brand's 3D object, it leans towards the pointer. */}
-          <ParticleScene shape="orb" tone="brand" className="scene-box mx-auto -my-6 max-w-[340px] sm:max-w-[420px] lg:max-w-[540px]" />
-        </div>
-        <a href="#work" className="scroll-cue fade-up fade-up-4 absolute bottom-8 left-1/2 hidden -translate-x-1/2 py-3 lg:inline-flex">
-          <i /> {k.scroll}
-        </a>
-      </section>
-
-      {/* Two paths: the studio is two people, one for businesses and one for architects. */}
-      <section className="relative mx-auto grid max-w-7xl gap-5 px-4 pb-8 sm:px-6 md:grid-cols-2 lg:px-8" aria-label={brand.name}>
-        {[
-          { href: `/${locale}/web-development`, img: portfolio.find((it) => it.slug === "digi-house")!.images.cover, ...k.web },
-          { href: `/${locale}/architecture-3d`, img: archvizGallery[0].src, eyebrow: av.homeEyebrow, title: av.homeTitle, text: av.homeText, link: av.homeLink },
-        ].map((x) => (
-          <Reveal key={x.href}>
-            <Link href={x.href} className="group glass flex h-full flex-col overflow-hidden rounded-3xl transition-colors hover:border-electric/50">
-              <span className="block overflow-hidden">
-                <Picture src={x.img} alt="" sizes="(min-width: 768px) 50vw, 100vw" imgClassName="aspect-[16/9] h-auto w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
-              </span>
-              <span className="flex flex-1 flex-col p-6 sm:p-8">
-                <span className="text-xs font-semibold text-link-soft">{x.eyebrow}</span>
-                <span className="mt-2 block font-display text-2xl font-semibold tracking-tight sm:text-3xl">{x.title}</span>
-                <span className="mt-2 block leading-relaxed text-steel">{x.text}</span>
-                <span className="mt-6 flex items-center gap-2 text-sm font-semibold text-link-light">
-                  {x.link} <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-                </span>
-              </span>
-            </Link>
-          </Reveal>
+        </section>
+        {stations.map((s, i) => (
+          <section key={s.href} id={i === 0 ? "services" : undefined} className="run-ch" aria-labelledby={`run-${i}`}>
+            <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+              <div className="run-card panel-dark">
+                <h2 id={`run-${i}`} className="font-display">{s.name}</h2>
+                <p className="mt-4 leading-relaxed text-steel">{s.text}</p>
+                <Link href={s.href} className="mt-3 inline-flex items-center gap-2 py-3 font-semibold underline decoration-2 underline-offset-8 hover:text-link">
+                  {t.cta.learnMore}<span className="sr-only">: {s.name}</span>
+                </Link>
+              </div>
+            </div>
+          </section>
         ))}
-      </section>
+      </MarbleRun>
 
       {/* Manifesto: pinned full screen, its words light up one by one as you scroll. */}
-      <section data-fx="pin" className="fx-pin relative">
+      <section data-fx="pin" className="fx-pin panel-dark relative">
         <div className="pin-stage">
-          <div aria-hidden="true" className="pin-glow" />
           <p style={{ "--n": wordCount(k.manifesto) } as React.CSSProperties} className="ink pin-text relative mx-auto max-w-6xl px-4 text-center font-display text-[2.1rem] font-semibold leading-[1.1] tracking-tight text-white sm:px-6 sm:text-5xl lg:px-8 lg:text-[4.4rem]">
             <Words text={k.manifesto} />
           </p>
@@ -185,8 +147,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </section>
 
       {/* 3 · PROBLEMS & SOLUTIONS: the problem comes before the services that solve it. */}
-      {/* Light panel: grows from an inset card to full bleed, the page turns from night to day. */}
-      <section data-fx="expand" className="fx-expand panel-light py-24 sm:py-32" aria-labelledby="problems-title">
+      {/* Light panel: grows from an inset card to full bleed, the page turns from day to night. */}
+      <section data-fx="expand" className="fx-expand panel-dark py-24 sm:py-32" aria-labelledby="problems-title">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow={p.problems.eyebrow} title={h.problems.title} text={p.problems.text} id="problems-title" />
           <div className="mt-12 hidden grid-cols-[1fr_1fr] gap-8 border-b border-white/[0.1] pb-3 text-sm font-semibold md:grid" aria-hidden="true">
@@ -212,41 +174,18 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      {/* 4 · SERVICES: a compact index; the problems above already route to them. */}
-      <section id="services" className="scroll-mt-24 border-t border-white/[0.07] py-24 sm:py-28" aria-labelledby="services-title">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading eyebrow={h.services.eyebrow} title={h.services.title} text={h.services.text} id="services-title" />
-          <ul className="mt-8 flex flex-wrap items-center gap-2" aria-label={p.industries.eyebrow}>
+          <ul className="mt-10 flex flex-wrap items-center gap-2" aria-label={p.industries.eyebrow}>
             <li className="mr-1 text-sm font-semibold text-steel">{h.services.forLabel}</li>
             {/* The last entry is a company size, not an industry. */}
             {p.industries.items.slice(0, -1).map((ind) => (
-              <li key={ind.title} className="rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-sm text-white/80">{ind.title}</li>
+              <li key={ind.title} className="rounded-full border border-white/20 px-3.5 py-1.5 text-sm">{ind.title}</li>
             ))}
-          </ul>
-          <ul className="mt-12 grid border-t border-white/[0.1] md:grid-cols-2 md:gap-x-12">
-            {serviceSlugs.map((slug) => {
-              const s = svc[slug];
-              return (
-                <li key={slug} className="border-b border-white/[0.07]">
-                  <Link href={`/${locale}/${slug}`} className="group flex h-full items-start justify-between gap-6 py-7">
-                    <div>
-                      <h3 className="font-display text-2xl font-semibold tracking-tight transition-colors group-hover:text-link-light">{s.name}</h3>
-                      <p className="mt-2 leading-relaxed text-steel">{s.short}</p>
-                    </div>
-                    <ArrowRight className="mt-2 h-5 w-5 shrink-0 text-link-light transition-transform group-hover:translate-x-1" />
-                  </Link>
-                </li>
-              );
-            })}
           </ul>
         </div>
       </section>
 
       {/* 6 · PROCESS */}
-      <section className="border-y border-white/[0.07] bg-ink-2/40 py-24 sm:py-28" aria-labelledby="process-title">
+      <section className="py-24 sm:py-28" aria-labelledby="process-title">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow={p.processEyebrow} title={h.process.title} id="process-title" />
           <ProcessSteps steps={p.process} />
@@ -260,7 +199,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </section>
 
       {/* 7 · STUDIO: a typographic moment in the studio's own words. */}
-      <section className="border-t border-white/[0.07] py-24 sm:py-28" aria-labelledby="about-title">
+      <section className="py-24 sm:py-28" aria-labelledby="about-title">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <blockquote data-fx="ink" style={{ "--n": wordCount(h.about.quote) } as React.CSSProperties} className="ink font-display text-[1.9rem] font-medium leading-[1.2] text-white sm:text-[2.6rem] lg:text-[3.1rem]">

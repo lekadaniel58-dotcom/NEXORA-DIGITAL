@@ -67,18 +67,6 @@
     1600,
     1000
   ],
-  "/images/blog/ai-chatbot": [
-    1600,
-    1000
-  ],
-  "/images/blog/automation-guide": [
-    1600,
-    1000
-  ],
-  "/images/blog/plan-website": [
-    1600,
-    1000
-  ],
   "/images/contact/contact": [
     1600,
     1000
@@ -182,6 +170,30 @@
   "/images/portfolio/vela-mobile": [
     780,
     1688
+  ],
+  "/images/run/ai": [
+    1600,
+    900
+  ],
+  "/images/run/architecture": [
+    1600,
+    900
+  ],
+  "/images/run/automation": [
+    1600,
+    900
+  ],
+  "/images/run/clients": [
+    1600,
+    900
+  ],
+  "/images/run/web": [
+    1600,
+    900
+  ],
+  "/images/run/wordmark": [
+    1600,
+    900
   ],
   "/images/seo/analytics": [
     1600,

@@ -89,7 +89,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
                 <ol className="mt-5 space-y-4">
                   {p.next.map((n, i) => (
                     <li key={n} className="flex gap-4 text-sm text-steel">
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-action-start to-action-end text-xs font-semibold text-white">{i + 1}</span>
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-action-mid text-xs font-semibold text-[#fff]">{i + 1}</span>
                       <span className="pt-1">{n}</span>
                     </li>
                   ))}

@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 /**
  * Scroll-driven motion for the whole site, in one place:
  * - `.split` / `[data-fx=row]`: get `.in` when they enter the viewport (CSS does the animation)
- * - `[data-fx=lift|zoom]`: hero content drifts up and the photo zooms as the hero leaves
  * - `[data-fx=draw]`: lines that draw with scroll progress
  * - `[data-fx=ink]`: quote words light up one by one while you read
  * - `[data-fx=pin]`: a tall block with a sticky stage; 0 when it pins, 1 when it lets go
@@ -38,7 +37,7 @@ export function MotionLayer() {
     );
     reveal.forEach((el) => io.observe(el));
 
-    const fx = [...document.querySelectorAll<HTMLElement>("[data-fx=lift], [data-fx=zoom], [data-fx=draw], [data-fx=ink], [data-fx=pin], [data-fx=expand]")];
+    const fx = [...document.querySelectorAll<HTMLElement>("[data-fx=draw], [data-fx=ink], [data-fx=pin], [data-fx=expand]")];
     const bar = document.getElementById("lv-progress");
     const clamp = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
     let raf = 0;
@@ -52,10 +51,6 @@ export function MotionLayer() {
         const r = el.getBoundingClientRect();
         let p: number;
         switch (el.dataset.fx) {
-          case "lift":
-          case "zoom": // 0 while the hero is in place, 1 once it has scrolled away
-            p = clamp(-r.top / Math.max(r.height, 1));
-            break;
           case "ink": // words light up between 85% and 35% of the viewport
             p = clamp((vh * 0.85 - r.top) / (vh * 0.5 + r.height * 0.6));
             break;
@@ -110,7 +105,7 @@ export function MotionLayer() {
     <div
       id="lv-progress"
       aria-hidden="true"
-      className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-gradient-to-r from-electric via-[#6a5cff] to-violet [transform:scaleX(var(--p,0))]"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-electric [transform:scaleX(var(--p,0))]"
     />
   );
 }

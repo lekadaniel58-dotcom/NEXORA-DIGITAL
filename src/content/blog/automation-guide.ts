@@ -6,12 +6,12 @@ export const automationGuide: Post = {
   published: "2026-11-18",
   updated: "2026-11-18",
   readingTime: { en: 7, it: 7 },
-  cover: "/images/blog/automation-guide",
+  cover: "/images/run/automation",
   relatedService: "business-automation",
   content: {
     en: {
       title: "Business Process Automation: What to Automate First",
-      coverAlt: "3D render of business application blocks connected to a central hub by glowing data paths",
+      coverAlt: "A red marble carried by a white conveyor belt with black gears and envelopes",
       metaTitle: "Business Process Automation: What to Automate First (Guide)",
       description:
         "How to identify the business processes worth automating first, prioritise them and implement automation safely with the tools you already use.",
@@ -49,7 +49,7 @@ export const automationGuide: Post = {
     },
     it: {
       title: "Automazione dei processi aziendali: cosa automatizzare per primo",
-      coverAlt: "Render 3D di blocchi applicativi collegati a un hub centrale da percorsi di dati luminosi",
+      coverAlt: "Una biglia rossa trasportata da un nastro bianco con ingranaggi neri e buste",
       metaTitle: "Automazione dei Processi Aziendali: Cosa Automatizzare per Primo",
       description:
         "Come individuare i processi aziendali da automatizzare per primi, stabilire le priorità e implementare l'automazione in sicurezza.",

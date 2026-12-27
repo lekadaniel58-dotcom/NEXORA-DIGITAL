@@ -7,12 +7,12 @@ export const planWebsiteProject: Post = {
   published: "2026-11-20",
   updated: "2026-11-20",
   readingTime: { en: 8, it: 8 },
-  cover: "/images/blog/plan-website",
+  cover: "/images/run/web",
   relatedService: "web-development",
   content: {
     en: {
       title: "How to Plan a Professional Website Project: A Step-by-Step Guide",
-      coverAlt: "3D render of glass interface panels floating above a blueprint grid, representing website planning",
+      coverAlt: "A red marble rolling across the ledges of a web page built as a wall relief",
       metaTitle: "How to Plan a Professional Website Project (Step-by-Step Guide)",
       description:
         "A practical guide to planning a professional website: goals, audience, structure, content, technology, SEO and launch, without costly mistakes.",
@@ -52,7 +52,7 @@ export const planWebsiteProject: Post = {
     },
     it: {
       title: "Come pianificare un sito web professionale: guida passo dopo passo",
-      coverAlt: "Render 3D di pannelli di interfaccia in vetro sospesi sopra una griglia progettuale, simbolo della pianificazione di un sito web",
+      coverAlt: "Una biglia rossa rotola sulle mensole di una pagina web costruita in rilievo sul muro",
       metaTitle: "Come Pianificare un Sito Web Professionale (Guida Completa)",
       description:
         "Guida pratica per pianificare un sito web professionale: obiettivi, pubblico, struttura, contenuti, tecnologia, SEO e lancio senza errori costosi.",

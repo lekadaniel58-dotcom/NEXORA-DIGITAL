@@ -45,7 +45,7 @@ export function FluidHeading({ id, lines, accentLine, className = "" }: { id: st
         if (Math.abs(next - now[i]) > 0.001) moving = true;
         now[i] = next;
         const e = next * next * (3 - 2 * next); // smoothstep
-        letters[i].style.fontVariationSettings = `"wdth" ${(100 + e * 25).toFixed(1)}, "wght" ${(620 + e * 260).toFixed(0)}`;
+        letters[i].style.fontVariationSettings = `"wdth" ${(112 + e * 13).toFixed(1)}, "wght" ${(800 + e * 100).toFixed(0)}`;
       }
       if (moving || pointer) raf = requestAnimationFrame(frame);
     };

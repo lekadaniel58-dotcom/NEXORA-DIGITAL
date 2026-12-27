@@ -40,7 +40,7 @@ export function QuoteCalculator({ t, f, locale, serviceNames }: { t: ToolsDict["
   const contactHref = `/${locale}/contact?service=${typeInfo.service}&budget=${budget !== "unsure" ? budget : est.budgetBand}&message=${encodeURIComponent(summary)}`;
 
   const card = (active: boolean) =>
-    `glass flex h-full cursor-pointer flex-col rounded-2xl p-4 text-left transition-colors ${active ? "!border-[#386bff] bg-electric/10" : "hover:border-white/25"}`;
+    `glass flex h-full cursor-pointer flex-col rounded-2xl p-4 text-left transition-colors ${active ? "!border-electric bg-electric/10" : "hover:border-white/25"}`;
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr]">
@@ -89,7 +89,7 @@ export function QuoteCalculator({ t, f, locale, serviceNames }: { t: ToolsDict["
       </div>
 
       <aside className="lg:sticky lg:top-28 lg:self-start" aria-live="polite">
-        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[radial-gradient(ellipse_at_top,rgba(56,107,255,0.1),transparent_60%),radial-gradient(ellipse_at_bottom_right,rgba(135,87,255,0.1),transparent_55%)] p-7">
+        <div className="relative overflow-hidden rounded-3xl border border-white/10 p-7">
           <p className="eyebrow">{t.resultTitle}</p>
           <p className="mt-4 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
             {fmt.format(est.min)} <span className="text-steel">–</span> {fmt.format(est.max)}

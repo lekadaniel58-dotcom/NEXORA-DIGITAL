@@ -143,7 +143,7 @@ export function WorkRail({ items, title, text, cursorLabel }: { items: RailItem[
                     <i />
                     <i />
                   </span>
-                  <span className="rail-shot">{it.image}</span>
+                  <span className={`rail-shot${it.live ? "" : " concept"}`}>{it.image}</span>
                 </span>
                 <span className="rail-meta">
                   <span className="rail-index" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>

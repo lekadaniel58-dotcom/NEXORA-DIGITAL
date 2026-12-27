@@ -5,7 +5,6 @@ import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { CTASection } from "@/components/sections/CTASection";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { ArchvizGallery } from "@/components/archviz/ArchvizGallery";
-import { ParticleScene } from "@/components/premium/ParticleScene";
 import { Picture } from "@/components/ui/Picture";
 import { Reveal } from "@/components/ui/Reveal";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
@@ -37,13 +36,6 @@ export default async function ArchitecturePage({ params }: PageProps<"/[locale]/
         lead={a.lead}
         locale={locale}
         crumbs={[{ name: t.breadcrumbHome, path: "" }, { name: a.name, path: PATH }]}
-        visual={
-          <ParticleScene shape="layers" tone="about" className="scene-wide">
-            <div className="overflow-hidden rounded-[2rem] border border-white/10 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)]">
-              <Picture src={archvizGallery[0].src} alt={archvizGallery[0].alt[locale]} priority sizes="(min-width: 1024px) 560px, 100vw" imgClassName="aspect-[16/11] h-auto w-full object-cover" />
-            </div>
-          </ParticleScene>
-        }
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <a href="#quote" className="btn btn-primary">

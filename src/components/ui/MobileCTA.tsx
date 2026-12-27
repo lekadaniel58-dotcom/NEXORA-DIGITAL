@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight } from "@/components/ui/Icons";
 
 /**
- * Phones only: once the hero's call to action has scrolled away, keep the next step in the
+ * Phones only: once the opening marble run has scrolled away, keep the next step in the
  * thumb zone. Hidden again when the final call to action (#final-cta) is on screen.
  * Leaves room on the right for the assistant launcher.
  */
@@ -13,7 +13,7 @@ export function MobileCTA({ href, label }: { href: string; label: string }) {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
-    const hero = document.getElementById("hero-title");
+    const hero = document.querySelector(".run");
     const end = document.getElementById("final-cta");
     let pastHero = false;
     let atEnd = false;

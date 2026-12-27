@@ -104,14 +104,14 @@ export function QuestionnaireForm({ t, f, locale, whatsappHref }: { t: Questionn
   if (status === "success") {
     return (
       <div role="status" className="glass rounded-3xl p-8 text-center sm:p-12">
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-electric to-violet"><Check className="h-7 w-7" /></span>
+        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-electric text-[#fff]"><Check className="h-7 w-7" /></span>
         <p className="mt-5 font-display text-2xl font-semibold">{t.success}</p>
         <p className="mx-auto mt-3 max-w-md text-steel">{t.successNext}</p>
       </div>
     );
   }
 
-  const Err = ({ k }: { k: keyof QuestionnaireErrors }) => (errors[k] ? <p id={`qe-${k}`} className="mt-1.5 text-sm text-[#ff8a9b]">{f.errors[errors[k]!]}</p> : null);
+  const Err = ({ k }: { k: keyof QuestionnaireErrors }) => (errors[k] ? <p id={`qe-${k}`} className="mt-1.5 text-sm text-error">{f.errors[errors[k]!]}</p> : null);
   const invalid = (k: keyof QuestionnaireErrors) => ({
     "aria-invalid": errors[k] ? true : undefined,
     "aria-describedby": errors[k] ? `qe-${k}` : undefined,
@@ -163,7 +163,7 @@ export function QuestionnaireForm({ t, f, locale, whatsappHref }: { t: Questionn
                   <legend className="mb-3 text-sm font-medium">{cd.label}</legend>
                   <div className="grid gap-2 sm:grid-cols-2">
                     {(Q_CHOICES[item.id] as readonly string[]).map((o) => (
-                      <label key={o} className="glass flex cursor-pointer items-center gap-3 rounded-2xl p-3.5 transition-colors hover:border-white/25 has-[:checked]:!border-[#386bff] has-[:checked]:bg-electric/10">
+                      <label key={o} className="glass flex cursor-pointer items-center gap-3 rounded-2xl p-3.5 transition-colors hover:border-white/25 has-[:checked]:!border-electric has-[:checked]:bg-electric/10">
                         <input type="checkbox" name={`c-${item.id}`} value={o} className="h-5 w-5 shrink-0 accent-electric" />
                         <span className="text-sm">{options[o]}</span>
                       </label>

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { AuroraCanvas } from "@/components/premium/AuroraCanvas";
 import { FluidHeading } from "@/components/premium/FluidHeading";
 import { RichText } from "@/components/ui/RichText";
 import { JsonLd } from "@/components/JsonLd";
@@ -57,9 +56,7 @@ export default async function PostPage({ params }: PageProps<"/[locale]/blog/[sl
     <>
       <JsonLd data={articleSchema({ title: c.title, description: c.description, path: `/blog/${slug}`, locale, published: post.published, modified: post.updated, image: `${post.cover}.webp` })} />
       <article>
-        <header className="hero-premium relative isolate overflow-hidden pb-12 pt-32 sm:pt-40">
-          <AuroraCanvas tone="blog" />
-          <div aria-hidden="true" className="hero-fade" />
+        <header className="relative isolate overflow-hidden pb-12 pt-32 sm:pt-40">
           <div className="relative mx-auto max-w-4xl px-4 sm:px-6">
             <Breadcrumbs
               locale={locale}
@@ -74,7 +71,7 @@ export default async function PostPage({ params }: PageProps<"/[locale]/blog/[sl
             </p>
           </div>
           <div className="relative mx-auto mt-10 max-w-5xl px-4 sm:px-6">
-            <div className="overflow-hidden rounded-[2rem] border border-white/10 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)]">
+            <div className="overflow-hidden rounded-[2rem] border border-white/10 shadow-[0_30px_60px_-34px_rgba(6,2,0,0.55)]">
               <Picture src={post.cover} alt={c.coverAlt} priority sizes="(min-width: 1024px) 1000px, 100vw" imgClassName="aspect-[16/8] h-auto w-full object-cover" />
             </div>
           </div>
@@ -106,7 +103,7 @@ export default async function PostPage({ params }: PageProps<"/[locale]/blog/[sl
             })}
           </div>
           <div className="lg:col-start-1">
-            <div className="max-w-3xl rounded-3xl border border-electric/30 bg-gradient-to-br from-electric/12 to-violet/10 p-7">
+            <div className="max-w-3xl rounded-3xl border border-electric/30 panel-dark p-7">
               <p className="eyebrow">{svc.name}</p>
               <p className="mt-3 font-display text-2xl font-semibold">{svc.ctaTitle}</p>
               <p className="mt-2 text-steel">{svc.ctaText}</p>
@@ -119,7 +116,7 @@ export default async function PostPage({ params }: PageProps<"/[locale]/blog/[sl
           <aside className="hidden lg:col-start-2 lg:row-start-1 lg:block">
             <div className="sticky top-28 space-y-6">
               <nav aria-label={b.toc} className="glass rounded-2xl p-5">
-                <p className="text-sm font-semibold text-[#b7c4ff]">{b.toc}</p>
+                <p className="text-sm font-semibold text-link">{b.toc}</p>
                 <ol className="mt-4 space-y-2.5 text-sm">
                   {toc.map((h) => (
                     <li key={h.id}><a href={`#${h.id}`} className="text-steel transition-colors hover:text-white">{h.text}</a></li>

@@ -202,14 +202,15 @@ try {
   await cp.click('label:has(input[name="level"][value="advanced"])');
   const after = await cp.locator("aside p.font-display").first().textContent();
   ok(estBefore !== after && /€/.test(after), `estimate updates (${estBefore.trim()} → ${after.trim()})`);
-  await cp.click('a:has-text("Request a detailed quote")');
+  await cp.click('aside a.btn-primary');
   await cp.waitForURL(/\/contact/);
   await cp.waitForTimeout(500);
   const pre = await cp.evaluate(() => ({ s: document.querySelector("#f-service").value, b: document.querySelector("#f-budget").value, d: document.querySelector("#f-description").value }));
   ok(pre.s === "ecommerce" && pre.b !== "" && pre.d.includes("E-commerce"), `contact form pre-filled from calculator (${pre.s}, ${pre.b})`);
   // assistant (local knowledge base)
   await cp.goto(`${A}/it/`, { waitUntil: "networkidle" });
-  await cp.click('button[aria-controls="lv-assistant"]');
+  await cp.click('button[aria-controls="lv-contact-menu"]');
+  await cp.click("#lv-contact-menu button");
   await cp.waitForSelector("#lv-assistant");
   await cp.fill("#lv-assistant-input", "quanto costa un e-commerce?");
   await cp.press("#lv-assistant-input", "Enter");
@@ -227,7 +228,7 @@ try {
   const fp = await browser.newPage();
   await fp.goto(`${A}/en/contact`, { waitUntil: "networkidle" });
   await fp.click('button[type="submit"]');
-  ok((await fp.locator('[aria-invalid="true"]').count()) >= 6, "empty submit shows inline errors");
+  ok((await fp.locator('[aria-invalid="true"]').count()) >= 5, "empty submit shows inline errors");
   await fp.fill("#f-fullName", "Mario Rossi");
   await fp.fill("#f-company", "Rossi Srl");
   await fp.fill("#f-email", "mario@example.com");
@@ -238,7 +239,7 @@ try {
   await fp.check("#f-consent");
   await fp.waitForTimeout(3200);
   await fp.click('button[type="submit"]');
-  await fp.waitForSelector("text=Request received", { timeout: 10000 });
+  await fp.waitForSelector("text=Your request has been delivered", { timeout: 10000 });
   ok(true, "valid submission shows confirmation message");
   ok(mock.received.at(-2)?.body.subject.includes("Mario Rossi"), "submitted lead reached the email API");
 
@@ -262,6 +263,7 @@ try {
   ok(brokenImgs.length === 0, `all images load ${brokenImgs.slice(0, 3).join(" ")}`);
 
   /* ---------------- WhatsApp ---------------- */
+  await page.goto(`${A}/en`); // the prefilled message follows the page language
   const wa = await page.evaluate(() => [...document.querySelectorAll('a[href*="wa.me"]')].map((a) => a.href));
   ok(wa.length >= 3 && wa.every((h) => h.startsWith("https://wa.me/393883231455?text=Hello%20DANTON")), `WhatsApp links (${wa.length}) use +393883231455 with prefilled message`);
 

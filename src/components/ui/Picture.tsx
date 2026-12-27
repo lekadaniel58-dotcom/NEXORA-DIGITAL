@@ -54,11 +54,11 @@ export function Picture({
 /** Browser-window frame for desktop screenshots. */
 export function BrowserFrame({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={`overflow-hidden rounded-xl border border-white/12 bg-ink-2 shadow-2xl shadow-black/50 ${className}`}>
+    <div className={`overflow-hidden rounded-xl border border-white/12 bg-ink-2  ${className}`}>
       <div className="flex h-6 items-center gap-1.5 border-b border-white/10 bg-white/[0.04] px-3" aria-hidden="true">
-        <span className="h-2 w-2 rounded-full bg-[#ff5f57]" />
-        <span className="h-2 w-2 rounded-full bg-[#febc2e]" />
-        <span className="h-2 w-2 rounded-full bg-[#28c840]" />
+        <span className="h-2 w-2 rounded-full bg-electric" />
+        <span className="h-2 w-2 rounded-full bg-white/30" />
+        <span className="h-2 w-2 rounded-full bg-white/30" />
       </div>
       {children}
     </div>

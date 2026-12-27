@@ -4,9 +4,14 @@
  * needs no image download and is read correctly by screen readers.
  */
 
-/** The coloured full stop that signs the wordmark. */
+/** The full stop that signs the wordmark: a red ball, the marble of the home page run. */
 function Dot() {
-  return <span className="text-electric">.</span>;
+  return (
+    <>
+      <span className="sr-only">.</span>
+      <span aria-hidden="true" className="ml-[0.05em] inline-block h-[0.21em] w-[0.21em] rounded-full bg-electric" />
+    </>
+  );
 }
 
 /** Square monogram "d." for small placements (assistant panel, About card). */
@@ -14,7 +19,7 @@ export function LogoMark({ size = 36, className = "" }: { size?: number; classNa
   return (
     <span
       aria-hidden="true"
-      className={`inline-flex shrink-0 items-center justify-center rounded-[28%] border border-white/15 bg-white/[0.06] font-display font-bold lowercase leading-none tracking-tight ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center rounded-[28%] bg-white text-ink font-display font-bold lowercase leading-none tracking-tight ${className}`}
       style={{ width: size, height: size, fontSize: Math.round(size * 0.58) }}
     >
       d<Dot />

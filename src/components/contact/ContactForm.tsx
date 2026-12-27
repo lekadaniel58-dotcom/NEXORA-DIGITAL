@@ -158,7 +158,7 @@ export function ContactForm({
   if (status === "success") {
     return (
       <div ref={statusRef} tabIndex={-1} role="status" className="glass rounded-3xl p-8 text-center outline-none sm:p-12">
-        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-electric to-violet">
+        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-electric text-[#fff]">
           <Check className="h-8 w-8" />
         </span>
         <h2 className="mt-6 font-display text-2xl font-semibold">{firstName ? t.successThanks.replace("{name}", firstName) : t.successTitle}</h2>
@@ -202,7 +202,7 @@ export function ContactForm({
   );
   const Err = ({ k }: { k: keyof LeadInput }) =>
     errors[k] ? (
-      <p id={`e-${k}`} className="mt-1.5 text-sm text-[#ff8a9b]">{err(k)}</p>
+      <p id={`e-${k}`} className="mt-1.5 text-sm text-error">{err(k)}</p>
     ) : null;
 
   const privacyParts = t.privacy.split("{privacy}");
