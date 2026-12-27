@@ -3,7 +3,7 @@
 Blender Cycles scene behind the home page opening and the page heroes. Run from this folder with
 Python and `pip install bpy` (Blender 5.x):
 
-- `python frames.py` renders the scroll sequence to `r2/`: 191 + 95 plates without the marble, a small map for each
+- `python frames.py` renders the scroll sequence to `r2/`: 191 + 136 plates without the marble, a small map for each
   (distance and sunlight), 381 + 377 pictures of the marble alone, plus the camera and marble paths in
   `src/components/premium/run-camera.json`. Resumable; hours without a GPU.
 - The site works out the marble's shadow itself (`run-shader.ts`): light, camera angle and envelope positions there

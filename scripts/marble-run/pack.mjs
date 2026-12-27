@@ -5,8 +5,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
-const SETS = { d: { plates: 191, balls: 381 }, m: { plates: 95, balls: 377 } };
+const SETS = { d: { plates: 191, balls: 381 }, m: { plates: 189, balls: 377 } };
 const PACK = 96;
+const hasPlate = (s, i) => s === "d" || i % 2 === 0 || (i > 96 && i < 178); // as in MarbleRun.tsx
 const src = process.argv[2];
 const out = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../public/run");
 const n3 = (i) => String(i).padStart(3, "0");
@@ -36,6 +37,7 @@ for (const [s, { plates, balls }] of Object.entries(SETS)) {
   await save(sharp(`${src}/${s}start.png`), "start.webp");
   await Promise.all(
     Array.from({ length: plates }, async (_, i) => {
+      if (!hasPlate(s, i)) return;
       const f = `${src}/${s}p${n3(i)}.png`;
       if (fs.existsSync(f)) await save(sharp(f), `${n3(i)}.webp`);
       else missing.push(`${s}p${i}`);
@@ -45,6 +47,7 @@ for (const [s, { plates, balls }] of Object.entries(SETS)) {
     for (let p = 0; p * PACK < count; p++) {
       const files = await Promise.all(
         Array.from({ length: Math.min(PACK, count - p * PACK) }, async (_, k) => {
+          if (kind === "map" && !hasPlate(s, p * PACK + k)) return null;
           const i = n3(p * PACK + k);
           if (!fs.existsSync(`${src}/${s}${box}${i}.json`)) return missing.push(`${s}${box}${i}`), null;
           const b = JSON.parse(fs.readFileSync(`${src}/${s}${box}${i}.json`, "utf8")); // null: out of the picture

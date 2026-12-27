@@ -11,7 +11,9 @@ import { createRenderer, ENVELOPES, FORWARD, type Renderer } from "./run-shader"
  * - map-K.bin: distance and sunlight around the marble's path, one map per plate
  * - ball-K.bin: the marble and the envelopes alone, many more per second of scroll
  */
-const SETS = { d: { plates: 191, balls: 381, size: [1440, 810] }, m: { plates: 95, balls: 377, size: [720, 960] } } as const;
+const SETS = { d: { plates: 191, balls: 381, size: [1440, 810] }, m: { plates: 189, balls: 377, size: [720, 960] } } as const;
+/** Phones get every other plate, all of them only where objects stand out from the wall (spiral, building). */
+const hasPlate = (set: SetName, i: number) => set === "d" || i % 2 === 0 || (i > 96 && i < 178);
 const PACK = 96; // pictures per .bin
 const PHONE = "(max-width: 799px)";
 type SetName = keyof typeof SETS;
@@ -172,8 +174,8 @@ export function MarbleRun({ alt, children }: { alt: string; children: React.Reac
       const n = SETS[which];
       const pf = t * (n.plates - 1);
       const bf = t * (n.balls - 1);
-      plates.keep(pf, 2, 8);
-      maps.keep(pf, 2, 8);
+      plates.keep(pf, 3, 8);
+      maps.keep(pf, 3, 8);
       balls.keep(bf, 8, 16);
       const pp = plates.around(pf);
       const bb = balls.around(bf);
@@ -297,7 +299,7 @@ export function MarbleRun({ alt, children }: { alt: string; children: React.Reac
         .map(({ kind, p }) => () => pack(kind, p));
       const seen = new Set<number>();
       const pass = (step: number) =>
-        every(step).filter((i) => !seen.has(i) && seen.add(i)).map((i) => () => plate(i));
+        every(step).filter((i) => hasPlate(which, i) && !seen.has(i) && seen.add(i)).map((i) => () => plate(i));
       const queue = [() => plate(0), ...packs.slice(0, 2), ...pass(16).slice(1), ...packs.slice(2), ...pass(4), ...pass(2), ...pass(1)];
       const work = async () => {
         for (let job = queue.shift(); job && !signal.aborted; job = queue.shift()) {

@@ -14,7 +14,7 @@ from bpy_extras.object_utils import world_to_camera_view as wc
 
 OUT = os.getcwd() + '/r2/'
 os.makedirs(OUT, exist_ok=True)
-SETS = {'d': (False, 191, 381), 'm': (True, 95, 377)}  # portrait, plates, marbles; also in pack.mjs and MarbleRun.tsx
+SETS = {'d': (False, 191, 381), 'm': (True, 189, 377)}  # portrait, plates, marbles; also in pack.mjs and MarbleRun.tsx
 SUN = V((.62, .95, -.82))
 r.image_settings.color_mode = 'RGB'
 layer = S.view_layers[0]
@@ -93,13 +93,14 @@ def camera_path(mob, n, balls):
     return {'at': at, 'ball': ball}
 
 Path('../../src/components/premium/run-camera.json').write_text(
-    json.dumps({'d': camera_path(False, 381, SETS['d'][2]), 'm': camera_path(True, 189, SETS['m'][2])}, separators=(',', ':')))
+    json.dumps({'d': camera_path(False, 761, SETS['d'][2]), 'm': camera_path(True, 753, SETS['m'][2])}, separators=(',', ':')))
 for k in 'pgys':
     mode(k)
     for n, (mob, plates, balls) in SETS.items():
         if k == 'p' and not os.path.exists(f'{OUT}{n}start.png'): render(f'{OUT}{n}start.png', 0, mob, True)
         count = balls if k == 's' else plates
         for i in range(count):
+            if mob and k != 's' and i % 2 and not 96 < i < 178: continue  # as in MarbleRun.tsx
             png, note = (Path(f'{OUT}{n}{k}{i:03d}.{e}') for e in ('png', 'json'))
             if (png if k == 'p' else note).exists(): continue
             T = 5 * i / (count - 1)
