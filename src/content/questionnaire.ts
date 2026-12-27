@@ -26,9 +26,9 @@ export interface QuestionnaireDict {
 }
 
 const en: QuestionnaireDict = {
-  metaTitle: "New Website Questionnaire — Tell Me About Your Project",
+  metaTitle: "New Website Questionnaire: Tell Us About It",
   metaDescription:
-    "Fill in the project questionnaire: your business, audience, content, style, features, budget and timeline. We read every answer and reply with a tailored proposal.",
+    "Tell us about your business, audience, content, style, features, budget and timeline. We read every answer and reply with a tailored proposal.",
   eyebrow: "Project questionnaire",
   h1: "Questionnaire for your new website.",
   lead: "Your answers let me design a website built around your business, not a template like everyone else's. It takes 15–20 minutes. Only name and email are required: leave blank anything you're unsure about and we'll discuss it together.",
@@ -129,9 +129,9 @@ const en: QuestionnaireDict = {
 };
 
 const it: QuestionnaireDict = {
-  metaTitle: "Questionario per il Nuovo Sito Web — Raccontaci il Progetto",
+  metaTitle: "Questionario per il Nuovo Sito Web",
   metaDescription:
-    "Compila il questionario di progetto: attività, pubblico, contenuti, stile, funzionalità, budget e tempi. Leggiamo ogni risposta e ti proponiamo un preventivo su misura.",
+    "Raccontaci attività, pubblico, contenuti, stile, funzionalità, budget e tempi. Leggiamo ogni risposta e ti proponiamo un preventivo su misura.",
   eyebrow: "Questionario di progetto",
   h1: "Questionario per il tuo nuovo sito web.",
   lead: "Le tue risposte mi servono per progettare un sito costruito sulla tua attività, non un modello uguale per tutti. Bastano 15-20 minuti. Sono obbligatori solo nome ed email: se una domanda non ti riguarda o non sai rispondere, lasciala vuota e ne parliamo insieme.",

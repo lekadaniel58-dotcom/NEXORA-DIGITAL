@@ -210,10 +210,12 @@ and hides at the final call to action, leaving room for the assistant launcher.
 
 Home page motion, hand-written without animation libraries (`src/components/premium/`):
 
-- **Marble run** (`MarbleRun.tsx`): 96 landscape and 48 portrait frames rendered in Blender Cycles
-  (`public/run/{d,m}`), drawn on a sticky canvas by scroll position. Frames load coarse to fine; reduced
-  motion jumps from station to station; without JavaScript the first frame stays. The scene and render
-  scripts are in `scripts/marble-run/`.
+- **Marble run** (`MarbleRun.tsx`): rendered in Blender Cycles as plates without the marble plus dense
+  cut-outs of the marble and its shadow (`public/run/{d,m}`), composed on a sticky canvas. Each picture is
+  moved to the exact camera position and cross-faded with the next, so motion is continuous. Plates load
+  coarse to fine; reduced motion jumps from station to station; without JavaScript the first picture
+  stays. The scene and render scripts are in `scripts/marble-run/`.
+- **Scroll-driven values** never get a CSS transition: it chases the scroll and stutters. Ease in JS.
 - **Living headline:** each letter of the h1 rises from a mask on load; with a mouse, letters near the
   pointer widen and gain weight through Archivo's `wdth` and `wght` axes. Screen readers get one sentence.
 - **Selected work rail:** on wide screens the section pins and vertical scroll moves the projects sideways,

@@ -4,7 +4,7 @@ import type { ProjectType, FeatureKey, Complexity } from "@/config/pricing";
 const en = {
   calculator: {
     metaTitle: "Project Cost Calculator — Estimated Price",
-    metaDescription: "Get an estimated price and timeline for your website, e-commerce, automation, AI or SEO project in a few clicks. The final price is agreed directly with us once the project is clear in detail.",
+    metaDescription: "Get an estimated price and timeline for your website, e-commerce, automation, AI or SEO project in a few clicks. We agree the final price together.",
     eyebrow: "Quote calculator",
     h1: "Estimate your digital project.",
     lead: "Choose the type of project, the features you need and the level of complexity: you get an estimated price and timeline in line with the market. The final price is set directly with me, once I fully understand how your site needs to work, in every detail.",
@@ -109,7 +109,7 @@ export type ToolsDict = typeof en;
 const it: ToolsDict = {
   calculator: {
     metaTitle: "Calcolatore Costi Progetto — Prezzo Stimato",
-    metaDescription: "Ottieni in pochi clic un prezzo stimato e i tempi del tuo progetto: sito web, e-commerce, automazione, AI o SEO. Il prezzo definitivo si fissa direttamente con noi, dopo aver capito il progetto nel dettaglio.",
+    metaDescription: "Prezzo stimato e tempi del tuo progetto in pochi clic: sito web, e-commerce, automazione, AI o SEO. Il prezzo definitivo si fissa insieme.",
     eyebrow: "Calcolatore preventivi",
     h1: "Stima il tuo progetto digitale.",
     lead: "Scegli il tipo di progetto, le funzionalità e il livello di complessità: ottieni un prezzo stimato e i tempi, in linea con il mercato. Il prezzo definitivo lo fissiamo direttamente insieme, dopo che avrò capito del tutto come dev'essere il tuo sito nel dettaglio.",

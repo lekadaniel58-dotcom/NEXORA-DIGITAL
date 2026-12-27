@@ -57,15 +57,14 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
 
   return (
     <html lang={localeMeta[locale].hreflang} className={archivo.variable}>
-      <head>
+      {/* No <head> element here: with one, React now and then lost its place while hydrating and rebuilt the page (error 418). */}
+      <body className="min-h-screen">
         {analytics && <script dangerouslySetInnerHTML={{ __html: consentDefaultsScript }} />}
         <script dangerouslySetInnerHTML={{ __html: motionScript }} />
         {/* Without JavaScript, scroll-reveal content must still be visible. */}
         <noscript>
           <style>{`[style*="opacity:0"]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
-      </head>
-      <body className="min-h-screen">
         <a
           href="#main"
           className="fixed left-4 top-3 z-[100] -translate-y-20 rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink transition-transform focus:translate-y-0"

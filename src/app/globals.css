@@ -119,9 +119,9 @@ p, li, blockquote { text-wrap: pretty; }
   border: 1px solid var(--color-line);
 }
 .glass-strong {
-  background: color-mix(in srgb, var(--color-ink) 92%, transparent);
+  /* No backdrop blur: over the moving marble run it had to be redone on every frame. */
+  background: color-mix(in srgb, var(--color-ink) 96%, transparent);
   border: 1px solid var(--color-line);
-  backdrop-filter: blur(14px);
 }
 
 /* Spotlight card: a glow follows the pointer (set by SpotlightCard). */
@@ -381,24 +381,23 @@ details[open] .faq-icon { transform: rotate(45deg); }
   flex: none; width: min(84vw, 860px); scroll-snap-align: center;
   display: grid; gap: 22px;
   opacity: calc(0.45 + var(--f) * 0.55);
-  transition: opacity 0.3s;
 }
 .rail-frame {
   position: relative; display: block; overflow: hidden;
   border-radius: 20px; border: 1px solid color-mix(in srgb, var(--color-white) 10%, transparent); background: var(--color-ink-2);
   box-shadow: 0 40px 60px -36px rgb(6 2 0 / 0.55);
   transform: scale(calc(0.92 + var(--f) * 0.08));
-  transition: transform 0.25s linear, border-color 0.4s;
+  transition: border-color 0.4s;
   clip-path: inset(0 0 0 0 round 20px);
 }
-.fx .rail-card .rail-frame { clip-path: inset(0 100% 0 0 round 20px); transition: transform 0.25s linear, border-color 0.4s, clip-path 1.3s cubic-bezier(0.76, 0, 0.24, 1); }
+.fx .rail-card .rail-frame { clip-path: inset(0 100% 0 0 round 20px); transition: border-color 0.4s, clip-path 1.3s cubic-bezier(0.76, 0, 0.24, 1); }
 .fx .rail-card.in .rail-frame { clip-path: inset(0 0 0 0 round 20px); }
 .rail-card:hover .rail-frame { border-color: var(--color-electric); }
 .rail-bar { display: flex; gap: 6px; align-items: center; height: 30px; padding: 0 14px; background: color-mix(in srgb, var(--color-white) 4%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--color-white) 7%, transparent); }
 .rail-bar i { width: 9px; height: 9px; border-radius: 50%; background: color-mix(in srgb, var(--color-white) 20%, transparent); }
 .rail-shot { display: block; overflow: hidden; }
-.rail-shot img { display: block; width: 100%; height: auto; transform: scale(1.08) translateX(calc(var(--dx) * -6%)); transition: transform 0.25s linear; }
-.rail-card:hover .rail-shot img { transform: scale(1.11) translateX(calc(var(--dx) * -6%)); transition: transform 1s var(--ease-out-expo); }
+.rail-shot img { display: block; width: 100%; height: auto; transform: scale(1.08) translateX(calc(var(--dx) * -6%)); transition: scale 1s var(--ease-out-expo); }
+.rail-card:hover .rail-shot img { scale: 1.03; }
 .rail-meta { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start; }
 .rail-index { font-family: var(--font-display); font-weight: 600; font-size: 0.9rem; color: var(--color-steel); padding-top: 4px; font-variant-numeric: tabular-nums; }
 .rail-badge { border-radius: 999px; padding: 3px 10px; font-size: 0.75rem; font-weight: 600; color: var(--color-white); border: 1px solid currentColor; }

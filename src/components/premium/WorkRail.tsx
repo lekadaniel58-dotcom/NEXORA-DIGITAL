@@ -71,13 +71,20 @@ export function WorkRail({ items, title, text, cursorLabel }: { items: RailItem[
     }
 
     let raf = 0;
-    const update = () => {
+    let now = -1; // eased progress: a wheel notch glides instead of jumping
+    let last = 0;
+    const update = (time = 0) => {
       raf = 0;
       const r = sec.getBoundingClientRect();
       const total = r.height - innerHeight;
-      const p = Math.min(1, Math.max(0, -r.top / Math.max(total, 1)));
+      const to = Math.min(1, Math.max(0, -r.top / Math.max(total, 1)));
+      const dt = last ? Math.min(time - last, 50) : 16;
+      now = now < 0 || Math.abs(to - now) < 0.0002 ? to : now + (to - now) * (1 - Math.exp(-dt / 90));
+      const p = now;
+      last = now === to ? 0 : time;
+      if (now !== to) raf = requestAnimationFrame(update);
       const distance = tr.scrollWidth - innerWidth;
-      tr.style.transform = `translate3d(${(-p * distance).toFixed(1)}px,0,0)`;
+      tr.style.transform = `translate3d(${(-p * distance).toFixed(2)}px,0,0)`;
       if (bar.current) bar.current.style.transform = `scaleX(${p.toFixed(4)})`;
       // Focus: 1 for the card in the centre of the screen, less for the others.
       const mid = innerWidth / 2;
