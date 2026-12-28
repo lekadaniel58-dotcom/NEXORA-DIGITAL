@@ -56,7 +56,7 @@ export default async function PostPage({ params }: PageProps<"/[locale]/blog/[sl
     <>
       <JsonLd data={articleSchema({ title: c.title, description: c.description, path: `/blog/${slug}`, locale, published: post.published, modified: post.updated, image: `${post.cover}.webp` })} />
       <article>
-        <header className="relative isolate overflow-hidden pb-12 pt-32 sm:pt-40">
+        <header className="relative isolate overflow-hidden pb-8 pt-[6.5rem] sm:pb-12 sm:pt-40">
           <div className="relative mx-auto max-w-4xl px-4 sm:px-6">
             <Breadcrumbs
               locale={locale}
@@ -134,7 +134,7 @@ export default async function PostPage({ params }: PageProps<"/[locale]/blog/[sl
         </div>
       </article>
       {related.length > 0 && (
-        <section className="border-t border-white/[0.07] py-20" aria-labelledby="related-title">
+        <section className="border-t border-white/[0.07] py-14 sm:py-20" aria-labelledby="related-title">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="flex items-end justify-between gap-6">
               <h2 id="related-title" className="font-display text-3xl font-semibold">{b.related}</h2>

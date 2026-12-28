@@ -47,13 +47,13 @@ export default async function ArchitecturePage({ params }: PageProps<"/[locale]/
       </PageHero>
 
       {/* Services */}
-      <section className="py-20 sm:py-28" aria-labelledby="arch-services-title">
+      <section className="py-14 sm:py-28" aria-labelledby="arch-services-title">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading title={a.servicesTitle} text={a.servicesText} id="arch-services-title" />
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="swipe swipe-2 mt-8 grid gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
             {a.services.map((s, i) => (
               <Reveal key={s.title} delay={(i % 3) * 0.06}>
-                <SpotlightCard className="glass h-full rounded-3xl p-6">
+                <SpotlightCard className="glass h-full rounded-3xl p-5 sm:p-6">
                   <span className="font-mono text-xs text-link-soft">{String(i + 1).padStart(2, "0")}</span>
                   <h3 className="mt-3 text-lg font-semibold">{s.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-steel">{s.text}</p>
@@ -65,7 +65,7 @@ export default async function ArchitecturePage({ params }: PageProps<"/[locale]/
       </section>
 
       {/* Gallery */}
-      <section className="pb-20 sm:pb-28" aria-labelledby="arch-gallery-title">
+      <section className="pb-14 sm:pb-28" aria-labelledby="arch-gallery-title">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading title={a.galleryTitle} text={a.galleryText} id="arch-gallery-title" />
           <ArchvizGallery locale={locale} />
@@ -73,7 +73,7 @@ export default async function ArchitecturePage({ params }: PageProps<"/[locale]/
       </section>
 
       {/* Workflow */}
-      <section className="border-y border-white/[0.07] bg-ink-2/40 py-20 sm:py-28" aria-labelledby="arch-process-title">
+      <section className="border-y border-white/[0.07] bg-ink-2/40 py-14 sm:py-28" aria-labelledby="arch-process-title">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading title={a.processTitle} id="arch-process-title" />
           <ProcessSteps steps={a.process} />
@@ -81,7 +81,7 @@ export default async function ArchitecturePage({ params }: PageProps<"/[locale]/
       </section>
 
       {/* Quote form */}
-      <section id="quote" className="scroll-mt-24 py-20 sm:py-28" aria-label={a.formTitle}>
+      <section id="quote" className="scroll-mt-24 py-14 sm:py-28" aria-label={a.formTitle}>
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <ContactForm

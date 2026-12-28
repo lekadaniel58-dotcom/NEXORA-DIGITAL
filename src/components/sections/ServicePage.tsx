@@ -82,13 +82,13 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
       </section>
 
       {/* Problems solved */}
-      <section className="pt-20 sm:pt-28" aria-labelledby="problems-title">
+      <section className="pt-14 sm:pt-28" aria-labelledby="problems-title">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow={s.name} title={x.problemsTitle} id="problems-title" />
-          <div className="mt-12 grid gap-4 sm:grid-cols-2">
+          <div className="mt-8 grid gap-5 sm:mt-12 sm:gap-4 sm:grid-cols-2">
             {x.problems.map((pr, i) => (
               <Reveal key={pr.title} delay={(i % 2) * 0.06}>
-                <div className="flex h-full gap-5 rounded-3xl border border-error/15 bg-gradient-to-br from-error/[0.06] to-transparent p-6">
+                <div className="flex h-full gap-4 border-b border-white/15 pb-5 sm:gap-5 sm:rounded-3xl sm:border sm:border-error/15 sm:bg-gradient-to-br sm:from-error/[0.06] sm:to-transparent sm:p-6">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-error/40 font-mono text-sm text-rose">{String(i + 1).padStart(2, "0")}</span>
                   <div>
                     <h3 className="text-lg font-semibold">{pr.title}</h3>
@@ -102,13 +102,13 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
       </section>
 
       {/* Offerings */}
-      <section className="py-20 sm:py-28" aria-labelledby="offer-title">
+      <section className="py-14 sm:py-28" aria-labelledby="offer-title">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow={s.name} title={l.offer} id="offer-title" />
-          <div className={`mt-12 grid gap-4 sm:grid-cols-2 ${cols}`}>
+          <div className={`swipe swipe-2 mt-8 grid gap-4 sm:mt-12 sm:grid-cols-2 ${cols}`}>
             {s.offerings.map((o, i) => (
               <Reveal key={o.title} delay={(i % 4) * 0.06}>
-                <SpotlightCard className="glass h-full rounded-3xl p-6">
+                <SpotlightCard className="glass h-full rounded-3xl p-5 sm:p-6">
                   <h3 className="text-lg font-semibold">{o.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-steel">{o.text}</p>
                 </SpotlightCard>
@@ -119,10 +119,10 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
       </section>
 
       {/* Practical examples */}
-      <section className="pb-20 sm:pb-28" aria-labelledby="examples-title">
+      <section className="pb-14 sm:pb-28" aria-labelledby="examples-title">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow={s.name} title={x.examplesTitle} id="examples-title" />
-          <div className="mt-12 grid gap-4 md:grid-cols-3">
+          <div className="swipe mt-8 grid gap-4 sm:mt-12 md:grid-cols-3">
             {x.examples.map((e, i) => (
               <Reveal key={e.title} delay={i * 0.06}>
                 <SpotlightCard className="glass h-full rounded-3xl p-7">
@@ -139,10 +139,10 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
       </section>
 
       {/* Illustrated gallery */}
-      <section className="pb-20 sm:pb-28" aria-labelledby="gallery-title">
+      <section className="pb-14 sm:pb-28" aria-labelledby="gallery-title">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow={s.name} title={x.galleryTitle} id="gallery-title" />
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <div className="swipe mt-8 grid gap-6 sm:mt-12 md:grid-cols-2">
             {x.gallery.map((g, i) => (
               <Reveal key={g.src} delay={(i % 2) * 0.08}>
                 <figure className="group glass h-full overflow-hidden rounded-3xl p-3 sm:p-4">
@@ -164,9 +164,9 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
       </section>
 
       {/* Features */}
-      <section className="pb-20 sm:pb-28" aria-labelledby="features-title">
+      <section className="pb-14 sm:pb-28" aria-labelledby="features-title">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="glass rounded-[2rem] p-7 sm:p-10">
+          <Reveal className="glass rounded-[2rem] p-5 sm:p-10">
             <h2 id="features-title" className="font-display text-2xl font-semibold sm:text-3xl">{x.featuresTitle}</h2>
             <ul className="mt-8 grid gap-x-8 gap-y-4 sm:grid-cols-2">
               {x.features.map((f) => (
@@ -176,7 +176,7 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
                 </li>
               ))}
             </ul>
-            <Link href={`/${locale}/contact`} className="btn btn-primary mt-10">
+            <Link href={`/${locale}/contact`} className="btn btn-primary mt-8 max-sm:w-full sm:mt-10">
               {t.cta[x.cta]} <ArrowRight className="arrow" />
             </Link>
           </Reveal>
@@ -184,8 +184,8 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
       </section>
 
       {/* Benefits */}
-      <section className="border-y border-white/[0.07] bg-ink-2/40 py-20 sm:py-28" aria-labelledby="benefits-title">
-        <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.3fr] lg:px-8">
+      <section className="border-y border-white/[0.07] bg-ink-2/40 py-14 sm:py-28" aria-labelledby="benefits-title">
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:gap-12 lg:grid-cols-[0.9fr_1.3fr] lg:px-8">
           <SectionHeading eyebrow={brand.name} title={l.benefits} id="benefits-title" />
           <ul className="grid gap-6 sm:grid-cols-2">
             {s.benefits.map((b, i) => (
@@ -204,7 +204,7 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
       </section>
 
       {/* Process */}
-      <section className="py-20 sm:py-28" aria-labelledby="process-title">
+      <section className="py-14 sm:py-28" aria-labelledby="process-title">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow={s.name} title={l.process} id="process-title" />
           <ProcessSteps steps={s.process} />
@@ -214,7 +214,7 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
       {/* Stack */}
       <section className="pb-8" aria-labelledby="stack-title">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="glass rounded-3xl p-7 sm:p-10">
+          <Reveal className="glass rounded-3xl p-5 sm:p-10">
             <h2 id="stack-title" className="font-display text-2xl font-semibold">{l.stack}</h2>
             <ul className="mt-6 flex flex-wrap gap-2">
               {s.stack.map((x) => (
@@ -235,7 +235,7 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
             {s.related.map((r) => {
               const rs = services[locale][r];
               return (
-                <Link key={r} href={`/${locale}/${r}`} className="group glass flex items-center justify-between gap-6 rounded-3xl p-6 transition-colors hover:border-electric/50">
+                <Link key={r} href={`/${locale}/${r}`} className="group glass flex items-center justify-between gap-6 rounded-3xl p-5 transition-colors sm:p-6 hover:border-electric/50">
                   <div>
                     <p className="font-mono text-xs text-link-soft">{rs.index}</p>
                     <h3 className="mt-1 text-xl font-semibold">{rs.name}</h3>

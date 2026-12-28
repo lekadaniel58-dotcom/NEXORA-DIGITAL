@@ -120,7 +120,7 @@ export function QuestionnaireForm({ t, f, locale, whatsappHref }: { t: Questionn
 
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate className="relative space-y-6">
-      <fieldset className="glass rounded-3xl p-6 sm:p-8">
+      <fieldset className="glass rounded-3xl p-5 sm:p-8">
         <legend className="sr-only">{t.contactTitle}</legend>
         <h2 aria-hidden="true" className="font-display text-2xl font-semibold">{t.contactTitle}</h2>
         <div className="mt-6 grid gap-5 sm:grid-cols-2">
@@ -140,7 +140,7 @@ export function QuestionnaireForm({ t, f, locale, whatsappHref }: { t: Questionn
       </fieldset>
 
       {Q_SECTIONS.map((s) => (
-        <fieldset key={s.id} className="glass rounded-3xl p-6 sm:p-8">
+        <fieldset key={s.id} className="glass rounded-3xl p-5 sm:p-8">
           <legend className="sr-only">{t.sections[s.id].title}</legend>
           <h2 aria-hidden="true" className="font-display text-2xl font-semibold">{t.sections[s.id].title}</h2>
           {t.sections[s.id].note && <p className="mt-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-steel">{t.sections[s.id].note}</p>}
@@ -151,7 +151,7 @@ export function QuestionnaireForm({ t, f, locale, whatsappHref }: { t: Questionn
                 return (
                   <div key={item.id}>
                     <label htmlFor={`q-${item.id}`} className="mb-2 block text-sm font-medium">{qd.label}</label>
-                    <textarea id={`q-${item.id}`} name={`q-${item.id}`} rows={2} className="field min-h-[3.25rem] resize-y" maxLength={ANSWER_MAX} placeholder={qd.placeholder} {...invalid(item.id)} />
+                    <textarea id={`q-${item.id}`} name={`q-${item.id}`} rows={2} className="field min-h-[3.25rem] resize-y max-sm:field-sizing-content" maxLength={ANSWER_MAX} placeholder={qd.placeholder} {...invalid(item.id)} />
                     <Err k={item.id} />
                   </div>
                 );
@@ -161,9 +161,9 @@ export function QuestionnaireForm({ t, f, locale, whatsappHref }: { t: Questionn
               return (
                 <fieldset key={item.id}>
                   <legend className="mb-3 text-sm font-medium">{cd.label}</legend>
-                  <div className="grid gap-2 sm:grid-cols-2">
+                  <div className="flex flex-wrap gap-2 sm:grid sm:grid-cols-2">
                     {(Q_CHOICES[item.id] as readonly string[]).map((o) => (
-                      <label key={o} className="glass flex cursor-pointer items-center gap-3 rounded-2xl p-3.5 transition-colors hover:border-white/25 has-[:checked]:!border-electric has-[:checked]:bg-electric/10">
+                      <label key={o} className="glass flex cursor-pointer items-center gap-2.5 rounded-2xl px-3 py-2.5 sm:gap-3 sm:p-3.5 transition-colors hover:border-white/25 has-[:checked]:!border-electric has-[:checked]:bg-electric/10">
                         <input type="checkbox" name={`c-${item.id}`} value={o} className="h-5 w-5 shrink-0 accent-electric" />
                         <span className="text-sm">{options[o]}</span>
                       </label>
@@ -181,7 +181,7 @@ export function QuestionnaireForm({ t, f, locale, whatsappHref }: { t: Questionn
         <input id="q-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div className="glass rounded-3xl p-6 sm:p-8">
+      <div className="glass rounded-3xl p-5 sm:p-8">
         <label className="flex cursor-pointer items-start gap-3 text-sm text-steel">
           <input type="checkbox" name="consent" className="mt-0.5 h-5 w-5 shrink-0 accent-electric" {...invalid("consent")} />
           <span>{parts[0]}<Link href={`/${locale}/privacy-policy`} className="text-link-soft underline underline-offset-2" target="_blank">{f.privacyLink}</Link>{parts[1]}</span>

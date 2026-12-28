@@ -32,7 +32,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
         locale={locale}
         crumbs={[{ name: t.breadcrumbHome, path: "" }, { name: t.nav.contact, path: "/contact" }]}
       />
-      <section className="pb-24">
+      <section className="pb-16 sm:pb-24">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[1.5fr_1fr] lg:px-8">
           {/* On phones the reassurance comes before the effort: who reads the request. */}
           <div className="lg:hidden">
@@ -75,7 +75,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
               </Reveal>
             )}
             <Reveal delay={0.14}>
-              <div className="glass rounded-3xl p-7">
+              <div className="glass rounded-3xl p-5 sm:p-7">
                 <h2 className="font-display text-xl font-semibold">{p.questionnaireTitle}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-steel">{p.questionnaireText}</p>
                 <Link href={`/${locale}/project-questionnaire`} className="btn btn-ghost mt-5 w-full">
@@ -84,7 +84,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
               </div>
             </Reveal>
             <Reveal delay={0.16}>
-              <div className="glass rounded-3xl p-7">
+              <div className="glass rounded-3xl p-5 sm:p-7">
                 <h2 className="font-display text-xl font-semibold">{p.nextTitle}</h2>
                 <ol className="mt-5 space-y-4">
                   {p.next.map((n, i) => (

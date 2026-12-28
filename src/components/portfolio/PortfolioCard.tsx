@@ -1,10 +1,13 @@
+"use client";
+
 import Link from "next/link";
+import { useId, useState } from "react";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { Picture, BrowserFrame } from "@/components/ui/Picture";
 import { categoryLabels, type PortfolioItem } from "@/content/portfolio";
 import type { Locale } from "@/lib/i18n";
 import { asset } from "@/config/brand";
-import { ArrowRight, Check } from "@/components/ui/Icons";
+import { ArrowRight, Check, Plus } from "@/components/ui/Icons";
 
 export interface PortfolioLabels {
   concept: string;
@@ -36,6 +39,9 @@ export function PortfolioCard({
   priority?: boolean;
 }) {
   const title = item.title[locale];
+  // Phones show the summary first; the details open on request. Larger screens always show them.
+  const [more, setMore] = useState(false);
+  const moreId = useId();
   const H = headingLevel === 2 ? "h2" : "h3";
   const Sub = headingLevel === 2 ? "h3" : "h4";
   const coverAlt =
@@ -70,6 +76,17 @@ export function PortfolioCard({
           <p className="mt-2 text-steel">{item.tagline[locale]}</p>
           {detailed && (
             <>
+              <button
+                type="button"
+                aria-expanded={more}
+                aria-controls={moreId}
+                onClick={() => setMore(!more)}
+                className="mt-3 flex w-full items-center justify-between border-y border-white/15 py-3.5 text-left font-semibold sm:hidden"
+              >
+                <span>{locale === "it" ? "Dettagli del progetto" : "Project details"}<span className="sr-only">: {title}</span></span>
+                <Plus className={`transition-transform duration-300 ${more ? "rotate-45" : ""}`} />
+              </button>
+              <div id={moreId} className={more ? "" : "max-sm:hidden"}>
               <div className="mt-6 grid grid-cols-[1fr_auto] items-end gap-3">
                 <figure>
                   <BrowserFrame>
@@ -100,15 +117,16 @@ export function PortfolioCard({
                   </ul>
                 </div>
               </div>
+              </div>
             </>
           )}
-          <div className="mt-auto pt-6">
-            <ul className="flex flex-wrap gap-1.5" aria-label={labels.technologies}>
+          <div className="mt-auto pt-5 sm:pt-6">
+            <ul className={`flex flex-wrap gap-1.5 ${detailed && !more ? "max-sm:hidden" : ""}`} aria-label={labels.technologies}>
               {item.tech.map((t) => (
                 <li key={t} className="rounded-md bg-white/[0.05] px-2 py-1 font-mono text-xs text-white/70">{t}</li>
               ))}
             </ul>
-            <div className="mt-5 flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-3 max-sm:flex-col sm:mt-5">
               {item.demo && (
                 <a href={asset(item.demo)} target="_blank" rel="noopener" className="btn btn-primary !min-h-0 !px-5 !py-2.5 !text-sm">
                   {labels.liveDemo}

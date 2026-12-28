@@ -40,16 +40,16 @@ export function QuoteCalculator({ t, f, locale, serviceNames }: { t: ToolsDict["
   const contactHref = `/${locale}/contact?service=${typeInfo.service}&budget=${budget !== "unsure" ? budget : est.budgetBand}&message=${encodeURIComponent(summary)}`;
 
   const card = (active: boolean) =>
-    `glass flex h-full cursor-pointer flex-col rounded-2xl p-4 text-left transition-colors ${active ? "!border-electric bg-electric/10" : "hover:border-white/25"}`;
+    `glass flex h-full cursor-pointer flex-col rounded-2xl p-3.5 text-left sm:p-4 transition-colors ${active ? "!border-electric bg-electric/10" : "hover:border-white/25"}`;
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr]">
-      <div className="space-y-10">
+      <div className="min-w-0 space-y-10">
         <fieldset>
           <legend className="font-display text-xl font-semibold">{t.step1}</legend>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-4 grid grid-cols-2 gap-2 sm:gap-3 xl:grid-cols-3">
             {TYPES.map((k) => (
-              <label key={k} className={card(type === k)}>
+              <label key={k} className={`${card(type === k)} max-sm:odd:last:col-span-2`}>
                 <input type="radio" name="type" value={k} checked={type === k} onChange={() => setType(k)} className="sr-only" />
                 <span className="font-semibold">{t.types[k][0]}</span>
                 <span className="mt-1 text-xs leading-relaxed text-steel">{t.types[k][1]}</span>
@@ -59,9 +59,9 @@ export function QuoteCalculator({ t, f, locale, serviceNames }: { t: ToolsDict["
         </fieldset>
         <fieldset>
           <legend className="font-display text-xl font-semibold">{t.step2}</legend>
-          <div className="mt-4 grid gap-2 sm:grid-cols-2">
+          <div className="mt-4 flex flex-wrap gap-2 sm:grid sm:grid-cols-2">
             {FEATURES.map((k) => (
-              <label key={k} className={`${card(features.includes(k))} !flex-row items-center gap-3 !p-3.5`}>
+              <label key={k} className={`${card(features.includes(k))} !flex-row items-center gap-2.5 !px-3 !py-2.5 max-sm:!h-auto sm:gap-3 sm:!p-3.5`}>
                 <input type="checkbox" checked={features.includes(k)} onChange={() => toggle(k)} className="h-5 w-5 shrink-0 accent-electric" />
                 <span className="text-sm">{t.features[k]}</span>
               </label>
@@ -70,7 +70,7 @@ export function QuoteCalculator({ t, f, locale, serviceNames }: { t: ToolsDict["
         </fieldset>
         <fieldset>
           <legend className="font-display text-xl font-semibold">{t.step3}</legend>
-          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          <div className="mt-4 grid gap-2 sm:grid-cols-3 sm:gap-3">
             {LEVELS.map((k) => (
               <label key={k} className={card(level === k)}>
                 <input type="radio" name="level" value={k} checked={level === k} onChange={() => setLevel(k)} className="sr-only" />
@@ -88,10 +88,10 @@ export function QuoteCalculator({ t, f, locale, serviceNames }: { t: ToolsDict["
         </div>
       </div>
 
-      <aside className="lg:sticky lg:top-28 lg:self-start" aria-live="polite">
-        <div className="relative overflow-hidden rounded-3xl border border-white/10 p-7">
+      <aside className="min-w-0 lg:sticky lg:top-28 lg:self-start" aria-live="polite">
+        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-ink-2 p-5 sm:bg-transparent sm:p-7">
           <p className="eyebrow">{t.resultTitle}</p>
-          <p className="mt-4 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+          <p className="mt-4 font-display whitespace-nowrap text-[clamp(1.35rem,6.7vw,1.65rem)] font-semibold tracking-tight sm:text-5xl">
             {fmt.format(est.min)} <span className="text-steel">–</span> {fmt.format(est.max)}
           </p>
           <p className="mt-2 text-sm font-semibold text-link">{t.priceNote}</p>
@@ -102,7 +102,7 @@ export function QuoteCalculator({ t, f, locale, serviceNames }: { t: ToolsDict["
           </ul>
           {fit && <p className="mt-5 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm">{fit}</p>}
           <p className="mt-5 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm leading-relaxed text-white/85">{t.disclaimer}</p>
-          <Link href={contactHref} className="btn btn-primary mt-6 w-full">{t.cta} <ArrowRight className="arrow" /></Link>
+          <Link href={contactHref} className="btn btn-primary mt-6 w-full max-sm:!px-4 max-sm:!whitespace-normal">{t.cta} <ArrowRight className="arrow" /></Link>
           <Link href={`/${locale}${typeInfo.page}`} className="mt-4 block text-center text-sm text-link hover:text-white">
             {t.service}: {serviceNames[typeInfo.page.slice(1)]} →
           </Link>

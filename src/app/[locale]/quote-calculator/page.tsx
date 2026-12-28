@@ -22,7 +22,7 @@ export default async function QuoteCalculatorPage({ params }: PageProps<"/[local
   return (
     <>
       <PageHero eyebrow={c.eyebrow} title={c.h1} lead={c.lead} locale={locale} crumbs={[{ name: t.breadcrumbHome, path: "" }, { name: c.eyebrow, path: "/quote-calculator" }]} />
-      <section className="pb-24">
+      <section className="pb-16 sm:pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <QuoteCalculator t={c} f={t.form} locale={locale} serviceNames={serviceNames} />
         </div>

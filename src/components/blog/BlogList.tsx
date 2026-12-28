@@ -12,7 +12,7 @@ export function BlogList({ posts, locale, labels }: { posts: Post[]; locale: Loc
   const list = cat === "all" ? posts : posts.filter((p) => p.category === cat);
   return (
     <>
-      <div role="group" aria-label={locale === "it" ? "Categorie" : "Categories"} className="flex flex-wrap gap-2">
+      <div role="group" aria-label={locale === "it" ? "Categorie" : "Categories"} className="chips flex flex-wrap gap-2">
         {(["all", ...BLOG_CATEGORIES] as const).map((c) => (
           <button
             key={c}
@@ -27,7 +27,7 @@ export function BlogList({ posts, locale, labels }: { posts: Post[]; locale: Loc
         ))}
       </div>
       {list.length ? (
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-7 grid gap-5 sm:mt-10 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
           {list.map((post, i) => (
             <div key={post.slug} className="relative">
               <PostCard post={post} locale={locale} readLabel={labels.read} minLabel={labels.min} headingLevel={2} priority={i === 0} />

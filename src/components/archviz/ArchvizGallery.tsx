@@ -20,7 +20,7 @@ export function ArchvizGallery({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <div role="group" aria-label={t.galleryTitle} className="mt-10 flex flex-wrap gap-2">
+      <div role="group" aria-label={t.galleryTitle} className="chips mt-7 flex flex-wrap gap-2 sm:mt-10">
         {(["all", "interior", "exterior", "concept"] as const).map((c) => (
           <button
             key={c}
@@ -35,7 +35,7 @@ export function ArchvizGallery({ locale }: { locale: Locale }) {
           </button>
         ))}
       </div>
-      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul key={filter} className="swipe mt-6 grid sm:mt-8 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((g) => (
           <li key={g.src}>
             <button

@@ -448,6 +448,17 @@ details[open] .faq-icon { transform: rotate(45deg); }
   .step:not(:last-child)::before { content: ""; position: absolute; left: 21px; top: 44px; bottom: 0; width: 2px; background: #df0a21; opacity: 0.35; }
 }
 
+/* ---------- Card rows and filters on phones: swipe sideways instead of a long stack ---------- */
+@media (max-width: 639px) {
+  .swipe, .chips { margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px; overflow: auto hidden; scrollbar-width: none; }
+  .swipe::-webkit-scrollbar, .chips::-webkit-scrollbar { display: none; }
+  .swipe { grid-auto-flow: column; grid-auto-columns: 82%; gap: 12px; padding-block: 4px 12px; scroll-snap-type: x mandatory; }
+  .swipe-2 { grid-template-rows: auto auto; }
+  .swipe > * { scroll-snap-align: start; }
+  .chips { flex-wrap: nowrap; padding-block: 4px; }
+  .chips > * { flex: none; min-height: 44px; }
+}
+
 /* ---------- Cursor ---------- */
 .cursor {
   position: fixed; left: 0; top: 0; z-index: 150; pointer-events: none;

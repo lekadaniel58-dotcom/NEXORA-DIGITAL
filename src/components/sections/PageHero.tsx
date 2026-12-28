@@ -38,13 +38,13 @@ export function PageHero({
   const path = crumbs[crumbs.length - 1]?.path ?? "";
   const scene = SCENE_BY_PATH[path];
   return (
-    <section className={`page-hero ${scene ? "has-scene" : ""} relative isolate overflow-hidden pb-16 pt-32 sm:pb-20 sm:pt-36`}>
+    <section className={`page-hero ${scene ? "has-scene" : ""} relative isolate overflow-hidden pb-12 pt-[6.5rem] sm:pb-20 sm:pt-36`}>
       <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="lg:max-w-[52%]">
           <Breadcrumbs items={crumbs} locale={locale} />
-          <FluidHeading id="page-title" lines={[title]} className="mt-6 text-4xl sm:text-5xl lg:text-[3.4rem]" />
-          {lead && <p className="rise mt-6 max-w-lg text-lg leading-relaxed text-white">{lead}</p>}
-          {children && <div className="fade-up fade-up-3 mt-9">{children}</div>}
+          <FluidHeading id="page-title" lines={[title]} className="mt-5 text-[2.1rem] sm:mt-6 sm:text-5xl lg:text-[3.4rem]" />
+          {lead && <p className="rise mt-5 max-w-lg text-[1.05rem] sm:mt-6 sm:text-lg leading-relaxed text-white">{lead}</p>}
+          {children && <div className="fade-up fade-up-3 mt-7 sm:mt-9">{children}</div>}
         </div>
       </div>
       {scene && (

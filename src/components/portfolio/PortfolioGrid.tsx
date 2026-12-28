@@ -17,7 +17,7 @@ export function PortfolioGrid({
   const items = filter === "all" ? portfolio : portfolio.filter((p) => p.category === filter);
   return (
     <>
-      <div role="group" aria-label="Filter" className="flex flex-wrap gap-2">
+      <div role="group" aria-label="Filter" className="chips flex flex-wrap gap-2">
         {(["all", ...cats] as const).map((c) => (
           <button
             key={c}
@@ -32,7 +32,7 @@ export function PortfolioGrid({
           </button>
         ))}
       </div>
-      <div className="mt-10 grid gap-6 lg:grid-cols-2">
+      <div className="mt-7 grid gap-5 sm:mt-10 sm:gap-6 lg:grid-cols-2">
         {items.map((item) => (
           <PortfolioCard key={item.slug} item={item} locale={locale} labels={labels} detailed headingLevel={2} priority={items.indexOf(item) < 2} />
         ))}
