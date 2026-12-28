@@ -46,16 +46,16 @@ export const portfolio: PortfolioItem[] = [
     images: { cover: "/images/portfolio/digihouse-cover", desktop: "/images/portfolio/digihouse-desktop", mobile: "/images/portfolio/digihouse-mobile" },
     title: { en: "Digi House — Building materials & windows", it: "Digi House — Materiali edili e serramenti" },
     tagline: {
-      en: "Website and online catalogue for a building-materials, doors and windows store in Casarano (Italy): 1,347 products in 22 departments.",
-      it: "Sito e catalogo online di una rivendita di materiali edili, porte e serramenti a Casarano (LE): 1.347 prodotti in 22 reparti.",
+      en: "Website and online catalogue for a building-materials, doors and windows store in Casarano (Italy): 1,351 products in 22 departments.",
+      it: "Sito e catalogo online di una rivendita di materiali edili, porte e serramenti a Casarano (LE): 1.351 prodotti in 22 reparti.",
     },
     goal: {
       en: "Bring the store's whole range online, with VAT-inclusive prices always in line with the supplier's price list and a simple way to ask for availability.",
       it: "Portare online tutto l'assortimento del negozio, con prezzi IVA inclusa sempre allineati al listino del fornitore e un modo semplice per chiedere la disponibilità.",
     },
     approach: {
-      en: ["Catalogue of 1,347 products in 22 departments, with filters and search", "Cart to ask for product availability", "Prices updated from the supplier's price list with a script", "Department cards with rotating 3D objects made from the real catalogue photos", "Light motion: gold glow, headlines and cards that appear as you scroll", "Automatic checks block publishing if product data changes without being recorded"],
-      it: ["Catalogo di 1.347 prodotti in 22 reparti, con filtri e ricerca", "Carrello per chiedere la disponibilità dei prodotti", "Prezzi aggiornati dal listino del fornitore con uno script", "Card dei reparti con oggetti 3D che ruotano, ricavati dalle foto vere del catalogo", "Movimento leggero: bagliore oro, titoli e card che compaiono scorrendo", "Controlli automatici che bloccano la pubblicazione se un dato prodotto cambia senza essere registrato"],
+      en: ["Catalogue of 1,351 products in 22 departments, with filters and search", "Cart to ask for product availability", "Prices updated from the supplier's price list with a script", "Wall colour preview: 15 shades with a before and after comparison", "Full-screen photos for doors, windows and floors, and a direct WhatsApp button", "Automatic checks block publishing if product data changes without being recorded"],
+      it: ["Catalogo di 1.351 prodotti in 22 reparti, con filtri e ricerca", "Carrello per chiedere la disponibilità dei prodotti", "Prezzi aggiornati dal listino del fornitore con uno script", "Anteprima del colore sulle pareti: 15 tonalità, con confronto prima e dopo", "Foto a tutto schermo per porte, finestre e pavimenti, e pulsante WhatsApp diretto", "Controlli automatici che bloccano la pubblicazione se un dato prodotto cambia senza essere registrato"],
     },
   },
   {
