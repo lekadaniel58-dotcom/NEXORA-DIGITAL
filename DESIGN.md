@@ -84,7 +84,7 @@ components:
 
 **Creative North Star: "The Marble Run"**
 
-The full stop of the "danton." wordmark is a red marble. On the home page it rolls off its shelf and
+The full stop of the "danton." wordmark is a red marble. Halfway down the home page it rolls off its shelf and
 through one station per service: a web page, a conveyor belt, a neural network, a building, and a bowl
 where many marbles have collected. Everything else on the site stays flat, black on powder blue, so the
 marble and the work are what people see.
@@ -187,8 +187,7 @@ The square "d." monogram signs the contact page, the studio quote and the
 form's success state. Partners' names and photos will be added later.
 
 ### Mobile Thumb CTA
-On phones only, "Start your project" appears pinned in the thumb zone after the marble run scrolls away
-and hides at the final call to action, leaving room for the assistant launcher.
+On the home page, phones have a fixed bar with chat, WhatsApp and "Let's talk". It replaces the assistant launcher there.
 
 ## Do's and Don'ts
 
@@ -221,9 +220,10 @@ Home page motion, hand-written without animation libraries (`src/components/prem
 - **Scroll-driven values** never get a CSS transition: it chases the scroll and stutters. Ease in JS.
 - **Living headline:** each letter of the h1 rises from a mask on load; with a mouse, letters near the
   pointer widen and gain weight through Archivo's `wdth` and `wght` axes. Screen readers get one sentence.
-- **Selected work rail:** on wide screens the section pins and vertical scroll moves the projects sideways,
-  with a counter and progress line; frames wipe open with clip-path and the centre card comes into focus.
-  Phones and reduced motion get a swipeable row with snap.
+- **Opening:** a still picture of the published sites on the marble's shelf (`scripts/marble-run/hero.py`). It is wider than
+  any screen, so its height sets the scale and the sites always start below the text.
+- **Published work** (`CaseStudy.tsx`): one site per screen; on large screens the next slides over it. Concepts stay in the
+  demos section, further down.
 - **Cursor:** a trailing ring that becomes a dot over controls and an "Open" disc over projects; the system
   cursor stays visible. Mouse only.
 

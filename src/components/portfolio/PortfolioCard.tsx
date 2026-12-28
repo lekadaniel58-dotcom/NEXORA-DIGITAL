@@ -50,7 +50,7 @@ export function PortfolioCard({
       : `${title}: project mockup on a laptop and a smartphone`;
   return (
     <SpotlightCard className="group glass h-full overflow-hidden rounded-3xl">
-      <article className="flex h-full flex-col">
+      <article id={item.slug} className="flex scroll-mt-28 h-full flex-col">
         <div className="relative overflow-hidden">
           <Picture
             src={item.images.cover}

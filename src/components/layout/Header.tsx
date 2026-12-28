@@ -22,11 +22,7 @@ export function Header({ locale, t, whatsappHref }: { locale: Locale; t: UIDict;
     "business-automation": t.nav.businessAutomation,
     "artificial-intelligence": t.nav.artificialIntelligence,
     "digital-growth-seo": t.nav.digitalGrowth,
-    "architecture-3d": t.nav.architecture3d,
   };
-  // Architecture & 3D is its own page, not one of the four core service pages (serviceSlugs).
-  const menuSlugs = [...serviceSlugs, "architecture-3d"] as const;
-
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
@@ -61,8 +57,12 @@ export function Header({ locale, t, whatsappHref }: { locale: Locale; t: UIDict;
   }, [svcOpen]);
 
   const links = [
+    { href: `/${locale}/architecture-3d`, label: t.nav.architects },
     { href: `/${locale}/portfolio`, label: t.nav.portfolio },
+    { href: `/${locale}#prices`, label: t.nav.prices },
     { href: `/${locale}/about`, label: t.nav.about },
+  ];
+  const more = [
     { href: `/${locale}/blog`, label: t.nav.blog },
     { href: `/${locale}/contact`, label: t.nav.contact },
   ];
@@ -93,7 +93,7 @@ export function Header({ locale, t, whatsappHref }: { locale: Locale; t: UIDict;
               onClick={() => setSvcOpen((v) => !v)}
               className="flex items-center gap-1.5 rounded-full px-4 py-2 text-sm text-white/80 transition-colors hover:text-white"
             >
-              {t.nav.services}
+              {t.nav.companies}
               <Chevron className={`transition-transform duration-300 ${svcOpen ? "rotate-180" : ""}`} />
             </button>
             <div
@@ -103,8 +103,8 @@ export function Header({ locale, t, whatsappHref }: { locale: Locale; t: UIDict;
               }`}
             >
               <ul className="glass-strong grid grid-cols-2 gap-1 rounded-2xl p-2 ">
-                {menuSlugs.map((slug) => (
-                  <li key={slug} className={slug === "architecture-3d" ? "col-span-2" : undefined}>
+                {serviceSlugs.map((slug) => (
+                  <li key={slug}>
                     <Link
                       href={`/${locale}/${slug}`}
                       className="group block rounded-xl p-4 transition-colors hover:bg-white/[0.06]"
@@ -151,7 +151,7 @@ export function Header({ locale, t, whatsappHref }: { locale: Locale; t: UIDict;
             <span className="hidden text-sm font-semibold xl:inline">{t.cta.whatsappShort}</span>
           </a>
           <Link href={`/${locale}/contact`} className="btn btn-primary hidden !min-h-0 !px-5 !py-2.5 !text-sm md:inline-flex">
-            {t.cta.start}
+            {t.cta.talk}
           </Link>
           <button
             type="button"
@@ -174,9 +174,9 @@ export function Header({ locale, t, whatsappHref }: { locale: Locale; t: UIDict;
         }`}
       >
         <nav aria-label={t.nav.mainNav} className="mx-auto max-w-lg">
-          <p className="eyebrow mb-3 mt-2">{t.nav.services}</p>
+          <p className="eyebrow mb-3 mt-2">{t.nav.companies}</p>
           <ul className="grid gap-2">
-            {menuSlugs.map((slug) => (
+            {serviceSlugs.map((slug) => (
               <li key={slug}>
                 <Link href={`/${locale}/${slug}`} className="glass block rounded-2xl px-4 py-3.5">
                   <span className="block font-semibold">{serviceLabels[slug]}</span>
@@ -186,9 +186,9 @@ export function Header({ locale, t, whatsappHref }: { locale: Locale; t: UIDict;
             ))}
           </ul>
           <ul className="mt-6 grid gap-1">
-            {links.map((l) => (
+            {[...links, ...more].map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="flex items-center justify-between border-b border-white/[0.07] py-4 font-display text-2xl">
+                <Link href={l.href} onClick={() => setOpen(false)} className="flex items-center justify-between border-b border-white/[0.07] py-4 font-display text-2xl">
                   {l.label}
                   <ArrowRight className="text-steel" />
                 </Link>

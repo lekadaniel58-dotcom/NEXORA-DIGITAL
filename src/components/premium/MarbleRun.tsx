@@ -122,7 +122,7 @@ class Decoded {
 }
 
 /**
- * The home page opening: the red full stop of the "danton." wordmark rolls off its shelf and
+ * The services on the home page: the red full stop of the "danton." wordmark rolls off its shelf and
  * through one station per service while the page scrolls. The stage is sticky; every child of
  * `.run-chapters` is one station, and the scroll position between two of them sets the progress.
  *
@@ -155,6 +155,7 @@ export function MarbleRun({ alt, children }: { alt: string; children: React.Reac
     let drawn = false;
     let slow = 0; // frames in a row over 25 ms, more or less
     let detail = 1; // canvas resolution, lowered where there is no graphics card to speak of
+    let near = false; // it sits below the fold: nothing is loaded or drawn until it is one screen away
     let abort = new AbortController();
     let cuts: Cut[] = [];
     let mapCuts: Cut[] = [];
@@ -268,7 +269,7 @@ export function MarbleRun({ alt, children }: { alt: string; children: React.Reac
       if (now !== to) kick();
     };
     const kick = () => {
-      if (!raf) raf = requestAnimationFrame(frame);
+      if (!raf && near) raf = requestAnimationFrame(frame);
     };
 
     const load = async (which: SetName) => {
@@ -331,7 +332,7 @@ export function MarbleRun({ alt, children }: { alt: string; children: React.Reac
         const r = c.getBoundingClientRect();
         return r.top + scrollY + r.height / 2 - innerHeight / 2;
       });
-      if (next !== set) {
+      if (near && next !== set) {
         set = next;
         void load(next);
       }
@@ -342,6 +343,12 @@ export function MarbleRun({ alt, children }: { alt: string; children: React.Reac
     const ro = new ResizeObserver(layout);
     ro.observe(el);
     ro.observe(cv);
+    ro.observe(document.body); // content above it changes height: the stations move
+    const io = new IntersectionObserver(([e]) => {
+      near = e.isIntersecting;
+      if (near) layout();
+    }, { rootMargin: "100% 0px" });
+    io.observe(el);
     addEventListener("scroll", kick, { passive: true });
     const lost = (e: Event) => e.preventDefault(); // asks for it back
     const back = () => restart((n) => n + 1);
@@ -351,6 +358,7 @@ export function MarbleRun({ alt, children }: { alt: string; children: React.Reac
       abort.abort();
       el.classList.remove("run-live");
       ro.disconnect();
+      io.disconnect();
       cancelAnimationFrame(raf);
       removeEventListener("scroll", kick);
       cv.removeEventListener("webglcontextlost", lost);
@@ -364,7 +372,7 @@ export function MarbleRun({ alt, children }: { alt: string; children: React.Reac
       <div className="run-stage">
         <picture>
           <source media={PHONE} srcSet={url("m", "start.webp")} />
-          <img src={url("d", "start.webp")} alt={alt} fetchPriority="high" />
+          <img src={url("d", "start.webp")} alt={alt} loading="lazy" />
         </picture>
         <canvas ref={canvas} aria-hidden="true" />
       </div>

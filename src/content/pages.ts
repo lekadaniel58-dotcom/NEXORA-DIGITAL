@@ -208,14 +208,14 @@ const en = {
   portfolio: {
     metaTitle: "Portfolio — Web, Automation & AI Concept Projects",
     metaDescription:
-      `${brand.name}'s portfolio: real client websites (Digi House, Sasà Cars) and concept projects in web development, e-commerce, automation and AI.`,
+      `${brand.name}'s portfolio: two published websites (Digi House, Sasà Cars) and concept projects in web development, e-commerce, automation and AI.`,
     eyebrow: "Portfolio",
     h1: "Selected work & concept projects.",
     lead:
-      `The first two are real client projects, live online: Digi House and Sasà Cars. The others are demonstration concepts created by ${brand.name} to show the approach to design, development, automation and AI, and are labelled as such.`,
+      `The first two are real websites, live online: Digi House and Sasà Cars. The others are demonstration concepts created by ${brand.name} to show the approach to design, development, automation and AI, and are labelled as such.`,
     filterAll: "All",
     technologies: "Technologies",
-    challenge: "Concept goal",
+    challenge: "Goal",
     solution: "Approach",
     viewLive: "View live project",
     desktop: "Desktop screenshot",
@@ -449,14 +449,14 @@ const it: PagesDict = {
   portfolio: {
     metaTitle: "Portfolio — Progetti Web, Automazione e AI",
     metaDescription:
-      `Il portfolio di ${brand.name}: siti reali per clienti (Digi House, Sasà Cars) e progetti dimostrativi di sviluppo web, e-commerce, automazione e AI.`,
+      `Il portfolio di ${brand.name}: due siti pubblicati (Digi House, Sasà Cars) e progetti dimostrativi di sviluppo web, e-commerce, automazione e AI.`,
     eyebrow: "Portfolio",
     h1: "Lavori selezionati e progetti dimostrativi.",
     lead:
-      `I primi due sono lavori reali per clienti, già online: Digi House e Sasà Cars. Gli altri sono concept dimostrativi realizzati da ${brand.name} per mostrare l'approccio a design, sviluppo, automazione e AI, e sono segnalati come tali.`,
+      `I primi due sono siti veri, già online: Digi House e Sasà Cars. Gli altri sono concept dimostrativi realizzati da ${brand.name} per mostrare l'approccio a design, sviluppo, automazione e AI, e sono segnalati come tali.`,
     filterAll: "Tutti",
     technologies: "Tecnologie",
-    challenge: "Obiettivo del concept",
+    challenge: "Obiettivo",
     solution: "Approccio",
     viewLive: "Vedi il progetto online",
     desktop: "Screenshot desktop",

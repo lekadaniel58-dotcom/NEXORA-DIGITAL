@@ -27,6 +27,8 @@ export interface PortfolioItem {
   tagline: Record<Locale, string>;
   goal: Record<Locale, string>;
   approach: Record<Locale, string[]>;
+  /** Figures for the home page case study: [value, label]. */
+  facts?: Record<Locale, [string, string][]>;
 }
 
 export const categoryLabels: Record<Locale, Record<PortfolioCategory, string>> = {
@@ -43,6 +45,7 @@ export const portfolio: PortfolioItem[] = [
     tech: ["React", "TypeScript", "Vite", "Supabase"],
     kind: { en: "Online catalogue", it: "Catalogo online" },
     liveUrl: "https://digi-house.com/",
+    facts: { en: [["1,351", "products"], ["22", "departments"]], it: [["1.351", "prodotti a catalogo"], ["22", "reparti"]] },
     images: { cover: "/images/portfolio/digihouse-cover", desktop: "/images/portfolio/digihouse-desktop", mobile: "/images/portfolio/digihouse-mobile" },
     title: { en: "Digi House — Building materials & windows", it: "Digi House — Materiali edili e serramenti" },
     tagline: {
@@ -65,6 +68,7 @@ export const portfolio: PortfolioItem[] = [
     tech: ["HTML", "CSS", "JavaScript"],
     kind: { en: "Showcase website", it: "Sito vetrina" },
     liveUrl: "https://lekadaniel58-dotcom.github.io/sas-cars/",
+    facts: { en: [["3D", "gallery of the real photos"]], it: [["3D", "galleria con le foto vere delle auto"]] },
     images: { cover: "/images/portfolio/sasacars-cover", desktop: "/images/portfolio/sasacars-desktop", mobile: "/images/portfolio/sasacars-mobile" },
     title: { en: "Sasà Cars — Car dealer", it: "Sasà Cars — Vendita auto" },
     tagline: {

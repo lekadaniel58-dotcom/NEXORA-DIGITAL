@@ -8,17 +8,14 @@ export interface HomeProposalDict {
   demos: { eyebrow: string; title: string; text: string; wantThis: string; open: string; playing: string; choose: string; tryHere: string; backToPreview: string; liveTitle: string };
   services: { eyebrow: string; title: string; text: string; forLabel: string };
   problems: { title: string };
-  process: { title: string; toolsLead: string; calculator: string; or: string; audit: string };
+  process: { title: string };
   about: { quote: string; title: string; text: string };
+  hero: { alt: string; text: string; talk: string; work: string };
+  paths: { title: string; items: { title: string; text: string; cta: string }[] };
+  work: { title: string; visit: string; read: string };
+  run: { alt: string; title: string };
+  prices: { title: string; text: string; calculator: string; ask: string };
   final: { title: string; text: string };
-  /** Premium layer: marble run, selected-work rail. */
-  premium: {
-    run: { alt: string };
-    work: { titleA: string; titleB: string; text: string; cursor: string; visit: string; demo: string; details: string };
-    /** Pinned full-screen statement after the hero; its words light up while you scroll. */
-    manifesto: string;
-    /** First of the two paths under the hero; the architects path reuses the archviz home copy. */
-  };
 }
 
 export const homeProposal: Record<Locale, HomeProposalDict> = {
@@ -32,7 +29,7 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
       liveTitle: "{title}: live concept demo",
       eyebrow: "Live demos",
       title: "We don't just tell you. We show you.",
-      text: "Six navigable concept projects: open them, click around, try them. Real client case studies will be published here as projects go live.",
+      text: "Six navigable concept projects: open them, click around, try them.",
       wantThis: "I want one like this",
       open: "Open in a new tab",
       playing: "Recorded from the live demo",
@@ -44,25 +41,33 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
       forLabel: "For",
     },
     problems: { title: "Your problem. Our solution." },
-    process: { title: "From idea to launch in five steps.", toolsLead: "Want a rough figure first?", calculator: "Try the quote calculator", or: "or", audit: "request a free SEO audit" },
+    process: { title: "From idea to launch in five steps." },
     about: {
       quote: "We'd rather show you a working preview than a slide deck. You see the project grow at every milestone, and you always know who to call: us.",
-      title: "You work directly with the people who build it.",
-      text: "No account managers in between: the people you talk to are the ones who design and build your project.",
+      title: "You talk to whoever does the work.",
+      text: "No salespeople in between. You write to us, we answer ourselves and follow the project until it is delivered.",
     },
     final: { title: "Tell us what you need to fix.", text: "Describe the project in a few lines. We read it ourselves and send you a written proposal with scope, timeline and investment." },
-    premium: {
-      run: { alt: "The word danton in black letters on a white shelf; its full stop is a red marble" },
-      work: {
-        titleA: "Selected work.",
-        titleB: "Every one a different kind of site.",
-        text: "Live client sites and navigable concepts: a car dealer, a building-supplies catalogue, an architecture studio, a fashion shop, a dashboard, a launch page, an automation and an AI assistant.",
-        cursor: "Open",
-        visit: "Visit the live site",
-        demo: "Try the demo",
-        details: "See the project",
-      },
-      manifesto: "One studio, two crafts: websites, automation and AI for businesses, renders, surveys and cost plans for architects.",
+    hero: {
+      alt: "Published websites, Digi House among them, on a computer screen and a phone, standing on a white shelf next to a red marble",
+      text: "What you see is already online. The next site can be yours.",
+      talk: "Let's talk about your site",
+      work: "See the work",
+    },
+    paths: {
+      title: "What do you need?",
+      items: [
+        { title: "I run a business", text: "A website that brings in enquiries, less repetitive work, an assistant that answers your customers.", cta: "Websites, automation and AI" },
+        { title: "I'm an architect", text: "Renders, surveys and cost plans to present the project to your client and take it to the building site.", cta: "Services for architects" },
+      ],
+    },
+    work: { title: "Real websites, already online.", visit: "Visit the site", read: "Read the project" },
+    run: { alt: "The word danton in black letters on a white shelf; its full stop is a red marble", title: "What we do, one stop at a time." },
+    prices: {
+      title: "What it costs, up front.",
+      text: "Indicative prices, VAT excluded. We agree the final one together, in writing, before we start.",
+      calculator: "Estimate your project",
+      ask: "Ask on WhatsApp",
     },
   },
   it: {
@@ -75,7 +80,7 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
       liveTitle: "{title}: demo dimostrativa dal vivo",
       eyebrow: "Demo dal vivo",
       title: "Non te lo raccontiamo. Te lo mostriamo.",
-      text: "Sei progetti dimostrativi navigabili: aprili, cliccali, provali. I casi studio dei clienti saranno pubblicati qui man mano che i progetti andranno online.",
+      text: "Sei progetti dimostrativi navigabili: aprili, cliccali, provali.",
       wantThis: "Voglio un progetto così",
       open: "Apri in una nuova scheda",
       playing: "Registrato dalla demo funzionante",
@@ -87,25 +92,33 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
       forLabel: "Per",
     },
     problems: { title: "Il tuo problema. La nostra soluzione." },
-    process: { title: "Dall'idea al lancio, in cinque passi.", toolsLead: "Vuoi prima un'idea dei costi?", calculator: "Prova il calcolatore", or: "oppure", audit: "richiedi un audit SEO gratuito" },
+    process: { title: "Dall'idea al lancio, in cinque passi." },
     about: {
       quote: "Preferiamo mostrarti un'anteprima funzionante piuttosto che una presentazione. Vedi il progetto crescere a ogni tappa e sai sempre chi chiamare: noi.",
-      title: "Lavori direttamente con chi realizza il tuo progetto.",
-      text: "Nessun intermediario: le persone con cui parli sono le stesse che progettano e realizzano il tuo progetto.",
+      title: "Parli con chi fa il lavoro.",
+      text: "Niente commerciali in mezzo. Ci scrivi, ti rispondiamo noi e seguiamo il progetto fino alla consegna.",
     },
     final: { title: "Dicci cosa vuoi migliorare.", text: "Descrivi il progetto in poche righe. Lo leggiamo noi e ti mandiamo una proposta scritta con perimetro, tempi e investimento." },
-    premium: {
-      run: { alt: "La parola danton in lettere nere su una mensola bianca; il punto finale è una biglia rossa" },
-      work: {
-        titleA: "Lavori selezionati.",
-        titleB: "Ognuno è un tipo di sito diverso.",
-        text: "Siti di clienti già online e concept navigabili: una concessionaria, il catalogo di una rivendita edile, uno studio di architettura, un negozio di moda, una dashboard, una pagina di lancio, un'automazione e un assistente AI.",
-        cursor: "Apri",
-        visit: "Visita il sito",
-        demo: "Prova la demo",
-        details: "Guarda il progetto",
-      },
-      manifesto: "Uno studio, due mestieri: siti, automazioni e AI per le aziende, render, rilievi e computi per gli architetti.",
+    hero: {
+      alt: "Siti pubblicati, tra cui Digi House, su uno schermo e su un telefono, appoggiati a una mensola bianca accanto a una biglia rossa",
+      text: "Quello che vedi è già online. Il prossimo sito può essere il tuo.",
+      talk: "Parliamo del tuo sito",
+      work: "Vedi i lavori",
+    },
+    paths: {
+      title: "Di cosa hai bisogno?",
+      items: [
+        { title: "Ho un'azienda", text: "Un sito che porta richieste, meno lavoro ripetitivo, un assistente che risponde ai clienti.", cta: "Siti, automazioni e AI" },
+        { title: "Sono un architetto", text: "Render, rilievi e computi per presentare il progetto al cliente e portarlo in cantiere.", cta: "Servizi per architetti" },
+      ],
+    },
+    work: { title: "Siti veri, già online.", visit: "Visita il sito", read: "Leggi il progetto" },
+    run: { alt: "La parola danton in lettere nere su una mensola bianca; il punto finale è una biglia rossa", title: "Cosa facciamo, una tappa alla volta." },
+    prices: {
+      title: "Quanto costa, detto subito.",
+      text: "Prezzi indicativi, IVA esclusa. Quello definitivo lo fissiamo insieme, per iscritto, prima di iniziare.",
+      calculator: "Calcola il tuo preventivo",
+      ask: "Chiedi su WhatsApp",
     },
   },
 };

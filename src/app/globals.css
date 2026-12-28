@@ -285,13 +285,6 @@ details[open] .faq-icon { transform: rotate(45deg); }
 .ink .w { transition: opacity 0.25s linear; }
 .fx .ink .w { opacity: clamp(0.18, calc(var(--p, 0) * (var(--n) + 3) - var(--i, 0)), 1); }
 
-/* manifesto: a full-screen statement that stays pinned while its words light up.
-   Without motion it is an ordinary section with every word lit. */
-.pin-stage { position: relative; display: flex; align-items: center; overflow: hidden; padding: 7rem 0; }
-.fx .fx-pin { height: 250vh; }
-.fx .fx-pin .pin-stage { position: sticky; top: 0; height: 100svh; padding: 0; }
-.fx .fx-pin .pin-text { transform: scale(calc(0.94 + var(--p, 0) * 0.06)); }
-
 /* it enters as an inset rounded card on the light page and grows to full bleed */
 .fx .fx-expand { clip-path: inset(0 calc((1 - var(--p, 0)) * 5vw) round calc((1 - var(--p, 0)) * 40px)); }
 
@@ -305,7 +298,7 @@ details[open] .faq-icon { transform: rotate(45deg); }
 }
 
 /* ==========================================================================
-   Premium layer: marble run, living type, work rail, cursor.
+   Premium layer: marble run, living type, cursor.
    Hand-written, no animation library. Under reduced motion it all rests.
    ========================================================================== */
 
@@ -319,41 +312,63 @@ details[open] .faq-icon { transform: rotate(45deg); }
   .hero-scene img { aspect-ratio: 5 / 4; height: auto; --m: linear-gradient(transparent, #000 14%, #000 86%, transparent); -webkit-mask-image: var(--m); mask-image: var(--m); }
 }
 
+/* ---------- Home: opening ---------- */
+/* The picture is much wider than any screen, so its height sets the scale: the sites always start below the text. */
+.home-hero { position: relative; overflow: hidden; height: 100svh; min-height: 540px; padding-top: 12svh; background: #b1def1; }
+.home-hero picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.home-h1 { font-size: min(4.9vw, 8.4svh, 5.6rem); }
+@media (max-width: 799px), (max-aspect-ratio: 11/10) {
+  .home-hero { padding-top: 88px; }
+  .home-hero picture img { height: calc(100% - 68px); }
+  .home-h1 { font-size: min(9.6vw, 4.9svh); }
+}
+@media (min-width: 768px) and (max-aspect-ratio: 11/10) { .home-hero picture img { height: 100%; } }
+
+/* ---------- Home: two paths, published work ---------- */
+.path { display: flex; flex-direction: column; overflow: hidden; border-radius: 2rem; transition: transform 0.45s var(--ease-out-expo); }
+.path:hover { transform: translateY(-6px); }
+.case { position: relative; display: flex; align-items: center; padding: 64px 0; border-radius: 2rem 2rem 0 0; }
+.case + .case { margin-top: -2rem; background: #1d0508; }
+.case:last-child { border-radius: 2rem; }
+.case-shots { position: relative; display: block; padding: 0 0 9% 0; }
+.case-shots > :first-child img { border-radius: 14px; outline: 1px solid rgb(255 255 255 / 0.18); }
+.case-phone { position: absolute; right: 4%; bottom: 0; width: 23%; overflow: hidden; border-radius: clamp(14px, 2vw, 26px); border: clamp(3px, 0.45vw, 6px) solid #2a2a2e; box-shadow: 0 24px 50px rgb(0 0 0 / 0.7); }
+@media (min-width: 1024px) and (min-height: 640px) {
+  .case { min-height: 100svh; padding: 96px 0 72px; position: sticky; top: 0; }
+}
+@media (max-width: 767px) {
+  body:has(.mobile-bar) .chat-launcher { display: none; }
+  body:has(.mobile-bar) footer { padding-bottom: 84px; }
+}
+
 /* ---------- Marble run (home) ---------- */
 .run { position: relative; }
 .run-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #b1def1; }
 .run-stage img, .run-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .run-stage img { object-fit: cover; object-position: 68% 50%; }
 .run-chapters { position: relative; margin-top: -100svh; }
-.run-ch { height: 130svh; display: flex; align-items: center; }
-.run-ch:first-child { height: 100svh; align-items: flex-start; }
-.run-ch:last-child { height: 100svh; }
+.run-ch { height: 100svh; display: flex; align-items: center; }
+.run-ch:first-child { align-items: flex-start; }
 .run-card { width: min(410px, 100%); border-radius: 28px; padding: 32px; }
 .run-card h2 { font-size: 2rem; line-height: 1.05; }
-.run-h1 { font-size: clamp(1.9rem, 5.1vw, 5.4rem); }
 @media (max-width: 799px) {
   /* The picture keeps its shape and melts into the wall colour below it. */
-  .run { background: #b1def1; }
+  .run { background: #b1def1; --bar: 88px; }
   .run-stage img, .run-stage canvas { height: min(133.4vw, 84svh); object-position: 50% 0; --m: linear-gradient(#000 80%, transparent); -webkit-mask-image: var(--m); mask-image: var(--m); }
   .run-ch { position: relative; align-items: flex-end; padding-bottom: 27svh; }
   .run-ch:first-child, .run-ch:last-child { padding-bottom: 0; }
-  .run-lead { margin-bottom: 20px; padding: 18px; border-radius: 24px; background: #e3f3fb; opacity: clamp(0, 1.5 - 7 * var(--away, 0), 1); }
-  .run-lead .btn { flex: 1; padding-inline: 12px; font-size: 0.92rem; }
   .run-card { padding: 20px 20px 10px; border-radius: 24px; }
   .run-card h2 { font-size: 1.5rem; }
   .run-card p { margin-top: 10px; font-size: 0.97rem; }
-  /* Captions hold still at the bottom (the chat button sits in their free corner) and take turns; --away is how many stations off the marble is. */
-  .run-live .run-ch:not(:first-child) > div { position: absolute; inset: -20svh 0 auto; height: 190svh; pointer-events: none; }
-  .run-live .run-ch:last-child > div { height: calc(120svh - 14px); }
-  .run-live .run-card { position: sticky; top: calc(100svh - 14px - var(--h, 200px)); --off: max(var(--away, 1), -1 * var(--away, 1)); opacity: clamp(0, 2.3 - 6 * var(--off), 1); }
+  /* Captions hold still at the bottom (above .mobile-bar) and take turns; --away is how many stations off the marble is. */
+  .run-live .run-ch:not(:first-child) > div { position: absolute; inset: -20svh 0 auto; height: 160svh; pointer-events: none; }
+  .run-live .run-ch:last-child > div { height: calc(120svh - var(--bar)); }
+  .run-live .run-card { position: sticky; top: calc(100svh - var(--bar) - var(--h, 200px)); --off: max(var(--away, 1), -1 * var(--away, 1)); opacity: clamp(0, 2.3 - 6 * var(--off), 1); }
   .run-live .run-card.on, .run-live .run-card:focus-within { pointer-events: auto; }
   .run-live .run-card:focus-within { opacity: 1; }
 }
 
 @media (max-width: 359px) {
-  .run-h1 { font-size: 1.6rem; }
-  .run-lead { padding: 14px; font-size: 0.9rem; }
-  .run-lead .btn { padding-inline: 6px; font-size: 0.78rem; }
   .run-card h2 { font-size: 1.2rem; }
   .run-card p { font-size: 0.88rem; line-height: 1.45; }
 }
@@ -368,79 +383,11 @@ details[open] .faq-icon { transform: rotate(45deg); }
 .fx .fl { animation: fl-up 1.1s var(--ease-out-expo) both; animation-delay: calc(0.1s + var(--i, 0) * 24ms); }
 @keyframes fl-up { from { transform: translateY(115%) skewY(6deg); } to { transform: none; } }
 
-/* ---------- Work rail ---------- */
-.rail { position: relative; padding: 96px 0; }
-.rail-pinned { padding: 0; }
-.rail-pinned .rail-sticky { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 24px; overflow: hidden; padding-top: 84px; }
-.rail-pinned .rail-sticky h2 { font-size: clamp(1.9rem, 2.6vw, 2.5rem); }
-/* Pinned: the header stays compact so the card fits any screen height. */
-.rail-pinned .rail-sticky p.text-lg { display: none; }
-.rail-pinned .rail-card { width: min(84vw, 860px, calc((100svh - 470px) * 1.62)); gap: 16px; }
-.rail-pinned .rail-card .rail-tagline { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
-.rail-count { font-size: clamp(2.2rem, 4vw, 3.6rem); font-weight: 600; line-height: 1; font-stretch: 112%; font-variant-numeric: tabular-nums; }
-.rail-track {
-  display: flex; gap: clamp(20px, 3vw, 48px);
-  padding: 8px max(16px, calc((100vw - 1280px) / 2 + 32px));
-  margin-top: 40px;
-  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
-  will-change: transform;
-}
-.rail-track::-webkit-scrollbar { display: none; }
-.rail-pinned .rail-track { overflow: visible; margin-top: 0; scroll-snap-type: none; width: max-content; }
-.rail-card {
-  --f: 1; --dx: 0;
-  flex: none; width: min(84vw, 860px); scroll-snap-align: center;
-  display: grid; gap: 22px;
-  opacity: calc(0.45 + var(--f) * 0.55);
-}
-.rail-frame {
-  position: relative; display: block; overflow: hidden;
-  border-radius: 20px; border: 1px solid color-mix(in srgb, var(--color-white) 10%, transparent); background: var(--color-ink-2);
-  box-shadow: 0 40px 60px -36px rgb(6 2 0 / 0.55);
-  transform: scale(calc(0.92 + var(--f) * 0.08));
-  transition: border-color 0.4s;
-  clip-path: inset(0 0 0 0 round 20px);
-}
-.fx .rail-card .rail-frame { clip-path: inset(0 100% 0 0 round 20px); transition: border-color 0.4s, clip-path 1.3s cubic-bezier(0.76, 0, 0.24, 1); }
-.fx .rail-card.in .rail-frame { clip-path: inset(0 0 0 0 round 20px); }
-.rail-card:hover .rail-frame { border-color: var(--color-electric); }
-.rail-bar { display: flex; gap: 6px; align-items: center; height: 30px; padding: 0 14px; background: color-mix(in srgb, var(--color-white) 4%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--color-white) 7%, transparent); }
-.rail-bar i { width: 9px; height: 9px; border-radius: 50%; background: color-mix(in srgb, var(--color-white) 20%, transparent); }
-.rail-shot { display: block; overflow: hidden; }
-.rail-shot img { display: block; width: 100%; height: auto; transform: scale(1.08) translateX(calc(var(--dx) * -6%)); transition: scale 1s var(--ease-out-expo); }
-.rail-card:hover .rail-shot img { scale: 1.03; }
-.rail-meta { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start; }
-.rail-index { font-family: var(--font-display); font-weight: 600; font-size: 0.9rem; color: var(--color-steel); padding-top: 4px; font-variant-numeric: tabular-nums; }
-.rail-badge { border-radius: 999px; padding: 3px 10px; font-size: 0.75rem; font-weight: 600; color: var(--color-white); border: 1px solid currentColor; }
-.rail-badge.live { background: #df0a21; color: #fff; border-color: transparent; }
-.rail-cta {
-  display: inline-flex; gap: 6px; margin-top: 14px; padding: 10px 0; font-weight: 600; font-size: 0.95rem; color: var(--color-link);
-  background: linear-gradient(currentColor, currentColor) left 80% / 0 1px no-repeat;
-  transition: background-size 0.45s var(--ease-out-expo), color 0.2s;
-}
-.rail-card:hover .rail-cta, .rail-card:focus-visible .rail-cta { background-size: 100% 1px; }
-.rail-progress { display: block; height: 2px; background: color-mix(in srgb, var(--color-white) 8%, transparent); border-radius: 2px; overflow: hidden; }
-.rail-progress span { display: block; height: 100%; background: #df0a21; transform-origin: left; transform: scaleX(0); }
-.rail:not(.rail-pinned) .rail-progress { display: none; }
-
 /* ---------- Home on phones, below the marble run ---------- */
 @media (max-width: 767px) {
   /* Dark sections are rounded sheets laid on the powder blue wall. */
-  .fx-pin { border-radius: 2rem; margin-top: 40px; }
   header.glass-strong { background: var(--color-ink); }
-  .fx .fx-pin { height: 190vh; }
   .fx .fx-expand, .fx-expand { clip-path: inset(0 round 2rem); }
-  .rail { padding: 64px 0; }
-  .rail-track { gap: 12px; margin-top: 28px; padding-block: 4px 36px; scroll-padding-inline: 16px; }
-  .rail-card { scroll-snap-align: start; grid-template-rows: auto 1fr; gap: 0; overflow: hidden; border-radius: 24px; background: var(--color-ink-2); box-shadow: 0 24px 30px -24px rgb(6 2 0 / 0.45); }
-  .rail-card .rail-frame { transform: none; border: 0; box-shadow: none; border-radius: 0; clip-path: inset(0); }
-  .fx .rail-card .rail-frame { clip-path: inset(0 100% 0 0); }
-  .fx .rail-card.in .rail-frame { clip-path: inset(0); }
-  .rail-meta { grid-template-columns: 1fr; padding: 18px 20px 12px; }
-  .rail-meta > span:last-child { display: flex; flex-direction: column; }
-  .rail-index { display: none; }
-  .rail-cta { align-self: flex-start; margin-top: auto; padding-top: 14px; }
-  .rail:not(.rail-pinned) .rail-progress { display: block; }
   /* Problem cards pile up under the header as you scroll. */
   .problem-list { display: grid; gap: 14px; }
   .problem-list > li { position: sticky; top: calc(84px + var(--i) * 8px); padding: 20px; border: 1px solid rgb(255 255 255 / 0.14); border-radius: 24px; background: #1c1917; }
@@ -483,7 +430,6 @@ details[open] .faq-icon { transform: rotate(45deg); }
 
 @media (prefers-reduced-motion: reduce) {
   .fx .fl { animation: none; transform: none; }
-  .fx .rail-card .rail-frame { clip-path: none; }
 }
 
 /* ---------- Inner-page heroes and cookie banner ---------- */
@@ -496,6 +442,4 @@ details[open] .faq-icon { transform: rotate(45deg); }
 
 
 /* Concept covers rest in black and white so they sit in the palette; colour returns on hover. */
-.rail-shot.concept img { filter: grayscale(1) contrast(1.05); transition: filter 0.4s; }
-.rail-card:hover .rail-shot.concept img, .rail-card:focus-visible .rail-shot.concept img { filter: none; }
 .consent-card { background: var(--color-ink-3); backdrop-filter: none; }
