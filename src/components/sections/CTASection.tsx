@@ -21,9 +21,9 @@ export function CTASection({
 }) {
   return (
     <section id="final-cta" className="px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-      <Reveal className="panel-red relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] px-6 py-20 text-center sm:px-12 sm:py-28">
+      <Reveal className="panel-red relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] px-5 py-14 text-center sm:px-12 sm:py-28">
         <div className="relative">
-          <h2 className="mx-auto max-w-4xl font-display text-[2.4rem] font-semibold leading-[1.05] sm:text-6xl lg:text-7xl">{title}</h2>
+          <h2 className="mx-auto max-w-4xl font-display text-[2.1rem] font-semibold leading-[1.05] sm:text-6xl lg:text-7xl">{title}</h2>
           <p className="mx-auto mt-5 max-w-xl text-lg text-steel">{text}</p>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link href={`/${locale}/contact`} className="btn btn-primary w-full sm:w-auto">

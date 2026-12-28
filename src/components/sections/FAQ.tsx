@@ -6,9 +6,9 @@ import { SectionHeading } from "./SectionHeading";
 /** Accessible, zero-JS FAQ (native <details>) + FAQPage structured data. */
 export function FAQ({ title, faqs, eyebrow = "FAQ" }: { title: string; faqs: { q: string; a: string }[]; eyebrow?: string }) {
   return (
-    <section className="py-20 sm:py-28" aria-labelledby="faq-title">
+    <section className="py-16 sm:py-28" aria-labelledby="faq-title">
       <JsonLd data={faqSchema(faqs)} />
-      <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.4fr] lg:px-8">
+      <div className="mx-auto grid max-w-7xl gap-8 lg:gap-12 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.4fr] lg:px-8">
         <SectionHeading eyebrow={eyebrow} title={title} id="faq-title" />
         <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
           {faqs.map((f) => (

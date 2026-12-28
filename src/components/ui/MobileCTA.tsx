@@ -6,7 +6,7 @@ import { ArrowRight } from "@/components/ui/Icons";
 
 /**
  * Phones only: once the opening marble run has scrolled away, keep the next step in the
- * thumb zone. Hidden again when the final call to action (#final-cta) is on screen.
+ * thumb zone. It steps aside while reading down and returns on the way up, and hides when the final call to action (#final-cta) is on screen.
  * Leaves room on the right for the assistant launcher.
  */
 export function MobileCTA({ href, label }: { href: string; label: string }) {
@@ -17,7 +17,16 @@ export function MobileCTA({ href, label }: { href: string; label: string }) {
     const end = document.getElementById("final-cta");
     let pastHero = false;
     let atEnd = false;
-    const update = () => setShow(pastHero && !atEnd);
+    let up = false;
+    let y = scrollY;
+    const update = () => setShow(pastHero && !atEnd && up);
+    const onScroll = () => {
+      if (Math.abs(scrollY - y) < 12) return;
+      up = scrollY < y;
+      y = scrollY;
+      update();
+    };
+    addEventListener("scroll", onScroll, { passive: true });
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
         if (e.target === hero) pastHero = !e.isIntersecting && e.boundingClientRect.top < 0;
@@ -27,7 +36,10 @@ export function MobileCTA({ href, label }: { href: string; label: string }) {
     });
     if (hero) io.observe(hero);
     if (end) io.observe(end);
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   return (

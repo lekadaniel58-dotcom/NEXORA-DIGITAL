@@ -87,7 +87,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       {/* Manifesto: pinned full screen, its words light up one by one as you scroll. */}
       <section data-fx="pin" className="fx-pin panel-dark relative">
         <div className="pin-stage">
-          <p style={{ "--n": wordCount(k.manifesto) } as React.CSSProperties} className="ink pin-text relative mx-auto max-w-6xl px-4 text-center font-display text-[2.1rem] font-semibold leading-[1.1] tracking-tight text-white sm:px-6 sm:text-5xl lg:px-8 lg:text-[4.4rem]">
+          <p style={{ "--n": wordCount(k.manifesto) } as React.CSSProperties} className="ink pin-text relative mx-auto max-w-6xl px-4 font-display text-[2.3rem] font-semibold sm:text-center leading-[1.1] tracking-tight text-white sm:px-6 sm:text-5xl lg:px-8 lg:text-[4.4rem]">
             <Words text={k.manifesto} />
           </p>
         </div>
@@ -117,11 +117,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       />
 
       {/* 2 · LIVE DEMOS (show, don't tell) */}
-      <section id="demos" className="scroll-mt-20 border-t border-white/[0.07] py-24 sm:py-28" aria-labelledby="demos-title">
+      <section id="demos" className="scroll-mt-20 py-16 sm:border-t sm:border-white/[0.07] sm:py-28" aria-labelledby="demos-title">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <SectionHeading eyebrow={h.demos.eyebrow} title={h.demos.title} text={h.demos.text} id="demos-title" />
-            <Link href={`/${locale}/portfolio`} className="btn btn-ghost shrink-0 self-start lg:self-auto">
+            <Link href={`/${locale}/portfolio`} className="btn btn-ghost shrink-0 self-start max-sm:hidden lg:self-auto">
               {t.cta.viewPortfolio} <ArrowRight className="arrow" />
             </Link>
           </div>
@@ -143,22 +143,25 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             })}
             labels={{ open: h.demos.open, wantThis: h.demos.wantThis, playing: h.demos.playing, concept: t.conceptBadge, choose: h.demos.choose, tryHere: h.demos.tryHere, backToPreview: h.demos.backToPreview, liveTitle: h.demos.liveTitle }}
           />
+          <Link href={`/${locale}/portfolio`} className="btn btn-ghost mt-6 w-full sm:hidden">
+            {t.cta.viewPortfolio} <ArrowRight className="arrow" />
+          </Link>
         </div>
       </section>
 
       {/* 3 · PROBLEMS & SOLUTIONS: the problem comes before the services that solve it. */}
       {/* Light panel: grows from an inset card to full bleed, the page turns from day to night. */}
-      <section data-fx="expand" className="fx-expand panel-dark py-24 sm:py-32" aria-labelledby="problems-title">
+      <section data-fx="expand" className="fx-expand panel-dark py-16 sm:py-32" aria-labelledby="problems-title">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow={p.problems.eyebrow} title={h.problems.title} text={p.problems.text} id="problems-title" />
           <div className="mt-12 hidden grid-cols-[1fr_1fr] gap-8 border-b border-white/[0.1] pb-3 text-sm font-semibold md:grid" aria-hidden="true">
             <span className="text-rose">{p.problems.problemLabel}</span>
             <span className="text-link">{p.problems.solutionLabel}</span>
           </div>
-          <ul className="mt-6 md:mt-0">
-            {p.problems.items.map((pr) => (
-              <li key={pr.problem} data-fx="row" className="fx-row grid gap-3 border-b border-white/[0.07] py-6 md:grid-cols-[1fr_1fr] md:gap-8">
-                <p className="text-lg leading-relaxed text-white/90">
+          <ul className="problem-list mt-8 md:mt-0">
+            {p.problems.items.map((pr, i) => (
+              <li key={pr.problem} data-fx="row" style={{ "--i": i } as React.CSSProperties} className="fx-row grid gap-3 border-b border-white/[0.07] py-6 md:grid-cols-[1fr_1fr] md:gap-8">
+                <p className="text-lg leading-relaxed text-white/90 max-md:font-display max-md:text-xl max-md:font-semibold max-md:leading-snug">
                   <span className="mb-1 block text-sm font-semibold text-rose md:hidden">{p.problems.problemLabel}</span>
                   {pr.problem}
                 </p>
@@ -185,7 +188,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </section>
 
       {/* 6 · PROCESS */}
-      <section className="py-24 sm:py-28" aria-labelledby="process-title">
+      <section className="py-16 sm:py-28" aria-labelledby="process-title">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow={p.processEyebrow} title={h.process.title} id="process-title" />
           <ProcessSteps steps={p.process} />
@@ -199,10 +202,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </section>
 
       {/* 7 · STUDIO: a typographic moment in the studio's own words. */}
-      <section className="py-24 sm:py-28" aria-labelledby="about-title">
+      <section className="py-16 sm:py-28" aria-labelledby="about-title">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <blockquote data-fx="ink" style={{ "--n": wordCount(h.about.quote) } as React.CSSProperties} className="ink font-display text-[1.9rem] font-medium leading-[1.2] text-white sm:text-[2.6rem] lg:text-[3.1rem]">
+            <blockquote data-fx="ink" style={{ "--n": wordCount(h.about.quote) } as React.CSSProperties} className="ink font-display text-[1.6rem] font-medium leading-[1.2] text-white sm:text-[2.6rem] lg:text-[3.1rem]">
               <span className="text-accent">“</span><Words text={h.about.quote} /><span className="text-accent">”</span>
             </blockquote>
           </Reveal>

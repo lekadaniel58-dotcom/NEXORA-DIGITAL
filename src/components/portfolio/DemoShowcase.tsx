@@ -46,7 +46,7 @@ export function DemoShowcase({
   }, [live, loaded]);
 
   return (
-    <div className="mt-12">
+    <div className="mt-8 flex flex-col sm:mt-12">
       <article className="overflow-hidden rounded-[2rem] border border-white/10 bg-ink-2 shadow-[0_30px_60px_-34px_rgba(6,2,0,0.55)]">
         <div className="flex items-center gap-3 border-b border-white/[0.07] px-4 py-3" aria-hidden="true">
           <span className="flex gap-1.5">
@@ -91,25 +91,25 @@ export function DemoShowcase({
               </>
             )}
           </div>
-          <div className="flex flex-col p-6 sm:p-8">
+          <div className="flex flex-col p-5 sm:p-8">
             <div className="flex flex-wrap gap-2 text-xs">
               <span className="rounded-full border border-white/15 px-2.5 py-0.5 text-white/85">{cur.kind}</span>
               {cur.concept && (
                 <span className="rounded-full border border-white/30 bg-ink-3 px-2.5 py-0.5 font-semibold text-white">{labels.concept}</span>
               )}
             </div>
-            <h3 className="mt-5 font-display text-3xl font-semibold leading-tight" aria-live="polite">
+            <h3 className="mt-5 font-display text-2xl font-semibold leading-tight sm:text-3xl" aria-live="polite">
               {cur.title}
             </h3>
             <p className="mt-3 leading-relaxed text-steel">{cur.tagline}</p>
-            <div className="mt-auto flex flex-col gap-3 pt-8 sm:flex-row lg:flex-col xl:flex-row">
+            <div className="mt-auto flex flex-col gap-3 pt-6 sm:pt-8 sm:flex-row lg:flex-col xl:flex-row">
               {/* The conversion is the primary action; trying the demo is already offered on the frame itself. */}
               <Link href={cur.similarHref} className="btn btn-primary">
                 {labels.wantThis}
                 <span className="sr-only">: {cur.title}</span>
               </Link>
               {cur.demoHref && !live && (
-                <button type="button" onClick={() => setLive(true)} className="btn btn-ghost">
+                <button type="button" onClick={() => setLive(true)} className="btn btn-ghost max-sm:hidden">
                   <Play className="h-4 w-4" /> {labels.tryHere}
                   <span className="sr-only">: {cur.title}</span>
                 </button>
@@ -130,11 +130,11 @@ export function DemoShowcase({
         </div>
       </article>
 
-      <ul aria-label={labels.choose} className="-mx-4 mt-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 no-scrollbar sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-6">
+      <ul aria-label={labels.choose} className="-mx-4 mt-4 flex snap-x scroll-pl-4 max-sm:order-first max-sm:mb-4 max-sm:mt-0 gap-3 overflow-x-auto px-4 pb-2 no-scrollbar sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-6">
         {items.map((it, i) => {
           const on = i === active;
           return (
-            <li key={it.slug} className="w-[44%] shrink-0 snap-start sm:w-auto">
+            <li key={it.slug} className="w-[38%] shrink-0 snap-start sm:w-auto">
               <button
                 type="button"
                 onClick={() => choose(i)}

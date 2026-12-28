@@ -26,10 +26,10 @@ export function Footer({ locale, t }: { locale: Locale; t: UIDict }) {
     { href: "/project-questionnaire", label: t.cta.questionnaire },
   ];
   return (
-    <footer className="panel-dark relative overflow-hidden">
+    <footer className="panel-dark relative overflow-hidden max-md:rounded-t-[2rem]">
       <div className="relative mx-auto max-w-7xl px-4 pb-10 pt-16 sm:px-6 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-          <div>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <div className="col-span-2 lg:col-span-1">
             <Link href={`/${locale}`} className="block w-fit" aria-label={`${site.name} — Home`}>
               <BrandLogo />
             </Link>

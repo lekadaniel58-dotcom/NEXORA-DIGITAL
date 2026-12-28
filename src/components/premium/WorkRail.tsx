@@ -62,7 +62,9 @@ export function WorkRail({ items, title, text, cursorLabel }: { items: RailItem[
       const onScroll = () => {
         const w = cards[0]?.offsetWidth || 1;
         setIndex(Math.min(cards.length - 1, Math.round(tr.scrollLeft / w)));
+        if (bar.current) bar.current.style.transform = `scaleX(${((tr.scrollLeft + tr.clientWidth) / tr.scrollWidth).toFixed(4)})`;
       };
+      onScroll();
       tr.addEventListener("scroll", onScroll, { passive: true });
       return () => {
         io.disconnect();

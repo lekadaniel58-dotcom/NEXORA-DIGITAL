@@ -423,6 +423,31 @@ details[open] .faq-icon { transform: rotate(45deg); }
 .rail-progress span { display: block; height: 100%; background: #df0a21; transform-origin: left; transform: scaleX(0); }
 .rail:not(.rail-pinned) .rail-progress { display: none; }
 
+/* ---------- Home on phones, below the marble run ---------- */
+@media (max-width: 767px) {
+  /* Dark sections are rounded sheets laid on the powder blue wall. */
+  .fx-pin { border-radius: 2rem; margin-top: 40px; }
+  header.glass-strong { background: var(--color-ink); }
+  .fx .fx-pin { height: 190vh; }
+  .fx .fx-expand, .fx-expand { clip-path: inset(0 round 2rem); }
+  .rail { padding: 64px 0; }
+  .rail-track { gap: 12px; margin-top: 28px; padding-block: 4px 36px; scroll-padding-inline: 16px; }
+  .rail-card { scroll-snap-align: start; grid-template-rows: auto 1fr; gap: 0; overflow: hidden; border-radius: 24px; background: var(--color-ink-2); box-shadow: 0 24px 30px -24px rgb(6 2 0 / 0.45); }
+  .rail-card .rail-frame { transform: none; border: 0; box-shadow: none; border-radius: 0; clip-path: inset(0); }
+  .fx .rail-card .rail-frame { clip-path: inset(0 100% 0 0); }
+  .fx .rail-card.in .rail-frame { clip-path: inset(0); }
+  .rail-meta { grid-template-columns: 1fr; padding: 18px 20px 12px; }
+  .rail-meta > span:last-child { display: flex; flex-direction: column; }
+  .rail-index { display: none; }
+  .rail-cta { align-self: flex-start; margin-top: auto; padding-top: 14px; }
+  .rail:not(.rail-pinned) .rail-progress { display: block; }
+  /* Problem cards pile up under the header as you scroll. */
+  .problem-list { display: grid; gap: 14px; }
+  .problem-list > li { position: sticky; top: calc(84px + var(--i) * 8px); padding: 20px; border: 1px solid rgb(255 255 255 / 0.14); border-radius: 24px; background: #1c1917; }
+  /* A line joins the numbered steps. */
+  .step:not(:last-child)::before { content: ""; position: absolute; left: 21px; top: 44px; bottom: 0; width: 2px; background: #df0a21; opacity: 0.35; }
+}
+
 /* ---------- Cursor ---------- */
 .cursor {
   position: fixed; left: 0; top: 0; z-index: 150; pointer-events: none;
