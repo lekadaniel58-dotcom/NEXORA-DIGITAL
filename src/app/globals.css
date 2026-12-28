@@ -332,19 +332,30 @@ details[open] .faq-icon { transform: rotate(45deg); }
 .run-card h2 { font-size: 2rem; line-height: 1.05; }
 .run-h1 { font-size: clamp(1.9rem, 5.1vw, 5.4rem); }
 @media (max-width: 799px) {
-  /* The picture sits above the chapters, so white text slides behind it instead of over it. */
-  .run { background: #060200; }
-  .run-stage { z-index: 1; background: none; pointer-events: none; }
-  .run-h1 { position: relative; z-index: 2; }
-  .run-stage img, .run-stage canvas { height: 62%; object-position: 50% 0; }
-  .run-ch { align-items: flex-end; padding-bottom: 15svh; }
-  .run-ch:first-child { padding-bottom: 0; }
-  /* The lead sits on the black half of the stage. */
-  .run-lead { height: 38svh; padding-top: 18px; color: #fff; --color-white: #fff; --color-ink: #060200; }
+  /* The picture keeps its shape and melts into the wall colour below it. */
+  .run { background: #b1def1; }
+  .run-stage img, .run-stage canvas { height: min(133.4vw, 84svh); object-position: 50% 0; --m: linear-gradient(#000 80%, transparent); -webkit-mask-image: var(--m); mask-image: var(--m); }
+  .run-ch { position: relative; align-items: flex-end; padding-bottom: 27svh; }
+  .run-ch:first-child, .run-ch:last-child { padding-bottom: 0; }
+  .run-lead { margin-bottom: 20px; padding: 18px; border-radius: 24px; background: #e3f3fb; opacity: clamp(0, 1.5 - 7 * var(--away, 0), 1); }
   .run-lead .btn { flex: 1; padding-inline: 12px; font-size: 0.92rem; }
-  .run-ch:last-child { padding-bottom: 0; }
-  .run-card { padding: 22px 0 0; border-radius: 0; height: 38svh; background: none; }
-  .run-card h2 { font-size: 1.6rem; }
+  .run-card { padding: 20px 20px 10px; border-radius: 24px; }
+  .run-card h2 { font-size: 1.5rem; }
+  .run-card p { margin-top: 10px; font-size: 0.97rem; }
+  /* Captions hold still at the bottom (the chat button sits in their free corner) and take turns; --away is how many stations off the marble is. */
+  .run-live .run-ch:not(:first-child) > div { position: absolute; inset: -20svh 0 auto; height: 190svh; pointer-events: none; }
+  .run-live .run-ch:last-child > div { height: calc(120svh - 14px); }
+  .run-live .run-card { position: sticky; top: calc(100svh - 14px - var(--h, 200px)); --off: max(var(--away, 1), -1 * var(--away, 1)); opacity: clamp(0, 2.3 - 6 * var(--off), 1); }
+  .run-live .run-card.on, .run-live .run-card:focus-within { pointer-events: auto; }
+  .run-live .run-card:focus-within { opacity: 1; }
+}
+
+@media (max-width: 359px) {
+  .run-h1 { font-size: 1.6rem; }
+  .run-lead { padding: 14px; font-size: 0.9rem; }
+  .run-lead .btn { padding-inline: 6px; font-size: 0.78rem; }
+  .run-card h2 { font-size: 1.2rem; }
+  .run-card p { font-size: 0.88rem; line-height: 1.45; }
 }
 
 /* Living headline */

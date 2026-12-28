@@ -216,6 +216,7 @@ Home page motion, hand-written without animation libraries (`src/components/prem
   moved to the exact camera position and cross-faded with the next, so motion is continuous. Plates load
   coarse to fine; reduced motion jumps from station to station; without JavaScript or WebGL 2 the first
   picture stays. The scene and render scripts are in `scripts/marble-run/`.
+- **Marble run on phones**: the picture fades into the wall colour, and one caption at a time stands at the bottom.
 - **Scroll-driven values** never get a CSS transition: it chases the scroll and stutters. Ease in JS.
 - **Living headline:** each letter of the h1 rises from a mask on load; with a mouse, letters near the
   pointer widen and gain weight through Archivo's `wdth` and `wght` axes. Screen readers get one sentence.

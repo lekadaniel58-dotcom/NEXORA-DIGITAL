@@ -57,7 +57,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           <div className="mx-auto flex h-full w-full max-w-7xl flex-col justify-between px-4 pt-[84px] sm:px-6 lg:justify-start lg:px-8 lg:pt-[13svh]">
             <FluidHeading id="hero-title" lines={[p.h1a, p.h1b]} className="run-h1" />
             <div className="run-lead lg:mt-7 lg:flex lg:items-center lg:gap-10">
-              <p className="fade-up fade-up-3 max-w-xl leading-relaxed text-white lg:text-lg">{p.subtitle}</p>
+              <p className="fade-up fade-up-3 max-w-xl leading-relaxed lg:text-lg">{p.subtitle}</p>
               <div className="fade-up fade-up-3 mt-5 flex gap-3 lg:mt-0 lg:shrink-0">
                 <Link href={`/${locale}/contact`} className="btn btn-primary">
                   {t.cta.start} <ArrowRight className="arrow" />

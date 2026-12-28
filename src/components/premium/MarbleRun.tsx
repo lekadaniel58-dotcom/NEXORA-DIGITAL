@@ -144,6 +144,7 @@ export function MarbleRun({ alt, children }: { alt: string; children: React.Reac
     const renderer = gl && createRenderer(gl);
     if (!el || !cv || !gl || !renderer) return;
     const chapters = [...el.querySelectorAll<HTMLElement>(".run-ch")];
+    const cards = chapters.map((c) => c.querySelector<HTMLElement>(".run-card"));
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const phone = matchMedia(PHONE);
     let set: SetName | undefined;
@@ -258,6 +259,12 @@ export function MarbleRun({ alt, children }: { alt: string; children: React.Reac
       now = now < 0 || calm || Math.abs(to - now) < 0.00005 ? to : now + (to - now) * (1 - Math.exp(-dt / 110));
       last = now === to ? 0 : time;
       draw(now);
+      // Phones show one caption at a time (globals.css).
+      chapters.forEach((c, i) => {
+        const away = now * (stops.length - 1) - i;
+        c.style.setProperty("--away", away.toFixed(3));
+        cards[i]?.classList.toggle("on", Math.abs(away) < 0.35);
+      });
       if (now !== to) kick();
     };
     const kick = () => {
@@ -319,6 +326,7 @@ export function MarbleRun({ alt, children }: { alt: string; children: React.Reac
         cv.width = w;
         cv.height = h;
       }
+      cards.forEach((c) => c?.style.setProperty("--h", `${c.offsetHeight}px`));
       stops = chapters.map((c) => {
         const r = c.getBoundingClientRect();
         return r.top + scrollY + r.height / 2 - innerHeight / 2;
@@ -330,6 +338,7 @@ export function MarbleRun({ alt, children }: { alt: string; children: React.Reac
       kick();
     };
 
+    el.classList.add("run-live");
     const ro = new ResizeObserver(layout);
     ro.observe(el);
     ro.observe(cv);
@@ -340,6 +349,7 @@ export function MarbleRun({ alt, children }: { alt: string; children: React.Reac
     cv.addEventListener("webglcontextrestored", back);
     return () => {
       abort.abort();
+      el.classList.remove("run-live");
       ro.disconnect();
       cancelAnimationFrame(raf);
       removeEventListener("scroll", kick);
