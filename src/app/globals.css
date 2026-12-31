@@ -339,6 +339,7 @@ details[open] .faq-icon { transform: rotate(45deg); }
 @media (max-width: 767px) {
   body:has(.mobile-bar) .chat-launcher { display: none; }
   body:has(.mobile-bar) footer { padding-bottom: 84px; }
+  body:has(.mobile-bar) .consent-in { bottom: calc(84px + env(safe-area-inset-bottom)); }
 }
 
 /* ---------- Marble run (home) ---------- */

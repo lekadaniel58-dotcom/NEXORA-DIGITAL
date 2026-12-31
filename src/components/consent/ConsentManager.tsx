@@ -100,26 +100,24 @@ export function ConsentManager({ t, locale }: { t: UIDict["consent"]; locale: Lo
   if (!analyticsEnabled) {
     return (
       <div role="dialog" aria-modal="false" aria-labelledby="consent-title" className="consent-in fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-xl sm:bottom-6 sm:left-6 sm:right-auto">
-        <div className="consent-card glass-strong rounded-2xl p-5 shadow-2xl shadow-black/60 sm:p-6">
-          <h2 id="consent-title" className="font-display text-lg font-semibold">{t.infoTitle}</h2>
-          <p className="mt-2 text-sm leading-relaxed text-steel">
+        <div className="consent-card glass-strong flex items-center gap-3 rounded-2xl p-3 pl-4 shadow-2xl shadow-black/60 sm:gap-5 sm:p-5">
+          <h2 id="consent-title" className="sr-only">{t.infoTitle}</h2>
+          <p className="text-sm leading-snug text-steel">
             {t.infoText}{" "}
             <Link href={`/${locale}/cookie-policy`} className="text-link-soft underline underline-offset-2">
               {t.policy}
             </Link>
           </p>
-          <div className="mt-5 flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                writeConsent(false);
-                setVisible(false);
-              }}
-              className="btn btn-primary !min-h-0 !px-5 !py-2.5 !text-sm"
-            >
-              {t.ok}
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => {
+              writeConsent(false);
+              setVisible(false);
+            }}
+            className="btn btn-primary shrink-0 !min-h-11 !px-4 !py-2 !text-sm"
+          >
+            {t.ok}
+          </button>
         </div>
       </div>
     );

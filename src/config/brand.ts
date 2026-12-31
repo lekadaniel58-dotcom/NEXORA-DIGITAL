@@ -50,6 +50,13 @@ export const brand = {
     },
   },
 
+  /** The two partners, in the order of `about.team` in content/pages.ts. Name and photo appear on the About page only when set.
+   *  Photo: path without extension of an image made with scripts/optimize-images.mjs, e.g. "/images/about/name". */
+  team: [
+    { name: "", photo: "" },
+    { name: "", photo: "" },
+  ],
+
   /** Optional public email, shown only when set. */
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
 

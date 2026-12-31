@@ -45,7 +45,7 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
     about: {
       quote: "We'd rather show you a working preview than a slide deck. You see the project grow at every milestone, and you always know who to call: us.",
       title: "You talk to whoever does the work.",
-      text: "No salespeople in between. You write to us, we answer ourselves and follow the project until it is delivered.",
+      text: "There are two of us: one builds websites, automation and AI, the other is a building surveyor who works with architects. You write to us and we answer ourselves.",
     },
     final: { title: "Tell us what you need to fix.", text: "Describe the project in a few lines. We read it ourselves and send you a written proposal with scope, timeline and investment." },
     hero: {
@@ -96,7 +96,7 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
     about: {
       quote: "Preferiamo mostrarti un'anteprima funzionante piuttosto che una presentazione. Vedi il progetto crescere a ogni tappa e sai sempre chi chiamare: noi.",
       title: "Parli con chi fa il lavoro.",
-      text: "Niente commerciali in mezzo. Ci scrivi, ti rispondiamo noi e seguiamo il progetto fino alla consegna.",
+      text: "Siamo in due: uno fa siti, automazioni e AI, l'altro è geometra e lavora con gli architetti. Ci scrivi e ti rispondiamo noi.",
     },
     final: { title: "Dicci cosa vuoi migliorare.", text: "Descrivi il progetto in poche righe. Lo leggiamo noi e ti mandiamo una proposta scritta con perimetro, tempi e investimento." },
     hero: {

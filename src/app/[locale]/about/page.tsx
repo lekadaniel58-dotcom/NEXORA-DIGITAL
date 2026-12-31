@@ -11,7 +11,7 @@ import { ArrowRight } from "@/components/ui/Icons";
 import { asLocale, lp } from "@/lib/i18n";
 import { absoluteUrl, buildMetadata, orgId } from "@/lib/seo";
 import { site } from "@/lib/site";
-import { BrandLogo, LogoMark } from "@/components/ui/Logo";
+import { brand } from "@/config/brand";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { pages } from "@/content/pages";
 import { ui } from "@/content/ui";
@@ -46,31 +46,29 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
         crumbs={[{ name: t.breadcrumbHome, path: "" }, { name: t.nav.about, path: "/about" }]}
       />
 
-      {/* Studio */}
-      <section className="py-12 sm:py-24" aria-labelledby="founder-title">
-        <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[0.95fr_1.05fr] lg:px-8">
-          <Reveal className="relative mx-auto w-full max-w-[460px]">
-            <div className="panel-dark relative overflow-hidden rounded-[2.2rem] p-1.5">
-              <div className="flex aspect-square w-full flex-col items-center justify-center rounded-[1.8rem] bg-ink max-sm:aspect-[16/11] sm:aspect-[4/5]">
-                <BrandLogo className="items-center scale-125 sm:scale-150" alt={site.name} />
-              </div>
-            </div>
-            <div className="glass-strong absolute -bottom-6 left-6 right-6 flex items-center gap-3 rounded-2xl px-5 py-4">
-              <LogoMark size={30} />
-              <div>
-                <p className="font-display text-lg font-semibold leading-tight">{site.name}</p>
-                <p className="text-sm text-link">{p.founderRole}</p>
-              </div>
-            </div>
-          </Reveal>
-          <div className="pt-6 lg:pt-0">
-            <Reveal>
-              <h2 id="founder-title" className="font-display text-3xl font-semibold tracking-tight sm:text-5xl">{site.name}</h2>
-              <p className="mt-2 text-lg text-gradient-static">{p.founderRole}</p>
-            </Reveal>
+      {/* The two partners */}
+      <section className="py-12 sm:py-24" aria-labelledby="team-title">
+        <div className="mx-auto grid max-w-7xl gap-x-14 gap-y-8 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
+          <h2 id="team-title" className="font-display text-3xl font-semibold tracking-tight sm:text-5xl lg:col-span-2">{p.teamTitle}</h2>
+          <ul className="grid content-start gap-4 sm:grid-cols-2">
+            {p.team.map((m, i) => {
+              const { name, photo } = brand.team[i];
+              return (
+                <li key={m.role} className="panel-dark overflow-hidden rounded-3xl bg-ink">
+                  {photo && <Picture src={photo} alt={name} sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw" imgClassName="aspect-[4/5] h-auto w-full object-cover" />}
+                  <div className="p-6 sm:p-8">
+                    <h3 className="font-display text-2xl font-semibold leading-tight">{name || m.role}</h3>
+                    {name && <p className="mt-1 font-semibold">{m.role}</p>}
+                    <p className="mt-3 leading-relaxed text-steel">{m.text}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          <div>
             {p.founderText.map((para, i) => (
               <Reveal key={i} delay={0.06 * (i + 1)}>
-                <p className="mt-6 text-lg leading-relaxed text-steel">{para}</p>
+                <p className={`${i ? "mt-6 " : ""}text-lg leading-relaxed text-steel`}>{para}</p>
               </Reveal>
             ))}
             <Reveal delay={0.2}>

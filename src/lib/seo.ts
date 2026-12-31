@@ -113,8 +113,8 @@ export function websiteSchema(locale: Locale) {
     publisher: { "@id": orgId() },
     description:
       locale === "it"
-        ? "Agenzia digitale internazionale: sviluppo web, automazione aziendale e soluzioni di intelligenza artificiale."
-        : "International digital agency: web development, business automation and artificial intelligence solutions.",
+        ? "Studio digitale di due persone: siti web, automazione aziendale, intelligenza artificiale e servizi per architetti."
+        : "Two-person digital studio: websites, business automation, artificial intelligence and services for architects.",
   };
 }
 

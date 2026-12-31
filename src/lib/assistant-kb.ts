@@ -104,8 +104,8 @@ export function buildKB(locale: Locale): KBEntry[] {
       id: "languages",
       keywords: it ? ["lingue", "inglese", "estero", "internazionale", "italiano"] : ["language", "languages", "english", "italian", "international", "abroad", "country"],
       answer: it
-        ? "Lavoriamo con aziende in Italia e all'estero, in italiano e in inglese, e realizziamo siti multilingua per i mercati internazionali."
-        : "We work with companies in Italy and abroad, in English and Italian, and build multilingual websites for international markets.",
+        ? "Possiamo lavorare da remoto in Italia e all'estero, in italiano e in inglese, e realizzare siti multilingua per i mercati internazionali."
+        : "We can work remotely in Italy and abroad, in English and Italian, and build multilingual websites for international markets.",
       actions: [{ label: it ? "Contattaci" : "Contact us", href: "/contact" }],
     },
     {

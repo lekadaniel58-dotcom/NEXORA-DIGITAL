@@ -86,7 +86,7 @@ const en = {
     policy: "Read the Cookie Policy",
     alwaysOn: "Always on",
     infoTitle: "Cookies on this site",
-    infoText: "This site uses only technical cookies that it needs to work, for example to remember your language and this choice. No analytics or advertising cookies.",
+    infoText: "We only use the technical cookies the site needs. No analytics, no advertising.",
     ok: "Got it",
   },
   form: {
@@ -266,7 +266,7 @@ const it: UIDict = {
     policy: "Leggi la Cookie Policy",
     alwaysOn: "Sempre attivi",
     infoTitle: "Cookie su questo sito",
-    infoText: "Questo sito usa solo cookie tecnici, necessari al suo funzionamento: per esempio per ricordare la lingua e questa scelta. Nessun cookie statistico o pubblicitario.",
+    infoText: "Usiamo solo i cookie tecnici necessari al sito. Niente statistiche, niente pubblicità.",
     ok: "Ho capito",
   },
   form: {

@@ -5,7 +5,7 @@ const en = {
   home: {
     metaTitle: `${brand.name} — Web Development, Business Automation & AI Agency`,
     metaDescription:
-      "International digital agency for web development, business process automation and AI solutions: custom websites, AI chatbots and digital transformation.",
+      "Two-person digital studio in Italy: custom websites, business process automation, AI chatbots, and renders and surveys for architects.",
     eyebrow: "Web · Automation · AI",
     h1a: "Websites, automation & AI",
     h1b: "that win you clients.",
@@ -30,10 +30,10 @@ const en = {
       eyebrow: "Who we are",
       title: `${brand.name} is a digital agency for companies that want to grow with technology.`,
       text: [
-        "We design and build websites, business automations and artificial intelligence solutions for companies around the world. Every project combines strategy, design and engineering in a single, coherent digital ecosystem.",
+        "We design and build websites, business automations and artificial intelligence solutions for small and medium businesses. Every project combines strategy, design and engineering in a single, coherent digital ecosystem.",
         "Our work has one purpose: turning technology into measurable business value. Faster websites that convert, processes that run on their own and AI assistants that support your team and your customers.",
       ],
-      points: ["Strategy, design and development under one roof", "International projects in English and Italian", "Transparent proposals, milestones and communication"],
+      points: ["Strategy, design and development under one roof", "Projects in English and Italian", "Transparent proposals, milestones and communication"],
       imageAlt: "Abstract 3D composition of glowing glass panels and light trails representing digital innovation",
     },
     advantagesImageAlt: "3D render of a luminous crystal core surrounded by orbiting rings, symbolising a solid technology foundation",
@@ -121,8 +121,8 @@ const en = {
     blogTitle: "Practical guides on web, automation and AI.",
     faqTitle: "Questions companies ask us",
     faqs: [
-      { q: "What kind of companies do you work with?", a: "We work with businesses of every size, from startups and professionals to established companies, in any country. What matters is a clear goal that technology can help achieve." },
-      { q: "Do you work remotely with international clients?", a: "Yes. We work remotely with companies in Italy and abroad through video calls, shared documents and messaging, in English and Italian." },
+      { q: "What kind of companies do you work with?", a: "Mostly small and medium businesses, shops and professionals, plus architects and design studios. What matters is a clear goal that technology can help achieve." },
+      { q: "Can you work with us remotely?", a: "Yes. We can follow the whole project through video calls, shared documents and messaging, in English and Italian, in Italy or abroad." },
       { q: "How do we start a project?", a: "Fill in the quote form or message us on WhatsApp. We'll schedule a short call to understand your needs and then send a written proposal with scope, timeline and investment." },
       { q: "Can you combine a website with automation and AI?", a: "Absolutely, and it's where we create the most value. For example: a website whose enquiries are automatically qualified, routed to your CRM and answered by an AI assistant." },
       { q: "Do you provide support after launch?", a: "Yes. We offer ongoing maintenance, monitoring, improvements and new features so your digital tools keep performing." },
@@ -133,15 +133,19 @@ const en = {
   about: {
     metaTitle: `About Us — ${brand.name}`,
     metaDescription:
-      `Meet ${brand.name}, the international digital studio for websites, automation and AI: technology that simplifies work and creates growth.`,
+      `Meet ${brand.name}: two people, one for websites, automation and AI, one a building surveyor for architects. You talk to whoever does the work.`,
     eyebrow: "About us",
     h1: "Technology that simplifies work and creates growth.",
     lead:
-      `${brand.name} is an international digital agency specialised in web development, business automation and artificial intelligence, built to help companies transform with confidence.`,
-    founderRole: "Digital studio",
+      `${brand.name} is a studio of two: one of us builds websites, automation and AI, the other is a building surveyor who works with architects.`,
+    teamTitle: "There are two of us.",
+    team: [
+      { role: "Websites, automation and AI", text: "Designs and builds websites, online shops, automations and AI assistants, and looks after them once they are online." },
+      { role: "Building surveyor", text: "Handles the work for architects and design studios: surveys, renders, 3D models and bills of quantities." },
+    ],
     founderText: [
-      `${brand.name} was born with a clear vision: give companies of every size access to digital solutions that are modern, well engineered and focused on results.`,
-      "We lead every project personally, from understanding the business goals to the design, development and launch of the solution, with direct and transparent communication with each client.",
+      `When you write to us, one of the two of us replies: the same person who will do the work. No salespeople and no hand-offs.`,
+      "We are a small studio and follow every project ourselves, from the first call to launch.",
     ],
     photoAlt: "DANTON DIGITAL logo",
     approachTitle: "Approach to technology and innovation",
@@ -176,7 +180,7 @@ const en = {
     ],
     missionTitle: "Our mission",
     mission:
-      "To accelerate the digital transformation of companies worldwide by combining premium web experiences, intelligent automation and artificial intelligence in solutions that are simple to use and built to last.",
+      "To give small businesses websites, automation and AI tools that are simple to use, built to last and explained in plain words.",
     visionTitle: "Our vision",
     vision:
       "A world where every business, regardless of its size, can use technology as a competitive advantage rather than a cost or a complication.",
@@ -202,7 +206,7 @@ const en = {
     visualAlt: "3D globe made of light connections and nodes, representing international communication",
     privacyNote: "Your data is used only to reply to your request and is never sold to third parties.",
     questionnaireTitle: "Planning a new website?",
-    questionnaireText: "Fill in the full project questionnaire: it helps me prepare a quote tailored to your business.",
+    questionnaireText: "Fill in the full project questionnaire: it helps us prepare a quote tailored to your business.",
     questionnaireCta: "Open the questionnaire",
   },
   portfolio: {
@@ -246,7 +250,7 @@ const it: PagesDict = {
   home: {
     metaTitle: `${brand.name} — Agenzia di Sviluppo Web, Automazione e AI`,
     metaDescription:
-      "Agenzia digitale internazionale: realizzazione siti web, automazione dei processi aziendali, chatbot AI e soluzioni di intelligenza artificiale.",
+      "Studio digitale di due persone: realizzazione siti web, automazione dei processi aziendali, chatbot AI, render e rilievi per architetti.",
     eyebrow: "Web · Automazione · AI",
     h1a: "Siti web, automazioni e AI",
     h1b: "che portano clienti.",
@@ -271,10 +275,10 @@ const it: PagesDict = {
       eyebrow: "Chi siamo",
       title: `${brand.name} è l'agenzia digitale per le aziende che vogliono crescere con la tecnologia.`,
       text: [
-        "Progettiamo e sviluppiamo siti web, automazioni aziendali e soluzioni di intelligenza artificiale per aziende in tutto il mondo. Ogni progetto unisce strategia, design e ingegneria in un unico ecosistema digitale coerente.",
+        "Progettiamo e sviluppiamo siti web, automazioni aziendali e soluzioni di intelligenza artificiale per piccole e medie imprese. Ogni progetto unisce strategia, design e ingegneria in un unico ecosistema digitale coerente.",
         "Il nostro lavoro ha un solo obiettivo: trasformare la tecnologia in valore misurabile per il business. Siti più veloci che convertono, processi che si gestiscono da soli e assistenti AI che supportano il tuo team e i tuoi clienti.",
       ],
-      points: ["Strategia, design e sviluppo sotto lo stesso tetto", "Progetti internazionali in italiano e inglese", "Proposte, milestone e comunicazione trasparenti"],
+      points: ["Strategia, design e sviluppo sotto lo stesso tetto", "Progetti in italiano e inglese", "Proposte, milestone e comunicazione trasparenti"],
       imageAlt: "Composizione 3D astratta di pannelli di vetro luminosi e scie di luce che rappresentano l'innovazione digitale",
     },
     advantagesImageAlt: "Render 3D di un nucleo di cristallo luminoso circondato da anelli orbitali, simbolo di basi tecnologiche solide",
@@ -362,8 +366,8 @@ const it: PagesDict = {
     blogTitle: "Guide pratiche su web, automazione e AI.",
     faqTitle: "Le domande che le aziende ci fanno",
     faqs: [
-      { q: "Con che tipo di aziende lavorate?", a: "Lavoriamo con aziende di ogni dimensione, da startup e professionisti a imprese strutturate, in qualsiasi paese. Ciò che conta è un obiettivo chiaro che la tecnologia può aiutare a raggiungere." },
-      { q: "Lavorate da remoto con clienti internazionali?", a: "Sì. Lavoriamo da remoto con aziende in Italia e all'estero tramite videochiamate, documenti condivisi e messaggistica, in italiano e in inglese." },
+      { q: "Con che tipo di aziende lavorate?", a: "Soprattutto piccole e medie imprese, negozi e professionisti, e poi architetti e studi di progettazione. Ciò che conta è un obiettivo chiaro che la tecnologia può aiutare a raggiungere." },
+      { q: "Potete seguirci da remoto?", a: "Sì. Possiamo seguire tutto il progetto con videochiamate, documenti condivisi e messaggi, in italiano e in inglese, in Italia o all'estero." },
       { q: "Come si avvia un progetto?", a: "Compila il modulo di preventivo o scrivici su WhatsApp. Fisseremo una breve call per capire le tue esigenze e ti invieremo una proposta scritta con perimetro, tempistiche e investimento." },
       { q: "Potete unire sito web, automazione e AI?", a: "Certamente, ed è lì che creiamo più valore. Ad esempio: un sito le cui richieste vengono qualificate automaticamente, inviate al CRM e gestite da un assistente AI." },
       { q: "Offrite assistenza dopo il lancio?", a: "Sì. Offriamo manutenzione, monitoraggio, miglioramenti e nuove funzionalità perché i tuoi strumenti digitali continuino a rendere." },
@@ -374,15 +378,19 @@ const it: PagesDict = {
   about: {
     metaTitle: `Chi Siamo — ${brand.name}`,
     metaDescription:
-      `${brand.name}, studio digitale internazionale per siti web, automazioni e AI: tecnologia che semplifica il lavoro e crea nuove opportunità di crescita.`,
+      `${brand.name} siamo in due: uno fa siti, automazioni e AI, l'altro è geometra e lavora con gli architetti. Parli con chi fa il lavoro.`,
     eyebrow: "Chi siamo",
     h1: "Tecnologia che semplifica il lavoro e crea crescita.",
     lead:
-      `${brand.name} è un'agenzia digitale internazionale specializzata in sviluppo web, automazione aziendale e intelligenza artificiale, nata per aiutare le aziende a trasformarsi con sicurezza.`,
-    founderRole: "Studio digitale",
+      `${brand.name} è uno studio di due persone: uno fa siti, automazioni e AI, l'altro è geometra e lavora con gli architetti.`,
+    teamTitle: "Siamo in due.",
+    team: [
+      { role: "Siti, automazioni e AI", text: "Progetta e realizza siti, e-commerce, automazioni e assistenti AI, e li segue anche dopo che sono online." },
+      { role: "Geometra", text: "Segue il lavoro per architetti e studi di progettazione: rilievi, render, modelli 3D e computi metrici." },
+    ],
     founderText: [
-      `${brand.name} nasce con una visione chiara: dare alle aziende di ogni dimensione accesso a soluzioni digitali moderne, ben progettate e orientate ai risultati.`,
-      "Seguiamo personalmente ogni progetto, dalla comprensione degli obiettivi di business alla progettazione, allo sviluppo e al lancio della soluzione, con una comunicazione diretta e trasparente con ogni cliente.",
+      `Quando ci scrivi ti risponde uno di noi due: la stessa persona che farà il lavoro. Nessun commerciale, nessun passaggio di mano.`,
+      "Siamo uno studio piccolo e seguiamo di persona ogni progetto, dalla prima call al lancio.",
     ],
     photoAlt: "Logo DANTON DIGITAL",
     approachTitle: "Approccio alla tecnologia e all'innovazione",
@@ -417,7 +425,7 @@ const it: PagesDict = {
     ],
     missionTitle: "La nostra missione",
     mission:
-      "Accelerare la trasformazione digitale delle aziende in tutto il mondo unendo esperienze web di alto livello, automazione intelligente e intelligenza artificiale in soluzioni semplici da usare e costruite per durare.",
+      "Dare alle piccole imprese siti, automazioni e strumenti AI semplici da usare, fatti per durare e spiegati con parole chiare.",
     visionTitle: "La nostra visione",
     vision:
       "Un mondo in cui ogni azienda, indipendentemente dalla sua dimensione, possa usare la tecnologia come vantaggio competitivo invece che come costo o complicazione.",
@@ -443,7 +451,7 @@ const it: PagesDict = {
     visualAlt: "Globo 3D composto da connessioni luminose e nodi, simbolo della comunicazione internazionale",
     privacyNote: "I tuoi dati sono usati solo per rispondere alla tua richiesta e non vengono mai venduti a terzi.",
     questionnaireTitle: "Ti serve un nuovo sito web?",
-    questionnaireText: "Compila il questionario di progetto completo: mi aiuta a prepararti un preventivo su misura per la tua attività.",
+    questionnaireText: "Compila il questionario di progetto completo: ci aiuta a prepararti un preventivo su misura per la tua attività.",
     questionnaireCta: "Apri il questionario",
   },
   portfolio: {
