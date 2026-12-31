@@ -114,7 +114,7 @@ export function Header({ locale, t, whatsappHref }: { locale: Locale; t: UIDict;
                         <ArrowRight className="h-4 w-4 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
                       </span>
                       <span className="mt-1 block text-xs leading-relaxed text-steel">
-                        {t.serviceBlurbs[slug as keyof typeof t.serviceBlurbs]}
+                        {slug === "digital-growth-seo" && `${t.cta.onRequest}. `}{t.serviceBlurbs[slug as keyof typeof t.serviceBlurbs]}
                       </span>
                     </Link>
                   </li>
@@ -180,7 +180,7 @@ export function Header({ locale, t, whatsappHref }: { locale: Locale; t: UIDict;
               <li key={slug}>
                 <Link href={`/${locale}/${slug}`} className="glass block rounded-2xl px-4 py-3.5">
                   <span className="block font-semibold">{serviceLabels[slug]}</span>
-                  <span className="mt-0.5 block text-sm text-steel">{t.serviceBlurbs[slug as keyof typeof t.serviceBlurbs]}</span>
+                  <span className="mt-0.5 block text-sm text-steel">{slug === "digital-growth-seo" && `${t.cta.onRequest}. `}{t.serviceBlurbs[slug as keyof typeof t.serviceBlurbs]}</span>
                 </Link>
               </li>
             ))}

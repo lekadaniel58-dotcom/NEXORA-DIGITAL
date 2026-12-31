@@ -148,7 +148,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
           <div className="mt-10 grid sm:mt-16 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {serviceSlugs.map((slug) => (
               <Link key={slug} href={`/${locale}/${slug}`} className="group glass flex items-center justify-between rounded-2xl px-5 py-4 text-sm font-semibold transition-colors hover:border-electric/50">
-                {services[locale][slug].name}
+                <span>{services[locale][slug].name}{slug === "digital-growth-seo" && <span className="block text-xs font-medium text-steel">{t.cta.onRequest}</span>}</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
             ))}

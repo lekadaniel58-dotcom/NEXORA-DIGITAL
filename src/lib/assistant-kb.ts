@@ -4,6 +4,7 @@
  */
 import type { Locale } from "@/lib/i18n";
 import { services } from "@/content/services";
+import { homeProposal } from "@/content/home-proposal";
 import { pages } from "@/content/pages";
 import { serviceSlugs } from "@/lib/routes";
 import { brand } from "@/config/brand";
@@ -38,14 +39,15 @@ export function buildKB(locale: Locale): KBEntry[] {
   const it = locale === "it";
   const svc = services[locale];
   const home = pages[locale].home;
+  const main = homeProposal[locale].prices.items.map((i) => i.title).join(", ");
   const entries: KBEntry[] = [];
 
   entries.push({
     id: "services",
     keywords: it ? ["servizi", "offrite", "fate", "occupate"] : ["services", "offer", "do you do", "what do you"],
     answer: it
-      ? `${brand.name} offre quattro aree di servizio: ${serviceSlugs.map((s) => svc[s].name).join(", ")}. Dimmi cosa ti serve e ti indico la pagina giusta.`
-      : `${brand.name} offers four service areas: ${serviceSlugs.map((s) => svc[s].name).join(", ")}. Tell me what you need and I'll point you to the right page.`,
+      ? `${brand.name} ha tre servizi principali: ${main}. Su richiesta anche applicazioni web su misura e SEO. Dimmi cosa ti serve e ti indico la pagina giusta.`
+      : `${brand.name} has three main services: ${main}. Custom web applications and SEO are available on request. Tell me what you need and I'll point you to the right page.`,
     actions: serviceSlugs.map((s) => ({ label: svc[s].name, href: `/${s}` })),
   });
   for (const s of serviceSlugs) {

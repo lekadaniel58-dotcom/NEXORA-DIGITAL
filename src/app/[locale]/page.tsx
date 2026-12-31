@@ -75,7 +75,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 id="paths-title" className="font-display text-[2.1rem] font-extrabold leading-[1.05] tracking-tight sm:text-6xl">{h.paths.title}</h2>
           <div className="mt-8 grid gap-4 sm:mt-10 md:grid-cols-2 md:gap-6">
-            {[{ href: "#services", image: "/images/run/web" }, { href: `/${locale}/architecture-3d`, image: "/images/archviz/exterior-villa" }].map(({ href, image }, i) => (
+            {[{ href: "#prices", image: "/images/run/web" }, { href: `/${locale}/architecture-3d`, image: "/images/archviz/exterior-villa" }].map(({ href, image }, i) => (
               <Link key={href} href={href} className={`path ${i ? "bg-[#fff]" : "panel-dark"}`}>
                 <Picture src={image} alt="" sizes="(min-width: 768px) 600px, 100vw" imgClassName="aspect-[16/9] h-auto w-full object-cover" className="block overflow-hidden" />
                 <span className="flex flex-1 flex-col items-start p-6 sm:p-9">
@@ -97,6 +97,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         ))}
       </section>
 
+      {/* THREE MAIN SERVICES with starting prices; everything else is on request. */}
+      <PriceList locale={locale} copy={h.prices} />
+
       {/* 4 · THE MARBLE RUN: the full stop of the wordmark rolls through one station per service. */}
       <MarbleRun alt={h.run.alt}>
         <section id="services" className="run-ch" aria-labelledby="run-title">
@@ -109,6 +112,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
               <div className="run-card panel-dark">
                 <h2 id={`run-${i}`} className="font-display">{s.name}</h2>
+                {s === growth && <p className="mt-2 text-sm font-semibold text-link">{t.cta.onRequest}</p>}
                 <p className="mt-4 leading-relaxed text-steel">{s.text}</p>
                 <Link href={s.href} className="mt-3 inline-flex items-center gap-2 py-3 font-semibold underline decoration-2 underline-offset-8 hover:text-link">
                   {t.cta.learnMore}<span className="sr-only">: {s.name}</span>
@@ -197,8 +201,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           <ProcessSteps steps={p.process} />
         </div>
       </section>
-
-      <PriceList locale={locale} copy={h.prices} />
 
       {/* 8 · STUDIO, in its own words. Names and photos of the partners go here. */}
       <section className="py-16 sm:py-28" aria-labelledby="about-title">

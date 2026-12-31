@@ -14,7 +14,8 @@ export interface HomeProposalDict {
   paths: { title: string; items: { title: string; text: string; cta: string }[] };
   work: { title: string; visit: string; read: string };
   run: { alt: string; title: string };
-  prices: { title: string; text: string; calculator: string; ask: string };
+  /** The three main services with their starting price, then what we take on only on request. */
+  prices: { title: string; text: string; from: string; items: { title: string; text: string; includes: string[] }[]; onRequest: string; calculator: string; ask: string };
   final: { title: string; text: string };
 }
 
@@ -64,8 +65,15 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
     work: { title: "A real website, already online.", visit: "Visit the site", read: "Read the project" },
     run: { alt: "The word danton in black letters on a white shelf; its full stop is a red marble", title: "What we do, one stop at a time." },
     prices: {
-      title: "What it costs, up front.",
+      title: "Three services, prices up front.",
       text: "Indicative prices, VAT excluded. We agree the final one together, in writing, before we start.",
+      from: "from",
+      items: [
+        { title: "Websites", text: "To be found, understood and contacted.", includes: ["Landing pages", "Company websites", "Redesign of old sites"] },
+        { title: "Online stores", text: "To sell your products every day, at any hour.", includes: ["Product catalogue", "Payments and shipping", "Shopify or WooCommerce"] },
+        { title: "Automation and AI", text: "To take repetitive work off your hands.", includes: ["Automatic emails and quotes", "Tools that talk to each other", "Assistant that answers customers"] },
+      ],
+      onRequest: "Custom web applications, SEO and growth: we look at the project together first, then tell you whether and how we can do it.",
       calculator: "Estimate your project",
       ask: "Ask on WhatsApp",
     },
@@ -115,8 +123,15 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
     work: { title: "Un sito vero, già online.", visit: "Visita il sito", read: "Leggi il progetto" },
     run: { alt: "La parola danton in lettere nere su una mensola bianca; il punto finale è una biglia rossa", title: "Cosa facciamo, una tappa alla volta." },
     prices: {
-      title: "Quanto costa, detto subito.",
+      title: "Tre servizi, prezzi chiari.",
       text: "Prezzi indicativi, IVA esclusa. Quello definitivo lo fissiamo insieme, per iscritto, prima di iniziare.",
+      from: "da",
+      items: [
+        { title: "Siti web", text: "Per farti trovare, capire e contattare.", includes: ["Landing page", "Siti aziendali", "Rifacimento di siti vecchi"] },
+        { title: "Negozi online", text: "Per vendere i tuoi prodotti ogni giorno, a ogni ora.", includes: ["Catalogo prodotti", "Pagamenti e spedizioni", "Shopify o WooCommerce"] },
+        { title: "Automazioni e AI", text: "Per toglierti il lavoro ripetitivo.", includes: ["Email e preventivi automatici", "Programmi collegati tra loro", "Assistente che risponde ai clienti"] },
+      ],
+      onRequest: "Applicazioni web su misura, SEO e crescita: prima guardiamo insieme il progetto, poi ti diciamo se e come possiamo farlo.",
       calculator: "Calcola il tuo preventivo",
       ask: "Chiedi su WhatsApp",
     },
