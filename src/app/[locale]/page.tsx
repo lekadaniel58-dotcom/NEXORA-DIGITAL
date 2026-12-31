@@ -113,7 +113,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               <div className="run-card panel-dark">
                 <h2 id={`run-${i}`} className="font-display">{s.name}</h2>
                 {s === growth && <p className="mt-2 text-sm font-semibold text-link">{t.cta.onRequest}</p>}
-                <p className="mt-4 leading-relaxed text-steel">{s.text}</p>
+                <p className="mt-4 leading-relaxed text-steel max-[799px]:hidden">{s.text}</p>
                 <Link href={s.href} className="mt-3 inline-flex items-center gap-2 py-3 font-semibold underline decoration-2 underline-offset-8 hover:text-link">
                   {t.cta.learnMore}<span className="sr-only">: {s.name}</span>
                 </Link>

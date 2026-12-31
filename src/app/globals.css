@@ -395,16 +395,19 @@ details[open] .faq-icon { transform: rotate(45deg); }
 @media (max-width: 799px) {
   /* The picture keeps its shape and melts into the wall colour below it. */
   .run { background: #b1def1; --bar: 88px; }
-  .run-stage img, .run-stage canvas { height: min(133.4vw, 84svh); object-position: 50% 0; --m: linear-gradient(#000 80%, transparent); -webkit-mask-image: var(--m); mask-image: var(--m); }
-  .run-ch { position: relative; align-items: flex-end; padding-bottom: 27svh; }
-  .run-ch:first-child, .run-ch:last-child { padding-bottom: 0; }
+  /* lvh and dvh, not svh: browser bars that hide while scrolling (Samsung Internet: 150px) left the caption on top of the marble. */
+  .run-stage { height: 100lvh; }
+  .run-chapters { margin-top: -100lvh; }
+  .run-stage img, .run-stage canvas { height: min(133.4vw, 84lvh); object-position: 50% 0; --m: linear-gradient(#000 80%, transparent); -webkit-mask-image: var(--m); mask-image: var(--m); }
+  .run-ch { position: relative; height: 75lvh; align-items: flex-end; padding-bottom: 27svh; }
+  .run-ch:first-child, .run-ch:last-child { height: 100lvh; padding-bottom: 0; }
   .run-card { padding: 20px 20px 10px; border-radius: 24px; }
   .run-card h2 { font-size: 1.5rem; }
   .run-card p { margin-top: 10px; font-size: 0.97rem; }
   /* Captions hold still at the bottom (above .mobile-bar) and take turns; --away is how many stations off the marble is. */
-  .run-live .run-ch:not(:first-child) > div { position: absolute; inset: -20svh 0 auto; height: 160svh; pointer-events: none; }
-  .run-live .run-ch:last-child > div { height: calc(120svh - var(--bar)); }
-  .run-live .run-card { position: sticky; top: calc(100svh - var(--bar) - var(--h, 200px)); --off: max(var(--away, 1), -1 * var(--away, 1)); opacity: clamp(0, 2.3 - 6 * var(--off), 1); }
+  .run-live .run-ch:not(:first-child) > div { position: absolute; inset: -20lvh 0 auto; height: 160lvh; pointer-events: none; }
+  .run-live .run-ch:last-child > div { height: calc(120lvh - var(--bar)); }
+  .run-live .run-card { position: sticky; top: calc(100dvh - var(--bar) - var(--h, 200px)); --off: max(var(--away, 1), -1 * var(--away, 1)); opacity: clamp(0, 2.3 - 6 * var(--off), 1); }
   .run-live .run-card.on, .run-live .run-card:focus-within { pointer-events: auto; }
   .run-live .run-card:focus-within { opacity: 1; }
 }

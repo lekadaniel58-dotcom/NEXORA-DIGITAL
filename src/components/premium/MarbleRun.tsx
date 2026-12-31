@@ -140,9 +140,10 @@ export function MarbleRun({ alt, children }: { alt: string; children: React.Reac
   useEffect(() => {
     const el = root.current;
     const cv = canvas.current;
+    const stage = cv?.parentElement;
     const gl = cv?.getContext("webgl2", { antialias: false, depth: false });
     const renderer = gl && createRenderer(gl);
-    if (!el || !cv || !gl || !renderer) return;
+    if (!el || !cv || !stage || !gl || !renderer) return;
     const chapters = [...el.querySelectorAll<HTMLElement>(".run-ch")];
     const cards = chapters.map((c) => c.querySelector<HTMLElement>(".run-card"));
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -330,7 +331,7 @@ export function MarbleRun({ alt, children }: { alt: string; children: React.Reac
       cards.forEach((c) => c?.style.setProperty("--h", `${c.offsetHeight}px`));
       stops = chapters.map((c) => {
         const r = c.getBoundingClientRect();
-        return r.top + scrollY + r.height / 2 - innerHeight / 2;
+        return r.top + scrollY + r.height / 2 - stage.clientHeight / 2; // not innerHeight: it changes with the browser bars
       });
       if (near && next !== set) {
         set = next;
