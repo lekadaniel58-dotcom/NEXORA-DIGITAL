@@ -99,6 +99,10 @@
     780,
     1688
   ],
+  "/images/portfolio/digihouse-colors": [
+    1440,
+    900
+  ],
   "/images/portfolio/digihouse-cover": [
     1600,
     1000
@@ -110,6 +114,18 @@
   "/images/portfolio/digihouse-mobile": [
     1170,
     2532
+  ],
+  "/images/portfolio/digihouse-rooms": [
+    780,
+    1688
+  ],
+  "/images/portfolio/digihouse-tour": [
+    1440,
+    6899
+  ],
+  "/images/portfolio/digihouse-tour-phone": [
+    780,
+    10483
   ],
   "/images/portfolio/flowdesk-cover": [
     1600,
@@ -144,18 +160,6 @@
     1000
   ],
   "/images/portfolio/pulse-mobile": [
-    780,
-    1688
-  ],
-  "/images/portfolio/sasacars-cover": [
-    1600,
-    1000
-  ],
-  "/images/portfolio/sasacars-desktop": [
-    1600,
-    1000
-  ],
-  "/images/portfolio/sasacars-mobile": [
     780,
     1688
   ],

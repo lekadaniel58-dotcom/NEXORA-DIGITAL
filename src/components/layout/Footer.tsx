@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { BrandLogo } from "@/components/ui/Logo";
 import { WhatsApp, Mail, ArrowRight } from "@/components/ui/Icons";
 import { site, whatsappLink } from "@/lib/site";
 import { socialLinks } from "@/config/brand";
@@ -30,10 +29,7 @@ export function Footer({ locale, t }: { locale: Locale; t: UIDict }) {
       <div className="relative mx-auto max-w-7xl px-4 pb-10 pt-16 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div className="col-span-2 lg:col-span-1">
-            <Link href={`/${locale}`} className="block w-fit" aria-label={`${site.name} — Home`}>
-              <BrandLogo />
-            </Link>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-steel">{t.footer.description}</p>
+            <p className="max-w-sm text-sm leading-relaxed text-steel">{t.footer.description}</p>
             <p className="mt-4 text-sm font-medium text-gradient-static">{t.footer.tagline}</p>
             {socialLinks().length > 0 && (
               <ul className="mt-5 flex flex-wrap gap-2" aria-label="Social">
@@ -71,7 +67,10 @@ export function Footer({ locale, t }: { locale: Locale; t: UIDict }) {
             </Link>
           </div>
         </div>
-        <div className="mt-14 flex flex-col gap-3 border-t border-white/[0.07] pt-6 text-xs text-steel sm:flex-row sm:items-center sm:justify-between">
+        <Link href={`/${locale}`} data-fx="drop" className="wordmark" aria-label={`${site.name} — Home`}>
+          <span aria-hidden="true">danton<i /></span>
+        </Link>
+        <div className="flex flex-col gap-3 border-t border-white/[0.07] pt-6 text-xs text-steel sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {site.legal.entity || site.name}. {t.footer.rights} {t.footer.founded}
             {site.legal.vat ? ` · VAT ${site.legal.vat}` : ""}

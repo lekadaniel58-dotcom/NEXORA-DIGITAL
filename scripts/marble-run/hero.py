@@ -17,7 +17,7 @@ def screen(img,cx,z0,w,h,yaw,y,bar=.0,rad=.05):
 if not mob:
     box(-16,17,-1.75,WY,-.34,0,WHT,.03)
     screen('digihouse-cover.webp',-3.55,0,5.0,3.125,.10,.1);screen('digihouse-mobile.webp',-.62,0,.86,1.861,.16,-.75)
-    screen('sasacars-cover.webp',2.85,0,5.0,3.125,-.08,.1);screen('sasacars-mobile.webp',5.75,0,.86,1.861,-.10,-.75)
+    screen('digihouse-colors.webp',2.85,0,5.0,3.125,-.08,.1);screen('digihouse-rooms.webp',5.75,0,.86,1.861,-.10,-.75)
     bp=(6.95,-.7,R);0
     cx,cz,H=.85,2.95,9.2;asp=2.4;res=(2688,1120)
 else:

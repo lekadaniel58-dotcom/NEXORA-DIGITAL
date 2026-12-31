@@ -24,10 +24,10 @@ export function PriceList({ locale, copy }: { locale: Locale; copy: HomeProposal
           {SHOWN.map((type) => {
             const { price, weeks } = pricing.types[type];
             return (
-              <li key={type} className="grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 border-t border-white/20 py-4 sm:py-6 lg:grid-cols-[17rem_1fr_19rem_8rem]">
+              <li key={type} className="grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 border-t border-white/20 py-4 sm:py-6 lg:grid-cols-[17rem_1fr_24rem_7rem] lg:py-8">
                 <h3 className="font-display text-xl font-bold lg:text-2xl">{c.types[type][0]}</h3>
                 <p className="text-steel max-lg:hidden">{c.types[type][1]}</p>
-                <p className="font-display text-2xl font-extrabold tracking-tight max-lg:order-last max-lg:col-span-2 lg:text-[1.75rem]">{range(price)}</p>
+                <p className="font-display text-2xl font-extrabold tracking-tight max-lg:order-last max-lg:col-span-2 lg:text-[2.4rem] lg:leading-none">{range(price)}</p>
                 <p className="text-right text-sm text-steel lg:text-base">{weeks.join("–")} {c.weeks}</p>
               </li>
             );

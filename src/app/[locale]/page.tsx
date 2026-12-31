@@ -77,7 +77,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           <div className="mt-8 grid gap-4 sm:mt-10 md:grid-cols-2 md:gap-6">
             {[{ href: "#services", image: "/images/run/web" }, { href: `/${locale}/architecture-3d`, image: "/images/archviz/exterior-villa" }].map(({ href, image }, i) => (
               <Link key={href} href={href} className={`path ${i ? "bg-[#fff]" : "panel-dark"}`}>
-                <Picture src={image} alt="" sizes="(min-width: 768px) 600px, 100vw" imgClassName="aspect-[16/9] h-auto w-full object-cover" />
+                <Picture src={image} alt="" sizes="(min-width: 768px) 600px, 100vw" imgClassName="aspect-[16/9] h-auto w-full object-cover" className="block overflow-hidden" />
                 <span className="flex flex-1 flex-col items-start p-6 sm:p-9">
                   <span role="heading" aria-level={3} className="font-display text-[1.75rem] font-extrabold leading-tight tracking-tight sm:text-4xl">{h.paths.items[i].title}</span>
                   <span className="mt-3 max-w-md leading-relaxed text-steel">{h.paths.items[i].text}</span>
@@ -163,13 +163,13 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           </div>
           <ul className="problem-list mt-8 md:mt-0">
             {p.problems.items.map((pr, i) => (
-              <li key={pr.problem} data-fx="row" style={{ "--i": i } as React.CSSProperties} className="fx-row grid gap-3 border-b border-white/[0.07] py-6 md:grid-cols-[1fr_1fr] md:gap-8">
-                <p className="text-lg leading-relaxed text-white/90 max-md:font-display max-md:text-xl max-md:font-semibold max-md:leading-snug">
+              <li key={pr.problem} data-fx="row" style={{ "--i": i } as React.CSSProperties} className="fx-row grid gap-3 border-b border-white/[0.07] py-6 md:grid-cols-[1fr_1fr] md:gap-8 md:py-10">
+                <p className="font-display text-xl font-semibold leading-snug md:max-w-xl md:text-[1.9rem] md:leading-[1.12]">
                   <span className="mb-1 block text-sm font-semibold text-rose md:hidden">{p.problems.problemLabel}</span>
                   {pr.problem}
                 </p>
                 <div>
-                  <p className="leading-relaxed text-steel">
+                  <p className="max-w-xl leading-relaxed text-steel md:text-lg">
                     <span className="mb-1 block text-sm font-semibold text-link md:hidden">{p.problems.solutionLabel}</span>
                     {pr.solution}
                   </p>

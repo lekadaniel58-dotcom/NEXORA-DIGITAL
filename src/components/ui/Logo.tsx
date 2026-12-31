@@ -38,15 +38,3 @@ export function Logo({ className = "" }: { className?: string }) {
     </span>
   );
 }
-
-/** Large stacked wordmark for bigger placements (footer, hero end frames). */
-export function BrandLogo({ className = "", alt = "" }: { className?: string; alt?: string; sizes?: string; priority?: boolean; edges?: string }) {
-  return (
-    <span role={alt ? "img" : undefined} aria-label={alt || undefined} aria-hidden={alt ? undefined : true} className={`inline-flex flex-col items-start gap-2 ${className}`}>
-      <span className="font-display text-5xl font-bold lowercase leading-none tracking-tight">
-        danton<Dot />
-      </span>
-      <span className="pl-1 text-xs font-semibold uppercase tracking-[0.42em] text-steel">digital</span>
-    </span>
-  );
-}

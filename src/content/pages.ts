@@ -212,11 +212,11 @@ const en = {
   portfolio: {
     metaTitle: "Portfolio — Web, Automation & AI Concept Projects",
     metaDescription:
-      `${brand.name}'s portfolio: two published websites (Digi House, Sasà Cars) and concept projects in web development, e-commerce, automation and AI.`,
+      `${brand.name}'s portfolio: a published website (Digi House) and concept projects in web development, e-commerce, automation and AI.`,
     eyebrow: "Portfolio",
     h1: "Selected work & concept projects.",
     lead:
-      `The first two are real websites, live online: Digi House and Sasà Cars. The others are demonstration concepts created by ${brand.name} to show the approach to design, development, automation and AI, and are labelled as such.`,
+      `The first is a real website, live online: Digi House. The others are demonstration concepts created by ${brand.name} to show the approach to design, development, automation and AI, and are labelled as such.`,
     filterAll: "All",
     technologies: "Technologies",
     challenge: "Goal",
@@ -457,11 +457,11 @@ const it: PagesDict = {
   portfolio: {
     metaTitle: "Portfolio — Progetti Web, Automazione e AI",
     metaDescription:
-      `Il portfolio di ${brand.name}: due siti pubblicati (Digi House, Sasà Cars) e progetti dimostrativi di sviluppo web, e-commerce, automazione e AI.`,
+      `Il portfolio di ${brand.name}: un sito pubblicato (Digi House) e progetti dimostrativi di sviluppo web, e-commerce, automazione e AI.`,
     eyebrow: "Portfolio",
     h1: "Lavori selezionati e progetti dimostrativi.",
     lead:
-      `I primi due sono siti veri, già online: Digi House e Sasà Cars. Gli altri sono concept dimostrativi realizzati da ${brand.name} per mostrare l'approccio a design, sviluppo, automazione e AI, e sono segnalati come tali.`,
+      `Il primo è un sito vero, già online: Digi House. Gli altri sono concept dimostrativi realizzati da ${brand.name} per mostrare l'approccio a design, sviluppo, automazione e AI, e sono segnalati come tali.`,
     filterAll: "Tutti",
     technologies: "Tecnologie",
     challenge: "Obiettivo",

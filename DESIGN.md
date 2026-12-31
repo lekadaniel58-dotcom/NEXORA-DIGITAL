@@ -222,8 +222,11 @@ Home page motion, hand-written without animation libraries (`src/components/prem
   pointer widen and gain weight through Archivo's `wdth` and `wght` axes. Screen readers get one sentence.
 - **Opening:** a still picture of the published sites on the marble's shelf (`scripts/marble-run/hero.py`). It is wider than
   any screen, so its height sets the scale and the sites always start below the text.
-- **Published work** (`CaseStudy.tsx`): one site per screen; on large screens the next slides over it. Concepts stay in the
-  demos section, further down.
+- **Published work** (`CaseStudy.tsx`): one site per screen. On large screens it holds still while the real page scrolls inside
+  its computer and phone frames (`tour` pictures: long captures of the live site). Concepts stay in the demos section, further down.
+- **The marble carries on:** below the run it rolls along the process line and fills each stop (`.steps`), grows until it is the
+  red closing section (`.fx-marble`), and lands as the full stop of the footer wordmark (`.wordmark`). One marble, one story:
+  no other section gets a moving red ball.
 - **Cursor:** a trailing ring that becomes a dot over controls and an "Open" disc over projects; the system
   cursor stays visible. Mouse only.
 

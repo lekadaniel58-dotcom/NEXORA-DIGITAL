@@ -6,7 +6,10 @@ import { usePathname } from "next/navigation";
 /**
  * Scroll-driven motion for the whole site, in one place:
  * - `.split` / `[data-fx=row]`: get `.in` when they enter the viewport (CSS does the animation)
- * - `[data-fx=draw]`: lines that draw with scroll progress
+ * - `[data-fx=roll]`: the marble rolls along the process line
+ * - `[data-fx=tour]`: a published site scrolls inside its frame
+ * - `[data-fx=marble]`: the marble grows until it is the red closing section
+ * - `[data-fx=drop]`: the marble lands as the full stop of the footer wordmark
  * - `[data-fx=ink]`: quote words light up one by one while you read
  * - `[data-fx=expand]`: a panel grows from an inset card to full bleed as it scrolls in
  * - `.btn-primary`: magnetic pull towards the pointer (mouse only)
@@ -18,7 +21,7 @@ export function MotionLayer() {
   useEffect(() => {
     const root = document.documentElement;
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const reveal = document.querySelectorAll<HTMLElement>(".split, [data-fx=row]");
+    const reveal = document.querySelectorAll<HTMLElement>(".split, [data-fx=row], [data-fx=drop]");
     if (calm || !root.classList.contains("fx")) {
       reveal.forEach((el) => el.classList.add("in"));
       return;
@@ -36,7 +39,7 @@ export function MotionLayer() {
     );
     reveal.forEach((el) => io.observe(el));
 
-    const fx = [...document.querySelectorAll<HTMLElement>("[data-fx=draw], [data-fx=ink], [data-fx=expand]")];
+    const fx = [...document.querySelectorAll<HTMLElement>("[data-fx=roll], [data-fx=tour], [data-fx=marble], [data-fx=ink], [data-fx=expand]")];
     const bar = document.getElementById("lv-progress");
     const clamp = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
     let raf = 0;
@@ -56,8 +59,14 @@ export function MotionLayer() {
           case "expand": // full bleed once its top is a fifth of the way down the screen
             p = clamp((vh - r.top) / (vh * 0.8));
             break;
-          default: // draw: from entering at the bottom to the middle of the screen
-            p = clamp((vh - r.top) / (vh * 0.6));
+          case "tour": // pinned (taller than the screen): its own travel; otherwise the whole passage through the screen
+            p = r.height > vh * 1.5 ? clamp(-r.top / (r.height - vh)) : clamp((vh - r.top) / (vh + r.height));
+            break;
+          case "marble": // starts once the marble itself is on screen, fills it when the section arrives
+            p = clamp((vh * 0.7 - r.top) / (vh * 0.6));
+            break;
+          default: // roll: a tall line follows the reading height, a flat one crosses while it climbs the screen
+            p = r.height > r.width ? clamp((vh * 0.6 - r.top) / r.height) : clamp((vh * 0.85 - r.top) / (vh * 0.55));
         }
         el.style.setProperty("--p", p.toFixed(4));
       }

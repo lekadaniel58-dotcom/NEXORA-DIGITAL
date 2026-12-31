@@ -49,7 +49,7 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
     },
     final: { title: "Tell us what you need to fix.", text: "Describe the project in a few lines. We read it ourselves and send you a written proposal with scope, timeline and investment." },
     hero: {
-      alt: "Published websites, Digi House among them, on a computer screen and a phone, standing on a white shelf next to a red marble",
+      alt: "The published Digi House website on computer and phone screens, standing on a white shelf next to a red marble",
       text: "What you see is already online. The next site can be yours.",
       talk: "Let's talk about your site",
       work: "See the work",
@@ -61,7 +61,7 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
         { title: "I'm an architect", text: "Renders, surveys and cost plans to present the project to your client and take it to the building site.", cta: "Services for architects" },
       ],
     },
-    work: { title: "Real websites, already online.", visit: "Visit the site", read: "Read the project" },
+    work: { title: "A real website, already online.", visit: "Visit the site", read: "Read the project" },
     run: { alt: "The word danton in black letters on a white shelf; its full stop is a red marble", title: "What we do, one stop at a time." },
     prices: {
       title: "What it costs, up front.",
@@ -100,7 +100,7 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
     },
     final: { title: "Dicci cosa vuoi migliorare.", text: "Descrivi il progetto in poche righe. Lo leggiamo noi e ti mandiamo una proposta scritta con perimetro, tempi e investimento." },
     hero: {
-      alt: "Siti pubblicati, tra cui Digi House, su uno schermo e su un telefono, appoggiati a una mensola bianca accanto a una biglia rossa",
+      alt: "Il sito pubblicato di Digi House su schermi di computer e telefono, appoggiati a una mensola bianca accanto a una biglia rossa",
       text: "Quello che vedi è già online. Il prossimo sito può essere il tuo.",
       talk: "Parliamo del tuo sito",
       work: "Vedi i lavori",
@@ -112,7 +112,7 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
         { title: "Sono un architetto", text: "Render, rilievi e computi per presentare il progetto al cliente e portarlo in cantiere.", cta: "Servizi per architetti" },
       ],
     },
-    work: { title: "Siti veri, già online.", visit: "Visita il sito", read: "Leggi il progetto" },
+    work: { title: "Un sito vero, già online.", visit: "Visita il sito", read: "Leggi il progetto" },
     run: { alt: "La parola danton in lettere nere su una mensola bianca; il punto finale è una biglia rossa", title: "Cosa facciamo, una tappa alla volta." },
     prices: {
       title: "Quanto costa, detto subito.",

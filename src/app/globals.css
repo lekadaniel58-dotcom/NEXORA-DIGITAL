@@ -278,8 +278,44 @@ details[open] .faq-icon { transform: rotate(45deg); }
 .fx .fx-row > :last-child { transform: translateX(36px); transition-delay: 0.12s; }
 .fx .fx-row.in > * { opacity: 1; transform: none; }
 
-/* lines drawn by scroll */
-.fx .fx-draw { transform-origin: left; transform: scaleX(var(--p, 0)); }
+/* process: the marble rolls along the line and fills each stop. Upright on small screens, flat on large ones. */
+.steps { position: relative; margin-top: 3rem; --p: 1; }
+.fx .steps { --p: 0; }
+.steps ol { display: grid; gap: 2.5rem; }
+.step { position: relative; padding-left: 3.25rem; }
+.steps-line { position: absolute; inset: 0 auto 0 11px; width: 2px; background: rgb(6 2 0 / 0.2); }
+.steps-line i { position: absolute; inset: 0; background: #060200; transform-origin: 0 0; transform: scaleY(var(--p)); }
+.steps-line b { position: absolute; inset: 0; transform: translateY(calc(var(--p) * 100%)); }
+.steps-line b::before { content: ""; position: absolute; left: 50%; top: 0; width: 36px; height: 36px; margin: -18px; border-radius: 50%; background: radial-gradient(circle at 50% 24%, #fff 0 4px, transparent 4.5px) #df0a21; rotate: calc(var(--p) * 1440deg); }
+.step::before { content: ""; position: absolute; left: 3px; top: 0.35rem; width: 18px; height: 18px; border-radius: 50%; border: 2px solid #060200; background: linear-gradient(#060200, #060200) center / 100% clamp(0%, (var(--p) * var(--n) - var(--i)) * 400%, 100%) no-repeat #b1def1; }
+@media (min-width: 1024px) {
+  .steps { padding-top: 4.5rem; margin-top: 4rem; }
+  .steps ol { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 2rem; }
+  .step { padding: 0; }
+  .step::before { left: 0; top: calc(-4.5rem - 1px); }
+  .steps-line { inset: 8px 0 auto; width: auto; height: 2px; }
+  .steps-line i { transform: scaleX(var(--p)); }
+  .steps-line b { transform: translateX(calc(var(--p) * 100%)); }
+  .steps-line b::before { left: 0; top: 50%; }
+}
+
+/* closing section: the marble comes in small and grows until it is the whole screen */
+.fx .fx-marble { --c: calc(var(--p, 0) * var(--p, 0) * var(--p, 0)); --r: calc(34px + var(--c) * (62vw + 100svh)); clip-path: circle(var(--r) at 50% calc(var(--r) * (1 - var(--c) * var(--c)) + 26% * var(--c) * var(--c))); }
+.fx .fx-marble > div { opacity: clamp(0, (var(--p, 0) - 0.6) * 6, 1); }
+
+/* footer wordmark: the marble lands as its full stop */
+.wordmark { display: block; margin: 4.5rem 0 2.5rem; font-family: var(--font-display); font-stretch: 118%; font-weight: 800; font-size: min(22.4vw, 18.4rem); line-height: 0.8; letter-spacing: -0.05em; white-space: nowrap; }
+.wordmark i { display: inline-block; width: 0.21em; height: 0.21em; margin-left: 0.07em; border-radius: 50%; background: #df0a21; }
+.fx .wordmark:not(.in) i { opacity: 0; }
+.fx .wordmark.in i { animation: marble-drop 1.15s both; }
+@keyframes marble-drop {
+  0% { transform: translateY(-3.2em); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+  48% { transform: none; animation-timing-function: cubic-bezier(0.1, 0.5, 0.5, 1); }
+  66% { transform: translateY(-0.42em); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+  84% { transform: none; animation-timing-function: cubic-bezier(0.1, 0.5, 0.5, 1); }
+  92% { transform: translateY(-0.07em); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+  100% { transform: none; }
+}
 
 /* quote: words light up one by one as you read */
 .ink .w { transition: opacity 0.25s linear; }
@@ -293,7 +329,7 @@ details[open] .faq-icon { transform: rotate(45deg); }
 
 @media (prefers-reduced-motion: reduce) {
   .fx .split .w > span, .fx .hero-lines .ln > span, .fx .fx-row > * { transform: none !important; opacity: 1 !important; animation: none !important; }
-  .fx .fx-lift, .fx .fx-zoom, .fx .fx-draw { transform: none !important; opacity: 1 !important; }
+  .fx .fx-lift, .fx .fx-zoom { transform: none !important; opacity: 1 !important; }
   .fx .ink .w { opacity: 1 !important; }
 }
 
@@ -325,16 +361,20 @@ details[open] .faq-icon { transform: rotate(45deg); }
 @media (min-width: 768px) and (max-aspect-ratio: 11/10) { .home-hero picture img { height: 100%; } }
 
 /* ---------- Home: two paths, published work ---------- */
-.path { display: flex; flex-direction: column; overflow: hidden; border-radius: 2rem; transition: transform 0.45s var(--ease-out-expo); }
-.path:hover { transform: translateY(-6px); }
-.case { position: relative; display: flex; align-items: center; padding: 64px 0; border-radius: 2rem 2rem 0 0; }
-.case + .case { margin-top: -2rem; background: #1d0508; }
-.case:last-child { border-radius: 2rem; }
+.path { display: flex; flex-direction: column; overflow: hidden; border-radius: 2rem; }
+.path img { transition: transform 0.9s var(--ease-out-expo); }
+.path:hover img { transform: scale(1.05); }
+.case { padding: 64px 0; border-radius: 2rem; }
 .case-shots { position: relative; display: block; padding: 0 0 9% 0; }
-.case-shots > :first-child img { border-radius: 14px; outline: 1px solid rgb(255 255 255 / 0.18); }
-.case-phone { position: absolute; right: 4%; bottom: 0; width: 23%; overflow: hidden; border-radius: clamp(14px, 2vw, 26px); border: clamp(3px, 0.45vw, 6px) solid #2a2a2e; box-shadow: 0 24px 50px rgb(0 0 0 / 0.7); }
+/* The frame keeps its shape; the long picture of the page travels inside it. */
+.case-screen { display: block; overflow: hidden; container-type: size; aspect-ratio: 16 / 10; border-radius: 14px; outline: 1px solid rgb(255 255 255 / 0.18); }
+.case-strip { display: block; width: 100%; height: auto; transform: translateY(calc(var(--p, 0) * (100cqh - 100%))); }
+.case-phone { position: absolute; right: 4%; bottom: 0; width: 23%; aspect-ratio: 390 / 844; container-type: size; overflow: hidden; border-radius: clamp(14px, 2vw, 26px); border: clamp(3px, 0.45vw, 6px) solid #2a2a2e; box-shadow: 0 24px 50px rgb(0 0 0 / 0.7); }
 @media (min-width: 1024px) and (min-height: 640px) {
-  .case { min-height: 100svh; padding: 96px 0 72px; position: sticky; top: 0; }
+  .case { padding: 0; }
+  .case-view { min-height: 100svh; padding-block: 96px 72px; }
+  .fx .case { height: 300svh; }
+  .fx .case-view { position: sticky; top: 0; }
 }
 @media (max-width: 767px) {
   body:has(.mobile-bar) .chat-launcher { display: none; }
@@ -392,8 +432,6 @@ details[open] .faq-icon { transform: rotate(45deg); }
   /* Problem cards pile up under the header as you scroll. */
   .problem-list { display: grid; gap: 14px; }
   .problem-list > li { position: sticky; top: calc(84px + var(--i) * 8px); padding: 20px; border: 1px solid rgb(255 255 255 / 0.14); border-radius: 24px; background: #1c1917; }
-  /* A line joins the numbered steps. */
-  .step:not(:last-child)::before { content: ""; position: absolute; left: 21px; top: 44px; bottom: 0; width: 2px; background: #df0a21; opacity: 0.35; }
 }
 
 /* ---------- Card rows and filters on phones: swipe sideways instead of a long stack ---------- */
