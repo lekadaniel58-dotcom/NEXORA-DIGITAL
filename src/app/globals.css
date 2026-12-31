@@ -120,7 +120,7 @@ p, li, blockquote { text-wrap: pretty; }
 }
 .glass-strong {
   /* No backdrop blur: over the moving marble run it had to be redone on every frame. */
-  background: color-mix(in srgb, var(--color-ink) 96%, transparent);
+  background: var(--color-ink);
   border: 1px solid var(--color-line);
 }
 
@@ -430,7 +430,6 @@ details[open] .faq-icon { transform: rotate(45deg); }
 /* ---------- Home on phones, below the marble run ---------- */
 @media (max-width: 767px) {
   /* Dark sections are rounded sheets laid on the powder blue wall. */
-  header.glass-strong { background: var(--color-ink); }
   .fx .fx-expand, .fx-expand { clip-path: inset(0 round 2rem); }
   /* Problem cards pile up under the header as you scroll. */
   .problem-list { display: grid; gap: 14px; }
