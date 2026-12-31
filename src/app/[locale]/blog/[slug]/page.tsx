@@ -109,7 +109,7 @@ export default async function PostPage({ params }: PageProps<"/[locale]/blog/[sl
               <p className="mt-2 text-steel">{svc.ctaText}</p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link href={`/${locale}/contact`} className="btn btn-primary">{t.cta.start} <ArrowRight className="arrow" /></Link>
-                <Link href={`/${locale}/${post.relatedService}`} className="btn btn-ghost">{t.cta.learnMore}: {svc.name}</Link>
+                <Link href={`/${locale}/${post.relatedService}`} className="btn btn-ghost !whitespace-normal text-center">{t.cta.learnMore}: {svc.name}</Link>
               </div>
             </div>
           </div>
