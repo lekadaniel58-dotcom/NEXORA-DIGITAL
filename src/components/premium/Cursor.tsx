@@ -35,7 +35,7 @@ export function Cursor() {
       const target = e.target as Element | null;
       const labelled = target?.closest<HTMLElement>("[data-cursor]");
       const interactive = target?.closest("a, button, summary, label, input, select, textarea");
-      el.classList.toggle("big", Boolean(labelled));
+      el.classList.toggle("labelled", Boolean(labelled));
       el.classList.toggle("small", !labelled && Boolean(interactive));
       if (labelled && label.current) label.current.textContent = labelled.dataset.cursor ?? "";
       if (!raf) raf = requestAnimationFrame(frame);

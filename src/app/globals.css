@@ -506,15 +506,15 @@ body:has(.hero) header:not(.glass-strong) .btn-primary { background: var(--top-f
   transition: transform 0.45s var(--ease-out-expo), background-color 0.3s, border-color 0.3s;
 }
 .cursor.small::before { transform: scale(0.35); background: #df0a21; border-color: transparent; }
-.cursor.big::before { transform: scale(2.6); background: #df0a21; border-color: transparent; }
+.cursor.labelled::before { transform: scale(2.6); background: #df0a21; border-color: transparent; }
 .cursor.press::before { transform: scale(0.8); }
-.cursor.big.press::before { transform: scale(2.3); }
+.cursor.labelled.press::before { transform: scale(2.3); }
 .cursor span {
   position: absolute; left: 0; top: 0; transform: translate(-50%, -50%) scale(0.6); opacity: 0;
   font-size: 0.85rem; font-weight: 700; color: #fff; white-space: nowrap;
   transition: opacity 0.25s, transform 0.45s var(--ease-out-expo);
 }
-.cursor.big span { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.cursor.labelled span { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
 @media (prefers-reduced-motion: reduce) {
   .fx .fl { animation: none; transform: none; }

@@ -223,6 +223,15 @@ try {
   const fb = await cp.locator("#lv-assistant .rounded-bl-md").last().textContent();
   ok(/non trovo|won't guess|preferisco non/i.test(fb), "assistant admits when it has no answer (no invented reply)");
 
+  // the disc that follows the mouse: its words must be spaced out and fit inside (the title styles once leaked into it)
+  await cp.goto(`${A}/it`, { waitUntil: "load" });
+  await cp.locator(".case-screen").first().scrollIntoViewIfNeeded();
+  await cp.locator(".case-screen").first().hover();
+  await cp.mouse.move(700, 400);
+  await cp.locator(".case-screen").first().hover();
+  const disc = await cp.evaluate(() => { const s = document.querySelector(".cursor span"); return { text: s.textContent, spacing: getComputedStyle(s).letterSpacing, width: s.offsetWidth }; });
+  ok(disc.text === "Visita il sito" && disc.spacing === "normal" && disc.width > 60 && disc.width < 94, `cursor label readable (${JSON.stringify(disc)})`);
+
   /* ---------------- Contact form UI ---------------- */
   console.log("\nContact form UI");
   const fp = await browser.newPage();
