@@ -120,36 +120,28 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </MarbleRun>
 
       {/* 5 · LIVE DEMOS (show, don't tell) */}
-      <section id="demos" className="scroll-mt-20 py-16 sm:border-t sm:border-white/[0.07] sm:py-28" aria-labelledby="demos-title">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-            <SectionHeading eyebrow={h.demos.eyebrow} title={h.demos.title} text={h.demos.text} id="demos-title" />
-            <Link href={`/${locale}/portfolio`} className="btn btn-ghost shrink-0 self-start max-sm:hidden lg:self-auto">
-              {t.cta.viewPortfolio} <ArrowRight className="arrow" />
-            </Link>
-          </div>
-          <DemoShowcase
-            items={portfolio.filter((item) => item.demo).map((item) => {
-              const title = item.title[locale];
-              return {
-                slug: item.slug,
-                name: demoName(item.demo),
-                title,
-                tagline: item.tagline[locale],
-                kind: item.kind[locale],
-                concept: Boolean(item.concept),
-                demoHref: item.demo ? asset(item.demo) : undefined,
-                similarHref: `/${locale}/contact?service=${SERVICE_FOR[item.category]}&message=${encodeURIComponent(
-                  locale === "it" ? `Vorrei un progetto simile a "${title}".` : `I'd like a project similar to "${title}".`,
-                )}`,
-              };
-            })}
-            labels={{ open: h.demos.open, wantThis: h.demos.wantThis, playing: h.demos.playing, concept: t.conceptBadge, choose: h.demos.choose, tryHere: h.demos.tryHere, backToPreview: h.demos.backToPreview, liveTitle: h.demos.liveTitle }}
-          />
-          <Link href={`/${locale}/portfolio`} className="btn btn-ghost mt-6 w-full sm:hidden">
-            {t.cta.viewPortfolio} <ArrowRight className="arrow" />
-          </Link>
-        </div>
+      <section id="demos" className="scroll-mt-16" aria-labelledby="demos-title">
+        <DemoShowcase
+          heading={<h2 id="demos-title" className="max-w-4xl font-display text-[2.1rem] font-extrabold leading-[1.05] tracking-tight sm:text-6xl">{h.demos.title}</h2>}
+          allHref={`/${locale}/portfolio`}
+          items={portfolio.filter((item) => item.demo).map((item) => {
+            const title = item.title[locale];
+            return {
+              slug: item.slug,
+              name: demoName(item.demo),
+              title,
+              tagline: item.tagline[locale],
+              kind: item.kind[locale],
+              concept: Boolean(item.concept),
+              stage: item.stage!,
+              demoHref: `${asset(item.demo!)}?lang=${locale}`,
+              similarHref: `/${locale}/contact?service=${SERVICE_FOR[item.category]}&message=${encodeURIComponent(
+                locale === "it" ? `Vorrei un progetto simile a "${title}".` : `I'd like a project similar to "${title}".`,
+              )}`,
+            };
+          })}
+          labels={{ open: h.demos.open, wantThis: h.demos.wantThis, playing: h.demos.playing, concept: t.conceptBadge, choose: h.demos.choose, tryHere: h.demos.tryHere, backToPreview: h.demos.backToPreview, liveTitle: h.demos.liveTitle, all: t.cta.viewPortfolio }}
+        />
       </section>
 
       {/* 6 · PROBLEMS & SOLUTIONS: the problem comes before the services that solve it. */}

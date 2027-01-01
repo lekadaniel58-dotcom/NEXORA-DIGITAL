@@ -1,161 +1,135 @@
 <!doctype html>
-<html lang="en">
+<html lang="it">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Pulse Dashboard — Web app concept demo by DANTON DIGITAL</title>
+<title>Pulse | Demo danton digital</title>
+<link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../demo.css">
 <style>
-:root{--bg:#080b14;--panel:#0f1424;--line:rgba(255,255,255,.07);--ink:#e8ecf7;--mut:#8a90a6;--b:#386bff;--v:#8757ff;--g:#2bd486;--r:#ff6b81;--y:#ffc65c}
-body{background:var(--bg);color:var(--ink);font-size:14px}
-.app{display:grid;grid-template-columns:236px 1fr;min-height:100vh}
-.side{background:#0a0e1a;border-right:1px solid var(--line);padding:22px 16px;position:sticky;top:0;height:100vh}
-.lv-bar~.app .side{top:33px;height:calc(100vh - 33px)}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.18em;margin:0 8px 28px}
-.logo i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--b),var(--v));display:block}
-.side a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:var(--mut);text-decoration:none;margin-bottom:4px}
-.side a:hover{color:#fff;background:rgba(255,255,255,.04)}
-.side a.on{color:#fff;background:linear-gradient(90deg,rgba(56,107,255,.25),rgba(135,87,255,.12));box-shadow:inset 2px 0 0 var(--b)}
-.side small{display:block;margin:26px 12px 8px;color:#5c627a;letter-spacing:.14em;text-transform:uppercase;font-size:11px}
-main{padding:26px 30px 40px;min-width:0}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
-.top h1{font-size:24px;letter-spacing:-.01em}.top p{color:var(--mut);margin-top:4px}
-.pill{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;color:var(--mut)}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
-.kpi .l{color:var(--mut);font-size:12px}.kpi .n{font-size:26px;font-weight:700;margin:8px 0 4px}.up{color:var(--g);font-size:12px}.down{color:var(--r);font-size:12px}
-.row{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:14px}
-.card h2{font-size:15px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
-.card h2 span{color:var(--mut);font-weight:400;font-size:12px}
-.chart{width:100%;height:220px}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:500;font-size:12px}
-.badge{border-radius:999px;padding:3px 9px;font-size:11px;font-weight:600}
-.ok{background:rgba(43,212,134,.14);color:var(--g)}.wa{background:rgba(255,198,92,.14);color:var(--y)}.bl{background:rgba(56,107,255,.18);color:#9db3ff}
-.act li{list-style:none;display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.act li:last-child{border:0}
-.dot{width:8px;height:8px;border-radius:50%;margin-top:6px;flex-shrink:0}
-.kan{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.col{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;min-height:300px}
-.col h3{font-size:13px;color:var(--mut);margin-bottom:12px;display:flex;justify-content:space-between}
-.deal{background:#141a2e;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;cursor:grab}
-.deal b{display:block;margin-bottom:4px}.deal small{color:var(--mut)}
-.deal .ft{display:flex;justify-content:space-between;margin-top:10px;align-items:center}
-.av{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--b),var(--v));display:grid;place-items:center;font-size:10px;font-weight:700}
-.gauges{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.gauge{text-align:center}.gauge svg{width:140px;margin:0 auto}.gauge b{display:block;font-size:22px;margin-top:-84px;margin-bottom:56px}
-.ins{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.in{position:relative;overflow:hidden}.in::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(var(--b),var(--v))}
-.in h3{font-size:15px;margin:8px 0}.in p{color:var(--mut);line-height:1.6}
-.tag{display:inline-block;font-size:11px;color:#c4b5ff;background:rgba(135,87,255,.16);border-radius:999px;padding:3px 9px}
+:root{--ink:#0c0d10;--mut:#5b5f69;--line:#e6e7ea;--b:#1741ff;--wash:#f4f5f7;--ok:#0a7a45;--bad:#c22b1e}
+body{font:400 16px/1.5 Geist,sans-serif;color:var(--ink);background:#fff;font-variant-numeric:tabular-nums}
+.app{max-width:1560px;margin:0 auto;padding:0 clamp(18px,3.4vw,56px) 60px}
+header{display:flex;align-items:center;gap:clamp(20px,3vw,48px);height:76px}
+.logo{font-weight:700;font-size:20px;letter-spacing:-.03em;text-decoration:none}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;padding:4px}nav a{white-space:nowrap;text-decoration:none;color:var(--mut);padding:10px 14px;border-radius:10px}nav a:hover{color:var(--ink)}nav a.on{background:var(--ink);color:#fff}
 .view{display:none}.view.on{display:block}
-.mtabs{display:none}
-.note{color:#5c627a;font-size:12px;margin-top:18px}
-@media(max-width:1080px){.kpis{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr}.kan{grid-template-columns:1fr 1fr}}
-@media(max-width:760px){.app{grid-template-columns:1fr}.side{display:none}main{padding:16px}.mtabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:16px}.mtabs a{flex-shrink:0;padding:8px 12px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--mut)}.mtabs a.on{background:#fff;color:#000}.kan,.gauges,.ins{grid-template-columns:1fr}.top .pill{display:none}}
+h1{font-weight:500;font-size:clamp(28px,3vw,44px);letter-spacing:-.035em;line-height:1.1}
+h2{font-weight:600;font-size:20px;letter-spacing:-.02em}
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:clamp(14px,2vw,34px)}
+.seg{display:flex;background:var(--wash);border-radius:12px;padding:4px}.seg button{min-height:42px;padding:0 16px;border-radius:9px;color:var(--mut)}.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.14)}
+.huge{font-weight:500;font-size:clamp(66px,18.6vw,330px);line-height:.92;letter-spacing:-.075em;margin:.06em 0 0 -.05em;white-space:nowrap}
+.delta{font-size:clamp(17px,1.5vw,22px);margin-top:14px}.delta b{color:var(--ok);font-weight:600}.delta b.bad{color:var(--bad)}
+.chart{position:relative;margin-top:22px;touch-action:pan-y}
+.chart svg{width:100%;height:clamp(220px,31vh,340px);overflow:visible}
+.chart .ax{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;margin-top:8px}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:#fff;border-radius:10px;padding:8px 12px;white-space:nowrap;transform:translate(-50%,-30%);opacity:0;transition:opacity .15s}.tip b{display:block;font-size:18px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:54px}.three div{border-top:2px solid var(--ink);padding-top:14px}.three b{display:block;font-weight:500;font-size:clamp(34px,4.4vw,68px);letter-spacing:-.055em;line-height:1.1}
+.split{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(30px,5vw,90px);margin-top:70px}
+.todo li{display:flex;gap:14px;align-items:center;border-bottom:1px solid var(--line);min-height:62px}.todo input{width:24px;height:24px;accent-color:var(--b);flex:none}.todo label{flex:1;padding:12px 0;cursor:pointer}.todo :checked+label{color:var(--mut);text-decoration:line-through}
+table{width:100%;border-collapse:collapse;margin-top:12px}th,td{text-align:left;padding:14px 10px 14px 0;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:400;font-size:15px}.r{text-align:right}.up{color:var(--ok)}.down{color:var(--bad)}
+.kan{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+.col{background:var(--wash);border-radius:20px;padding:18px;min-height:440px;transition:background .2s}.col.over{background:#dfe5ff}
+.col h2{display:flex;justify-content:space-between;color:var(--mut);font-size:16px}.col .sum{font-size:clamp(26px,2.6vw,40px);font-weight:500;letter-spacing:-.045em;margin-bottom:16px}
+.deal{background:#fff;border-radius:14px;padding:16px;margin-bottom:10px;cursor:grab;box-shadow:0 1px 2px rgb(0 0 0/.08)}.deal:active{cursor:grabbing}.deal small{display:block;color:var(--mut);font-size:15px}.deal .f{display:flex;justify-content:space-between;align-items:center;margin-top:14px}.deal b{font-size:19px;letter-spacing:-.02em}.deal button{min-height:40px;padding:0 12px;border-radius:9px;background:var(--wash)}.deal button:hover{background:var(--b);color:#fff}
+.src li{display:grid;grid-template-columns:130px 1fr 58px;gap:14px;align-items:center;padding:11px 0}.src i{display:block;height:20px;border-radius:0 4px 4px 0;background:var(--b)}
+.pos{position:relative;display:block;height:20px;min-width:150px;border-radius:4px;background:linear-gradient(90deg,#dfe5ff 50%,var(--wash) 50%)}.pos i{position:absolute;top:3px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--b);box-shadow:0 0 0 2px #fff}
+.vit{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,70px);margin:44px 0 70px}.vit .n{font-weight:500;font-size:clamp(54px,8.6vw,140px);letter-spacing:-.045em;line-height:1}.vit .n small{font-size:.34em;letter-spacing:-.02em}
+.scale{position:relative;height:12px;border-radius:6px;margin:22px 0 10px;background:linear-gradient(90deg,#0a7a45 0 49.6%,#fff 49.6% 50.4%,#e0a100 50.4% 74.6%,#fff 74.6% 75.4%,#c22b1e 75.4%)}.scale i{position:absolute;top:-7px;width:6px;height:26px;border-radius:3px;background:var(--ink);box-shadow:0 0 0 3px #fff}
+.ins{margin-top:30px}.ins article{display:grid;grid-template-columns:minmax(150px,.5fr) 1.5fr auto;gap:clamp(18px,4vw,70px);align-items:center;padding:30px 0;border-top:1px solid var(--line)}.ins b{font-weight:500;font-size:clamp(44px,6vw,96px);letter-spacing:-.07em;line-height:1}.ins h2{font-size:clamp(20px,1.9vw,28px);font-weight:500;line-height:1.2}.ins p{color:var(--mut);margin-top:6px;max-width:38em}
+.btn{min-height:48px;padding:0 20px;border-radius:12px;background:var(--b);color:#fff;font-weight:500;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}.btn:disabled{background:var(--wash);color:var(--mut)}
+.note{color:var(--mut);font-size:15px;margin-top:50px}details{margin-top:16px;color:var(--mut)}summary{cursor:pointer;padding:10px 0}details div{max-height:300px;overflow:auto;color:var(--ink)}
+@media(max-width:1000px){.kan{grid-template-columns:1fr 1fr}.col{min-height:200px}.split{grid-template-columns:1fr;gap:50px}.ins article{grid-template-columns:1fr;gap:12px}.ins .btn{justify-self:start}}
+@media(max-width:640px){header{flex-wrap:wrap;height:auto;padding:14px 0 6px;gap:6px}nav{flex:1 0 100%;margin:0 -18px;padding:4px 18px}.three{gap:12px}.three span{font-size:14px;display:block;line-height:1.3}.kan,.vit{grid-template-columns:1fr}.col{min-height:0}.seg{width:100%}.seg button{flex:1;padding:0}.src li{grid-template-columns:100px 1fr 50px}.hide{display:none}.huge{font-size:19.5vw}}
 </style>
-</head>
-<body>
-<div class="app">
-<nav class="side" aria-label="Dashboard sections">
-  <div class="logo"><i></i>PULSE</div>
-  <a href="#overview" data-v="overview">◧ Overview</a>
-  <a href="#crm" data-v="crm">◎ CRM pipeline</a>
-  <a href="#analytics" data-v="analytics">↗ Analytics & SEO</a>
-  <a href="#performance" data-v="performance">⚡ Web performance</a>
-  <a href="#insights" data-v="insights">✦ AI insights</a>
-  <small>Workspace</small>
-  <a href="#overview" data-v="overview">⚙ Settings</a>
-</nav>
-<main>
-  <div class="mtabs" role="tablist"><a href="#overview" data-v="overview">Overview</a><a href="#crm" data-v="crm">CRM</a><a href="#analytics" data-v="analytics">Analytics</a><a href="#performance" data-v="performance">Performance</a><a href="#insights" data-v="insights">AI insights</a></div>
-
-  <section class="view" id="v-overview">
-    <div class="top"><div><h1>Good morning, Alex</h1><p>Here's what is happening with your business today.</p></div><span class="pill">Last 30 days ▾</span></div>
-    <div class="kpis">
-      <div class="card kpi"><div class="l">Revenue</div><div class="n">€48,290</div><span class="up">▲ 12.4% vs last month</span></div>
-      <div class="card kpi"><div class="l">New leads</div><div class="n">326</div><span class="up">▲ 8.1%</span></div>
-      <div class="card kpi"><div class="l">Conversion rate</div><div class="n">4.7%</div><span class="up">▲ 0.6 pt</span></div>
-      <div class="card kpi"><div class="l">Avg. response time</div><div class="n">6 min</div><span class="up">▼ 41% faster</span></div>
-    </div>
-    <div class="row">
-      <div class="card"><h2>Revenue <span>Monthly · demo data</span></h2><svg class="chart" id="rev" viewBox="0 0 600 220" preserveAspectRatio="none" aria-label="Revenue chart"></svg></div>
-      <div class="card"><h2>Recent activity</h2><ul class="act">
-        <li><span class="dot" style="background:var(--g)"></span><div><b>Quote #1042 accepted</b><br><small style="color:var(--mut)">Northwind Labs · 4 min ago</small></div></li>
-        <li><span class="dot" style="background:var(--b)"></span><div><b>New lead from website</b><br><small style="color:var(--mut)">Website development · 12 min ago</small></div></li>
-        <li><span class="dot" style="background:var(--v)"></span><div><b>AI assistant resolved 18 chats</b><br><small style="color:var(--mut)">Support · today</small></div></li>
-        <li><span class="dot" style="background:var(--y)"></span><div><b>Invoice reminder sent</b><br><small style="color:var(--mut)">Automation · 1 h ago</small></div></li>
-      </ul></div>
-    </div>
-    <div class="card"><h2>Latest orders <span>demo data</span></h2><table><thead><tr><th>Client</th><th>Service</th><th>Amount</th><th>Status</th></tr></thead><tbody>
-      <tr><td>Northwind Labs</td><td>Web application</td><td>€12,400</td><td><span class="badge ok">Paid</span></td></tr>
-      <tr><td>Blue Harbor Co.</td><td>CRM automation</td><td>€4,900</td><td><span class="badge wa">Pending</span></td></tr>
-      <tr><td>Atlas Retail</td><td>E-commerce</td><td>€8,750</td><td><span class="badge bl">In progress</span></td></tr>
-    </tbody></table></div>
-  </section>
-
-  <section class="view" id="v-crm">
-    <div class="top"><div><h1>CRM pipeline</h1><p>Deals move automatically as clients reply, accept quotes or pay.</p></div><span class="pill">+ New deal</span></div>
-    <div class="kan" id="kan"></div>
-  </section>
-
-  <section class="view" id="v-analytics">
-    <div class="top"><div><h1>Analytics & SEO</h1><p>Organic visibility and conversions across markets.</p></div><span class="pill">EN · IT ▾</span></div>
-    <div class="kpis">
-      <div class="card kpi"><div class="l">Organic sessions</div><div class="n">21,480</div><span class="up">▲ 23%</span></div>
-      <div class="card kpi"><div class="l">Keywords in top 10</div><div class="n">142</div><span class="up">▲ 31</span></div>
-      <div class="card kpi"><div class="l">Avg. position</div><div class="n">8.4</div><span class="up">▲ 2.1</span></div>
-      <div class="card kpi"><div class="l">Goal completions</div><div class="n">612</div><span class="up">▲ 17%</span></div>
-    </div>
-    <div class="row">
-      <div class="card"><h2>Organic traffic <span>sessions · demo data</span></h2><svg class="chart" id="traffic" viewBox="0 0 600 220" preserveAspectRatio="none" aria-label="Traffic chart"></svg></div>
-      <div class="card"><h2>Traffic sources</h2><svg viewBox="0 0 200 200" style="width:170px;margin:0 auto" aria-label="Sources donut"><circle cx="100" cy="100" r="70" fill="none" stroke="#1a2036" stroke-width="26"/><circle cx="100" cy="100" r="70" fill="none" stroke="#386bff" stroke-width="26" stroke-dasharray="242 440" transform="rotate(-90 100 100)"/><circle cx="100" cy="100" r="70" fill="none" stroke="#8757ff" stroke-width="26" stroke-dasharray="110 440" stroke-dashoffset="-242" transform="rotate(-90 100 100)"/><circle cx="100" cy="100" r="70" fill="none" stroke="#2bd486" stroke-width="26" stroke-dasharray="66 440" stroke-dashoffset="-352" transform="rotate(-90 100 100)"/><text x="100" y="106" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">55%</text></svg>
-        <p style="color:var(--mut);margin-top:14px;line-height:1.9"><span style="color:#386bff">●</span> Organic search 55%<br><span style="color:#8757ff">●</span> Direct 25%<br><span style="color:#2bd486">●</span> Referral 15%</p></div>
-    </div>
-    <div class="card"><h2>Top keywords <span>position · volume · demo data</span></h2><table><thead><tr><th>Keyword</th><th>Market</th><th>Position</th><th>Volume</th><th>Trend</th></tr></thead><tbody>
-      <tr><td>web development agency</td><td>EN</td><td>4</td><td>8.1k</td><td class="up">▲ 3</td></tr>
-      <tr><td>business process automation</td><td>EN</td><td>6</td><td>5.4k</td><td class="up">▲ 5</td></tr>
-      <tr><td>ai chatbot development</td><td>EN</td><td>9</td><td>3.2k</td><td class="up">▲ 2</td></tr>
-      <tr><td>realizzazione siti web</td><td>IT</td><td>7</td><td>12k</td><td class="up">▲ 4</td></tr>
-      <tr><td>automazione processi aziendali</td><td>IT</td><td>3</td><td>1.9k</td><td class="down">▼ 1</td></tr>
-    </tbody></table></div>
-  </section>
-
-  <section class="view" id="v-performance">
-    <div class="top"><div><h1>Web performance</h1><p>Core Web Vitals from real-user data (demo values).</p></div><span class="pill">Mobile ▾</span></div>
-    <div class="gauges">
-      <div class="card gauge"><h2>LCP</h2><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="56" fill="none" stroke="#1a2036" stroke-width="12"/><circle cx="70" cy="70" r="56" fill="none" stroke="#2bd486" stroke-width="12" stroke-linecap="round" stroke-dasharray="300 352" transform="rotate(-90 70 70)"/></svg><b>1.2 s</b><span class="badge ok">Good</span></div>
-      <div class="card gauge"><h2>INP</h2><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="56" fill="none" stroke="#1a2036" stroke-width="12"/><circle cx="70" cy="70" r="56" fill="none" stroke="#2bd486" stroke-width="12" stroke-linecap="round" stroke-dasharray="320 352" transform="rotate(-90 70 70)"/></svg><b>84 ms</b><span class="badge ok">Good</span></div>
-      <div class="card gauge"><h2>CLS</h2><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="56" fill="none" stroke="#1a2036" stroke-width="12"/><circle cx="70" cy="70" r="56" fill="none" stroke="#2bd486" stroke-width="12" stroke-linecap="round" stroke-dasharray="340 352" transform="rotate(-90 70 70)"/></svg><b>0.01</b><span class="badge ok">Good</span></div>
-    </div>
-    <div class="card" style="margin-top:14px"><h2>Improvements applied <span>changelog</span></h2><table><thead><tr><th>Change</th><th>Metric</th><th>Impact</th></tr></thead><tbody>
-      <tr><td>Hero image served as AVIF with priority loading</td><td>LCP</td><td class="up">−1.4 s</td></tr>
-      <tr><td>Third-party scripts loaded after consent</td><td>INP</td><td class="up">−120 ms</td></tr>
-      <tr><td>Reserved space for embeds and fonts</td><td>CLS</td><td class="up">−0.18</td></tr>
-    </tbody></table></div>
-  </section>
-
-  <section class="view" id="v-insights">
-    <div class="top"><div><h1>AI insights</h1><p>Patterns detected automatically in your data, ready for review.</p></div><span class="pill">Updated 5 min ago</span></div>
-    <div class="ins">
-      <div class="card in"><span class="tag">Trend</span><h3>Automation enquiries are growing</h3><p>Requests mentioning "CRM" or "workflow" grew steadily over the last 6 weeks. Consider a dedicated landing page.</p></div>
-      <div class="card in"><span class="tag">Anomaly</span><h3>Mobile drop-off on the quote form</h3><p>Completion rate on smartphones is lower than on desktop at the "budget" step. Suggested: simplify the field.</p></div>
-      <div class="card in"><span class="tag">Opportunity</span><h3>Italian market responds to case studies</h3><p>Visitors from Italy spend more time on portfolio pages. Prioritise translated case studies.</p></div>
-      <div class="card in"><span class="tag">Support</span><h3>Top 3 questions answered by the assistant</h3><p>Timelines, pricing model and integrations. Adding these answers to service pages may reduce repetitive chats.</p></div>
-    </div>
-    <p class="note">Insights are illustrative demo content. In a real system they are generated from your data and always reviewed by a person.</p>
-  </section>
-  <p class="note">Pulse is a fictional product. All names, figures and charts are demo data created by DANTON DIGITAL.</p>
-</main>
-</div>
-<script>
-function line(id,data,color){var el=document.getElementById(id),W=600,H=220,mx=Math.max.apply(0,data)*1.1,st=W/(data.length-1);var pts=data.map(function(v,i){return [i*st,H-(v/mx)*H*0.9]});var d=pts.map(function(p,i){return(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}).join(' ');
- var grid='';for(var g=1;g<5;g++)grid+='<line x1="0" x2="600" y1="'+g*44+'" y2="'+g*44+'" stroke="rgba(255,255,255,.05)"/>';
- el.innerHTML='<defs><linearGradient id="'+id+'g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="'+color+'" stop-opacity=".45"/><stop offset="1" stop-color="'+color+'" stop-opacity="0"/></linearGradient></defs>'+grid+'<path d="'+d+' L600 220 L0 220Z" fill="url(#'+id+'g)"/><path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="3" vector-effect="non-scaling-stroke"/>'}
-line('rev',[22,26,24,31,29,35,38,36,42,45,44,48],'#386bff');
-line('traffic',[8,9,9.5,11,12,12.5,14,15.5,16,18,19.6,21.5],'#8757ff');
-var K={Lead:[["Northwind Labs","Website redesign","€9,800","NL"],["Kite Studio","Landing page","€2,400","KS"]],Qualified:[["Blue Harbor Co.","CRM automation","€4,900","BH"],["Fenix Foods","E-commerce","€11,200","FF"]],"Quote sent":[["Atlas Retail","AI chatbot","€6,300","AR"]],Won:[["Orion Legal","SEO & performance","€3,600","OL"],["Mira Clinic","Web application","€14,500","MC"]]};
-document.getElementById('kan').innerHTML=Object.keys(K).map(function(c){return '<div class="col"><h3>'+c+'<span>'+K[c].length+'</span></h3>'+K[c].map(function(d){return '<div class="deal"><b>'+d[0]+'</b><small>'+d[1]+'</small><div class="ft"><span>'+d[2]+'</span><span class="av">'+d[3]+'</span></div></div>'}).join('')+'</div>'}).join('');
-function show(){var v=(location.hash||'#overview').slice(1);if(!document.getElementById('v-'+v))v='overview';[].forEach.call(document.querySelectorAll('.view'),function(s){s.classList.toggle('on',s.id==='v-'+v)});[].forEach.call(document.querySelectorAll('[data-v]'),function(a){a.classList.toggle('on',a.dataset.v===v&&a.textContent.indexOf('Settings')<0)})}
-window.addEventListener('hashchange',show);show();
-</script>
 <script src="../bar.js"></script>
+</head>
+<body><div class="app">
+<header><a class="logo" href="#overview">pulse</a><nav aria-label="Sezioni" data-en-aria-label="Sections"><a href="#overview" data-en="Today">Oggi</a><a href="#crm" data-en="Deals">Trattative</a><a href="#analytics" data-en="Visits">Visite</a><a href="#performance" data-en="Speed">Velocità</a><a href="#insights" data-en="Suggestions">Consigli</a></nav></header>
+<main>
+<section class="view" id="v-overview">
+  <div class="top"><h1 id="q"></h1><div class="seg" id="range" role="group" aria-label="Periodo" data-en-aria-label="Period"><button data-r="7" aria-pressed="false" data-en="7 days">7 giorni</button><button data-r="30" aria-pressed="true" data-en="30 days">30 giorni</button><button data-r="12" aria-pressed="false" data-en="12 months">12 mesi</button></div></div>
+  <div class="huge" id="total"></div><p class="delta" id="delta"></p>
+  <div class="chart" id="rev"></div>
+  <details><summary data-en="See the numbers in a table">Vedi i numeri in tabella</summary><div id="tab"></div></details>
+  <div class="three"><div><span data-en="Bikes sold">Bici vendute</span><b id="k1"></b></div><div><span data-en="Repairs">Riparazioni</span><b id="k2"></b></div><div><span data-en="Average receipt">Scontrino medio</span><b id="k3"></b></div></div>
+  <div class="split"><div class="todo"><h2 data-en="To do today">Da fare oggi</h2><ul id="todo"></ul></div><div><h2 data-en="By shop">Per negozio</h2><ul class="src" id="shops" style="margin-top:14px"></ul></div></div>
+</section>
+<section class="view" id="v-crm"><div class="top"><h1 data-en="Who is about to buy">Chi sta per comprare</h1><p style="color:var(--mut)" data-en="Drag a card, or press Next.">Trascina una scheda, oppure premi Avanti.</p></div><div class="kan" id="kan"></div></section>
+<section class="view" id="v-analytics">
+  <div class="top"><h1 data-en="People who found you on Google in December">Persone arrivate da Google a dicembre</h1></div><div class="huge" style="font-size:clamp(60px,10vw,160px)" id="vis"></div>
+  <div class="chart" id="traffic"></div>
+  <div class="split"><div><h2 data-en="What they search for">Che cosa cercano</h2><table><thead><tr><th data-en="Search">Ricerca</th><th class="r" data-en="Position">Posizione</th><th class="hide" data-en="First two pages">Prime due pagine</th><th class="r" data-en="Month">Mese</th></tr></thead><tbody id="kw"></tbody></table></div><div><h2 data-en="Where they come from">Da dove arrivano</h2><ul class="src" id="src" style="margin-top:14px"></ul></div></div>
+</section>
+<section class="view" id="v-performance">
+  <div class="top"><h1 data-en="The site opens quickly on phones">Il sito si apre in fretta sul telefono</h1></div><div class="vit" id="vit"></div>
+  <h2 data-en="What made it faster">Che cosa lo ha reso più veloce</h2><table><thead><tr><th data-en="Change">Modifica</th><th class="r" data-en="Before">Prima</th><th class="r" data-en="After">Dopo</th></tr></thead><tbody><tr><td data-en="Lighter photos, loaded first">Foto più leggere, caricate per prime</td><td class="r">2,6 s</td><td class="r">1,2 s</td></tr><tr><td data-en="Map loaded only when it is needed">Mappa caricata solo quando serve</td><td class="r">204 ms</td><td class="r">84 ms</td></tr><tr><td data-en="Space reserved for pictures">Spazio già riservato alle immagini</td><td class="r">0,19</td><td class="r">0,01</td></tr></tbody></table>
+</section>
+<section class="view" id="v-insights"><div class="top"><h1 data-en="Three things worth doing">Tre cose che conviene fare</h1></div><div class="ins" id="ins"></div><p class="note" data-en="Written by software from your numbers. A person always decides.">Scritti dal software partendo dai tuoi numeri. Decide sempre una persona.</p></section>
+<p class="note" data-en="Pulse is a fictional product. The three bike shops and every number are made up.">Pulse è un prodotto inventato. I tre negozi di bici e tutti i numeri sono finti.</p>
+</main></div>
+<script>
+var $ = function (i) { return document.getElementById(i); }, L = EN ? "en-IE" : "it-IT";
+var num = function (n) { return new Intl.NumberFormat(L, { useGrouping: "always" }).format(n); }, eur = function (n) { return num(n) + " €"; };
+if (EN) eur = function (n) { return "€" + num(n); };
+var day = function (n) { var d = new Date(2026, 11, 31); d.setDate(d.getDate() - n); return d.toLocaleDateString(L, { day: "numeric", month: "long" }); };
+function wave(n, base, amp) { var a = []; for (var i = 0; i < n; i++) a.push(Math.round((base + amp * Math.sin(i * 0.9) * 0.45 + amp * Math.sin(i * 2.3 + 1) * 0.3 + (amp * i) / n) / 10) * 10); return a; }
+var R = {
+  7: { q: T("Negli ultimi 7 giorni hai incassato", "In the last 7 days you took"), d: wave(7, 2100, 900), was: 15200 },
+  30: { q: T("Negli ultimi 30 giorni hai incassato", "In the last 30 days you took"), d: wave(30, 1350, 1100), was: 49800 },
+  12: { q: T("Negli ultimi 12 mesi hai incassato", "In the last 12 months you took"), d: [31200, 29800, 42600, 51900, 63400, 68100, 66200, 44700, 52800, 41300, 38900, 58200], was: 542000 }
+};
+function plot(box, data, label, fmt, ax) {
+  var W = 1000, H = 260, mx = Math.max.apply(0, data) * 1.06, x = function (i) { return (i * W) / (data.length - 1); }, y = function (v) { return H - (v / mx) * H; };
+  var d = data.map(function (v, i) { return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1); }).join("");
+  box.innerHTML = '<svg viewBox="0 0 1000 260" preserveAspectRatio="none" role="img" aria-label="' + ax[0] + " " + fmt(data[0]) + ", " + ax[1] + " " + fmt(data[data.length - 1]) + '"><path d="' + d + 'L1000 260L0 260Z" fill="#1741ff" opacity=".1"/><path d="' + d + '" fill="none" stroke="#1741ff" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke" pathLength="1" class="ln"/><line y1="0" y2="260" stroke="#0c0d10" vector-effect="non-scaling-stroke" opacity="0"/><line x1="0" x2="1000" y1="260" y2="260" stroke="#0c0d10" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><div class="tip"></div><div class="ax"><span>' + ax[0] + "</span><span>" + ax[1] + "</span></div>";
+  var tip = box.querySelector(".tip"), ln = box.querySelector("line");
+  box.onpointermove = function (e) { var r = box.getBoundingClientRect(), i = Math.round(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * (data.length - 1)); ln.setAttribute("x1", x(i)); ln.setAttribute("x2", x(i)); ln.setAttribute("opacity", 1); tip.innerHTML = "<b>" + fmt(data[i]) + "</b>" + label(i); tip.style.opacity = 1; tip.style.left = Math.max(70, Math.min(r.width - 70, (x(i) / W) * r.width)) + "px"; };
+  box.onpointerleave = function () { ln.setAttribute("opacity", 0); tip.style.opacity = 0; };
+  if (!CALM) box.querySelector(".ln").animate([{ strokeDasharray: "1 1", strokeDashoffset: 1 }, { strokeDasharray: "1 1", strokeDashoffset: 0 }], { duration: 1100, easing: "cubic-bezier(.16,1,.3,1)" });
+}
+function bars(ul, rows, fmt) { var m = Math.max.apply(0, rows.map(function (r) { return r[1]; })); ul.innerHTML = rows.map(function (r) { return "<li><span>" + r[0] + '</span><i style="width:' + (r[1] / m) * 100 + '%"></i><span class="r">' + fmt(r[1]) + "</span></li>"; }).join(""); }
+var shown = 0, run = 0;
+function count(to) { var from = shown, t0 = performance.now(), me = ++run; shown = to; if (CALM) return void ($("total").textContent = eur(to)); (function f(t) { if (me !== run) return; var k = Math.max(0, Math.min(1, (t - t0) / 800)); $("total").textContent = eur(Math.round(from + (to - from) * (1 - Math.pow(1 - k, 4)))); if (k < 1) requestAnimationFrame(f); })(t0); }
+function range(r) {
+  var x = R[r], sum = x.d.reduce(function (a, b) { return a + b; }, 0), pc = Math.round((sum / x.was - 1) * 100), n = x.d.length, bikes = Math.round(sum / 1480), fixes = Math.round(sum / 168);
+  var name = function (i) { return r === 12 ? new Date(2026, i, 1).toLocaleDateString(L, { month: "long" }) : day(n - 1 - i); };
+  $("q").textContent = x.q; count(sum);
+  $("delta").innerHTML = "<b" + (pc < 0 ? ' class="bad"' : "") + ">" + (pc < 0 ? "▼ " : "▲ ") + Math.abs(pc) + "%</b> " + T("rispetto al periodo precedente", "compared with the period before");
+  plot($("rev"), x.d, name, eur, [name(0), name(n - 1)]);
+  $("tab").innerHTML = "<table>" + x.d.map(function (v, i) { return "<tr><td>" + name(i) + '</td><td class="r">' + eur(v) + "</td></tr>"; }).join("") + "</table>";
+  $("k1").textContent = num(bikes); $("k2").textContent = num(fixes); $("k3").textContent = eur(Math.round(sum / (bikes + fixes)));
+  var a = Math.round(sum * 0.46), b = Math.round(sum * 0.33); bars($("shops"), [[T("Centro", "City centre"), a], [T("Stazione", "Station"), b], [T("Lungomare", "Seafront"), sum - a - b]], function (v) { return Math.round((v / sum) * 100) + "%"; });
+  document.querySelectorAll("#range button").forEach(function (q) { q.setAttribute("aria-pressed", +q.dataset.r === r); });
+}
+$("range").onclick = function (e) { if (e.target.dataset.r) range(+e.target.dataset.r); };
+var todo = [T("Richiama Marta per la cargo bike", "Call Marta back about the cargo bike"), T("Ordina 12 camere d'aria da 28", "Order twelve 28 inch inner tubes"), T("Consegna la gravel a Ivan, ore 16", "Hand over Ivan's gravel bike, 4 pm")];
+function tasks() { $("todo").innerHTML = todo.map(function (t, i) { return '<li><input type="checkbox" id="t' + i + '"><label for="t' + i + '">' + t + "</label></li>"; }).join(""); }
+var COL = [T("Ha chiesto", "Asked"), T("Ha provato", "Tried it"), T("Ha il prezzo", "Has the price"), T("Ha comprato", "Bought")];
+var D = [["Marta R.", T("Cargo bike elettrica", "Electric cargo bike"), 4900, 0], ["Ivan P.", T("Gravel, taglia 56", "Gravel bike, size 56"), 2350, 2], [T("Scuola Verdi", "Verdi School"), T("Dieci bici da bambino", "Ten children's bikes"), 3200, 0], ["Elena S.", T("Bici da città", "City bike"), 890, 1], ["Hotel Riva", T("Flotta a noleggio", "Rental fleet"), 11400, 2], ["Paolo G.", T("Bici pieghevole", "Folding bike"), 1180, 3], ["Anna T.", T("Revisione completa", "Full service"), 160, 1]], drag;
+function board() {
+  $("kan").innerHTML = COL.map(function (c, k) { var l = D.filter(function (d) { return d[3] === k; }); return '<div class="col" data-c="' + k + '"><h2>' + c + "<span>" + l.length + '</span></h2><div class="sum">' + eur(l.reduce(function (a, d) { return a + d[2]; }, 0)) + "</div>" + l.map(function (d) { return '<div class="deal" draggable="true" data-i="' + D.indexOf(d) + '">' + d[0] + "<small>" + d[1] + '</small><div class="f"><b>' + eur(d[2]) + "</b>" + (k < 3 ? '<button data-n="' + D.indexOf(d) + '" aria-label="' + T("Avanti: ", "Next: ") + d[0] + '">' + T("Avanti", "Next") + "</button>" : "") + "</div></div>"; }).join("") + "</div>"; }).join("");
+}
+$("kan").onclick = function (e) { var i = e.target.dataset.n; if (i) { D[i][3]++; board(); var b = document.querySelector('[data-n="' + i + '"]'); if (b) b.focus(); } };
+$("kan").ondragstart = function (e) { drag = e.target.dataset.i; };
+$("kan").ondragover = function (e) { var c = e.target.closest(".col"); if (!c) return; e.preventDefault(); document.querySelectorAll(".col").forEach(function (x) { x.classList.toggle("over", x === c); }); };
+$("kan").ondrop = function (e) { var c = e.target.closest(".col"); e.preventDefault(); if (c && drag) D[drag][3] = +c.dataset.c; board(); };
+$("kan").ondragend = board;
+var KW = [[T("noleggio bici lungomare", "seafront bike hire"), 2, 3], [T("riparazione bici centro", "bike repair city centre"), 4, 1], [T("cargo bike elettrica", "electric cargo bike"), 7, 5], [T("negozio bici vicino a me", "bike shop near me"), 9, 2], [T("bici pieghevole usata", "used folding bike"), 14, -2]];
+$("kw").innerHTML = KW.map(function (k) { return "<tr><td>" + k[0] + '</td><td class="r"><b>' + k[1] + '</b></td><td class="hide"><span class="pos"><i style="left:' + k[1] * 5 + '%"></i></span></td><td class="r ' + (k[2] < 0 ? 'down">▼ ' : 'up">▲ ') + Math.abs(k[2]) + "</td></tr>"; }).join("");
+var VT = [["LCP", T("Quanto aspetti la foto principale", "How long you wait for the main photo"), 1.2, "s", 5, 2.5], ["INP", T("Quanto ci mette a rispondere a un tocco", "How long it takes to answer a tap"), 84, "ms", 400, 200], ["CLS", T("Quanto si sposta la pagina da sola", "How much the page jumps by itself"), 0.01, "", 0.2, 0.1]];
+$("vit").innerHTML = VT.map(function (v) { return '<div><div class="n">' + new Intl.NumberFormat(L).format(v[2]) + (v[3] ? " <small>" + v[3] + "</small>" : "") + '</div><div class="scale"><i style="left:' + (v[2] / v[4]) * 100 + '%"></i></div><p><b style="font-weight:600;color:var(--ok)">✓ ' + T("Buono", "Good") + "</b> " + T("sotto ", "under ") + new Intl.NumberFormat(L).format(v[5]) + " " + v[3] + '</p><p style="color:var(--mut)">' + v[1] + " (" + v[0] + ")</p></div>"; }).join("");
+if (EN) document.querySelectorAll("#v-performance td.r").forEach(function (t) { t.textContent = t.textContent.replace(",", "."); });
+var IN = [["38%", T("Chi prenota dal telefono si ferma alla data", "People booking on a phone stop at the date"), T("Su 210 prenotazioni iniziate, 80 si fermano lì. Basta mostrare i giorni liberi.", "Out of 210 started bookings, 80 stop there. Showing the free days would be enough."), T("Mostra i giorni liberi nella prenotazione", "Show free days in the booking form")], ["3×", T("Le cargo bike interessano tre volte più di un anno fa", "Cargo bikes get three times the interest of a year ago"), T("Le ricerche crescono da sei settimane, ma il sito non ha una pagina dedicata.", "Searches have grown for six weeks, but the site has no page about them."), T("Crea la pagina sulle cargo bike", "Create the cargo bike page")], ["16:00", T("Alle quattro il telefono squilla e nessuno risponde", "At four the phone rings and nobody answers"), T("È l'ora delle consegne. Un messaggio automatico può proporre di richiamare.", "It is delivery time. An automatic message could offer to call back."), T("Attiva il messaggio delle 16", "Turn on the 4 pm message")]];
+$("ins").innerHTML = IN.map(function (x, i) { return "<article><b>" + x[0] + "</b><div><h2>" + x[1] + "</h2><p>" + x[2] + '</p></div><button class="btn" data-k="' + i + '">' + T("Aggiungi a Oggi", "Add to Today") + "</button></article>"; }).join("");
+$("ins").onclick = function (e) { var k = e.target.dataset.k; if (k) { todo.push(IN[k][3]); tasks(); e.target.disabled = true; e.target.textContent = T("Aggiunto", "Added"); } };
+function show() {
+  var v = (location.hash || "#overview").slice(1); if (!$("v-" + v)) v = "overview";
+  document.querySelectorAll(".view").forEach(function (s) { s.classList.toggle("on", s.id === "v-" + v); });
+  document.querySelectorAll("nav a").forEach(function (a) { var on = a.hash === "#" + v; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  if (v === "analytics") { var d = [8120, 9050, 9480, 11200, 13900, 15600, 16400, 15100, 16900, 18300, 19700, 21480], m = function (i) { return new Date(2026, i, 1).toLocaleDateString(L, { month: "long" }); }; $("vis").textContent = num(d[11]); plot($("traffic"), d, m, num, [m(0), m(11)]); }
+}
+range(30); tasks(); board(); bars($("src"), [["Google", 55], [T("Diretto", "Direct"), 25], [T("Altri siti", "Other sites"), 15], ["Email", 5]], function (v) { return v + "%"; });
+addEventListener("hashchange", function () { show(); scrollTo(0, 0); }); show();
+</script>
 </body></html>

@@ -128,7 +128,7 @@ export function PortfolioCard({
             </ul>
             <div className="flex flex-wrap gap-3 max-sm:flex-col sm:mt-5">
               {item.demo && (
-                <a href={asset(item.demo)} target="_blank" rel="noopener" className="btn btn-primary !min-h-0 !px-5 !py-2.5 !text-sm">
+                <a href={`${asset(item.demo)}?lang=${locale}`} target="_blank" rel="noopener" className="btn btn-primary !min-h-0 !px-5 !py-2.5 !text-sm">
                   {labels.liveDemo}
                   <span className="sr-only">: {title}</span>
                   <ArrowRight className="arrow h-4 w-4" />

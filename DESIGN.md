@@ -176,11 +176,12 @@ Media keeps the same radius as its card.
   menu on mobile.
 
 ### Featured Demo (signature)
-One large browser-chrome frame (three dots and the demo's name) holding a looping screen recording of the
-selected concept demo, with its kind, the "Concept project" label, title and tagline beside it. "Try it
-here" swaps the recording for the real demo in an iframe (loaded only on request, focus moves into it,
-"Back to the preview" returns); "I want one like this" pre-fills the contact form; "Open in a new tab"
-is a quiet link. Below, a strip of six poster thumbnails selects the demo (aria-pressed), crossfading in.
+The demos section fills the page width and takes on the colours of the selected demo (`stage` in `portfolio.ts`):
+one large recording, and the six names in display type to choose from (aria-pressed). Kind, the "Concept project"
+label and one line of text sit under the recording. "Try it here" swaps the recording for the real demo in an iframe
+(loaded only on request, focus moves into it); "I want one like this" leads to the contact form.
+Each demo has its own typeface, palette and one idea that moves: Aurora's house in front of the name, Vela's silk,
+Pulse's single number, Orbit's 3D speaker, FlowDesk's belt, Atlas's face. Two demos never share a look.
 
 ### Studio Presence (signature)
 The square "d." monogram signs the contact page, the studio quote and the

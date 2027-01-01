@@ -1,111 +1,119 @@
 <!doctype html>
-<html lang="en">
+<html lang="it">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Aurora Architecture Studio — Concept demo by DANTON DIGITAL</title>
+<title>Aurora | Demo danton digital</title>
+<link rel="preload" href="../fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../demo.css">
 <style>
-:root{--bg:#0a0d16;--ink:#e9ecf5;--mut:#8f95a8;--acc:#5b7cff;--acc2:#a98bff}
-body{background:var(--bg);color:var(--ink)}
-.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-header.nav{position:sticky;top:0;z-index:50;background:rgba(10,13,22,.82);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
-.lv-bar~header.nav{top:33px}
-header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-.brand{font-weight:700;letter-spacing:.32em;font-size:14px}.brand span{color:var(--acc2)}
-nav.links{display:flex;gap:28px;font-size:14px;color:var(--mut)}
-nav.links a{text-decoration:none}nav.links a:hover,nav.links a.on{color:#fff}
-.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 22px;font-weight:600;font-size:14px;text-decoration:none;color:#fff;background:linear-gradient(110deg,var(--acc),var(--acc2))}
-.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.2)}
-.hero{position:relative;min-height:86vh;display:flex;align-items:center;overflow:hidden}
-.hero h1{font-size:clamp(40px,6.4vw,88px);line-height:.98;letter-spacing:-.03em;font-weight:700;max-width:760px}
-.hero h1 em{font-style:normal;background:linear-gradient(90deg,#9db3ff,var(--acc2));-webkit-background-clip:text;color:transparent}
-.hero p{color:var(--mut);font-size:18px;max-width:520px;margin:22px 0 32px;line-height:1.6}
-.art{position:absolute;right:-6%;top:8%;width:min(56vw,700px);aspect-ratio:1}
-.art div{position:absolute;border:1px solid rgba(157,179,255,.45);transform:rotate(45deg)}
-.art .a{inset:18%;background:linear-gradient(140deg,rgba(91,124,255,.35),rgba(169,139,255,.08))}
-.art .b{inset:30%;border-color:rgba(169,139,255,.7);animation:spin 30s linear infinite}
-.art .c{inset:6%;border-style:dashed;opacity:.5;animation:spin 60s linear infinite reverse}
-.art .d{inset:42%;background:radial-gradient(circle at 35% 35%,#fff,#7d8cff 40%,#5b39d6 75%);border:0;border-radius:50%;transform:none;box-shadow:0 0 120px 30px rgba(120,110,255,.45)}
-@keyframes spin{to{transform:rotate(405deg)}}
-section{padding:96px 0}
-.eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--acc2);font-weight:600}
-h2{font-size:clamp(30px,4vw,48px);letter-spacing:-.02em;margin:12px 0 28px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
-.filters button{border:1px solid rgba(255,255,255,.15);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;font-size:14px}
-.filters button[aria-pressed=true]{background:#fff;color:#0a0d16}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{border-radius:18px;overflow:hidden;background:#111626;border:1px solid rgba(255,255,255,.07);transition:transform .4s}
-.card:hover{transform:translateY(-6px)}
-.card .img{aspect-ratio:4/3;position:relative;overflow:hidden}
-.card .img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.55))}
-.card .meta{padding:18px}.card h3{font-size:18px}.card p{color:var(--mut);font-size:14px;margin-top:6px}
-.b1{background:linear-gradient(160deg,#2b3d8f,#0f1430)}.b2{background:linear-gradient(200deg,#5a3c9e,#140f2a)}.b3{background:linear-gradient(120deg,#1f5c7a,#0b1620)}.b4{background:linear-gradient(170deg,#3b2f6e,#0d0c1d)}.b5{background:linear-gradient(140deg,#264a9a,#090d1c)}.b6{background:linear-gradient(210deg,#41357f,#0c0a1a)}
-.shape{position:absolute;border:1px solid rgba(255,255,255,.35)}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-.stat{border-top:1px solid rgba(255,255,255,.1);padding:18px 0;color:var(--mut)}
-.stat b{display:block;color:#fff;font-size:18px;margin-bottom:4px}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
-.step{background:#111626;border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:22px}
-.step::before{counter-increment:s;content:"0" counter(s);display:block;color:var(--acc2);font-weight:700;margin-bottom:14px}
-.step p{color:var(--mut);font-size:14px;margin-top:6px;line-height:1.6}
-.contact{background:linear-gradient(135deg,rgba(91,124,255,.18),rgba(169,139,255,.12));border:1px solid rgba(255,255,255,.1);border-radius:28px;padding:56px;text-align:center}
-.contact p{color:var(--mut);margin:0 auto 26px;max-width:520px;line-height:1.6}
-footer{padding:36px 0;color:var(--mut);font-size:13px;border-top:1px solid rgba(255,255,255,.06)}
-.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:10px;padding:6px 10px}
-@media(max-width:860px){.grid{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.art{opacity:.45;right:-30%}}
-@media(max-width:620px){nav.links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:#0a0d16;padding:16px 24px;gap:16px;border-bottom:1px solid rgba(255,255,255,.08)}nav.links.open{display:flex}.menu-btn{display:block}.grid,.steps{grid-template-columns:1fr}.contact{padding:32px 20px}header .btn{display:none}section{padding:64px 0}.hero{min-height:78vh}}
+:root{--ink:#1a1c1b;--stone:#d9dad7;--mut:#555a57}
+body{font:400 18px/1.55 Jost,sans-serif;color:var(--ink);background:var(--stone)}
+.wrap{max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,64px)}
+h2{font-weight:400;font-size:clamp(34px,5vw,76px);line-height:1.04;letter-spacing:-.025em}
+/* The stage keeps the picture's 16:10 shape, so the name can stand between the sky and the house at any size. */
+.hero{position:relative;height:calc(100svh - var(--bar,36px));min-height:560px;max-height:1200px;overflow:hidden;color:#fff;background:#92aecb}
+.stage{position:absolute;left:50%;bottom:0;width:max(100vw,160svh);aspect-ratio:16/10;transform:translateX(-50%)}
+.stage img{position:absolute;inset:0;width:100%;height:100%}
+.stage .house{clip-path:polygon(0 59%,18% 59%,18% 47.6%,28% 47%,30.1% 46.8%,30.1% 34.2%,41% 29.6%,56.3% 24%,69.3% 33.3%,69.3% 41%,81.1% 39.2%,89.4% 45%,89.4% 60%,100% 60%,100% 100%,0 100%)}
+.stage b{position:absolute;left:0;right:0;top:10.5%;text-align:center;font-weight:500;font-size:22cqw;line-height:.8;letter-spacing:-.055em;will-change:transform}
+.stage{container-type:inline-size}
+.hero header{position:absolute;inset:0 0 auto;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,4vw,64px);font-size:18px}
+.hero nav{display:flex;gap:30px}
+.hero header a,.foot a{text-decoration:none;padding:10px 0}.hero header a:hover{text-decoration:underline;text-underline-offset:6px}
+.hero .say{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 clamp(20px,4vw,64px) 34px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.hero .say::before{content:"";position:absolute;inset:-140px 0 0;background:linear-gradient(transparent,rgb(18 32 20/.72));z-index:-1}
+.hero h1{font-weight:400;font-size:clamp(26px,3vw,46px);line-height:1.1;letter-spacing:-.015em;max-width:15em}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;text-decoration:none;background:#fff;color:var(--ink);white-space:nowrap;transition:background .25s,color .25s}
+.btn:hover{background:var(--ink);color:#fff}
+.intro{padding-block:clamp(90px,12vw,190px)}
+.intro p{font-size:clamp(28px,4.1vw,62px);line-height:1.14;letter-spacing:-.022em;max-width:21em}
+.bar{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,60px)}
+.filters{display:flex;flex-wrap:wrap;gap:4px 26px}
+.filters button{padding:10px 0;color:var(--mut);border-bottom:2px solid transparent}
+.filters button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(36px,5vw,84px) clamp(16px,2vw,32px)}
+.pr{grid-column:span 7;text-align:left;display:block;width:100%}
+.pr:nth-child(4n+2),.pr:nth-child(4n+3){grid-column:span 5}
+.pr:nth-child(4n+2){margin-top:22%}
+.pr span.i{display:block;overflow:hidden}
+.pr img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
+.pr:nth-child(4n+2) img,.pr:nth-child(4n+3) img{aspect-ratio:1}
+.pr:hover img{transform:scale(1.045)}
+.pr .n{display:flex;justify-content:space-between;gap:16px;margin-top:14px;font-size:20px}.pr small{font-size:17px;color:var(--mut)}
+.cut{margin-top:clamp(100px,13vw,200px);background:#c6c6c4}
+.cut .wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(24px,5vw,90px);align-items:center;padding-block:clamp(60px,8vw,120px)}
+.cut dl{margin-top:36px}.cut dl div{padding:16px 0;border-top:1px solid rgb(26 28 27/.3)}.cut dt{font-size:22px}.cut dd{color:#3c403d}
+.ba{position:relative;aspect-ratio:16/10;overflow:hidden;touch-action:pan-y}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba img+img{clip-path:inset(0 0 0 var(--x,50%))}
+.ba i{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#fff}
+.ba i::after{content:"";position:absolute;top:50%;left:-21px;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%231a1c1b' stroke-width='2'%3E%3Cpath d='m17 16-6 6 6 6m10-12 6 6-6 6'/%3E%3C/svg%3E")}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.ba:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.end{position:relative;color:#fff;min-height:88vh;display:grid;align-items:end;background:#1a1c1b url(../../images/archviz/interior-living.webp) 50% 60%/cover}
+.end::before{content:"";position:absolute;inset:0;background:rgb(18 16 12/.5)}
+.end .wrap{position:relative;width:100%;padding-block:60px}
+.end form{display:flex;gap:10px;margin-top:30px;max-width:560px}
+.end input{flex:1;min-width:0;min-height:52px;padding:0 18px;border:1px solid #fff;background:rgb(0 0 0/.35);color:#fff;font-size:17px}.end input::placeholder{color:#e6e6e6}
+.end p{margin-top:16px;min-height:1.6em}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:28px;font-size:16px}
+dialog{width:min(1180px,94vw);margin:auto;border:0;padding:0;background:var(--stone);color:var(--ink)}
+dialog::backdrop{background:rgb(20 22 21/.72)}
+dialog img{width:100%;aspect-ratio:16/9;object-fit:cover}
+dialog div{display:grid;grid-template-columns:1fr 1.4fr;gap:24px;padding:28px}dialog h3{font-weight:400;font-size:36px;line-height:1.1}
+dialog button{position:absolute;right:14px;top:14px;background:#fff;min-height:44px;padding:0 18px}
+@media(max-width:800px){.hero nav{display:none}.hero .say{flex-direction:column;align-items:flex-start;gap:20px}.stage{width:max(100vw,128svh);left:44%}.stage>img:first-child{mask-image:linear-gradient(transparent,#000 22%)}.stage b{font-size:10.6cqw;top:18%;left:8%}.pr,.pr:nth-child(n){grid-column:1/-1;margin-top:0}.cut .wrap,dialog div{grid-template-columns:1fr}.end form{flex-direction:column}.end input{flex:none}}
 </style>
+<script src="../bar.js"></script>
 </head>
 <body>
-<header class="nav"><div class="wrap">
-  <div class="brand">AURORA <span>STUDIO</span></div>
-  <nav class="links" id="links"><a href="#projects">Projects</a><a href="#studio">Studio</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
-  <a class="btn" href="#contact">Book a consultation</a>
-  <button class="menu-btn" aria-expanded="false" aria-controls="links" onclick="var l=document.getElementById('links');l.classList.toggle('open');this.setAttribute('aria-expanded',l.classList.contains('open'))">Menu</button>
-</div></header>
-
-<section class="hero"><div class="art" aria-hidden="true"><div class="c"></div><div class="a"></div><div class="b"></div><div class="d"></div></div>
-  <div class="wrap" style="position:relative">
-    <p class="eyebrow">Architecture · Interiors · Urban design</p>
-    <h1>Spaces shaped by <em>light</em> and purpose.</h1>
-    <p>A concept website for a fictional architecture studio: cinematic visuals, a filterable project archive and a clear path to a first consultation.</p>
-    <a class="btn" href="#projects">Explore projects →</a> <a class="btn ghost" href="#studio">The studio</a>
-  </div>
+<section class="hero" id="top">
+  <header><a href="#top">Aurora</a><nav aria-label="Menu"><a href="#projects" data-en="Projects">Progetti</a><a href="#studio" data-en="The method">Il metodo</a><a href="#contact" data-en="Contact">Contatti</a></nav></header>
+  <div class="stage" aria-hidden="true"><img src="../../images/archviz/exterior-villa.webp" alt="" fetchpriority="high"><b id="name">aurora</b><img class="house" src="../../images/archviz/exterior-villa.webp" alt=""></div>
+  <div class="say"><h1 data-en="Houses drawn around the light.">Case disegnate intorno alla luce.</h1><a class="btn" href="#projects" data-en="See the projects">Guarda i progetti</a></div>
 </section>
-
-<section id="projects"><div class="wrap">
-  <p class="eyebrow">Selected projects</p><h2>Project archive</h2>
-  <div class="filters" role="group" aria-label="Filter projects">
-    <button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="res">Residential</button><button aria-pressed="false" data-f="com">Commercial</button><button aria-pressed="false" data-f="int">Interiors</button>
-  </div>
+<main>
+<section class="intro wrap"><p data-en="Before the walls we draw the sun: where it comes in at breakfast, where it lands in the evening. The house comes after.">Prima dei muri disegniamo il sole: dove entra a colazione, dove si posa la sera. La casa viene dopo.</p></section>
+<section id="projects" class="wrap">
+  <div class="bar"><h2 data-en="Projects">Progetti</h2><div class="filters" role="group" aria-label="Filtra i progetti" data-en-aria-label="Filter projects"><button aria-pressed="true" data-f="" data-en="All">Tutti</button><button aria-pressed="false" data-f="res" data-en="Homes">Abitazioni</button><button aria-pressed="false" data-f="pub" data-en="Public">Pubblici</button><button aria-pressed="false" data-f="int" data-en="Interiors">Interni</button></div></div>
   <div class="grid" id="grid"></div>
+</section>
+<section class="cut" id="studio"><div class="wrap">
+  <div><h2 data-en="From the model to the home.">Dal plastico alla casa.</h2>
+    <dl><div><dt data-en="Listening">Ascolto</dt><dd data-en="The land, the budget and the people who will live there.">Il terreno, il budget e chi ci vivrà.</dd></div><div><dt data-en="Model">Modello</dt><dd data-en="Simple volumes, to move walls while it is still free.">Volumi semplici, per spostare i muri quando non costa niente.</dd></div><div><dt data-en="Building site">Cantiere</dt><dd data-en="We follow the works until the keys are handed over.">Seguiamo i lavori fino alla consegna delle chiavi.</dd></div></dl></div>
+  <div class="ba"><img src="../../images/archviz/concept-massing.webp" alt="Plastico bianco del quartiere" data-en-alt="White model of the neighbourhood" loading="lazy"><img src="../../images/archviz/exterior-residential.webp" alt="Il palazzo finito, con balconi e alberi" data-en-alt="The finished building, with balconies and trees" loading="lazy"><i></i><input type="range" value="50" aria-label="Confronta plastico e palazzo finito" data-en-aria-label="Compare model and finished building"></div>
 </div></section>
-
-<section id="studio" style="background:#0d111d"><div class="wrap split">
-  <div><p class="eyebrow">The studio</p><h2>Design driven by context, crafted with care.</h2>
-    <p style="color:var(--mut);line-height:1.7">This section shows how a studio can present its philosophy, approach and services in a calm, editorial layout. All names and content in this demo are fictional.</p></div>
-  <div><div class="stat"><b>Architecture</b>New buildings and renovations, from concept to construction documents.</div><div class="stat"><b>Interior design</b>Materials, light and furniture designed as one coherent experience.</div><div class="stat"><b>Urban design</b>Public spaces planned around people and the environment.</div></div>
-</div></section>
-
-<section id="process"><div class="wrap">
-  <p class="eyebrow">How we work</p><h2>From first sketch to final detail</h2>
-  <div class="steps"><div class="step"><b>Listen</b><p>Understanding the site, the brief and the people who will live the space.</p></div><div class="step"><b>Concept</b><p>Sketches, volumes and references to define the idea.</p></div><div class="step"><b>Develop</b><p>Technical design, materials and 3D visualisation.</p></div><div class="step"><b>Build</b><p>Coordination on site until handover.</p></div></div>
-</div></section>
-
-<section id="contact"><div class="wrap"><div class="contact">
-  <p class="eyebrow">Start a project</p><h2>Let's design your next space.</h2>
-  <p>In a real website this would open a booking calendar or contact form. In this concept demo the button simply returns to the top.</p>
-  <a class="btn" href="#top" onclick="window.scrollTo(0,0);return false">Book a consultation</a>
-</div></div></section>
-<footer><div class="wrap">© Aurora Studio — fictional company created as a concept demo by DANTON DIGITAL.</div></footer>
-
+<section class="end" id="contact"><div class="wrap"><h2 data-en="Do you have a plot, or just an idea?">Hai un terreno, o solo un'idea?</h2>
+  <form id="f"><input type="email" required placeholder="La tua email" data-en-placeholder="Your email" aria-label="La tua email" data-en-aria-label="Your email"><button class="btn" data-en="Book a meeting">Prenota un incontro</button></form><p id="ok" role="status"></p></div></section>
+</main>
+<footer class="wrap foot"><span data-en="Aurora is a fictional studio. Website designed by danton digital.">Aurora è uno studio inventato. Sito progettato da danton digital.</span><a href="#top" data-en="Back to top">Torna su</a></footer>
+<dialog id="d" aria-labelledby="dt"><button data-en="Close">Chiudi</button><img alt="" id="di"><div><h3 id="dt"></h3><p id="dp"></p></div></dialog>
 <script>
-var P=[["Light Pavilion","Residential","res","b1"],["Harbor Offices","Commercial","com","b2"],["Atelier Loft","Interiors","int","b3"],["Courtyard House","Residential","res","b4"],["Glass Gallery","Commercial","com","b5"],["Quiet Library","Interiors","int","b6"]];
-function shapes(i){return '<span class="shape" style="left:'+(18+i*7)+'%;top:'+(20+i*5)+'%;width:42%;height:46%;transform:rotate('+(i*12)+'deg)"></span><span class="shape" style="left:'+(40-i*3)+'%;top:'+(34-i*2)+'%;width:30%;height:30%;border-radius:50%;background:rgba(255,255,255,.06)"></span>'}
-function render(f){document.getElementById('grid').innerHTML=P.filter(function(p){return f==='all'||p[2]===f}).map(function(p,i){return '<article class="card"><div class="img '+p[3]+'">'+shapes(i)+'</div><div class="meta"><h3>'+p[0]+'</h3><p>'+p[1]+' · Concept</p></div></article>'}).join('')}
-render('all');
-document.querySelectorAll('.filters button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});render(b.dataset.f)}});
+var P = [
+  ["exterior-villa", "res", T("Casa sul prato", "House on the meadow"), T("Abitazione", "Home"), T("Un volume in legno appoggiato su una stanza di vetro. La vasca d'acqua riflette il sole sul soffitto del soggiorno.", "A timber volume resting on a room of glass. The pool throws sunlight onto the living room ceiling.")],
+  ["interior-kitchen", "int", T("Cucina in penombra", "Kitchen in half light"), T("Interni", "Interiors"), T("Marmo chiaro al centro, ante scure alle pareti. Tre lampade basse tengono la luce sul piano di lavoro.", "Pale marble in the middle, dark doors on the walls. Three low lamps keep the light on the worktop.")],
+  ["concept-section", "res", T("Quattro piani aperti", "Four open floors"), T("Abitazione", "Home"), T("Lo spaccato mostra come la scala porta la luce dal tetto fino al piano terra.", "The section shows how the staircase brings light from the roof to the ground floor.")],
+  ["exterior-pavilion", "pub", T("Padiglione del tramonto", "Sunset pavilion"), T("Pubblico", "Public"), T("Un solo tetto sottile, niente facciata. Di sera l'edificio diventa una lanterna.", "One thin roof and no façade. In the evening the building turns into a lantern.")],
+  ["interior-living", "int", T("Soggiorno nel giardino", "Living room in the garden"), T("Interni", "Interiors"), T("La vetrata scorre tutta di lato. Parete e pavimento sono dello stesso legno.", "The glazing slides fully aside. Wall and floor are made from the same timber.")],
+  ["exterior-residential", "res", T("Palazzo dei balconi", "Balcony building"), T("Abitazione", "Home"), T("Ogni appartamento ha un balcone profondo, che d'estate fa ombra a quello sotto.", "Every flat has a deep balcony that shades the one below in summer.")]
+], $ = function (i) { return document.getElementById(i); };
+function render(f) {
+  $("grid").innerHTML = P.map(function (p, i) { return f && p[1] !== f ? "" : '<button class="pr" data-i="' + i + '"><span class="i"><img loading="lazy" src="../../images/archviz/' + p[0] + '.webp" alt=""></span><span class="n">' + p[2] + "<small>" + p[3] + "</small></span></button>"; }).join("");
+}
+render("");
+document.querySelector(".filters").onclick = function (e) {
+  if (!e.target.matches("button")) return;
+  this.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b === e.target); });
+  render(e.target.dataset.f);
+};
+$("grid").onclick = function (e) {
+  var b = e.target.closest(".pr"); if (!b) return;
+  var p = P[b.dataset.i]; $("di").src = "../../images/archviz/" + p[0] + ".webp"; $("dt").textContent = p[2]; $("dp").textContent = p[4]; $("d").showModal();
+};
+$("d").onclick = function (e) { if (e.target === this || e.target.matches("button")) this.close(); };
+document.querySelector(".ba input").oninput = function () { this.parentNode.style.setProperty("--x", this.value + "%"); };
+$("f").onsubmit = function (e) { e.preventDefault(); $("ok").textContent = T("Questa è una demo: non abbiamo inviato né salvato niente.", "This is a demo: nothing was sent or saved."); };
+if (!CALM) addEventListener("scroll", function () { $("name").style.transform = "translateY(" + Math.min(scrollY, 1200) * 0.28 + "px)"; }, { passive: true });
 </script>
-<script src="../bar.js"></script>
 </body></html>

@@ -42,10 +42,10 @@ const en: Record<ServiceSlug, ServiceExtra> = {
     ],
     galleryTitle: "What we design and build",
     gallery: [
-      { src: "/images/web-development/corporate-desktop", title: "Corporate websites", alt: "Desktop view of a corporate website concept with a dark hero section and project gallery", device: "desktop" },
-      { src: "/images/web-development/ecommerce-desktop", title: "E-commerce", alt: "Desktop view of an e-commerce store concept with product grid, filters and shopping cart", device: "desktop" },
-      { src: "/images/web-development/landing-desktop", title: "Landing pages", alt: "Desktop view of a product landing page concept with headline, benefits and call to action", device: "desktop" },
-      { src: "/images/web-development/dashboard-desktop", title: "Web applications & dashboards", alt: "Web application dashboard concept with KPI cards, revenue chart and recent activity", device: "desktop" },
+      { src: "/images/web-development/corporate-desktop", title: "Corporate websites", alt: "Desktop view of a corporate website concept with a large house photo and the studio name behind it", device: "desktop" },
+      { src: "/images/web-development/ecommerce-desktop", title: "E-commerce", alt: "Desktop view of a silk scarf shop concept with a scarf moving in the wind", device: "desktop" },
+      { src: "/images/web-development/landing-desktop", title: "Landing pages", alt: "Desktop view of a product landing page concept with a 3D speaker", device: "desktop" },
+      { src: "/images/web-development/dashboard-desktop", title: "Web applications & dashboards", alt: "Web application dashboard concept with the takings of the last 30 days and their chart", device: "desktop" },
       { src: "/images/web-development/uiux", title: "UI/UX design systems", alt: "UI kit concept showing buttons, colour palette, typography and interface components", device: "desktop" },
       { src: "/images/web-development/responsive", title: "Responsive design", alt: "The same website concept displayed on a laptop, a tablet and a smartphone", device: "art" },
     ],
@@ -79,7 +79,7 @@ const en: Record<ServiceSlug, ServiceExtra> = {
     galleryTitle: "Automation in practice",
     gallery: [
       { src: "/images/automation/workflow", title: "Automated workflows", alt: "Workflow builder concept showing connected steps from web form to CRM, quote and email", device: "desktop" },
-      { src: "/images/automation/crm", title: "CRM & client management", alt: "CRM pipeline concept with deal stages, client cards and follow-up tasks", device: "desktop" },
+      { src: "/images/automation/crm", title: "CRM & client management", alt: "CRM pipeline concept with deal stages, client cards and a total for each stage", device: "desktop" },
       { src: "/images/automation/email", title: "Email automation", alt: "Email sequence concept with timed messages, open rates and automatic triggers", device: "desktop" },
       { src: "/images/automation/integrations", title: "Software & API integrations", alt: "Integrations concept showing connected business applications and synchronisation status", device: "desktop" },
     ],
@@ -113,7 +113,7 @@ const en: Record<ServiceSlug, ServiceExtra> = {
     galleryTitle: "AI solutions in practice",
     gallery: [
       { src: "/images/artificial-intelligence/chatbot", title: "AI chatbots & virtual assistants", alt: "AI customer support chatbot concept answering a question with cited knowledge-base sources", device: "desktop" },
-      { src: "/images/artificial-intelligence/insights", title: "Intelligent data analysis", alt: "AI insights dashboard concept highlighting trends, anomalies and recommendations", device: "desktop" },
+      { src: "/images/artificial-intelligence/insights", title: "Intelligent data analysis", alt: "AI insights dashboard concept with three suggestions and the numbers behind them", device: "desktop" },
       { src: "/images/artificial-intelligence/neural", title: "Custom AI systems", alt: "3D render of a neural network structure with glowing connections", device: "art" },
       { src: "/images/artificial-intelligence/api", title: "LLM & API integration", alt: "3D render of modular blocks exchanging light signals, representing AI APIs connected to business software", device: "art" },
     ],
@@ -146,7 +146,7 @@ const en: Record<ServiceSlug, ServiceExtra> = {
     ],
     galleryTitle: "Growth tools and analysis",
     gallery: [
-      { src: "/images/seo/analytics", title: "Analytics dashboards", alt: "Analytics dashboard concept with organic traffic trend, conversions and traffic sources", device: "desktop" },
+      { src: "/images/seo/analytics", title: "Analytics dashboards", alt: "Analytics dashboard concept with the trend of visits from Google", device: "desktop" },
       { src: "/images/seo/rankings", title: "Search positioning", alt: "Keyword ranking report concept showing positions, search volume and trends", device: "desktop" },
       { src: "/images/seo/performance", title: "Web performance", alt: "Core Web Vitals report concept with LCP, INP and CLS scores in the good range", device: "desktop" },
       { src: "/images/seo/growth", title: "Digital growth", alt: "3D render of luminous growth bars and an ascending light curve", device: "art" },
@@ -184,10 +184,10 @@ const it: Record<ServiceSlug, ServiceExtra> = {
     ],
     galleryTitle: "Cosa progettiamo e sviluppiamo",
     gallery: [
-      { src: "/images/web-development/corporate-desktop", title: "Siti aziendali", alt: "Vista desktop di un concept di sito aziendale con hero scura e galleria progetti", device: "desktop" },
-      { src: "/images/web-development/ecommerce-desktop", title: "E-commerce", alt: "Vista desktop di un concept di negozio online con griglia prodotti, filtri e carrello", device: "desktop" },
-      { src: "/images/web-development/landing-desktop", title: "Landing page", alt: "Vista desktop di un concept di landing page con titolo, vantaggi e call to action", device: "desktop" },
-      { src: "/images/web-development/dashboard-desktop", title: "Web application e dashboard", alt: "Concept di dashboard per web application con KPI, grafico dei ricavi e attività recenti", device: "desktop" },
+      { src: "/images/web-development/corporate-desktop", title: "Siti aziendali", alt: "Vista desktop di un concept di sito aziendale con una grande foto di una casa e il nome dello studio alle sue spalle", device: "desktop" },
+      { src: "/images/web-development/ecommerce-desktop", title: "E-commerce", alt: "Vista desktop di un concept di negozio di foulard con la seta che si muove nel vento", device: "desktop" },
+      { src: "/images/web-development/landing-desktop", title: "Landing page", alt: "Vista desktop di un concept di landing page con una cassa in 3D", device: "desktop" },
+      { src: "/images/web-development/dashboard-desktop", title: "Web application e dashboard", alt: "Concept di dashboard per web application con l'incasso degli ultimi 30 giorni e il suo grafico", device: "desktop" },
       { src: "/images/web-development/uiux", title: "Design system UI/UX", alt: "Concept di UI kit con pulsanti, palette colori, tipografia e componenti di interfaccia", device: "desktop" },
       { src: "/images/web-development/responsive", title: "Responsive design", alt: "Lo stesso concept di sito mostrato su laptop, tablet e smartphone", device: "art" },
     ],
@@ -221,7 +221,7 @@ const it: Record<ServiceSlug, ServiceExtra> = {
     galleryTitle: "L'automazione in pratica",
     gallery: [
       { src: "/images/automation/workflow", title: "Workflow automatizzati", alt: "Concept di workflow builder con passaggi collegati dal modulo web al CRM, al preventivo e all'email", device: "desktop" },
-      { src: "/images/automation/crm", title: "CRM e gestione clienti", alt: "Concept di pipeline CRM con fasi delle trattative, schede clienti e attività di follow-up", device: "desktop" },
+      { src: "/images/automation/crm", title: "CRM e gestione clienti", alt: "Concept di pipeline CRM con fasi delle trattative, schede clienti e totale per ogni fase", device: "desktop" },
       { src: "/images/automation/email", title: "Automazione email", alt: "Concept di sequenza email con messaggi programmati, tassi di apertura e trigger automatici", device: "desktop" },
       { src: "/images/automation/integrations", title: "Integrazioni software e API", alt: "Concept di integrazioni con applicazioni aziendali collegate e stato di sincronizzazione", device: "desktop" },
     ],
@@ -255,7 +255,7 @@ const it: Record<ServiceSlug, ServiceExtra> = {
     galleryTitle: "L'intelligenza artificiale in pratica",
     gallery: [
       { src: "/images/artificial-intelligence/chatbot", title: "Chatbot AI e assistenti virtuali", alt: "Concept di chatbot per l'assistenza clienti che risponde citando le fonti della knowledge base", device: "desktop" },
-      { src: "/images/artificial-intelligence/insights", title: "Analisi intelligente dei dati", alt: "Concept di dashboard di insight AI che evidenzia tendenze, anomalie e raccomandazioni", device: "desktop" },
+      { src: "/images/artificial-intelligence/insights", title: "Analisi intelligente dei dati", alt: "Concept di dashboard di insight AI con tre consigli e i numeri da cui nascono", device: "desktop" },
       { src: "/images/artificial-intelligence/neural", title: "Sistemi AI personalizzati", alt: "Render 3D di una struttura di rete neurale con connessioni luminose", device: "art" },
       { src: "/images/artificial-intelligence/api", title: "Integrazione LLM e API", alt: "Render 3D di blocchi modulari che si scambiano segnali luminosi, simbolo di API AI collegate ai software aziendali", device: "art" },
     ],
@@ -288,7 +288,7 @@ const it: Record<ServiceSlug, ServiceExtra> = {
     ],
     galleryTitle: "Strumenti e analisi per la crescita",
     gallery: [
-      { src: "/images/seo/analytics", title: "Dashboard analytics", alt: "Concept di dashboard analytics con andamento del traffico organico, conversioni e sorgenti", device: "desktop" },
+      { src: "/images/seo/analytics", title: "Dashboard analytics", alt: "Concept di dashboard analytics con l'andamento delle visite da Google", device: "desktop" },
       { src: "/images/seo/rankings", title: "Posizionamento sui motori di ricerca", alt: "Concept di report sul posizionamento delle parole chiave con posizioni, volumi e tendenze", device: "desktop" },
       { src: "/images/seo/performance", title: "Performance web", alt: "Concept di report Core Web Vitals con punteggi LCP, INP e CLS nella fascia buona", device: "desktop" },
       { src: "/images/seo/growth", title: "Crescita digitale", alt: "Render 3D di barre di crescita luminose e di una curva di luce ascendente", device: "art" },

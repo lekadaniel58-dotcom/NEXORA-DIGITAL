@@ -1,122 +1,153 @@
 <!doctype html>
-<html lang="en">
+<html lang="it">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Vela Store — E-commerce concept demo by DANTON DIGITAL</title>
+<title>Vela | Demo danton digital</title>
+<link rel="preload" href="../fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../demo.css">
 <style>
-:root{--bg:#0e0b17;--card:#171226;--ink:#f1eefb;--mut:#9a93b3;--acc:#8757ff;--acc2:#ff7ab6}
-body{background:var(--bg);color:var(--ink)}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;z-index:40;background:rgba(14,11,23,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
-.lv-bar~header{top:33px}
-header .wrap{display:flex;align-items:center;gap:20px;height:64px}
-.logo{font-weight:800;letter-spacing:.3em}
-.search{flex:1;max-width:420px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:9px 14px;color:var(--mut);font-size:14px}
-.search input{background:none;border:0;color:#fff;flex:1;outline:none;font:inherit}
-.cart-btn{margin-left:auto;position:relative;border:1px solid rgba(255,255,255,.15);background:none;color:#fff;border-radius:999px;padding:8px 14px;font-size:14px}
-.cart-btn span{position:absolute;top:-6px;right:-6px;background:var(--acc2);color:#1a0d16;font-weight:700;font-size:11px;border-radius:999px;min-width:20px;height:20px;display:grid;place-items:center}
-.promo{margin:20px 0;border-radius:24px;padding:40px;background:linear-gradient(120deg,rgba(135,87,255,.55),rgba(255,122,182,.25)),#1a1330;display:flex;justify-content:space-between;align-items:center;gap:20px;overflow:hidden;position:relative}
-.promo h1{font-size:clamp(28px,4vw,48px);letter-spacing:-.02em;max-width:560px;line-height:1.05}
-.promo p{color:#e4dcff;margin-top:10px}
-.promo .orb{width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#ffb3d6 25%,#8757ff 60%,transparent 72%);flex-shrink:0;filter:blur(.5px)}
-.layout{display:grid;grid-template-columns:220px 1fr;gap:24px;margin:24px 0 60px}
-aside h3{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin:0 0 12px}
-aside label{display:flex;gap:10px;align-items:center;padding:7px 0;font-size:14px;cursor:pointer}
-aside input{accent-color:var(--acc)}
-.toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;color:var(--mut);font-size:14px}
-select{background:var(--card);color:#fff;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:8px 10px;font:inherit}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.p{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:18px;overflow:hidden;cursor:pointer;transition:transform .35s,border-color .35s}
-.p:hover{transform:translateY(-4px);border-color:rgba(135,87,255,.5)}
-.p .v{aspect-ratio:1;display:grid;place-items:center;position:relative}
-.p .v svg{width:58%}
-.p .tag{position:absolute;top:10px;left:10px;font-size:11px;font-weight:700;background:#fff;color:#111;border-radius:999px;padding:3px 8px}
-.p .m{padding:12px 14px 14px}.p h3{font-size:15px}.p .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
-.price{font-weight:700}.add{border:0;border-radius:999px;background:var(--acc);color:#fff;padding:7px 12px;font-size:13px}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:#120e1f;border-left:1px solid rgba(255,255,255,.1);transform:translateX(100%);transition:transform .4s;z-index:200;display:flex;flex-direction:column}
-.drawer.open{transform:none}
-.drawer header{position:static;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;background:none}
-.drawer ul{list-style:none;flex:1;overflow:auto;padding:0 20px}
-.drawer li{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)}
-.drawer li .sw{width:56px;height:56px;border-radius:12px;flex-shrink:0}
-.drawer li .q{margin-left:auto;display:flex;gap:6px;align-items:center}
-.drawer li .q button{width:26px;height:26px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:none;color:#fff}
-.sum{padding:20px;border-top:1px solid rgba(255,255,255,.08)}
-.sum div{display:flex;justify-content:space-between;margin:6px 0;color:var(--mut)}.sum .t{color:#fff;font-weight:700;font-size:18px}
-.checkout{width:100%;margin-top:14px;border:0;border-radius:14px;padding:14px;font-weight:700;color:#fff;background:linear-gradient(110deg,var(--acc),var(--acc2))}
-.note{font-size:12px;color:var(--mut);margin-top:10px;text-align:center}
-.modal{position:fixed;inset:0;background:rgba(5,4,10,.7);display:none;place-items:center;z-index:150;padding:20px}
-.modal.open{display:grid}
-.modal .box{background:#151024;border:1px solid rgba(255,255,255,.1);border-radius:24px;max-width:820px;width:100%;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
-.modal .v{display:grid;place-items:center;min-height:320px}.modal .v svg{width:60%}
-.modal .info{padding:28px}.modal h2{font-size:26px}.modal p{color:var(--mut);margin:12px 0;line-height:1.6}
-.sizes{display:flex;gap:8px;margin:14px 0}.sizes button{border:1px solid rgba(255,255,255,.2);background:none;color:#fff;border-radius:10px;padding:8px 12px}.sizes button[aria-pressed=true]{background:#fff;color:#111}
-.close{float:right;background:none;border:0;color:#fff;font-size:22px}
-.empty{color:var(--mut);padding:30px 0;text-align:center}
-@media(max-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:760px){.layout{grid-template-columns:1fr}aside{display:flex;gap:18px;overflow-x:auto}aside div{min-width:150px}.grid{grid-template-columns:1fr 1fr}.promo{padding:26px}.promo .orb{display:none}.search{display:none}.modal .box{grid-template-columns:1fr}.modal .v{min-height:200px}}
+:root{--bg:#ff5c35;--ink:#2a0a2e;--pop:#ffd9f0}
+body{font:400 17px/1.5 Geist,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3,.big{font-family:Unbounded,sans-serif;font-weight:800;letter-spacing:-.045em;line-height:1}
+.hero{position:relative;height:calc(100svh - var(--bar,36px));min-height:600px;overflow:hidden;background:var(--bg);color:var(--ink);transition:background .7s,color .7s}
+.hero header{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(18px,3vw,44px)}
+.hero header .big{font-size:24px;text-decoration:none}
+.bag{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600}
+.word{position:absolute;left:0;right:0;top:50%;transform:translateY(-54%);text-align:center;font-size:31.5vw;color:var(--pop);transition:color .7s;white-space:nowrap}
+#silk{position:absolute;inset:0;width:100%;height:100%;z-index:1;touch-action:pan-y}
+.info{position:absolute;z-index:2;left:clamp(18px,3vw,44px);right:clamp(18px,3vw,44px);bottom:30px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.info h1{font-size:clamp(26px,3.1vw,48px);max-width:9em}.info p{margin-top:10px;max-width:22em}
+.buy{display:flex;align-items:center;gap:16px}.buy b{font:700 26px Unbounded}
+.cta{min-height:56px;padding:0 28px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;transition:transform .2s}.cta:hover{transform:scale(1.04)}.cta:active{transform:scale(.97)}
+.dots{position:absolute;z-index:3;right:clamp(18px,3vw,44px);top:50%;transform:translateY(-50%);display:grid;gap:10px}
+.dots button{width:52px;height:52px;border-radius:50%;background-size:cover;border:3px solid transparent;background-clip:padding-box;transition:transform .25s}
+.dots button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:0;transform:scale(1.12)}
+.shop{padding:clamp(70px,8vw,130px) clamp(18px,3vw,44px)}
+.shop .head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;margin-bottom:40px}
+.shop h2{font-size:clamp(38px,6.6vw,104px)}
+.tools{display:flex;flex-wrap:wrap;gap:10px}.tools button,.tools select{min-height:46px;padding:0 20px;border-radius:99px;border:2px solid var(--ink);background:#fff;font-weight:600}.tools button[aria-pressed=true]{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.p{position:relative;overflow:hidden;border-radius:26px;background:var(--c);display:flex;flex-direction:column;color:var(--i)}
+.p:nth-child(8n+1),.p:nth-child(8n+6){grid-column:span 2}
+.p canvas{width:100%;height:clamp(300px,31vw,500px);transition:transform .7s cubic-bezier(.16,1,.3,1)}.p:hover canvas{transform:scale(1.06) rotate(-2deg)}
+.p .m{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:0 20px 20px}.p h3{font-size:20px}.p .m span{display:block;margin-top:6px;font-weight:500}
+.p .open{position:absolute;inset:0;border-radius:26px}.p .open:focus-visible{outline-offset:-6px}
+.add{position:relative;width:52px;height:52px;flex:none;border-radius:50%;background:var(--i);color:var(--c);font-size:28px;line-height:1;transition:transform .2s}.add:hover{transform:scale(1.12)}
+.none{grid-column:1/-1;padding:60px 0}
+.care{background:var(--ink);color:#fff;padding:clamp(70px,9vw,150px) clamp(18px,3vw,44px);display:grid;grid-template-columns:1.3fr 1fr;gap:50px;align-items:end}
+.care h2{font-size:clamp(36px,6vw,92px);color:#ffb3de}.care p{font-size:20px;max-width:26em}
+footer{padding:26px clamp(18px,3vw,44px)}
+dialog{border:0;color:var(--ink);background:#fff}dialog::backdrop{background:rgb(42 10 46/.55)}
+#pd{margin:auto;width:min(1040px,94vw);border-radius:30px;padding:0;overflow:auto}
+#pd .in{display:grid;grid-template-columns:1.1fr 1fr}#pd canvas{width:100%;height:min(600px,76vh);background:var(--c)}
+#pd .t{padding:36px;display:flex;flex-direction:column;gap:18px;justify-content:center}#pd h2{font-size:44px}
+.sz{display:flex;gap:8px}.sz button{min-height:48px;padding:0 18px;border:2px solid var(--ink);border-radius:99px;font-weight:600}.sz button[aria-pressed=true]{background:var(--ink);color:#fff}
+.x{position:absolute;right:14px;top:14px;min-height:44px;padding:0 18px;border-radius:99px;background:#fff;font-weight:600}
+#cart{margin:0 0 0 auto;width:min(440px,100vw);height:100dvh;max-height:none;padding:26px}#cart[open]{display:flex;flex-direction:column}
+#cart h2{font-size:30px;margin-bottom:20px}#cart ul{flex:1;overflow:auto}
+#cart li{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #e6dde8}#cart li canvas{width:64px;height:64px;border-radius:16px}
+.q{display:flex;align-items:center;gap:6px}.q button{width:40px;height:40px;border-radius:50%;background:#f3e6f2;font-size:20px}
+.sum{display:flex;justify-content:space-between;padding:5px 0}.sum.tot{font:800 24px Unbounded;padding:14px 0}#cart .cta{width:100%}#note{margin-top:12px;font-size:15px}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.care,#pd .in{grid-template-columns:1fr}#pd canvas{height:320px}}
+@media(max-width:620px){.word{font-size:37vw;top:38%}.dots{top:auto;bottom:226px;right:0;left:0;transform:none;display:flex;justify-content:center}.dots button{width:46px;height:46px}.info{flex-direction:column;align-items:stretch;gap:14px;bottom:20px}.info p{display:none}.buy{justify-content:space-between}.p:nth-child(n){grid-column:auto}.p canvas{height:200px}.grid{gap:10px}.p h3{font-size:13px}.p .m{padding:0 14px 14px}.add{width:44px;height:44px;right:12px!important;bottom:12px!important}.p .m span{margin-top:2px}.p canvas{margin-bottom:10px}}
 </style>
+<script src="../bar.js"></script><script src="silk.js"></script>
 </head>
 <body>
-<header><div class="wrap">
-  <div class="logo">VELA</div>
-  <label class="search">⌕ <input id="q" placeholder="Search products" aria-label="Search products"></label>
-  <button class="cart-btn" id="cartBtn" aria-label="Open cart">Cart <span id="count">0</span></button>
-</div></header>
-<main class="wrap">
-  <div class="promo"><div><h1>New season essentials, designed to move.</h1><p>Concept e-commerce · mobile-first checkout · smart filters</p></div><div class="orb" aria-hidden="true"></div></div>
-  <div class="layout">
-    <aside aria-label="Filters">
-      <div><h3>Category</h3>
-        <label><input type="checkbox" value="Tops" class="cat" checked> Tops</label>
-        <label><input type="checkbox" value="Jackets" class="cat" checked> Jackets</label>
-        <label><input type="checkbox" value="Bags" class="cat" checked> Bags</label>
-        <label><input type="checkbox" value="Shoes" class="cat" checked> Shoes</label></div>
-      <div><h3>Price</h3>
-        <label><input type="radio" name="pr" value="0" checked> All prices</label>
-        <label><input type="radio" name="pr" value="80"> Under €80</label>
-        <label><input type="radio" name="pr" value="150"> Under €150</label></div>
-    </aside>
-    <section aria-label="Products">
-      <div class="toolbar"><span id="nres"></span><label>Sort <select id="sort"><option value="pop">Popular</option><option value="asc">Price: low to high</option><option value="desc">Price: high to low</option></select></label></div>
-      <div class="grid" id="grid"></div>
-    </section>
-  </div>
+<section class="hero" id="hero">
+  <header><a class="big" href="#hero">vela</a><button class="bag" id="bag"><span data-en="Bag">Borsa</span> <span id="n">0</span></button></header>
+  <div class="word big" aria-hidden="true">vela</div>
+  <canvas id="silk" role="img" aria-label="Foulard di seta che si muove nel vento" data-en-aria-label="Silk scarf moving in the wind"></canvas>
+  <div class="dots" id="dots" role="group" aria-label="Scegli il foulard" data-en-aria-label="Choose the scarf"></div>
+  <div class="info"><div><h1 id="hn" aria-live="polite"></h1><p data-en="Printed silk, hemmed by hand. 90 by 90 centimetres of wind.">Seta stampata, orlata a mano. 90 centimetri per 90 di vento.</p></div><div class="buy"><b id="hp"></b><button class="cta" id="ha" data-en="Add to bag">Metti in borsa</button></div></div>
+</section>
+<main>
+<section class="shop" id="shop"><div class="head"><h2 data-en="Pick your<br>wind.">Scegli il<br>tuo vento.</h2>
+  <div class="tools"><button data-f="" aria-pressed="true" data-en="All">Tutti</button><button data-f="seta" aria-pressed="false" data-en="Silk">Seta</button><button data-f="chiffon" aria-pressed="false">Chiffon</button><select id="sort" aria-label="Ordina" data-en-aria-label="Sort"><option value="" data-en="Our pick">Scelti da noi</option><option value="1" data-en="Lowest price">Prezzo più basso</option><option value="-1" data-en="Highest price">Prezzo più alto</option></select></div></div>
+  <div class="grid" id="grid"></div></section>
+<section class="care"><h2 data-en="Wash it by hand. Dry it in the wind.">Lavala a mano. Asciugala al vento.</h2><p data-en="Cold water, a drop of soap, no wringing. If a hem comes loose in the first two years, we sew it again for free.">Acqua fredda, una goccia di sapone, niente strizzate. Se un orlo cede nei primi due anni, lo ricuciamo gratis.</p></section>
 </main>
-
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="box"><div class="v" id="mv"></div><div class="info"><button class="close" aria-label="Close" onclick="closeM()">×</button><p style="color:#c4b5ff;font-size:13px" id="mc"></p><h2 id="mt"></h2><p id="md"></p><div class="price" id="mp" style="font-size:22px"></div><div class="sizes" role="group" aria-label="Size" id="sz"></div><button class="checkout" id="madd">Add to cart</button></div></div></div>
-
-<aside class="drawer" id="drawer" aria-label="Shopping cart"><header><b>Your cart</b><button class="close" onclick="toggleCart(false)" aria-label="Close cart">×</button></header><ul id="items"></ul>
-  <div class="sum"><div><span>Subtotal</span><span id="sub">€0</span></div><div><span>Shipping</span><span id="ship">—</span></div><div class="t"><span>Total</span><span id="tot">€0</span></div>
-  <button class="checkout" onclick="document.getElementById('note').textContent='Checkout is disabled in this concept demo — no order is placed and no payment is taken.'">Checkout</button><p class="note" id="note">Free shipping over €120 (demo rule).</p></div></aside>
-
+<footer data-en="Vela is a fictional shop. Website designed by danton digital.">Vela è un negozio inventato. Sito progettato da danton digital.</footer>
+<dialog id="pd" aria-labelledby="pn"><div class="in"><canvas width="900" height="1000" id="pc"></canvas><div class="t"><h2 id="pn"></h2><p id="pt"></p><div class="sz" role="group" aria-label="Misura" data-en-aria-label="Size"><button aria-pressed="false">70×70</button><button aria-pressed="true">90×90</button><button aria-pressed="false">140×140</button></div><b class="big" id="pp" style="font-size:30px"></b><button class="cta" id="pa" data-en="Add to bag">Metti in borsa</button></div></div><button class="x" data-en="Close">Chiudi</button></dialog>
+<dialog id="cart" aria-labelledby="ct"><h2 id="ct" data-en="Your bag">La tua borsa</h2><button class="x" data-en="Close">Chiudi</button><ul id="items"></ul><div class="sum"><span data-en="Shipping">Spedizione</span><span id="ship"></span></div><div class="sum tot"><span data-en="Total">Totale</span><span id="tot"></span></div><button class="cta" id="pay" data-en="Go to checkout">Vai al pagamento</button><p id="note" role="status"></p></dialog>
 <script>
-var S={top:'<path d="M30 10l-20 10 8 14 8-4v50h48V30l8 4 8-14-20-10c-3 6-9 9-20 9S33 16 30 10z" fill="FILL"/>',jacket:'<path d="M28 8l-18 12 4 60h22l4-50 10 0 4 50h22l4-60L62 8 50 16 40 16z" fill="FILL"/><path d="M45 18v56" stroke="rgba(0,0,0,.25)" stroke-width="2"/>',bag:'<path d="M14 30h62l-6 52H20z" fill="FILL"/><path d="M30 30c0-14 6-20 15-20s15 6 15 20" fill="none" stroke="FILL" stroke-width="5"/>',shoe:'<path d="M8 56c10 0 18-4 24-14l8-10c6 10 16 16 30 18 8 1 12 6 12 12v6H8z" fill="FILL"/><rect x="8" y="70" width="74" height="6" rx="3" fill="rgba(255,255,255,.7)"/>'};
-var P=[[1,"Aero Tee","Tops",39,"top","#c9b8ff","#3a2a74"],[2,"Drift Overshirt","Tops",69,"top","#ffd0e6","#7a2f58"],[3,"Nova Jacket","Jackets",149,"jacket","#9fb4ff","#24347a"],[4,"Storm Shell","Jackets",189,"jacket","#b9a1ff","#2d1f63"],[5,"Orbit Tote","Bags",59,"bag","#ffc2dd","#5c2346"],[6,"Pulse Backpack","Bags",95,"bag","#a3c4ff","#1d3566"],[7,"Glide Runner","Shoes",119,"shoe","#d6c9ff","#36276f"],[8,"Halo Sneaker","Shoes",99,"shoe","#ffb8d4","#62254a"]];
-var cart={},cur=null,size="M";
-function vis(p){return '<svg viewBox="0 0 90 90" aria-hidden="true">'+S[p[4]].replace(/FILL/g,p[5])+'</svg>'}
-function bg(p){return 'background:radial-gradient(circle at 30% 25%,'+p[5]+'55,'+p[6]+' 70%)'}
-function render(){var q=document.getElementById('q').value.toLowerCase(),cats=[].slice.call(document.querySelectorAll('.cat:checked')).map(function(c){return c.value}),mx=+document.querySelector('[name=pr]:checked').value,so=document.getElementById('sort').value;
- var L=P.filter(function(p){return cats.indexOf(p[2])>-1&&(!mx||p[3]<mx)&&p[1].toLowerCase().indexOf(q)>-1});
- if(so==='asc')L.sort(function(a,b){return a[3]-b[3]});if(so==='desc')L.sort(function(a,b){return b[3]-a[3]});
- document.getElementById('nres').textContent=L.length+' products';
- document.getElementById('grid').innerHTML=L.length?L.map(function(p){return '<article class="p" data-id="'+p[0]+'" tabindex="0"><div class="v" style="'+bg(p)+'">'+(p[0]%3===0?'<span class="tag">New</span>':'')+vis(p)+'</div><div class="m"><h3>'+p[1]+'</h3><div class="row"><span class="price">€'+p[3]+'</span><button class="add" data-add="'+p[0]+'">Add</button></div></div></article>'}).join(''):'<p class="empty">No products match these filters.</p>'}
-function find(id){return P.filter(function(p){return p[0]==id})[0]}
-function add(id,n){cart[id]=(cart[id]||0)+(n||1);if(cart[id]<=0)delete cart[id];drawCart()}
-function drawCart(){var ids=Object.keys(cart),sub=0,c=0;document.getElementById('items').innerHTML=ids.length?ids.map(function(id){var p=find(id);sub+=p[3]*cart[id];c+=cart[id];return '<li><span class="sw" style="'+bg(p)+'"></span><div><b>'+p[1]+'</b><div style="color:var(--mut);font-size:13px">€'+p[3]+'</div></div><div class="q"><button data-dec="'+id+'" aria-label="Decrease">−</button>'+cart[id]+'<button data-inc="'+id+'" aria-label="Increase">+</button></div></li>'}).join(''):'<p class="empty">Your cart is empty.</p>';
- var ship=sub===0?0:(sub>=120?0:7.9);document.getElementById('count').textContent=c;document.getElementById('sub').textContent='€'+sub.toFixed(2);document.getElementById('ship').textContent=sub?(ship?'€'+ship.toFixed(2):'Free'):'—';document.getElementById('tot').textContent='€'+(sub+ship).toFixed(2)}
-function toggleCart(o){document.getElementById('drawer').classList.toggle('open',o)}
-function openM(id){cur=find(id);size="M";document.getElementById('mv').setAttribute('style',bg(cur));document.getElementById('mv').innerHTML=vis(cur);document.getElementById('mt').textContent=cur[1];document.getElementById('mc').textContent=cur[2];document.getElementById('mp').textContent='€'+cur[3];document.getElementById('md').textContent='Product detail page concept: large visual, clear price, size selection and a single, prominent call to action.';document.getElementById('sz').innerHTML=['S','M','L','XL'].map(function(s){return '<button aria-pressed="'+(s===size)+'">'+s+'</button>'}).join('');document.getElementById('modal').classList.add('open')}
-function closeM(){document.getElementById('modal').classList.remove('open')}
-document.addEventListener('click',function(e){var t=e.target;if(t.dataset.add){e.stopPropagation();add(t.dataset.add);toggleCart(true);return}if(t.dataset.inc){add(t.dataset.inc,1);return}if(t.dataset.dec){add(t.dataset.dec,-1);return}if(t.closest('#sz button')){size=t.textContent;[].forEach.call(document.querySelectorAll('#sz button'),function(b){b.setAttribute('aria-pressed',b===t)});return}var c=t.closest('.p');if(c)openM(c.dataset.id);if(t===document.getElementById('modal'))closeM()});
-document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.classList.contains('p'))openM(e.target.dataset.id);if(e.key==='Escape'){closeM();toggleCart(false)}});
-document.getElementById('madd').onclick=function(){add(cur[0]);closeM();toggleCart(true)};
-document.getElementById('cartBtn').onclick=function(){toggleCart(true)};
-['q','sort'].forEach(function(i){document.getElementById(i).addEventListener('input',render)});[].forEach.call(document.querySelectorAll('aside input'),function(i){i.onchange=render});
-render();drawCart();
-if(/cart=1/.test(location.search)){add(3);add(5);add(7);toggleCart(true)}
+// id, name, fabric, price, page colour, text colour, word colour, print colours
+var P = [
+  ["sole", T("Mezzogiorno", "Midday"), "seta", 145, "#ff5c35", "#2a0a2e", "#ffc9b0", ["#ffe14d", "#ff3d7f", "#fff4e0", "#7a1fd1"]],
+  ["onda", T("Libeccio", "South wind"), "seta", 160, "#1f6bff", "#ffffff", "#79a9ff", ["#ffffff", "#00c2a8", "#ffd23f", "#0b1f6b"]],
+  ["regata", T("Regata", "Regatta"), "seta", 145, "#ffd23f", "#2a0a2e", "#fff0b0", ["#fff8ec", "#e4003a", "#1238c9", "#ff8a1f"]],
+  ["scogli", T("Scogliera", "Cliffs"), "chiffon", 95, "#ffb3de", "#4a0d36", "#ffdcf0", ["#4a0d36", "#ff5c35", "#ffd9f0", "#00a67e"]],
+  ["lune", T("Tre lune", "Three moons"), "seta", 160, "#00a67e", "#03241c", "#7fe0c4", ["#f6ffe9", "#ff6fae", "#03241c", "#ffd23f"]],
+  ["scacchi", T("Piazza", "Square"), "chiffon", 95, "#c9b4ff", "#1f1147", "#e6dcff", ["#fff", "#5b21ff", "#ff5c35", "#1f1147"]],
+  ["faro", T("Faro", "Lighthouse"), "seta", 130, "#e4003a", "#ffffff", "#ff7d9b", ["#ffffff", "#ffb3de", "#11205c", "#ffd23f"]],
+  ["rete", T("Rete", "Net"), "chiffon", 85, "#b9f227", "#12310a", "#e2ffa0", ["#12310a", "#fff", "#ff6fae", "#b9f227"]]
+], $ = function (i) { return document.getElementById(i); }, cart = {}, cur = 0, shown = 0, filter = "";
+var eur = function (n) { return new Intl.NumberFormat(EN ? "en-IE" : "it-IT", { style: "currency", currency: "EUR", minimumFractionDigits: n % 1 ? 2 : 0 }).format(n); };
+
+// One hidden renderer makes every still picture; the one in the opening is alive.
+var still = document.createElement("canvas"); still.width = 760; still.height = 760;
+var studio = Silk(still, true);
+function photo(c, i, o) {
+  var p = P[i], g = c.getContext("2d");
+  if (!studio) return g.drawImage(Silk.paint(p[0], p[7]), c.width * .15, c.height * .15, c.width * .7, c.height * .7);
+  if (still.width !== c.width || still.height !== c.height) { still.width = c.width; still.height = c.height; }
+  studio.print(p[0], p[7]); studio.draw(o); g.clearRect(0, 0, c.width, c.height); g.drawImage(still, 0, 0);
+}
+function grid() {
+  var so = +$("sort").value, L = P.map(function (p, i) { return i; }).filter(function (i) { return !filter || P[i][2] === filter; });
+  if (so) L.sort(function (a, b) { return so * (P[a][3] - P[b][3]); });
+  $("grid").innerHTML = L.map(function (i) { var p = P[i]; return '<article class="p" style="--c:' + p[4] + ";--i:" + p[5] + '"><canvas data-i="' + i + '"></canvas><div class="m"><div><h3>' + p[1] + "</h3><span>" + eur(p[3]) + '</span></div></div><button class="open" data-open="' + i + '" aria-label="' + p[1] + '"></button><button class="add" style="position:absolute;right:20px;bottom:20px" data-add="' + i + '" aria-label="' + T("Metti in borsa ", "Add to bag: ") + p[1] + '">+</button></article>'; }).join("");
+  $("grid").querySelectorAll("canvas").forEach(function (c, k) { var r = c.getBoundingClientRect(), i = +c.dataset.i, wide = r.width > r.height * 1.2; c.width = Math.round(r.width * 1.5); c.height = Math.round(r.height * 1.5); photo(c, i, k % 2 === 0 && wide ? { time: 3 + i * 1.7, scale: .82, x: .25, sy: .12 } : { time: i * 2.1, hang: 1, scale: .98, x: .15 * (i % 3 - 1) }); });
+}
+function choose(i) {
+  cur = i; var p = P[i], h = $("hero").style;
+  h.setProperty("--bg", p[4]); h.setProperty("--ink", p[5] === "#ffffff" ? "#0b0f2e" : p[5]); h.setProperty("--pop", p[6]);
+  $("hn").textContent = p[1]; $("hp").textContent = eur(p[3]);
+  $("dots").querySelectorAll("button").forEach(function (b, k) { b.setAttribute("aria-pressed", k === i); });
+  if (live) { swap = performance.now(); wake(); }
+}
+$("dots").innerHTML = P.slice(0, 5).map(function (p, i) { return '<button data-i="' + i + '" aria-label="' + p[1] + '" style="background-image:url(' + (function () { var c = document.createElement("canvas"); c.width = c.height = 104; c.getContext("2d").drawImage(Silk.paint(p[0], p[7]), 0, 0, 104, 104); return c.toDataURL(); })() + ')"></button>'; }).join("");
+$("dots").onclick = function (e) { var b = e.target.closest("button"); if (b) choose(+b.dataset.i); };
+
+// The living scarf. Changing print spins it round; the new one appears when it is edge-on.
+var silk = $("silk"), live = Silk(silk), swap = -9999, raf = 0, seen = true, mx = 0, my = 0, tx = 0, ty = 0;
+function size() { var r = silk.getBoundingClientRect(), d = Math.min(devicePixelRatio, 2); silk.width = r.width * d; silk.height = r.height * d; wake(); }
+function frame(now) {
+  raf = 0; mx += (tx - mx) * .06; my += (ty - my) * .06;
+  var k = Math.min((now - swap) / 800, 1), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+  if (k >= .5) shown = cur;
+  var phone = innerWidth < 621;
+  live.print(P[shown][0], P[shown][7]);
+  live.draw({ time: CALM ? 2.2 : now / 1000, x: (CALM ? 0 : e * Math.PI * (k < .5 ? 1 : 1) - (k >= .5 ? Math.PI : 0)) + mx * .5, y: my * .35, scale: phone ? .5 : Math.min(.86, innerWidth / innerHeight * .62), sy: phone ? .36 : .06 });
+  if (!CALM && seen) wake();
+}
+function wake() { if (!raf && live) raf = requestAnimationFrame(frame); }
+if (live) {
+  new ResizeObserver(size).observe(silk);
+  new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen) wake(); }).observe(silk);
+  $("hero").onpointermove = function (e) { if (!CALM) { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; } };
+} else silk.hidden = true;
+
+function bag() {
+  var ids = Object.keys(cart), sub = 0, n = 0;
+  $("items").innerHTML = ids.map(function (i) { var p = P[i]; sub += p[3] * cart[i]; n += cart[i]; return '<li><canvas width="128" height="128" data-i="' + i + '"></canvas><div><b>' + p[1] + "</b><br>" + eur(p[3]) + '</div><div class="q"><button data-q="-1" data-i="' + i + '" aria-label="' + T("Togli", "Remove") + '">−</button>' + cart[i] + '<button data-q="1" data-i="' + i + '" aria-label="' + T("Aggiungi", "Add") + '">+</button></div></li>'; }).join("") || "<p>" + T("Ancora vuota.", "Still empty.") + "</p>";
+  $("items").querySelectorAll("canvas").forEach(function (c) { c.getContext("2d").drawImage(Silk.paint(P[c.dataset.i][0], P[c.dataset.i][7]), 0, 0, 128, 128); });
+  var ship = !sub || sub >= 120 ? 0 : 7.9;
+  $("n").textContent = n; $("ship").textContent = ship ? eur(ship) : T("Gratis", "Free"); $("tot").textContent = eur(sub + ship); $("pay").disabled = !sub;
+}
+function add(i) { cart[i] = (cart[i] || 0) + 1; bag(); $("note").textContent = ""; if ($("pd").open) $("pd").close(); if (!$("cart").open) $("cart").showModal(); }
+function detail(i) { var p = P[i]; cur2 = i; $("pn").textContent = p[1]; $("pp").textContent = eur(p[3]); $("pt").textContent = p[2] === "seta" ? T("Seta twill, 18 momme. Stampata su un lato, orlata a mano con filo di seta.", "Silk twill, 18 momme. Printed on one side, hemmed by hand with silk thread.") : T("Chiffon di seta, leggerissimo e trasparente. Perfetto d'estate.", "Silk chiffon, very light and sheer. Made for summer."); $("pc").style.setProperty("--c", p[4]); photo($("pc"), i, { time: 1 + i, hang: 1, scale: .98, x: .2 }); $("pd").showModal(); }
+var cur2 = 0;
+$("grid").onclick = function (e) { var d = e.target.dataset; if (d.add) add(d.add); else if (d.open) detail(+d.open); };
+$("ha").onclick = function () { add(cur); }; $("pa").onclick = function () { add(cur2); };
+$("bag").onclick = function () { $("cart").showModal(); };
+$("items").onclick = function (e) { var d = e.target.dataset; if (!d.q) return; cart[d.i] += +d.q; if (cart[d.i] < 1) delete cart[d.i]; bag(); };
+$("pay").onclick = function () { $("note").textContent = T("Qui si aprirebbe il pagamento. È una demo: nessun ordine, nessun addebito.", "Checkout would open here. This is a demo: no order, no charge."); };
+document.querySelectorAll("dialog").forEach(function (d) { d.onclick = function (e) { if (e.target === d || e.target.matches(".x")) d.close(); }; });
+document.querySelector(".sz").onclick = function (e) { if (e.target.matches("button")) this.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b === e.target); }); };
+document.querySelector(".tools").onclick = function (e) { if (!e.target.matches("button")) return; filter = e.target.dataset.f; this.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b === e.target); }); grid(); };
+$("sort").onchange = grid;
+document.addEventListener("DOMContentLoaded", function () { choose(0); grid(); bag(); if (/cart=1/.test(location.search)) { cart = { 1: 1, 4: 1 }; add(0); } });
 </script>
-<script src="../bar.js"></script>
 </body></html>

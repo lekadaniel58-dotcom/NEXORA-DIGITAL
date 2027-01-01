@@ -1,10 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { DemoReel } from "@/components/portfolio/DemoReel";
 import { ArrowRight, Play } from "@/components/ui/Icons";
-import { asset } from "@/config/brand";
 
 export type ShowcaseItem = {
   slug: string;
@@ -13,20 +12,27 @@ export type ShowcaseItem = {
   tagline: string;
   kind: string;
   concept: boolean;
-  demoHref?: string;
+  stage: { bg: string; fg: string };
+  demoHref: string;
   similarHref: string;
 };
 
+const button = "inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full px-6 font-semibold transition-transform hover:scale-[1.03] active:scale-[0.98]";
+
 /**
- * One demo shown large enough to read, with the others as a selectable strip.
- * The featured frame is the page's proof, so it gets the width; the strip only chooses.
+ * The demos fill the page one at a time: choosing a name changes the recording and the whole
+ * section takes on that demo's own colours ("ink" is the surface, "white" the text on it).
  */
 export function DemoShowcase({
+  heading,
   items,
+  allHref,
   labels,
 }: {
+  heading: ReactNode;
   items: ShowcaseItem[];
-  labels: { open: string; wantThis: string; playing: string; concept: string; choose: string; tryHere: string; backToPreview: string; liveTitle: string };
+  allHref: string;
+  labels: { open: string; wantThis: string; playing: string; concept: string; choose: string; tryHere: string; backToPreview: string; liveTitle: string; all: string };
 }) {
   const [active, setActive] = useState(0);
   // "live": the real demo is loaded into the frame, only after the visitor asks for it.
@@ -35,9 +41,9 @@ export function DemoShowcase({
   const frameRef = useRef<HTMLIFrameElement>(null);
   const cur = items[active];
 
-  const choose = (i: number) => {
+  const show = (i: number, on: boolean) => {
     setActive(i);
-    setLive(false);
+    setLive(on);
     setLoaded(false);
   };
 
@@ -45,117 +51,85 @@ export function DemoShowcase({
     if (live && loaded) frameRef.current?.focus();
   }, [live, loaded]);
 
+  const colours = { "--color-ink": cur.stage.bg, "--color-white": cur.stage.fg, "--color-steel": cur.stage.fg } as CSSProperties;
+
   return (
-    <div className="mt-8 flex flex-col sm:mt-12">
-      <article className="overflow-hidden rounded-[2rem] border border-white/10 bg-ink-2 shadow-[0_30px_60px_-34px_rgba(6,2,0,0.55)]">
-        <div className="flex items-center gap-3 border-b border-white/[0.07] px-4 py-3" aria-hidden="true">
-          <span className="flex gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-            <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-            <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-          </span>
-          <span className="truncate rounded-full bg-white/[0.05] px-3 py-1 text-xs text-steel">{cur.title}</span>
+    <div style={colours} className="bg-ink py-16 text-white transition-colors duration-700 sm:py-28">
+      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10">
+        <div className="flex items-end justify-between gap-8">
+          {heading}
+          <Link href={allHref} className="inline-flex shrink-0 items-center gap-2 py-3 font-semibold underline decoration-2 underline-offset-8 max-sm:hidden">
+            {labels.all} <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
-        <div className="grid lg:grid-cols-[1.6fr_1fr]">
-          <div key={cur.name + (live ? "-live" : "")} className="fade-in relative border-b border-white/[0.07] lg:border-b-0 lg:border-r">
-            {live && cur.demoHref ? (
-              <>
-                <iframe
-                  ref={frameRef}
-                  src={cur.demoHref}
-                  title={labels.liveTitle.replace("{title}", cur.title)}
-                  onLoad={() => setLoaded(true)}
-                  className="block aspect-[16/10] w-full bg-ink"
-                />
-                {!loaded && (
-                  <div aria-hidden="true" className="absolute inset-0 grid place-items-center bg-ink-2">
-                    <span className="h-8 w-8 animate-spin rounded-full border-2 border-white/15 border-t-link-soft" />
-                  </div>
-                )}
-              </>
-            ) : (
-              <>
-                <DemoReel name={cur.name} label={`${cur.title}: ${labels.playing}`} />
-                {cur.demoHref && (
-                  <button
-                    type="button"
-                    onClick={() => setLive(true)}
-                    className="group absolute inset-0 flex items-end justify-start bg-ink/0 p-4 transition-colors hover:bg-ink/40 focus-visible:bg-ink/40 sm:p-5"
-                  >
-                    <span className="flex items-center gap-2 rounded-full border border-white/20 bg-ink/85 px-5 py-3 text-sm font-semibold backdrop-blur transition-transform group-hover:scale-105">
-                      <Play className="h-4 w-4" /> {labels.tryHere}
-                      <span className="sr-only">: {cur.title}</span>
-                    </span>
-                  </button>
-                )}
-              </>
-            )}
-          </div>
-          <div className="flex flex-col p-5 sm:p-8">
-            <div className="flex flex-wrap gap-2 text-xs">
-              <span className="rounded-full border border-white/15 px-2.5 py-0.5 text-white/85">{cur.kind}</span>
-              {cur.concept && (
-                <span className="rounded-full border border-white/30 bg-ink-3 px-2.5 py-0.5 font-semibold text-white">{labels.concept}</span>
+        <div className="mt-8 grid gap-x-12 sm:mt-14 lg:grid-cols-[auto_1fr] lg:items-center">
+          <ul aria-label={labels.choose} className="-mx-4 flex gap-1 overflow-x-auto px-4 no-scrollbar lg:mx-0 lg:block lg:overflow-visible lg:px-0">
+            {items.map((it, i) => (
+              <li key={it.slug}>
+                <button
+                  type="button"
+                  onClick={() => show(i, false)}
+                  aria-pressed={i === active}
+                  className={`block whitespace-nowrap px-2 py-2 text-left font-display text-[1.7rem] font-extrabold leading-none tracking-[-0.045em] transition-transform duration-500 lg:px-0 lg:text-[clamp(2.6rem,4.5vw,4.9rem)] ${
+                    i === active ? "underline decoration-4 underline-offset-8 lg:translate-x-3" : "opacity-75 hover:opacity-100"
+                  }`}
+                >
+                  {it.title.split(" — ")[0]}
+                </button>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6 min-w-0 lg:mt-0">
+            <div key={cur.name + (live ? "-live" : "")} className="fade-in relative overflow-hidden rounded-[1.25rem] shadow-[0_40px_80px_-30px_rgb(0_0_0/0.45)] sm:rounded-[1.75rem]">
+              {live ? (
+                <>
+                  <iframe
+                    ref={frameRef}
+                    src={cur.demoHref}
+                    title={labels.liveTitle.replace("{title}", cur.title)}
+                    onLoad={() => setLoaded(true)}
+                    className="block h-[78svh] w-full bg-ink sm:aspect-[16/10] sm:h-auto"
+                  />
+                  {!loaded && (
+                    <div aria-hidden="true" className="absolute inset-0 grid place-items-center bg-ink">
+                      <span className="h-8 w-8 animate-spin rounded-full border-2 border-white/25 border-t-white" />
+                    </div>
+                  )}
+                </>
+              ) : (
+                <>
+                  <DemoReel name={cur.name} label={`${cur.title}: ${labels.playing}`} />
+                  {/* The button below does the same and is the one announced and focusable. */}
+                  <button type="button" tabIndex={-1} aria-hidden="true" onClick={() => show(active, true)} className="absolute inset-0 cursor-pointer" />
+                </>
               )}
             </div>
-            <h3 className="mt-5 font-display text-2xl font-semibold leading-tight sm:text-3xl" aria-live="polite">
-              {cur.title}
-            </h3>
-            <p className="mt-3 leading-relaxed text-steel">{cur.tagline}</p>
-            <div className="mt-auto flex flex-col gap-3 pt-6 sm:pt-8 sm:flex-row lg:flex-col xl:flex-row">
-              {/* The conversion is the primary action; trying the demo is already offered on the frame itself. */}
-              <Link href={cur.similarHref} className="btn btn-primary">
-                {labels.wantThis}
-                <span className="sr-only">: {cur.title}</span>
-              </Link>
-              {cur.demoHref && !live && (
-                <button type="button" onClick={() => setLive(true)} className="btn btn-ghost max-sm:hidden">
-                  <Play className="h-4 w-4" /> {labels.tryHere}
+            <div className="mt-6 flex flex-col justify-between gap-5 xl:flex-row xl:items-center">
+              <div aria-live="polite">
+                <p className="max-w-[34rem] text-xl font-semibold leading-snug">{cur.tagline}</p>
+                <p className="mt-1">{cur.kind}{cur.concept && `, ${labels.concept.toLowerCase()}`}</p>
+              </div>
+              <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+                <button type="button" onClick={() => show(active, !live)} className={`${button} bg-white text-ink`}>
+                  {live ? labels.backToPreview : <><Play className="h-4 w-4" /> {labels.tryHere}</>}
                   <span className="sr-only">: {cur.title}</span>
                 </button>
-              )}
-              {live && (
-                <button type="button" onClick={() => { setLive(false); setLoaded(false); }} className="btn btn-ghost">
-                  {labels.backToPreview}
-                </button>
-              )}
+                <Link href={cur.similarHref} className={`${button} border-2 border-white`}>
+                  {labels.wantThis}
+                  <span className="sr-only">: {cur.title}</span>
+                </Link>
+              </div>
             </div>
-            {cur.demoHref && (
-              <a href={cur.demoHref} target="_blank" rel="noopener" className="-mb-3 mt-3 inline-flex items-center gap-1.5 py-3 text-sm font-semibold text-link hover:text-white">
-                {labels.open} <ArrowRight className="h-4 w-4" />
+            <div className="mt-3 flex flex-wrap gap-x-8">
+              <a href={cur.demoHref} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 py-3 font-semibold underline underline-offset-4">
+                {labels.open}
                 <span className="sr-only">: {cur.title}</span>
               </a>
-            )}
+              <Link href={allHref} className="inline-flex py-3 font-semibold underline underline-offset-4 sm:hidden">{labels.all}</Link>
+            </div>
           </div>
         </div>
-      </article>
-
-      <ul aria-label={labels.choose} className="-mx-4 mt-4 flex snap-x scroll-pl-4 max-sm:order-first max-sm:mb-4 max-sm:mt-0 gap-3 overflow-x-auto px-4 pb-2 no-scrollbar sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-6">
-        {items.map((it, i) => {
-          const on = i === active;
-          return (
-            <li key={it.slug} className="w-[38%] shrink-0 snap-start sm:w-auto">
-              <button
-                type="button"
-                onClick={() => choose(i)}
-                aria-pressed={on}
-                className={`group block w-full overflow-hidden rounded-2xl border text-left transition-colors ${
-                  on ? "border-link-soft/80 bg-white/[0.05]" : "border-white/[0.09] bg-white/[0.02] hover:border-white/25"
-                }`}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={asset(`/videos/demos/${it.name}-poster.webp`)}
-                  alt=""
-                  loading="lazy"
-                  className={`aspect-[16/10] w-full object-cover object-top transition-opacity ${on ? "opacity-100" : "opacity-60 group-hover:opacity-90"}`}
-                />
-                <span className="block px-3 py-2.5 text-sm font-semibold leading-snug">{it.title}</span>
-              </button>
-            </li>
-          );
-        })}
-      </ul>
+      </div>
     </div>
   );
 }

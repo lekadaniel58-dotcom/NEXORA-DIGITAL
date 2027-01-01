@@ -70,13 +70,15 @@ Use `<Picture src="/images/…" alt="…" />`: a missing image fails the build.
 
 - 3D illustrations: `scripts/image-studio/render.html` (Three.js scenes, bloom, brand lighting) rendered with
   `render.cjs`.
-- Mockups/screenshots: real screenshots of the demos in `public/demos/` (`shoot.cjs`, `mockup.html`).
+- Mockups/screenshots: real screenshots of the demos in `public/demos/` (`shoot.cjs`, `mockup.html`);
+  the home page films are recorded with `record.cjs`.
 - Optimisation: `node scripts/optimize-images.mjs mapping.json` (sharp).
 
 ## Portfolio demos
 
 `public/demos/` contains six navigable concept demos (corporate site, e-commerce, dashboard, landing page +
 UI kit, automation system, AI chatbot). They are static HTML, clearly labelled as concepts with fictional data.
+Each follows the site's language (`?lang=it|en`). `node tests/e2e/demos.mjs` checks that they work.
 
 ## Lead-generation tools
 
