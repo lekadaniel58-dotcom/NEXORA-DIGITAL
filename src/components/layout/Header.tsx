@@ -24,11 +24,15 @@ export function Header({ locale, t, whatsappHref }: { locale: Locale; t: UIDict;
     "digital-growth-seo": t.nav.digitalGrowth,
   };
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => {
+      // On the home page the bar keeps the colour of the opening until the opening has gone past it.
+      const hero = document.querySelector<HTMLElement>(".home-hero");
+      setScrolled(window.scrollY > (hero ? hero.offsetHeight - 72 : 12));
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     setOpen(false);

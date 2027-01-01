@@ -220,8 +220,10 @@ Home page motion, hand-written without animation libraries (`src/components/prem
 - **Scroll-driven values** never get a CSS transition: it chases the scroll and stutters. Ease in JS.
 - **Living headline:** each letter of the h1 rises from a mask on load; with a mouse, letters near the
   pointer widen and gain weight through Archivo's `wdth` and `wght` axes. Screen readers get one sentence.
-- **Opening:** a still picture of the published sites on the marble's shelf (`scripts/marble-run/hero.py`). It is wider than
-  any screen, so its height sets the scale and the sites always start below the text.
+- **Opening** (`HeroMarble.tsx`): black, with one glass marble as big as the screen allows, ray traced in a single
+  fragment shader (no 3D library). It falls in, mirrors the published site, turns its light to the pointer and rolls off
+  with the scroll. It draws only while something moves. Without WebGL 2 `images/home/marble.webp` takes its place.
+  The header stays black until the opening has scrolled past.
 - **Published work** (`CaseStudy.tsx`): one site per screen. On large screens it holds still while the real page scrolls inside
   its computer and phone frames (`tour` pictures: long captures of the live site). Concepts stay in the demos section, further down.
 - **The marble carries on:** below the run it rolls along the process line and fills each stop (`.steps`), grows until it is the

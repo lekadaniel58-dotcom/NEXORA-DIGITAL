@@ -13,6 +13,7 @@ import { DemoShowcase } from "@/components/portfolio/DemoShowcase";
 import { ArrowRight, WhatsApp } from "@/components/ui/Icons";
 import { Words, wordCount } from "@/components/motion/Words";
 import { FluidHeading } from "@/components/premium/FluidHeading";
+import { HeroMarble } from "@/components/premium/HeroMarble";
 import { MarbleRun } from "@/components/premium/MarbleRun";
 import { asLocale } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/seo";
@@ -49,25 +50,20 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   return (
     <>
-      {/* 1 · OPENING: published sites on the shelf, next to the marble. Rendered by scripts/marble-run/hero.py. */}
-      <section className="home-hero" aria-labelledby="hero-title">
-        <picture>
-          {(["avif", "webp"] as const).map((type) => (
-            <source key={type} media="(max-width: 799px), (max-aspect-ratio: 11/10)" type={`image/${type}`} srcSet={asset(`/images/home/hero-phone.${type}`)} />
-          ))}
-          <source type="image/avif" srcSet={asset("/images/home/hero.avif")} />
-          <img src={asset("/images/home/hero.webp")} alt={h.hero.alt} fetchPriority="high" />
-        </picture>
-        <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* 1 · OPENING: one glass marble, as big as the screen allows, mirroring the published site. */}
+      <section className="home-hero panel-dark" aria-labelledby="hero-title">
+        <div className="hero-copy relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <FluidHeading id="hero-title" lines={[p.h1a, p.h1b]} className="home-h1" />
-          <div className="mt-4 gap-10 min-[800px]:mt-6 min-[800px]:flex min-[800px]:items-center">
-            <p className="fade-up fade-up-3 max-w-[21rem] leading-relaxed lg:text-lg">{h.hero.text}</p>
-            <div className="fade-up fade-up-3 flex shrink-0 gap-3 max-md:hidden">
-              <Link href={`/${locale}/contact`} className="btn btn-primary">{h.hero.talk}</Link>
-              <Link href="#work" className="btn btn-ghost">{h.hero.work}</Link>
-            </div>
+          <p className="fade-up fade-up-3 mt-5 max-w-[21rem] leading-relaxed text-white/85 lg:mt-8 lg:text-xl">{h.hero.text}</p>
+          <div className="fade-up fade-up-3 mt-8 flex gap-3 max-md:hidden">
+            <Link href={`/${locale}/contact`} className="btn btn-primary">{h.hero.talk}</Link>
+            <Link href="#work" className="btn btn-ghost">{h.hero.work}</Link>
           </div>
         </div>
+        <div className="hero-spot">
+          <img src={asset("/images/home/marble.webp")} width={900} height={900} alt={h.hero.alt} />
+        </div>
+        <HeroMarble />
       </section>
 
       {/* 2 · TWO PATHS: businesses and architects need different pages. */}

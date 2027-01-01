@@ -50,7 +50,7 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
     },
     final: { title: "Tell us what you need to fix.", text: "Describe the project in a few lines. We read it ourselves and send you a written proposal with scope, timeline and investment." },
     hero: {
-      alt: "The published Digi House website on computer and phone screens, standing on a white shelf next to a red marble",
+      alt: "A large red glass marble with the published Digi House website mirrored on it",
       text: "What you see is already online. The next site can be yours.",
       talk: "Let's talk about your site",
       work: "See the work",
@@ -108,7 +108,7 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
     },
     final: { title: "Dicci cosa vuoi migliorare.", text: "Descrivi il progetto in poche righe. Lo leggiamo noi e ti mandiamo una proposta scritta con perimetro, tempi e investimento." },
     hero: {
-      alt: "Il sito pubblicato di Digi House su schermi di computer e telefono, appoggiati a una mensola bianca accanto a una biglia rossa",
+      alt: "Una grande biglia di vetro rosso su cui si riflette il sito pubblicato di Digi House",
       text: "Quello che vedi è già online. Il prossimo sito può essere il tuo.",
       talk: "Parliamo del tuo sito",
       work: "Vedi i lavori",
