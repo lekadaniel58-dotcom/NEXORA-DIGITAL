@@ -1,23 +1,24 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { PageHero } from "./PageHero";
 import { SectionHeading } from "./SectionHeading";
-import { Picture, BrowserFrame } from "@/components/ui/Picture";
+import { Picture } from "@/components/ui/Picture";
 import { serviceExtras } from "@/content/services-extra";
 import { ProcessSteps } from "./ProcessSteps";
 import { FAQ } from "./FAQ";
 import { CTASection } from "./CTASection";
-import { Reveal } from "@/components/ui/Reveal";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { JsonLd } from "@/components/JsonLd";
 import { ArrowRight, Check, WhatsApp } from "@/components/ui/Icons";
 import { services } from "@/content/services";
 import { ui } from "@/content/ui";
 import { buildMetadata, serviceSchema } from "@/lib/seo";
+import { onStage, pageStage } from "@/config/stages";
 import { whatsappLink } from "@/lib/site";
-import { brand } from "@/config/brand";
 import type { Locale } from "@/lib/i18n";
 import type { ServiceSlug } from "@/lib/routes";
+
+const wrap = "mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10";
 
 const L = {
   en: { offer: "Our solutions", benefits: "Benefits for your business", process: "Our process", stack: "Technologies & tools", related: "Related services", overview: "Overview" },
@@ -34,8 +35,7 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
   const t = ui[locale];
   const l = L[locale];
   const x = serviceExtras[locale][slug];
-  const n = s.offerings.length;
-  const cols = n % 4 === 0 ? "lg:grid-cols-4" : n % 3 === 0 ? "lg:grid-cols-3" : n % 5 === 0 ? "xl:grid-cols-5" : "lg:grid-cols-3";
+  const { stage } = pageStage[`/${slug}`];
   return (
     <>
       <JsonLd data={serviceSchema({ name: s.name, description: s.metaDescription, path: `/${slug}`, locale, offers: s.offerings.map((o) => o.title) })} />
@@ -54,7 +54,7 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
             <WhatsApp className="text-whatsapp" /> {t.cta.whatsappShort}
           </a>
         </div>
-        <p className="mt-5 text-sm text-steel">
+        <p className="mt-5 text-sm">
           <Link href={`/${locale}/quote-calculator`} className="text-link underline-offset-4 hover:text-white hover:underline">{t.cta.calculator} →</Link>
           {slug === "web-development" && (
             <>
@@ -72,180 +72,111 @@ export function ServicePage({ locale, slug }: { locale: Locale; slug: ServiceSlu
       </PageHero>
 
       {/* Overview */}
-      <section className="pb-8" aria-label={l.overview}>
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-          {/* Above/near the fold: rendered immediately (no reveal) so it never delays LCP. */}
-          {s.intro.map((para, i) => (
-            <p key={i} className={`rise text-lg leading-relaxed ${i === 0 ? "text-white/90" : "text-steel"}`}>{para}</p>
+      <section className={`${wrap} py-16 sm:py-32`} aria-label={l.overview}>
+        <p className="max-w-[22ch] font-display text-[1.7rem] leading-[1.08] sm:max-w-none sm:text-[clamp(2rem,3.3vw,3.6rem)]">{s.intro[0]}</p>
+        {s.intro.slice(1).map((para) => <p key={para} className="mt-8 max-w-3xl text-lg leading-relaxed text-steel lg:ml-auto lg:mt-14 lg:text-xl lg:leading-relaxed">{para}</p>)}
+      </section>
+
+      {/* Evidence first: what it looks like */}
+      <section className="pb-16 sm:pb-32" aria-labelledby="gallery-title">
+        <div className={wrap}><SectionHeading title={x.galleryTitle} id="gallery-title" /></div>
+        <div className="reel mt-8 sm:mt-14" tabIndex={0} role="region" aria-labelledby="gallery-title">
+          {x.gallery.map((g) => (
+            <figure key={g.src}>
+              <Picture src={g.src} alt={g.alt} sizes="(min-width: 1120px) 940px, 84vw" imgClassName="aspect-[16/10] h-auto w-full rounded-2xl object-cover object-top" />
+              <figcaption className="mt-4 font-display text-xl sm:text-3xl">{g.title}</figcaption>
+            </figure>
           ))}
         </div>
       </section>
 
       {/* Problems solved */}
-      <section className="pt-14 sm:pt-28" aria-labelledby="problems-title">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading eyebrow={s.name} title={x.problemsTitle} id="problems-title" />
-          <div className="mt-8 grid gap-5 sm:mt-12 sm:gap-4 sm:grid-cols-2">
-            {x.problems.map((pr, i) => (
-              <Reveal key={pr.title} delay={(i % 2) * 0.06}>
-                <div className="flex h-full gap-4 border-b border-white/15 pb-5 sm:gap-5 sm:rounded-3xl sm:border sm:border-error/15 sm:bg-gradient-to-br sm:from-error/[0.06] sm:to-transparent sm:p-6">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-error/40 font-mono text-sm text-rose">{String(i + 1).padStart(2, "0")}</span>
-                  <div>
-                    <h3 className="text-lg font-semibold">{pr.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-steel">{pr.text}</p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Offerings */}
-      <section className="py-14 sm:py-28" aria-labelledby="offer-title">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading eyebrow={s.name} title={l.offer} id="offer-title" />
-          <div className={`swipe swipe-2 mt-8 grid gap-4 sm:mt-12 sm:grid-cols-2 ${cols}`}>
-            {s.offerings.map((o, i) => (
-              <Reveal key={o.title} delay={(i % 4) * 0.06}>
-                <SpotlightCard className="glass h-full rounded-3xl p-5 sm:p-6">
-                  <h3 className="text-lg font-semibold">{o.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-steel">{o.text}</p>
-                </SpotlightCard>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Practical examples */}
-      <section className="pb-14 sm:pb-28" aria-labelledby="examples-title">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading eyebrow={s.name} title={x.examplesTitle} id="examples-title" />
-          <div className="swipe mt-8 grid gap-4 sm:mt-12 md:grid-cols-3">
-            {x.examples.map((e, i) => (
-              <Reveal key={e.title} delay={i * 0.06}>
-                <SpotlightCard className="glass h-full rounded-3xl p-7">
-                  <span className="inline-flex rounded-full border border-electric/40 bg-electric/10 px-3 py-1 text-xs font-semibold text-link">
-                    {locale === "it" ? "Esempio" : "Example"} {i + 1}
-                  </span>
-                  <h3 className="mt-5 text-lg font-semibold">{e.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-steel">{e.text}</p>
-                </SpotlightCard>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Illustrated gallery */}
-      <section className="pb-14 sm:pb-28" aria-labelledby="gallery-title">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading eyebrow={s.name} title={x.galleryTitle} id="gallery-title" />
-          <div className="swipe mt-8 grid gap-6 sm:mt-12 md:grid-cols-2">
-            {x.gallery.map((g, i) => (
-              <Reveal key={g.src} delay={(i % 2) * 0.08}>
-                <figure className="group glass h-full overflow-hidden rounded-3xl p-3 sm:p-4">
-                  {g.device === "desktop" ? (
-                    <BrowserFrame className="transition-transform duration-700 group-hover:-translate-y-1">
-                      <Picture src={g.src} alt={g.alt} sizes="(min-width: 768px) 600px, 100vw" imgClassName="aspect-[16/10] h-auto w-full object-cover object-top" />
-                    </BrowserFrame>
-                  ) : (
-                    <div className="overflow-hidden rounded-2xl">
-                      <Picture src={g.src} alt={g.alt} sizes="(min-width: 768px) 600px, 100vw" imgClassName="aspect-[16/10] h-auto w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
-                    </div>
-                  )}
-                  <figcaption className="px-2 pb-1 pt-4 font-semibold">{g.title}</figcaption>
-                </figure>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Features */}
-      <section className="pb-14 sm:pb-28" aria-labelledby="features-title">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="glass rounded-[2rem] p-5 sm:p-10">
-            <h2 id="features-title" className="font-display text-2xl font-semibold sm:text-3xl">{x.featuresTitle}</h2>
-            <ul className="mt-8 grid gap-x-8 gap-y-4 sm:grid-cols-2">
-              {x.features.map((f) => (
-                <li key={f} className="flex items-start gap-3 text-white/90">
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-electric text-[#fff]"><Check className="h-3.5 w-3.5" /></span>
-                  {f}
-                </li>
-              ))}
-            </ul>
-            <Link href={`/${locale}/contact`} className="btn btn-primary mt-8 max-sm:w-full sm:mt-10">
-              {t.cta[x.cta]} <ArrowRight className="arrow" />
-            </Link>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Benefits */}
-      <section className="border-y border-white/[0.07] bg-ink-2/40 py-14 sm:py-28" aria-labelledby="benefits-title">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:gap-12 lg:grid-cols-[0.9fr_1.3fr] lg:px-8">
-          <SectionHeading eyebrow={brand.name} title={l.benefits} id="benefits-title" />
-          <ul className="grid gap-6 sm:grid-cols-2">
-            {s.benefits.map((b, i) => (
-              <Reveal as="li" key={b.title} delay={i * 0.06} className="flex gap-4">
-                <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-electric text-[#fff]">
-                  <Check className="h-4 w-4" />
-                </span>
-                <div>
-                  <h3 className="font-semibold">{b.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-steel">{b.text}</p>
-                </div>
-              </Reveal>
+      <section className="panel-dark py-16 sm:py-32" aria-labelledby="problems-title">
+        <div className={wrap}>
+          <SectionHeading title={x.problemsTitle} id="problems-title" />
+          <ul className="mt-10 grid gap-x-16 gap-y-10 sm:mt-20 sm:grid-cols-2 sm:gap-y-16">
+            {x.problems.map((pr) => (
+              <li key={pr.title}>
+                <h3 className="font-display text-[1.6rem] leading-[1.05] sm:text-[clamp(1.7rem,2.6vw,2.9rem)]">{pr.title}</h3>
+                <p className="mt-4 max-w-xl leading-relaxed text-steel lg:text-lg lg:leading-relaxed">{pr.text}</p>
+              </li>
             ))}
           </ul>
         </div>
       </section>
 
+      {/* Offerings */}
+      <section className="py-16 sm:py-32" aria-labelledby="offer-title">
+        <div className={wrap} style={{ "--row": stage.bg, "--row-fg": stage.fg } as CSSProperties}>
+          <SectionHeading title={l.offer} id="offer-title" />
+          <ul className="mt-10 border-b-2 border-white sm:mt-20">
+            {s.offerings.map((o) => (
+              <li key={o.title} className="row">
+                <h3 className="font-display text-[1.45rem] leading-[1.05] sm:text-[clamp(1.6rem,2.4vw,2.6rem)]">{o.title}</h3>
+                <p className="leading-relaxed text-steel lg:text-lg lg:leading-relaxed">{o.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Practical examples and everything included, in the service's colour */}
+      <section className="stage py-16 sm:py-32" style={onStage(stage)} aria-labelledby="examples-title">
+        <div className={wrap}>
+          <SectionHeading title={x.examplesTitle} id="examples-title" />
+          <ul className="mt-10 grid gap-10 sm:mt-20 lg:grid-cols-3 lg:gap-14">
+            {x.examples.map((e) => (
+              <li key={e.title}>
+                <h3 className="font-display text-2xl leading-[1.08] lg:text-3xl">{e.title}</h3>
+                <p className="mt-4 leading-relaxed lg:text-lg lg:leading-relaxed">{e.text}</p>
+              </li>
+            ))}
+          </ul>
+          <h2 id="features-title" className="mt-20 font-display text-3xl leading-none sm:mt-32 sm:text-5xl">{x.featuresTitle}</h2>
+          <ul className="mt-8 grid gap-x-16 sm:mt-12 sm:grid-cols-2">
+            {x.features.map((f) => <li key={f} className="flex items-start gap-3 border-t border-line py-4 lg:text-lg"><Check className="mt-1.5 h-4 w-4 shrink-0" />{f}</li>)}
+          </ul>
+          <Link href={`/${locale}/contact`} className="btn btn-primary mt-10 max-sm:w-full">{t.cta[x.cta]} <ArrowRight className="arrow" /></Link>
+        </div>
+      </section>
+
       {/* Process */}
-      <section className="py-14 sm:py-28" aria-labelledby="process-title">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading eyebrow={s.name} title={l.process} id="process-title" />
+      <section className="py-16 sm:py-32" aria-labelledby="process-title">
+        <div className={wrap}>
+          <SectionHeading title={l.process} id="process-title" />
           <ProcessSteps steps={s.process} />
         </div>
       </section>
 
-      {/* Stack */}
-      <section className="pb-8" aria-labelledby="stack-title">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="glass rounded-3xl p-5 sm:p-10">
-            <h2 id="stack-title" className="font-display text-2xl font-semibold">{l.stack}</h2>
-            <ul className="mt-6 flex flex-wrap gap-2">
-              {s.stack.map((x) => (
-                <li key={x} className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm text-white/85">{x}</li>
-              ))}
-            </ul>
-          </Reveal>
+      {/* Benefits and tools */}
+      <section className={`${wrap} grid gap-10 pb-8 lg:grid-cols-[1fr_1.3fr] lg:gap-16`} aria-labelledby="benefits-title">
+        <div className="lg:sticky lg:top-28 lg:self-start"><SectionHeading title={l.benefits} id="benefits-title" /></div>
+        <div>
+          <ul>
+            {s.benefits.map((b) => (
+              <li key={b.title} className="border-t-2 border-white py-6 sm:py-8">
+                <h3 className="font-display text-xl sm:text-3xl">{b.title}</h3>
+                <p className="mt-3 max-w-xl leading-relaxed text-steel lg:text-lg lg:leading-relaxed">{b.text}</p>
+              </li>
+            ))}
+          </ul>
+          <h3 className="mt-6 font-semibold">{l.stack}</h3>
+          <p className="mt-2 max-w-xl leading-relaxed text-steel">{s.stack.join(", ")}.</p>
         </div>
       </section>
 
       <FAQ title={t.faqTitle} faqs={s.faqs} eyebrow={s.name} />
 
       {/* Related services (internal linking) */}
-      <section className="pb-4" aria-labelledby="related-title">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 id="related-title" className="font-display text-2xl font-semibold">{l.related}</h2>
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
-            {s.related.map((r) => {
-              const rs = services[locale][r];
-              return (
-                <Link key={r} href={`/${locale}/${r}`} className="group glass flex items-center justify-between gap-6 rounded-3xl p-5 transition-colors sm:p-6 hover:border-electric/50">
-                  <div>
-                    <p className="font-mono text-xs text-link-soft">{rs.index}</p>
-                    <h3 className="mt-1 text-xl font-semibold">{rs.name}</h3>
-                    <p className="mt-1 text-sm text-steel">{rs.short}</p>
-                  </div>
-                  <ArrowRight className="shrink-0 transition-transform group-hover:translate-x-1" />
-                </Link>
-              );
-            })}
-          </div>
+      <section aria-labelledby="related-title">
+        <h2 id="related-title" className={`${wrap} big pb-10 pt-4 sm:pb-16`}>{l.related}</h2>
+        <div className="paths !h-auto">
+          {s.related.map((r) => (
+            <Link key={r} href={`/${locale}/${r}`} className="path stage !min-h-[46svh]" style={onStage(pageStage[`/${r}`].stage)}>
+              <h3 className="font-display text-[2.2rem] leading-none sm:text-[clamp(2.2rem,4vw,4.4rem)]">{services[locale][r].name}</h3>
+              <span className="mt-auto flex items-end justify-between gap-6 pt-16 leading-relaxed"><span className="max-w-md">{services[locale][r].short}</span><ArrowRight className="h-8 w-8 shrink-0" /></span>
+            </Link>
+          ))}
         </div>
       </section>
 

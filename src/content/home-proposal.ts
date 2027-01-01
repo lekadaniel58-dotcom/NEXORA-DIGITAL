@@ -10,10 +10,11 @@ export interface HomeProposalDict {
   problems: { title: string };
   process: { title: string };
   about: { quote: string; title: string; text: string };
-  hero: { alt: string; text: string; talk: string; work: string };
+  hero: { alt: string; text: string; talk: string; work: string; choose: string; real: string; concept: string };
   paths: { title: string; items: { title: string; text: string; cta: string }[] };
   work: { title: string; visit: string; read: string };
-  run: { alt: string; title: string };
+  /** The full-screen service panels; steps, question and answer are illustrative. */
+  stack: { title: string; steps: string[]; question: string; answer: string; source: string };
   /** The three main services with their starting price, then what we take on only on request. */
   prices: { title: string; text: string; from: string; items: { title: string; text: string; includes: string[] }[]; onRequest: string; calculator: string; ask: string };
   final: { title: string; text: string };
@@ -49,7 +50,10 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
     final: { title: "Tell us what you need to fix.", text: "Describe the project in a few lines. We read it ourselves and send you a written proposal with scope, timeline and investment." },
     hero: {
       alt: "A large red glass marble with the published Digi House website mirrored on it",
-      text: "What you see is already online. The next site can be yours.",
+      text: "Every project has a character of its own. The next one can be yours.",
+      choose: "Choose a project",
+      real: "Real website, already online",
+      concept: "Concept project",
       talk: "Let's talk about your site",
       work: "See the work",
     },
@@ -61,7 +65,13 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
       ],
     },
     work: { title: "A real website, already online.", visit: "Visit the site", read: "Read the project" },
-    run: { alt: "The word danton in black letters on a white shelf; its full stop is a red marble", title: "What we do, one stop at a time." },
+    stack: {
+      title: "What we do.",
+      steps: ["Enquiry received", "Quote prepared", "Approved by you", "Sent to the customer"],
+      question: "Are you open on Saturday?",
+      answer: "Yes, from 9 am to 1 pm. Shall I book you an appointment?",
+      source: "Answer taken from your Opening hours page",
+    },
     prices: {
       title: "Three services, prices up front.",
       text: "Indicative prices, VAT excluded. We agree the final one together, in writing, before we start.",
@@ -105,7 +115,10 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
     final: { title: "Dicci cosa vuoi migliorare.", text: "Descrivi il progetto in poche righe. Lo leggiamo noi e ti mandiamo una proposta scritta con perimetro, tempi e investimento." },
     hero: {
       alt: "Una grande biglia di vetro rosso su cui si riflette il sito pubblicato di Digi House",
-      text: "Quello che vedi è già online. Il prossimo sito può essere il tuo.",
+      text: "Ogni progetto ha un carattere tutto suo. Il prossimo può essere il tuo.",
+      choose: "Scegli un progetto",
+      real: "Sito vero, già online",
+      concept: "Progetto dimostrativo",
       talk: "Parliamo del tuo sito",
       work: "Vedi i lavori",
     },
@@ -117,7 +130,13 @@ export const homeProposal: Record<Locale, HomeProposalDict> = {
       ],
     },
     work: { title: "Un sito vero, già online.", visit: "Visita il sito", read: "Leggi il progetto" },
-    run: { alt: "La parola danton in lettere nere su una mensola bianca; il punto finale è una biglia rossa", title: "Cosa facciamo, una tappa alla volta." },
+    stack: {
+      title: "Cosa facciamo.",
+      steps: ["Richiesta ricevuta", "Preventivo pronto", "Approvato da te", "Inviato al cliente"],
+      question: "Siete aperti il sabato?",
+      answer: "Sì, dalle 9 alle 13. Ti prenoto un appuntamento?",
+      source: "Risposta presa dalla tua pagina Orari",
+    },
     prices: {
       title: "Tre servizi, prezzi chiari.",
       text: "Prezzi indicativi, IVA esclusa. Quello definitivo lo fissiamo insieme, per iscritto, prima di iniziare.",

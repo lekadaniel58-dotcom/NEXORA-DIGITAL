@@ -8,7 +8,7 @@ export function CaseStudy({ item, locale, labels }: { item: PortfolioItem; local
   const [name] = item.title[locale].split(" — ");
   return (
     <article className="case panel-dark" data-fx="tour">
-      <div className="case-view mx-auto grid w-full max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,9fr)] lg:items-center lg:gap-12 lg:px-8">
+      <div className="case-view mx-auto grid w-full max-w-[1600px] gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,9fr)] lg:items-center lg:gap-12 lg:px-10">
         <div>
           <p className="text-steel">{item.kind[locale]}</p>
           <h3 className="mt-2 font-display text-[2.6rem] font-extrabold leading-none tracking-tight sm:text-6xl lg:text-5xl xl:text-6xl">{name}</h3>

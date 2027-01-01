@@ -28,8 +28,8 @@ export default async function QuestionnairePage({ params }: PageProps<"/[locale]
         locale={locale}
         crumbs={[{ name: t.breadcrumbHome, path: "" }, { name: t.nav.webDevelopment, path: "/web-development" }, { name: q.eyebrow, path: "/project-questionnaire" }]}
       />
-      <section className="pb-16 sm:pb-24">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[1.6fr_1fr] lg:px-8">
+      <section className="py-12 sm:py-20">
+        <div className="mx-auto grid max-w-[1600px] gap-8 px-4 sm:px-6 lg:grid-cols-[1.6fr_1fr] lg:px-10">
           <QuestionnaireForm t={q} f={t.form} locale={locale} whatsappHref={whatsappLink(locale)} />
           <aside className="space-y-5 lg:sticky lg:top-28 lg:self-start">
             <Reveal className="glass rounded-3xl p-7">

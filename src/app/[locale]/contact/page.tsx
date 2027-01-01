@@ -32,8 +32,8 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
         locale={locale}
         crumbs={[{ name: t.breadcrumbHome, path: "" }, { name: t.nav.contact, path: "/contact" }]}
       />
-      <section className="pb-16 sm:pb-24">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[1.5fr_1fr] lg:px-8">
+      <section className="py-12 sm:py-20">
+        <div className="mx-auto grid max-w-[1600px] gap-8 px-4 sm:px-6 lg:grid-cols-[1.5fr_1fr] lg:px-10">
           {/* On phones the reassurance comes before the effort: who reads the request. */}
           <div className="lg:hidden">
             <div className="flex items-center gap-4 rounded-3xl border border-white/10 bg-white/[0.03] p-4 pr-6">

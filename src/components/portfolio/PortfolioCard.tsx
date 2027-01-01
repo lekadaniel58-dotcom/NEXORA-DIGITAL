@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useId, useState } from "react";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
+import { onStage, stages } from "@/config/stages";
 import { Picture, BrowserFrame } from "@/components/ui/Picture";
 import { categoryLabels, type PortfolioItem } from "@/content/portfolio";
 import type { Locale } from "@/lib/i18n";
@@ -49,31 +49,31 @@ export function PortfolioCard({
       ? `${title}: mockup del progetto su laptop e smartphone`
       : `${title}: project mockup on a laptop and a smartphone`;
   return (
-    <SpotlightCard className="group glass h-full overflow-hidden rounded-3xl">
-      <article id={item.slug} className="flex scroll-mt-28 h-full flex-col">
+    <div className="group stage h-full" style={onStage(item.stage ?? stages.black)}>
+      <article id={item.slug} className="flex scroll-mt-16 h-full flex-col">
         <div className="relative overflow-hidden">
           <Picture
             src={item.images.cover}
             alt={coverAlt}
             sizes="(min-width: 1024px) 600px, 100vw"
             priority={priority}
-            imgClassName="aspect-[16/10] h-auto w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+            imgClassName="aspect-[16/10] h-auto w-full object-cover lg:max-h-[34rem] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           />
           <div className="absolute left-4 top-4 flex flex-wrap gap-2">
             <span className="rounded-full border border-white/15 bg-ink/75 px-3 py-1 text-xs text-white backdrop-blur">
               {item.kind[locale]}
             </span>
             {item.concept && (
-              <span className="rounded-full border border-white/30 bg-ink-3 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
+              <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-ink">
                 {labels.concept}
               </span>
             )}
           </div>
         </div>
-        <div className="flex flex-1 flex-col p-5 sm:p-7">
+        <div className="flex flex-1 flex-col p-5 sm:p-10">
           <p className="text-sm text-steel">{categoryLabels[locale][item.category]}</p>
-          <H className="mt-2 font-display text-2xl font-semibold">{title}</H>
-          <p className="mt-2 text-steel">{item.tagline[locale]}</p>
+          <H className="mt-2 font-display text-3xl leading-[1.02] sm:text-[2.6rem]">{title.split(" — ")[0]} <span className="block text-xl sm:text-2xl">{title.split(" — ")[1]}</span></H>
+          <p className="mt-4 text-lg text-steel">{item.tagline[locale]}</p>
           {detailed && (
             <>
               <button
@@ -111,7 +111,7 @@ export function PortfolioCard({
                   <ul className="mt-2 space-y-1.5">
                     {item.approach[locale].map((a) => (
                       <li key={a} className="flex gap-2 text-sm text-steel">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-violet" /> {a}
+                        <Check className="mt-0.5 h-4 w-4 shrink-0" /> {a}
                       </li>
                     ))}
                   </ul>
@@ -151,6 +151,6 @@ export function PortfolioCard({
           </div>
         </div>
       </article>
-    </SpotlightCard>
+    </div>
   );
 }

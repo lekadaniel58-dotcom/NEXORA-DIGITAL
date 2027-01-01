@@ -43,8 +43,8 @@ export default async function PortfolioPage({ params }: PageProps<"/[locale]/por
         locale={locale}
         crumbs={[{ name: t.breadcrumbHome, path: "" }, { name: t.nav.portfolio, path: "/portfolio" }]}
       />
-      <section className="pb-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="py-12 sm:py-20">
+        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10">
           <PortfolioGrid
             locale={locale}
             labels={{ all: p.filterAll, concept: t.conceptBadge, technologies: p.technologies, challenge: p.challenge, solution: p.solution, viewLive: p.viewLive, liveDemo: t.cta.tryDemo, desktop: p.desktop, mobile: p.mobile, similarProject: t.cta.similarProject }}

@@ -35,19 +35,19 @@ export function ArchvizGallery({ locale }: { locale: Locale }) {
           </button>
         ))}
       </div>
-      <ul key={filter} className="swipe mt-6 grid sm:mt-8 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul key={filter} className="swipe mt-6 grid gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-6 lg:[&>li:nth-child(5n+1)]:col-span-2 lg:grid-cols-3">
         {items.map((g) => (
           <li key={g.src}>
             <button
               type="button"
               onClick={() => show(g)}
               aria-label={`${t.open}: ${g.alt[locale]}`}
-              className="group glass block w-full overflow-hidden rounded-3xl p-2 text-left transition-colors hover:border-electric/50"
+              className="group block h-full w-full text-left"
             >
-              <span className="block overflow-hidden rounded-2xl">
-                <Picture src={g.src} alt="" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" imgClassName="aspect-[16/10] h-auto w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+              <span className="block overflow-hidden rounded-2xl lg:h-[24rem]">
+                <Picture src={g.src} alt="" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" imgClassName="aspect-[16/10] h-auto w-full object-cover lg:aspect-auto lg:h-[24rem] transition-transform duration-700 group-hover:scale-[1.04]" />
               </span>
-              <span className="block px-2 pb-1 pt-3 text-xs font-semibold text-link-soft">{t.filters[g.category]}</span>
+              <span className="block pt-3 font-semibold">{t.filters[g.category]}</span>
             </button>
           </li>
         ))}

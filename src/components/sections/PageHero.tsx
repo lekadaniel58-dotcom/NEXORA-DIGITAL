@@ -1,25 +1,12 @@
 import type { ReactNode } from "react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { FluidHeading } from "@/components/premium/FluidHeading";
-import { Picture } from "@/components/ui/Picture";
+import { HeroMarble } from "@/components/premium/HeroMarble";
+import { asset } from "@/config/brand";
+import { onStage, pageStage, stages } from "@/config/stages";
 import type { Locale } from "@/lib/i18n";
 
-/** The station of the marble run behind each page title (legal pages stay plain). */
-const SCENE_BY_PATH: Record<string, string> = {
-  "/web-development": "web",
-  "/business-automation": "automation",
-  "/artificial-intelligence": "ai",
-  "/digital-growth-seo": "clients",
-  "/architecture-3d": "architecture",
-  "/seo-audit": "clients",
-  "/portfolio": "web",
-  "/about": "wordmark",
-  "/contact": "clients",
-  "/quote-calculator": "automation",
-  "/project-questionnaire": "web",
-  "/blog": "ai",
-};
-
+/** Opening of an inner page, in that page's own colour (config/stages.ts). Main pages get the marble, mirroring the matching work. */
 export function PageHero({
   title,
   lead,
@@ -35,22 +22,23 @@ export function PageHero({
   crumbs: { name: string; path: string }[];
   children?: ReactNode;
 }) {
-  const path = crumbs[crumbs.length - 1]?.path ?? "";
-  const scene = SCENE_BY_PATH[path];
+  const { stage, mirror } = pageStage[crumbs[crumbs.length - 1]?.path ?? ""] ?? { stage: stages.black };
   return (
-    <section className={`page-hero ${scene ? "has-scene" : ""} relative isolate overflow-hidden pb-12 pt-[6.5rem] sm:pb-20 sm:pt-36`}>
-      <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="lg:max-w-[52%]">
-          <Breadcrumbs items={crumbs} locale={locale} />
-          <FluidHeading id="page-title" lines={[title]} className="mt-5 text-[2.1rem] sm:mt-6 sm:text-5xl lg:text-[3.4rem]" />
-          {lead && <p className="rise mt-5 max-w-lg text-[1.05rem] sm:mt-6 sm:text-lg leading-relaxed text-white">{lead}</p>}
-          {children && <div className="fade-up fade-up-3 mt-7 sm:mt-9">{children}</div>}
+    <section className={`hero page-hero stage ${mirror ? "has-marble" : ""}`} style={onStage(stage)}>
+      <style>{`:root{--top-bg:${stage.bg};--top-fg:${stage.fg}}`}</style>
+      <div className="relative z-[1] mx-auto flex w-full max-w-[1600px] flex-1 flex-col px-4 sm:px-6 lg:px-10">
+        <Breadcrumbs items={crumbs} locale={locale} />
+        <FluidHeading id="page-title" lines={[title]} className="page-h1 mt-6" />
+        <div className={mirror ? "mt-6 max-w-md lg:mt-auto lg:max-w-[28rem] lg:pt-10" : "mt-6 max-w-2xl lg:mt-9"}>
+          {lead && <p className="rise text-[1.05rem] leading-relaxed lg:text-xl lg:leading-relaxed">{lead}</p>}
+          {children && <div className="fade-up fade-up-3 mt-7">{children}</div>}
         </div>
       </div>
-      {scene && (
-        <div className="hero-scene">
-          <Picture src={`/images/run/${scene}`} alt="" priority sizes="100vw" />
-        </div>
+      {mirror && (
+        <>
+          <div className="hero-spot"><img src={asset("/images/home/marble.webp")} width={900} height={900} alt="" /></div>
+          <HeroMarble images={[mirror]} day={stage !== stages.black} />
+        </>
       )}
     </section>
   );

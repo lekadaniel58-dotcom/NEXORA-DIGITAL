@@ -15,6 +15,7 @@ uniform vec2 uLight;    // pointer, -1..1
 uniform float uLift;    // height above the floor
 uniform sampler2D uA, uB; uniform float uMix;
 uniform float uScreen;  // 0 until the pictures are ready
+uniform float uDay;     // 0 on a black page, 1 on a coloured one
 out vec4 color;
 
 const float PITCH = 0.13;
@@ -106,6 +107,7 @@ void main() {
   float cover = 1. - smoothstep(1. - px, 1., d);
 
   vec3 floorC = vec3(0.);
+  float shade = 0.;
   if (cover < 1.) {
     float t = (-1. - uLift - ro.y) / fw.y;
     vec3 q = ro + fw * t;
@@ -121,6 +123,10 @@ void main() {
     float pool = exp(-dot(c, c) * 1.3) * .2 + exp(-dot(c, c) * 7.) * .45;
     floorC += vec3(.55, .012, .016) * pool / (1. + uLift * 2.5) * step(0., t);
     floorC *= smoothstep(4., 1.2, dist);
+    // on a coloured page there is nothing to light up: the marble throws a soft red shadow instead
+    vec2 k = rel.xz - vec2(-.3 - uLight.x * .2, -.1);
+    shade = (exp(-dot(rel.xz, rel.xz) * 5.) * .5 + exp(-dot(k, k) * 1.5) * .34) / (1. + uLift * 2.) * step(0., t) * uDay;
+    floorC = mix(floorC, vec3(.1, .002, .004) * shade, uDay);
   }
   vec3 c = vec3(0.);
   if (cover > 0.) {
@@ -128,7 +134,7 @@ void main() {
     vec3 o = vec3(e.x, 0., 0.) + up * e.y - fw * 6.;
     c = marble(o + fw * hit(o, fw), fw, 1.);
   }
-  color = vec4(film(c) * cover + film(floorC) * (1. - cover), cover);
+  color = vec4(film(c) * cover + min(film(floorC), vec3(mix(1., shade, uDay))) * (1. - cover), cover + shade * (1. - cover));
 }`;
 
 /** Seconds from the fall to standing still. */

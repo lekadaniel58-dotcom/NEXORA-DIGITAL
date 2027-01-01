@@ -25,7 +25,7 @@ export function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#B1DEF1",
+  themeColor: "#060200",
   colorScheme: "light",
   width: "device-width",
   initialScale: 1,

@@ -4,20 +4,26 @@ import { useEffect, useRef } from "react";
 import { asset } from "@/config/brand";
 import { DROP, FRAGMENT, lift, VERTEX } from "./hero-marble-shader";
 
-/** Pictures of the published site mirrored by the marble, in order. */
-const SITES = ["digihouse-desktop", "digihouse-colors"];
-const SHOW = 3.2; // seconds on each picture
+const TURN = 0.9; // seconds to go from one picture to the next
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const ease = (v: number) => v * v * (3 - 2 * v);
 
 /**
- * One huge glass marble in the opening. It falls in, mirrors the published site, follows the pointer
+ * One huge glass marble in an opening. It falls in, mirrors `images[active]`, follows the pointer
  * with its light and rolls away as the page scrolls. It draws only while something moves, and the
  * picture under it stays in place without WebGL 2. Reduced motion gets one still frame.
  */
-export function HeroMarble() {
+export function HeroMarble({ images, active = 0, day = false }: { images: string[]; active?: number; /** On a coloured page. */ day?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
+  const want = useRef({ active, day });
+  const wake = useRef(() => {});
+  const sources = images.join("|");
+
+  useEffect(() => {
+    want.current = { active, day };
+    wake.current();
+  }, [active, day]);
 
   useEffect(() => {
     const canvas = ref.current;
@@ -43,19 +49,19 @@ export function HeroMarble() {
     }
     gl.useProgram(program);
     const at = (name: string) => gl.getUniformLocation(program, name);
-    const u = { center: at("uCenter"), radius: at("uRadius"), spin: at("uSpin"), light: at("uLight"), lift: at("uLift"), mix: at("uMix"), screen: at("uScreen") };
+    const u = { center: at("uCenter"), radius: at("uRadius"), spin: at("uSpin"), light: at("uLight"), lift: at("uLift"), mix: at("uMix"), screen: at("uScreen"), day: at("uDay"), a: at("uA"), b: at("uB") };
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(gl.getAttribLocation(program, "p"));
     gl.vertexAttribPointer(gl.getAttribLocation(program, "p"), 2, gl.FLOAT, false, 0, 0);
-    gl.uniform1i(at("uA"), 0);
-    gl.uniform1i(at("uB"), 1);
 
     let raf = 0, visible = true, closed = false;
     let start = 0, screenAt = 0, last = 0, slow = 0, quality = 1;
     let place = { x: 0, y: 0, r: 1, w: 1, h: 1 };
     const light = { x: 0, y: 0, tx: 0, ty: 0 };
     let roll = 0;
+    let from = want.current.active, to = from, turnAt = 0;
+    let day = Number(want.current.day);
 
     const measure = () => {
       const s = section.getBoundingClientRect(), b = spot.getBoundingClientRect();
@@ -76,11 +82,18 @@ export function HeroMarble() {
       // Scrolling rolls it to the right, out of the screen: distance travelled = angle times radius.
       const goal = calm ? 0 : clamp(scrollY / place.h) * (place.w - place.x + place.r * 1.2);
       roll += (goal - roll) * 0.2;
-      const a = -roll / place.r - ease(clamp(t / DROP)) * 1.1 + light.x * 0.25;
+      const s = screenAt ? (now - screenAt) / 1000 : 0;
+      if (want.current.active !== to) {
+        from = to;
+        to = want.current.active;
+        turnAt = now;
+      }
+      const turn = calm || !turnAt ? 1 : clamp((now - turnAt) / 1000 / TURN);
+      const dayGoal = Number(want.current.day);
+      day = calm ? dayGoal : day + (dayGoal - day) * 0.12;
+      const a = -roll / place.r - ease(clamp(t / DROP)) * 1.1 - (from + (to - from) * ease(turn)) * 0.9 + light.x * 0.25;
       const b = 0.5 + light.y * 0.2;
       const [ca, sa, cb, sb] = [Math.cos(a), Math.sin(a), Math.cos(b), Math.sin(b)];
-      const s = screenAt ? (now - screenAt) / 1000 : 0;
-
       gl.viewport(0, 0, canvas.width, canvas.height);
       const up = calm ? 0 : lift(t);
       gl.uniform2f(u.center, (place.x + roll) * k, canvas.height - (place.y - up * place.r) * k);
@@ -89,7 +102,10 @@ export function HeroMarble() {
       gl.uniformMatrix3fv(u.spin, false, [ca, sa * cb, sa * sb, -sa, ca * cb, ca * sb, 0, -sb, cb]);
       gl.uniform2f(u.light, light.x, light.y);
       gl.uniform1f(u.screen, calm && screenAt ? 1 : ease(clamp(s / 0.9)));
-      gl.uniform1f(u.mix, calm ? 0 : ease(clamp((s - SHOW) / 0.9)));
+      gl.uniform1i(u.a, from);
+      gl.uniform1i(u.b, to);
+      gl.uniform1f(u.mix, ease(turn));
+      gl.uniform1f(u.day, day);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       canvas.classList.add("on");
 
@@ -102,17 +118,19 @@ export function HeroMarble() {
         measure();
       }
       const moving = Math.abs(goal - roll) > 0.3 || Math.abs(light.tx - light.x) + Math.abs(light.ty - light.y) > 0.002;
-      if (!calm && (t < DROP || (screenAt && s < SHOW + 1) || moving)) kick();
+      if (!calm && (t < DROP || (screenAt && s < 1) || turn < 1 || Math.abs(dayGoal - day) > 0.004 || moving)) kick();
       else last = 0;
     };
     const kick = () => {
       if (!raf && visible && !closed) raf = requestAnimationFrame(frame);
     };
 
+    wake.current = kick;
+
     Promise.all(
-      SITES.map(async (name, i) => {
+      sources.split("|").map(async (src, i) => {
         const img = new Image();
-        img.src = asset(`/images/portfolio/${name}.webp`);
+        img.src = asset(`${src}.webp`);
         await img.decode();
         if (closed) return;
         gl.activeTexture(gl.TEXTURE0 + i);
@@ -160,7 +178,7 @@ export function HeroMarble() {
       removeEventListener("scroll", kick);
       canvas.removeEventListener("webglcontextlost", lost);
     };
-  }, []);
+  }, [sources]);
 
   return <canvas ref={ref} className="hero-canvas" aria-hidden="true" />;
 }

@@ -1,3 +1,5 @@
+> The scroll-driven run was retired from the home page; its stills (`public/images/run`) are still the blog covers. The web player is in the git history (`MarbleRun.tsx`).
+
 # Marble run
 
 Blender Cycles scene behind the home page opening and the page heroes. Run from this folder with

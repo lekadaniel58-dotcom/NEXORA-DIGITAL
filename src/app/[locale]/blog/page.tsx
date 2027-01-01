@@ -44,8 +44,8 @@ export default async function BlogPage({ params }: PageProps<"/[locale]/blog">) 
         locale={locale}
         crumbs={[{ name: t.breadcrumbHome, path: "" }, { name: t.nav.blog, path: "/blog" }]}
       />
-      <section className="pb-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="py-12 sm:py-20">
+        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10">
           <BlogList
             posts={posts}
             locale={locale}

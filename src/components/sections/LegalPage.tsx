@@ -6,7 +6,7 @@ export function LegalPage({ doc, locale, crumbs, updatedLabel }: { doc: LegalDoc
   return (
     <>
       <PageHero eyebrow={`${updatedLabel}: ${doc.updated}`} title={doc.title} lead={doc.intro} locale={locale} crumbs={crumbs} />
-      <section className="pb-24">
+      <section className="pb-24 pt-6 sm:pt-12">
         <div className="prose-nx mx-auto max-w-3xl px-4 sm:px-6">
           {doc.sections.map((s) => (
             <div key={s.h}>

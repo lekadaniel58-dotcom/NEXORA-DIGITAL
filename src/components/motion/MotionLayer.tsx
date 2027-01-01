@@ -6,12 +6,11 @@ import { usePathname } from "next/navigation";
 /**
  * Scroll-driven motion for the whole site, in one place:
  * - `.split` / `[data-fx=row]`: get `.in` when they enter the viewport (CSS does the animation)
- * - `[data-fx=roll]`: the marble rolls along the process line
- * - `[data-fx=tour]`: a published site scrolls inside its frame
+ * - `[data-fx=roll]`: the marble climbs the process steps
+ * - `[data-fx=tour]`: a published site scrolls inside its frame; a service panel composes itself
  * - `[data-fx=marble]`: the marble grows until it is the red closing section
  * - `[data-fx=drop]`: the marble lands as the full stop of the footer wordmark
  * - `[data-fx=ink]`: quote words light up one by one while you read
- * - `[data-fx=expand]`: a panel grows from an inset card to full bleed as it scrolls in
  * - `.btn-primary`: magnetic pull towards the pointer (mouse only)
  * Everything is driven through CSS variables; with reduced motion nothing moves.
  */
@@ -39,7 +38,7 @@ export function MotionLayer() {
     );
     reveal.forEach((el) => io.observe(el));
 
-    const fx = [...document.querySelectorAll<HTMLElement>("[data-fx=roll], [data-fx=tour], [data-fx=marble], [data-fx=ink], [data-fx=expand]")];
+    const fx = [...document.querySelectorAll<HTMLElement>("[data-fx=roll], [data-fx=tour], [data-fx=marble], [data-fx=ink]")];
     const bar = document.getElementById("lv-progress");
     const clamp = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
     let raf = 0;
@@ -55,9 +54,6 @@ export function MotionLayer() {
         switch (el.dataset.fx) {
           case "ink": // words light up between 85% and 35% of the viewport
             p = clamp((vh * 0.85 - r.top) / (vh * 0.5 + r.height * 0.6));
-            break;
-          case "expand": // full bleed once its top is a fifth of the way down the screen
-            p = clamp((vh - r.top) / (vh * 0.8));
             break;
           case "tour": // pinned (taller than the screen): its own travel; otherwise the whole passage through the screen
             p = r.height > vh * 1.5 ? clamp(-r.top / (r.height - vh)) : clamp((vh - r.top) / (vh + r.height));

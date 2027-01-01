@@ -32,7 +32,7 @@ export function PortfolioGrid({
           </button>
         ))}
       </div>
-      <div className="mt-7 grid gap-5 sm:mt-10 sm:gap-6 lg:grid-cols-2">
+      <div className="-mx-4 mt-7 grid sm:mx-0 sm:mt-10 lg:grid-cols-2 lg:[&>:first-child:nth-last-child(odd)]:col-span-2">
         {items.map((item) => (
           <PortfolioCard key={item.slug} item={item} locale={locale} labels={labels} detailed headingLevel={2} priority={items.indexOf(item) < 2} />
         ))}

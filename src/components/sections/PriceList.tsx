@@ -19,10 +19,10 @@ export function PriceList({ locale, copy }: { locale: Locale; copy: HomeProposal
   const c = tools[locale].calculator;
   const t = ui[locale].cta;
   return (
-    <section id="prices" className="scroll-mt-20 py-16 sm:py-28" aria-labelledby="prices-title">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="prices" className="scroll-mt-20 py-16 sm:py-32" aria-labelledby="prices-title">
+      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10">
         <div className="grid gap-5 lg:grid-cols-[1fr_26rem] lg:items-end">
-          <h2 id="prices-title" className="max-w-2xl font-display text-[2.1rem] font-extrabold leading-[1.05] tracking-tight sm:text-6xl">{copy.title}</h2>
+          <h2 id="prices-title" className="big">{copy.title}</h2>
           <p className="leading-relaxed text-steel">{copy.text}</p>
         </div>
         <ul className="mt-8 border-b-2 border-white sm:mt-14">
@@ -32,9 +32,9 @@ export function PriceList({ locale, copy }: { locale: Locale; copy: HomeProposal
             const price = Math.min(...rows.map((r) => r.price[0])).toLocaleString(locale === "it" ? "it-IT" : "en-GB", { useGrouping: "always" } as Intl.NumberFormatOptions);
             const weeks = [Math.min(...rows.map((r) => r.weeks[0])), Math.max(...rows.map((r) => r.weeks[1]))].join("–");
             return (
-              <li key={item.title} className="grid gap-x-10 gap-y-5 border-t-2 border-white py-8 sm:py-10 md:grid-cols-[1fr_auto] lg:grid-cols-[minmax(0,1fr)_17rem_17rem]">
+              <li key={item.title} className="grid gap-x-10 gap-y-5 border-t-2 border-white py-8 sm:py-10 md:grid-cols-[1fr_auto] lg:grid-cols-[minmax(0,1fr)_17rem_auto] lg:items-center">
                 <div>
-                  <h3 className="font-display text-[2rem] font-extrabold leading-none tracking-tight sm:text-5xl">{item.title}</h3>
+                  <h3 className="font-display text-[2.3rem] font-extrabold leading-none sm:text-[clamp(3rem,5vw,5.4rem)]">{item.title}</h3>
                   <p className="mt-4 max-w-md leading-relaxed text-steel lg:text-lg">{item.text}</p>
                   <Link href={`/${locale}${href}`} className="group mt-2 inline-flex items-center gap-2 py-3 font-semibold underline decoration-2 underline-offset-8">
                     {t.learnMore}<span className="sr-only">: {item.title}</span> <ArrowRight className="transition-transform group-hover:translate-x-1" />
@@ -44,7 +44,7 @@ export function PriceList({ locale, copy }: { locale: Locale; copy: HomeProposal
                   {item.includes.map((x) => <li key={x} className="flex gap-2.5"><Check className="mt-1 h-4 w-4 shrink-0" />{x}</li>)}
                 </ul>
                 <div className="lg:text-right max-lg:md:col-start-2 max-lg:md:row-start-1 max-lg:md:text-right">
-                  <p className="whitespace-nowrap font-display text-[2rem] font-extrabold leading-none tracking-tight sm:text-5xl"><span className="mr-2 text-lg sm:text-xl">{copy.from}</span>{locale === "it" ? `${price} €` : `€${price}`}</p>
+                  <p className="whitespace-nowrap font-display text-[2.3rem] font-extrabold leading-none sm:text-[clamp(3rem,4.4vw,4.8rem)]"><span className="mr-2 text-lg sm:text-xl">{copy.from}</span>{locale === "it" ? `${price} €` : `€${price}`}</p>
                   <p className="mt-3 text-steel">{weeks} {c.weeks}</p>
                 </div>
               </li>

@@ -7,7 +7,7 @@ import { ContactForm } from "@/components/contact/ContactForm";
 import { ArchvizGallery } from "@/components/archviz/ArchvizGallery";
 import { Picture } from "@/components/ui/Picture";
 import { Reveal } from "@/components/ui/Reveal";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
+import { onStage, stages } from "@/config/stages";
 import { JsonLd } from "@/components/JsonLd";
 import { ArrowRight } from "@/components/ui/Icons";
 import { archviz, archvizGallery } from "@/content/archviz";
@@ -48,40 +48,37 @@ export default async function ArchitecturePage({ params }: PageProps<"/[locale]/
 
       {/* Services */}
       <section className="py-14 sm:py-28" aria-labelledby="arch-services-title">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10">
           <SectionHeading title={a.servicesTitle} text={a.servicesText} id="arch-services-title" />
-          <div className="swipe swipe-2 mt-8 grid gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
-            {a.services.map((s, i) => (
-              <Reveal key={s.title} delay={(i % 3) * 0.06}>
-                <SpotlightCard className="glass h-full rounded-3xl p-5 sm:p-6">
-                  <span className="font-mono text-xs text-link-soft">{String(i + 1).padStart(2, "0")}</span>
-                  <h3 className="mt-3 text-lg font-semibold">{s.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-steel">{s.text}</p>
-                </SpotlightCard>
-              </Reveal>
+          <ul className="mt-10 border-b-2 border-white sm:mt-20" style={{ "--row": stages.concrete.bg, "--row-fg": stages.concrete.fg } as React.CSSProperties}>
+            {a.services.map((s) => (
+              <li key={s.title} className="row">
+                <h3 className="font-display text-[1.45rem] leading-[1.05] sm:text-[clamp(1.6rem,2.4vw,2.6rem)]">{s.title}</h3>
+                <p className="leading-relaxed text-steel lg:text-lg lg:leading-relaxed">{s.text}</p>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
       {/* Gallery */}
-      <section className="pb-14 sm:pb-28" aria-labelledby="arch-gallery-title">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="panel-dark py-14 sm:py-32" aria-labelledby="arch-gallery-title">
+        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10">
           <SectionHeading title={a.galleryTitle} text={a.galleryText} id="arch-gallery-title" />
           <ArchvizGallery locale={locale} />
         </div>
       </section>
 
       {/* Workflow */}
-      <section className="border-y border-white/[0.07] bg-ink-2/40 py-14 sm:py-28" aria-labelledby="arch-process-title">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="py-14 sm:py-32" aria-labelledby="arch-process-title">
+        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10">
           <SectionHeading title={a.processTitle} id="arch-process-title" />
           <ProcessSteps steps={a.process} />
         </div>
       </section>
 
       {/* Quote form */}
-      <section id="quote" className="scroll-mt-24 py-14 sm:py-28" aria-label={a.formTitle}>
+      <section id="quote" className="stage scroll-mt-16 py-14 sm:py-32" style={{ ...onStage(stages.concrete), "--glass": "#ffffff" } as React.CSSProperties} aria-label={a.formTitle}>
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <ContactForm

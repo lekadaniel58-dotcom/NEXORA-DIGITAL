@@ -12,6 +12,7 @@ import { serviceSlugs } from "@/lib/routes";
 
 export function Header({ locale, t, whatsappHref }: { locale: Locale; t: UIDict; whatsappHref: string }) {
   const [scrolled, setScrolled] = useState(false);
+  const [away, setAway] = useState(false);
   const [open, setOpen] = useState(false);
   const [svcOpen, setSvcOpen] = useState(false);
   const pathname = usePathname();
@@ -24,10 +25,17 @@ export function Header({ locale, t, whatsappHref }: { locale: Locale; t: UIDict;
     "digital-growth-seo": t.nav.digitalGrowth,
   };
   useEffect(() => {
+    let last = window.scrollY;
     const onScroll = () => {
-      // On the home page the bar keeps the colour of the opening until the opening has gone past it.
-      const hero = document.querySelector<HTMLElement>(".home-hero");
-      setScrolled(window.scrollY > (hero ? hero.offsetHeight - 72 : 12));
+      // The bar keeps the colour of the page's opening until the opening has gone past it.
+      const hero = document.querySelector<HTMLElement>(".hero");
+      const y = window.scrollY;
+      setScrolled(y > (hero ? hero.offsetHeight - 72 : 12));
+      // Reading down it gets out of the way of the full-screen colours; any move up brings it back.
+      if (Math.abs(y - last) > 6) {
+        setAway(y > last && y > 160);
+        last = y;
+      }
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -76,9 +84,9 @@ export function Header({ locale, t, whatsappHref }: { locale: Locale; t: UIDict;
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         scrolled || open ? "glass-strong border-x-0 border-t-0" : "border-b border-transparent"
-      }`}
+      } ${away && !open ? "-translate-y-full focus-within:translate-y-0" : ""}`}
     >
-      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-[72px] max-w-[1600px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
         <Link href={`/${locale}`} className="shrink-0">
           <Logo />
         </Link>

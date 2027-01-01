@@ -1,15 +1,20 @@
 ---
 name: DANTON DIGITAL
-description: Founder-led digital agency site. Powder blue pages, raven black type, one poppy red marble.
+description: Founder-led digital agency site. Full-screen stages of colour, giant type, one red glass marble.
 colors:
   raven: "#060200"
   raven-raised: "#15100e"
   powder: "#b1def1"
-  powder-raised: "#cbe9f6"
-  powder-high: "#e0f2fa"
+  paper: "#f4f3f1"
+  cobalt: "#1741ff"
+  yellow: "#ffc400"
+  peach: "#f7b9a1"
+  concrete: "#cfd2d1"
+  green: "#0e3b2c"
+  orange: "#ff5c35"
   poppy: "#df0a21"
   poppy-hover: "#b80719"
-  steel: "#2b4250"
+  steel: "#524c48"
   steel-on-dark: "#a9c3d0"
   white: "#ffffff"
   error: "#a10416"
@@ -67,12 +72,12 @@ components:
     height: "48px"
   button-solid:
     backgroundColor: "{colors.raven}"
-    textColor: "{colors.powder}"
+    textColor: "{colors.white}"
     rounded: "{rounded.pill}"
     padding: "15px 26px"
     height: "48px"
   field:
-    backgroundColor: "{colors.powder-raised}"
+    backgroundColor: "{colors.paper}"
     textColor: "{colors.raven}"
     rounded: "{rounded.field}"
     padding: "14px 16px"
@@ -82,30 +87,24 @@ components:
 
 ## Overview
 
-**Creative North Star: "The Marble Run"**
+**Creative North Star: "Every project has a character of its own"**
 
-The full stop of the "danton." wordmark is a red marble. Halfway down the home page it rolls off its shelf and
-through one station per service: a web page, a conveyor belt, a neural network, a building, and a bowl
-where many marbles have collected. Everything else on the site stays flat, black on powder blue, so the
-marble and the work are what people see.
+The site changes colour the way the work does. Each page and each home section is one flat colour from edge to edge,
+with type as large as the screen allows. The red glass marble, the full stop of the wordmark, opens the main
+pages and mirrors the work that belongs there.
 
 ## Colors
 
-Three colours, taken from the swatches the brand chose: raven black, powder blue, poppy red. White is
-only the material of the 3D objects, raised surfaces and text on black or red.
+The page is white with raven type. On top of it stand the **stages** (`src/config/stages.ts`): cobalt for websites, yellow for
+automation, peach for AI, concrete for architects, green for growth, plus black, red, powder and orange.
+A service keeps its colour everywhere: home panel, page opening, examples, links to it.
 
-- **Powder** is the page, **Raven** the type. `steel` (a dark blue grey) is secondary text.
-- **Poppy** means "act here" or "this is the marble": primary buttons, the full stop, check marks, large
-  accent words. Never small text on powder (3.5:1) or on black (4.2:1).
+**Surfaces.** In `globals.css` the token `ink` is the surface and `white` the text on it. `.stage` with `onStage(...)`,
+`.panel-dark` and `.panel-red` redefine the pair, so the same utilities read correctly on every surface.
+On a stage the primary button takes the text colour; on white it is poppy. New pairs need 4.5:1.
 
-**Surfaces.** In `globals.css` the token `ink` is the page surface and `white` the text on it. The classes
-`.panel-dark` (raven) and `.panel-red` (poppy) redefine the pair, so the same utilities read correctly on
-every surface. Use a panel class instead of hard-coding colours.
-
-**The One Marble Rule.** Red marks at most two things per viewport. The final call to action is the only
-section allowed to be red.
-
-**The No Halo Rule.** No glows, gradients or blurred colour.
+**The Flat Rule.** No glows, gradients, tints of a stage or cards on cards: change stage instead.
+**The Red Rule.** Full red belongs to contact: the business path, the contact page, the closing section.
 
 ## Typography
 
@@ -118,7 +117,7 @@ architectural stance of the wordmark; the normal cut keeps paragraphs compact an
 ### Hierarchy
 - **Display** (800, 1.9rem → 5.4rem, 1.0): the home hero headline, two wide lines at desktop; also the
   final call to action (up to 4.5rem) and the founder quote (500, up to 3.1rem, 1.2).
-- **Headline** (800, 1.9rem → 2.75rem, ~1.15): section and page titles.
+- **Headline** (`.big`, 800, 2.5rem → 7rem, 0.96): section titles; page titles (`.page-h1`) are as large.
 - **Title** (600, 1.125–1.5rem, 1.3): card, service and FAQ titles.
 - **Body** (400, 1.125rem leads / 1rem text, 1.65–1.8): leads in steel, paragraphs at 45–75ch.
 - **Label** (600, 0.875rem): badges, problem/solution labels and footer group titles, in sentence case.
@@ -130,15 +129,15 @@ Numbers appear only when the order is real (process steps, contact next steps).
 
 ## Layout
 
-A 1280px container (max-w-7xl) with 16/24/32px gutters at mobile/tablet/desktop. Sections are separated by
+A 1600px container with 16/24/40px gutters at mobile/tablet/desktop. Sections are separated by
 96–112px of vertical space and, where content changes character, a change of surface. Grids are
-two to three columns on desktop, one column under 640px; page heroes pair text on the left with
-a photograph of one marble-run station on the right; on phones the picture follows the text. Reading text holds 45–75ch.
+two to three columns on desktop, one column under 640px. Lists are full-width rows under a 2px line (`.row`) that
+fill with the page's colour under the pointer. Openings put type on top and the marble in the bottom right corner. Reading text holds 45–75ch.
 
 ## Elevation & Depth
 
 Depth lives in the rendered photographs, where light and shadow are physical. The interface is flat:
-powder → powder-raised → powder-high, with 1px raven/14% borders and no button shadows.
+white → #f4f3f1 → #ebe9e6, and stages of full colour; no button shadows.
 
 ## Shapes
 
@@ -152,7 +151,7 @@ Media keeps the same radius as its card.
 - **Primary:** solid poppy with white 600-weight text and an arrow that slides 4px on hover.
 - **Hover / Focus:** a darker red; focus shows a 3px outline in the text colour, offset 3px.
 - **Ghost:** transparent with a 2px border in the text colour; hover fills it.
-- **WhatsApp:** solid raven on powder, solid powder on black, solid white on red; used only for WhatsApp.
+- **WhatsApp:** solid raven on white, solid powder on black, solid white on red; used only for WhatsApp.
 
 ### Chips
 - **Style:** pill with a thin border in the text colour; industry list, service offerings
@@ -160,7 +159,7 @@ Media keeps the same radius as its card.
 
 ### Cards / Containers
 - **Corner Style:** 24px (rounded-3xl).
-- **Background:** white at 42% over powder, white at 7% over raven.
+- **Background:** #f4f3f1 on white, 9% of the text colour on a stage; only for forms and tools.
 - **Shadow Strategy:** flat at rest (see Elevation).
 - **Border:** 1px raven/14%.
 - **Internal Padding:** 20–28px.
@@ -171,7 +170,7 @@ Media keeps the same radius as its card.
 - **Error:** error-coloured border with an inline message.
 
 ### Navigation
-- **Style:** fixed 72px header, transparent over the hero and powder once scrolled; links in raven/80% at
+- **Style:** fixed 72px header in the colours of the page's opening, white once scrolled; it slides away while reading down and returns on any move up; links in raven/80% at
   0.875rem, services in a dropdown; language switch and WhatsApp/primary actions on the right; full-screen
   menu on mobile.
 
@@ -210,26 +209,22 @@ On the home page, phones have a fixed bar with chat, WhatsApp and "Let's talk". 
 
 Home page motion, hand-written without animation libraries (`src/components/premium/`):
 
-- **Marble run** (`MarbleRun.tsx`): rendered in Blender Cycles as plates without the marble plus dense
-  pictures of the marble alone (`public/run/{d,m}`), composed with WebGL on a sticky canvas. The marble's shadow is
-  computed per pixel from distance and sunlight maps, so it follows whatever it falls on. Each picture is
-  moved to the exact camera position and cross-faded with the next, so motion is continuous. Plates load
-  coarse to fine; reduced motion jumps from station to station; without JavaScript or WebGL 2 the first
-  picture stays. The scene and render scripts are in `scripts/marble-run/`.
-- **Marble run on phones**: the picture fades into the wall colour, and one caption at a time stands at the bottom.
+- **Service stack** (`ServiceStack.tsx`, `.stack`): one full screen and one colour per service; the next slides over the one before while
+  its illustration composes itself (`--p`).
+- **Chat** (`.chat`): the client's problem on the left, our answer on the right.
+- **Staircase** (`.steps`): the process as steps the marble hops up with the scroll; a numbered list on phones.
 - **Phones**: long sets of cards use `.swipe` (one row) or `.swipe .swipe-2` (two rows), filters use `.chips`; both scroll sideways below 640px.
 - **Scroll-driven values** never get a CSS transition: it chases the scroll and stutters. Ease in JS.
 - **Living headline:** each letter of the h1 rises from a mask on load; with a mouse, letters near the
   pointer widen and gain weight through Archivo's `wdth` and `wght` axes. Screen readers get one sentence.
-- **Opening** (`HeroMarble.tsx`): black, with one glass marble as big as the screen allows, ray traced in a single
-  fragment shader (no 3D library). It falls in, mirrors the published site, turns its light to the pointer and rolls off
-  with the scroll. It draws only while something moves. Without WebGL 2 `images/home/marble.webp` takes its place.
-  The header stays black until the opening has scrolled past.
+- **Opening** (`Opening.tsx`, `HeroMarble.tsx`): one glass marble as big as the screen allows, ray traced in a single fragment shader
+  (no 3D library). On the home page it mirrors four projects in one round of about 14 seconds and the screen takes each one's colours; choosing a name
+  stops it. Inner pages (`PageHero.tsx`) mirror one picture. It draws only while something moves. Without WebGL 2
+  `images/home/marble.webp` takes its place.
 - **Published work** (`CaseStudy.tsx`): one site per screen. On large screens it holds still while the real page scrolls inside
   its computer and phone frames (`tour` pictures: long captures of the live site). Concepts stay in the demos section, further down.
-- **The marble carries on:** below the run it rolls along the process line and fills each stop (`.steps`), grows until it is the
-  red closing section (`.fx-marble`), and lands as the full stop of the footer wordmark (`.wordmark`). One marble, one story:
-  no other section gets a moving red ball.
+- **The marble carries on:** it climbs the process steps, grows until it is the red closing section (`.fx-marble`) and lands as the full stop
+  of the footer wordmark (`.wordmark`).
 - **Cursor:** a trailing ring that becomes a dot over controls and an "Open" disc over projects; the system
   cursor stays visible. Mouse only.
 

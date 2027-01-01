@@ -4,7 +4,8 @@ import { PageHero } from "@/components/sections/PageHero";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 import { CTASection } from "@/components/sections/CTASection";
 import { Reveal } from "@/components/ui/Reveal";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
+import { Words, wordCount } from "@/components/motion/Words";
+import { onStage, pageStage, stages } from "@/config/stages";
 import { Picture } from "@/components/ui/Picture";
 import { JsonLd } from "@/components/JsonLd";
 import { ArrowRight } from "@/components/ui/Icons";
@@ -47,19 +48,19 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
       />
 
       {/* The two partners */}
-      <section className="py-12 sm:py-24" aria-labelledby="team-title">
-        <div className="mx-auto grid max-w-7xl gap-x-14 gap-y-8 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
-          <h2 id="team-title" className="font-display text-3xl font-semibold tracking-tight sm:text-5xl lg:col-span-2">{p.teamTitle}</h2>
+      <section className="py-16 sm:py-32" aria-labelledby="team-title">
+        <div className="mx-auto grid max-w-[1600px] gap-x-16 gap-y-10 px-4 sm:px-6 lg:grid-cols-[1.25fr_0.75fr] lg:px-10">
+          <h2 id="team-title" className="big lg:col-span-2 lg:mb-10">{p.teamTitle}</h2>
           <ul className="grid content-start gap-4 sm:grid-cols-2">
             {p.team.map((m, i) => {
               const { name, photo } = brand.team[i];
               return (
-                <li key={m.role} className="panel-dark overflow-hidden rounded-3xl bg-ink">
+                <li key={m.role} style={onStage(i ? stages.concrete : stages.cobalt)} className="stage flex min-h-[26rem] flex-col overflow-hidden">
                   {photo && <Picture src={photo} alt={name} sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw" imgClassName="aspect-[4/5] h-auto w-full object-cover" />}
-                  <div className="p-6 sm:p-8">
-                    <h3 className="font-display text-2xl font-semibold leading-tight">{name || m.role}</h3>
+                  <div className="flex flex-1 flex-col p-6 sm:p-8">
+                    <h3 className="font-display text-3xl leading-none sm:text-[clamp(1.7rem,2.5vw,2.6rem)]">{name || m.role}</h3>
                     {name && <p className="mt-1 font-semibold">{m.role}</p>}
-                    <p className="mt-3 leading-relaxed text-steel">{m.text}</p>
+                    <p className="mt-auto pt-10 leading-relaxed lg:text-lg lg:leading-relaxed">{m.text}</p>
                   </div>
                 </li>
               );
@@ -86,41 +87,27 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
       </section>
 
       {/* Philosophy */}
-      <section className="relative overflow-hidden border-y border-white/[0.07] py-14 sm:py-32" aria-labelledby="philosophy-title">
-        <div aria-hidden="true" className="absolute inset-0 " />
-        <Reveal className="relative mx-auto max-w-5xl px-4 sm:px-6 sm:text-center">
-          <p id="philosophy-title" className="eyebrow sm:justify-center">{p.philosophyEyebrow}</p>
-          <blockquote className="mt-5 sm:mt-8 font-display text-2xl font-medium leading-snug tracking-tight sm:text-4xl">
-            <span className="text-gradient-static">“</span>
-            {p.philosophy}
-            <span className="text-gradient-static">”</span>
-          </blockquote>
-          <p className="mt-5 text-steel sm:mt-8">— {site.name}</p>
-        </Reveal>
+      <section className="stage py-20 sm:py-36" style={onStage(stages.orange)} aria-label={p.philosophyEyebrow}>
+        <blockquote data-fx="ink" style={{ "--n": wordCount(p.philosophy) } as React.CSSProperties} className="ink mx-auto max-w-[1600px] px-4 font-display text-[1.9rem] leading-[1.08] sm:px-6 sm:text-[clamp(2.4rem,4.3vw,4.8rem)] sm:leading-[1.03] lg:px-10">
+          “<Words text={p.philosophy} />”
+        </blockquote>
       </section>
 
       {/* Mission / Vision */}
-      <section className="py-14 sm:py-28">
-        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:px-8">
-          <Reveal className="overflow-hidden rounded-[2rem] border border-white/10">
-            <Picture src="/images/about/vision" alt={p.visualAlts.vision} sizes="(min-width: 1024px) 620px, 100vw" imgClassName="aspect-[16/11] h-auto w-full object-cover" />
-          </Reveal>
-          <div className="grid gap-4 sm:gap-6">
-            {[{ t: p.missionTitle, x: p.mission }, { t: p.visionTitle, x: p.vision }].map((b, i) => (
-              <Reveal key={b.t} delay={i * 0.1}>
-                <SpotlightCard className="glass h-full rounded-3xl p-5 sm:p-10">
-                  <h2 className="font-display text-2xl font-semibold">{b.t}</h2>
-                  <p className="mt-3 leading-relaxed text-steel sm:mt-4 sm:text-lg">{b.x}</p>
-                </SpotlightCard>
-              </Reveal>
-            ))}
-          </div>
+      <section className="panel-dark py-16 sm:py-32">
+        <div className="mx-auto grid max-w-[1600px] gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-10">
+          {[{ t: p.missionTitle, x: p.mission }, { t: p.visionTitle, x: p.vision }].map((b) => (
+            <div key={b.t}>
+              <h2 className="big !text-[clamp(2.2rem,4.4vw,4.8rem)]">{b.t}</h2>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-steel lg:text-xl lg:leading-relaxed">{b.x}</p>
+            </div>
+          ))}
         </div>
       </section>
 
       {/* Project method */}
-      <section className="border-y border-white/[0.07] bg-ink-2/40 py-14 sm:py-28" aria-labelledby="method-title">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="py-16 sm:py-32" aria-labelledby="method-title">
+        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10">
           <SectionHeading eyebrow={p.methodEyebrow} title={p.methodTitle} id="method-title" />
           <ProcessSteps steps={p.method} />
         </div>
@@ -128,27 +115,20 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
 
       {/* Values */}
       <section className="py-14 sm:py-28" aria-labelledby="values-title">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-end gap-10 lg:grid-cols-2">
-            <SectionHeading title={p.valuesTitle} id="values-title" />
-            <Reveal className="overflow-hidden rounded-[2rem] border border-white/10">
-              <Picture src="/images/about/innovation" alt={p.visualAlts.innovation} sizes="(min-width: 1024px) 600px, 100vw" imgClassName="aspect-[16/8] h-auto w-full object-cover" />
-            </Reveal>
-          </div>
-          <div className="mt-8 grid gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
-            {p.values.map((v, i) => (
-              <Reveal key={v.title} delay={i * 0.06}>
-                <div className="h-full border-t border-white/15 pt-4 sm:pt-6">
-                  <h3 className="text-lg font-semibold">{v.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-steel">{v.text}</p>
-                </div>
-              </Reveal>
+        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10">
+          <SectionHeading title={p.valuesTitle} id="values-title" />
+          <ul className="mt-10 border-b-2 border-white sm:mt-20">
+            {p.values.map((v) => (
+              <li key={v.title} className="row">
+                <h3 className="font-display text-[1.45rem] leading-[1.05] sm:text-[clamp(1.6rem,2.4vw,2.6rem)]">{v.title}</h3>
+                <p className="leading-relaxed text-steel lg:text-lg lg:leading-relaxed">{v.text}</p>
+              </li>
             ))}
-          </div>
+          </ul>
           <div className="mt-10 grid sm:mt-16 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {serviceSlugs.map((slug) => (
-              <Link key={slug} href={`/${locale}/${slug}`} className="group glass flex items-center justify-between rounded-2xl px-5 py-4 text-sm font-semibold transition-colors hover:border-electric/50">
-                <span>{services[locale][slug].name}{slug === "digital-growth-seo" && <span className="block text-xs font-medium text-steel">{t.cta.onRequest}</span>}</span>
+              <Link key={slug} href={`/${locale}/${slug}`} className="stage group flex items-center justify-between rounded-full px-6 py-4 font-semibold" style={onStage(pageStage[`/${slug}`].stage)}>
+                <span>{services[locale][slug].name}{slug === "digital-growth-seo" && <span className="block text-xs font-medium">{t.cta.onRequest}</span>}</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
             ))}
